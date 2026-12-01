@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZDoesMarketing Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Z DOES MARKETING TRACKER | brand tokens (from the ZDM site)
+   Change colours here and the whole tracker follows.
+   ========================================================= */
+:root{
+  color-scheme:light;
+  --plum:#4E1947;      /* aubergine: text + outlines */
+  --pink:#FD7AC0;      /* candy pink */
+  --yellow:#FFE06F;    /* butter yellow */
+  --blush:#FFE8F4;     /* soft pink paper */
+  --lilac:#E7D4FF;
+  --cream:#FFF5CC;     /* light butter */
+  --mint:#D9F5E6;
+  --berry:#E0457B;     /* overdue */
+  --white:#FFFFFF;
+  --bg:#FFFFFF;
+  --ink:var(--plum);
+  --muted:#8C6A86;
+  --line:#F2E3EE;
+  --display:"Bagel Fat One","Bricolage Grotesque",system-ui,sans-serif;
+  --body:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pop:3px 3px 0 var(--plum);
+  --soft:0 1px 0 var(--line),0 12px 32px -18px rgba(78,25,71,.25);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--white);border:2px solid var(--line);border-radius:14px;padding:11px 14px;font-size:16px;width:100%;transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--lilac)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pink);box-shadow:0 0 0 4px var(--blush)}
+button:focus-visible,[data-act]:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+textarea{min-height:84px;resize:vertical}
+input[type=file]{padding:9px;background:var(--blush);border-style:dashed;border-color:var(--pink)}
+label{display:block;font-size:13px;font-weight:700;color:var(--plum);margin:0 0 5px}
+h1,h2,h3{margin:0;line-height:1.08}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,5vw,52px);letter-spacing:-.005em}
+h2{font-family:var(--display);font-weight:400;font-size:22px;margin:0 0 12px}
+h3{font-size:16px;font-weight:800;margin:0 0 6px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+[hidden]{display:none!important}
+
+/* buttons: pills with the ZDM offset shadow */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:2px solid var(--plum);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:800;cursor:pointer;background:var(--white);color:var(--plum);box-shadow:var(--pop);transition:transform .15s,box-shadow .15s;white-space:nowrap}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--plum)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--plum)}
+.btn:disabled{opacity:.4;pointer-events:none}
+.btn.accent{background:var(--pink)}
+.btn.plum{background:var(--plum);color:var(--yellow)}
+.btn.yellow{background:var(--yellow)}
+.btn.ghost{background:var(--white)}
+.btn.sm{padding:6px 13px;min-height:36px;font-size:13px;box-shadow:2px 2px 0 var(--plum)}
+.btn.danger{background:var(--berry);color:#fff}
+.icon{border:0;background:transparent;cursor:pointer;padding:7px 9px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:700}
+.icon:hover{background:var(--blush);color:var(--plum)}
+
+/* logo */
+.brand{font-family:var(--display);font-size:26px;line-height:.95;color:var(--plum);text-shadow:2px 2px 0 var(--pink);letter-spacing:.005em}
+.brand small{display:block;font-family:var(--body);font-size:12px;font-weight:700;text-shadow:none;color:var(--muted);margin-top:6px;letter-spacing:0}
+
+/* sign in */
+#auth{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+#auth::before,#auth::after{content:"";position:absolute;border-radius:50%;z-index:0}
+#auth::before{width:420px;height:420px;background:var(--blush);top:-140px;right:-120px}
+#auth::after{width:300px;height:300px;background:var(--cream);bottom:-110px;left:-90px}
+.authcard{position:relative;z-index:1;background:var(--white);border:2px solid var(--plum);border-radius:28px;box-shadow:8px 8px 0 var(--pink);padding:34px;width:min(430px,100%)}
+.authcard .brand{font-size:34px}
+.authcard form{display:grid;gap:14px;margin-top:22px}
+.stick{position:absolute;z-index:2;font-weight:800;font-size:13px;border:2px solid var(--plum);border-radius:999px;padding:6px 12px;box-shadow:2px 2px 0 var(--plum);white-space:nowrap}
+.authcard .stick{top:-16px;right:22px;background:var(--yellow);transform:rotate(5deg)}
+.err{color:var(--berry);font-size:13px;font-weight:600;min-height:18px}
+
+/* layout */
+#app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside{background:var(--white);border-right:2px solid var(--line);padding:26px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px}
+aside .brand{padding:0 10px 22px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;border:2px solid transparent;background:transparent;text-align:left;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--muted);font-size:15px;transition:background .15s,color .15s}
+.nav:hover{background:var(--blush);color:var(--plum)}
+.nav.on{background:var(--yellow);color:var(--plum);border-color:var(--plum);box-shadow:var(--pop)}
+.nav .dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.nav.on .dot{background:var(--pink);box-shadow:0 0 0 2px var(--plum)}
+.badge{background:var(--berry);color:#fff;border-radius:99px;font-size:11px;padding:1px 8px;font-weight:800}
+aside .foot{margin-top:auto;font-size:12px;color:var(--muted);padding:14px;background:var(--blush);border-radius:18px}
+aside .foot b{display:block;color:var(--plum);font-size:14px}
+main{padding:clamp(20px,3.4vw,44px);max-width:1240px;width:100%}
+.view{animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:24px}
+.head .sub{font-weight:600;color:var(--muted);margin-top:8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--white);border:2px solid var(--line);border-radius:24px;box-shadow:var(--soft);padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+
+/* hero band on the dashboard */
+.hero{position:relative;background:var(--blush);border-radius:30px;padding:clamp(22px,3vw,34px);margin-bottom:22px;overflow:hidden}
+.hero::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--cream);right:-70px;top:-110px}
+.hero>*{position:relative;z-index:1}
+.hero h1{text-shadow:3px 3px 0 var(--pink)}
+.hero .stick{position:static;display:inline-block;background:var(--white);transform:rotate(-3deg);margin-bottom:14px}
+@media (max-width:520px){.hero .stick{white-space:normal;max-width:100%}}
+
+/* stat tiles */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.tile{border:2px solid var(--plum);border-radius:22px;padding:16px 18px;box-shadow:var(--pop);background:var(--white)}
+.tile b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(30px,3.6vw,40px);line-height:1}
+.tile span{font-size:13px;font-weight:700;display:block;margin-top:6px}
+.tile:nth-child(1){background:var(--cream)}
+.tile:nth-child(2){background:var(--blush)}
+.tile:nth-child(3){background:var(--lilac)}
+.tile:nth-child(4){background:var(--white)}
+.tile.alert b{color:var(--berry)}
+.banner{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--plum);color:var(--blush);border-radius:24px;padding:18px 22px;margin-bottom:22px}
+.banner b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--yellow)}
+.banner .btn{border-color:var(--yellow);box-shadow:3px 3px 0 var(--yellow)}
+
+/* tasks */
+.task{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:13px 6px;border-bottom:2px dashed var(--line)}
+.task:last-child{border-bottom:0}
+.chk{width:24px;height:24px;border-radius:8px;border:2px solid var(--plum);background:var(--white);cursor:pointer;margin-top:1px;display:grid;place-items:center;padding:0;font-weight:800;font-size:13px;transition:background .15s,transform .15s}
+.chk:hover{background:var(--blush);transform:scale(1.08)}
+.chk.on{background:var(--pink);color:var(--plum)}
+.task.done .ttl{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px;color:var(--muted)}
+.ttl{font-weight:700;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;font-size:12px;color:var(--muted);align-items:center;font-weight:600}
+.pill{display:inline-flex;align-items:center;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800;background:var(--white);border:1.5px solid var(--line);color:var(--plum);white-space:nowrap}
+.pill.high{background:var(--blush);border-color:var(--pink)}
+.pill.med{background:var(--cream);border-color:#F3D25A}
+.pill.low{background:var(--white)}
+.pill.doing{background:var(--lilac);border-color:#C9AEF5}
+.pill.over{background:var(--berry);color:#fff;border-color:var(--berry)}
+.pill.today{background:var(--yellow);border-color:var(--plum)}
+.pill.client{background:var(--plum);color:var(--yellow);border-color:var(--plum);cursor:pointer}
+.pill.own{background:var(--mint);border-color:#A6E3C3}
+.grp{font-family:var(--display);font-weight:400;font-size:17px;color:var(--plum);margin:20px 0 4px}
+.grp:first-child{margin-top:0}
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.empty{padding:30px 12px;text-align:center;color:var(--muted);font-weight:600}
+.empty .big{font-family:var(--display);font-size:24px;color:var(--plum);display:block;margin-bottom:6px}
+
+/* clients */
+.ccard{position:relative;transition:transform .2s,box-shadow .2s}
+.ccard:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 18px 40px -20px rgba(78,25,71,.35)}
+.ccard .top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.mono{flex:none;width:46px;height:46px;border-radius:15px;border:2px solid var(--plum);display:grid;place-items:center;font-family:var(--display);font-size:20px;box-shadow:2px 2px 0 var(--plum)}
+.ccard h3{font-size:18px;margin:0}
+.ccard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.ccard .stats div{background:var(--blush);border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700}
+.ccard .stats div:nth-child(2){background:var(--cream)}
+.ccard .stats div:nth-child(3){background:var(--lilac)}
+.ccard .stats b{font-family:var(--display);font-weight:400;font-size:22px;display:block;line-height:1.1}
+.status{font-size:12px;font-weight:800;border-radius:99px;padding:2px 10px;border:1.5px solid}
+.st-active{background:var(--mint);border-color:#A6E3C3}.st-onboarding{background:var(--lilac);border-color:#C9AEF5}.st-paused{background:var(--cream);border-color:#F3D25A}.st-past{background:#F4F1F3;border-color:#E4DDE2;color:var(--muted)}
+
+/* goals and bars */
+.bar{height:14px;background:var(--blush);border:2px solid var(--plum);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--pink);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.bar.done>i{background:var(--yellow)}
+.goal .nums{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin:10px 0 8px;gap:8px;font-weight:700}
+.goal .nums b{font-family:var(--display);font-weight:400;font-size:26px}
+.gcard:nth-child(3n+1){background:linear-gradient(180deg,var(--blush),var(--white) 55%)}
+.gcard:nth-child(3n+2){background:linear-gradient(180deg,var(--cream),var(--white) 55%)}
+.gcard:nth-child(3n){background:linear-gradient(180deg,var(--lilac),var(--white) 55%)}
+.gcard h3{font-size:19px}
+
+/* report */
+.score{display:flex;gap:22px;align-items:center;flex-wrap:wrap;background:linear-gradient(135deg,var(--blush),var(--cream))}
+.ring{width:140px;height:140px;border-radius:50%;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--white) 0);display:grid;place-items:center;flex:none;border:2px solid var(--plum);box-shadow:var(--pop)}
+.ring>div{width:104px;height:104px;border-radius:50%;background:var(--white);border:2px solid var(--plum);display:grid;place-items:center;text-align:center}
+.ring b{font-family:var(--display);font-weight:400;font-size:38px;line-height:1}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:160px;margin-top:8px}
+.days .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;font-size:12px;color:var(--muted);font-weight:700}
+.days .col i{display:block;width:72%;max-width:42px;background:var(--pink);border:2px solid var(--plum);border-bottom:0;border-radius:10px 10px 0 0;min-height:4px}
+.days .col:nth-child(even) i{background:var(--yellow)}
+.days .col b{color:var(--plum);font-family:var(--display);font-weight:400;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:2px dashed var(--line)}
+th{font-size:12px;color:var(--muted);font-weight:800}
+td.n,th.n{text-align:right;white-space:nowrap}
+.refl{display:grid;gap:14px;background:linear-gradient(180deg,var(--white),var(--blush))}
+
+/* modal + toast */
+#modal{position:fixed;inset:0;background:rgba(78,25,71,.28);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet{background:var(--white);border:2px solid var(--plum);border-radius:28px;width:min(580px,100%);max-height:92vh;overflow:auto;padding:26px;box-shadow:8px 8px 0 var(--pink);animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fgrid .full{grid-column:1/-1}
+.sheet .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--plum);color:var(--yellow);padding:11px 18px;border-radius:999px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:3px 3px 0 var(--pink)}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* phones and tablets */
+@media (max-width:900px){
+  #app{grid-template-columns:1fr}
+  aside{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;z-index:10;border-right:0;border-bottom:2px solid var(--line);gap:6px}
+  aside .brand,aside .foot{display:none}
+  .nav{flex:none}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid2{grid-template-columns:1fr}
+  .filters{grid-template-columns:1fr 1fr}
+  .filters .q{grid-column:1/-1}
+}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}.task{grid-template-columns:30px minmax(0,1fr)}.task>.row{grid-column:2}}
+@media print{
+  aside,.noprint,#toast{display:none!important}
+  #app{display:block}
+  .card,.tile{box-shadow:none;break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- SIGN IN -->
+<section id="auth" hidden>
+  <div class="authcard">
+    <span class="stick">your it-girl HQ</span>
+    <div class="brand">Z Does Marketing<small>Clients, tasks, goals and your weekly glow-up report.</small></div>
+    <form id="authform">
+      <div><label for="em">Email</label><input id="em" type="email" autocomplete="email" required></div>
+      <div><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" minlength="6" required></div>
+      <div class="err" id="autherr"></div>
+      <button class="btn accent" type="submit" id="authbtn">Sign in</button>
+      <div class="row" style="justify-content:space-between">
+        <button class="icon" type="button" id="toggleauth">First time? Create account</button>
+        <button class="icon" type="button" id="resetpw">Forgot password</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <aside>
+    <div class="brand">Z Does Marketing<small>Task tracker</small></div>
+    <button class="nav" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
+    <button class="nav" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
+    <button class="nav" data-view="clients"><span>Clients</span><span class="dot"></span></button>
+    <button class="nav" data-view="goals"><span>Goals</span><span class="dot"></span></button>
+    <button class="nav" data-view="report"><span>Weekly report</span><span class="dot"></span></button>
+    <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon" id="rename" style="padding-left:0">Change name</button> <button class="icon" id="signout">Sign out</button></div>
+  </aside>
+  <main id="main"><p class="muted">Loading your workspace...</p></main>
+</div>
+
+<!-- MODAL -->
+<div id="modal" hidden>
+  <form class="sheet" id="mform">
+    <h2 id="mtitle"></h2>
+    <div id="mbody"></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="mcancel">Cancel</button>
+      <button class="btn accent" type="submit" id="msubmit">Save</button>
+    </div>
+  </form>
+</div>
+<div id="toast"></div>
+
+<script type="module">
+/* ---------------- Firebase ---------------- */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, arrayUnion } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAPw6ZOAHEL-8w79YCV8ySXOdj-YWD2q7A",
+  authDomain: "tracker-8fe78.firebaseapp.com",
+  projectId: "tracker-8fe78",
+  storageBucket: "tracker-8fe78.firebasestorage.app",
+  messagingSenderId: "588708239032",
+  appId: "1:588708239032:web:23d450be9464810a76064d",
+  measurementId: "G-3L8KG5QN82"
+};
+const fb = initializeApp(firebaseConfig);
+const auth = getAuth(fb);
+const db = initializeFirestore(fb, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
+
+/* ---------------- Helpers ---------------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+const weekNo = s => { const d = parse(s); d.setDate(d.getDate() + 3 - ((d.getDay() + 6) % 7)); const w1 = new Date(d.getFullYear(), 0, 4); return 1 + Math.round(((d - w1) / 864e5 - 3 + ((w1.getDay() + 6) % 7)) / 7); };
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const today = () => ymd(new Date());
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const weekStart = s => { const d = parse(s); d.setDate(d.getDate() - ((d.getDay()+6) % 7)); return ymd(d); };
+const msDay = ms => ymd(new Date(ms));
+const fmt = s => s ? parse(s).toLocaleDateString("en-GB", { day:"numeric", month:"short" }) : "";
+const fmtY = s => s ? parse(s).toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric" }) : "";
+const daysBetween = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const num = v => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+const PRI = { high:0, med:1, low:2 };
+const PRI_LABEL = { high:"High", med:"Medium", low:"Low" };
+const STATUS_LABEL = { todo:"To do", doing:"In progress", done:"Done" };
+
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2400); }
+
+/* ---------------- State ---------------- */
+const S = {
+  uid:null, name:"Oiza", clients:[], tasks:[], goals:[], reports:{},
+  view:"dashboard", clientId:null, week: weekStart(today()),
+  f:{ q:"", client:"", status:"open", pri:"", sort:"due" },
+  loaded:{ clients:false, tasks:false, goals:false }
+};
+let unsubs = [];
+const col = name => collection(db, "users", S.uid, name);
+const dref = (name, id) => doc(db, "users", S.uid, name, id);
+const clientName = id => S.clients.find(c => c.id === id)?.name || "";
+
+/* ---------------- Auth ---------------- */
+let signUpMode = false;
+$("#toggleauth").onclick = () => {
+  signUpMode = !signUpMode;
+  $("#authbtn").textContent = signUpMode ? "Create account" : "Sign in";
+  $("#toggleauth").textContent = signUpMode ? "Have an account? Sign in" : "First time? Create account";
+  $("#pw").autocomplete = signUpMode ? "new-password" : "current-password";
+};
+$("#authform").onsubmit = async e => {
+  e.preventDefault(); $("#autherr").textContent = "";
+  const em = $("#em").value.trim(), pw = $("#pw").value;
+  try { signUpMode ? await createUserWithEmailAndPassword(auth, em, pw) : await signInWithEmailAndPassword(auth, em, pw); }
+  catch(err){ $("#autherr").textContent = niceAuthError(err.code); }
+};
+$("#resetpw").onclick = async () => {
+  const em = $("#em").value.trim();
+  if(!em){ $("#autherr").textContent = "Type your email above first."; return; }
+  try { await sendPasswordResetEmail(auth, em); $("#autherr").textContent = "Reset link sent. Check your inbox."; }
+  catch(err){ $("#autherr").textContent = niceAuthError(err.code); }
+};
+function niceAuthError(code){
+  return ({
+    "auth/invalid-credential":"Wrong email or password.",
+    "auth/user-not-found":"No account with that email.",
+    "auth/wrong-password":"Wrong password.",
+    "auth/email-already-in-use":"That email already has an account. Sign in instead.",
+    "auth/weak-password":"Use at least 6 characters.",
+    "auth/operation-not-allowed":"Email/password sign-in is not enabled in Firebase yet (Authentication > Sign-in method).",
+    "auth/admin-restricted-operation":"New sign-ups are switched off for this tracker.",
+    "auth/too-many-requests":"Too many attempts. Wait a minute and try again."
+  })[code] || ("Something went wrong (" + code + ").");
+}
+$("#signout").onclick = () => signOut(auth);
+$("#rename").onclick = () => modal("What should I call you?", field("name","Name", S.name, "text", "required"), "Save", d => setDoc(dref("settings","profile"), { name:d.name.trim() || "Oiza" }, { merge:true }));
+
+onAuthStateChanged(auth, user => {
+  unsubs.forEach(u => u()); unsubs = [];
+  if(!user){ S.uid = null; $("#auth").hidden = false; $("#app").hidden = true; return; }
+  S.uid = user.uid; $("#who").textContent = user.email;
+  $("#auth").hidden = true; $("#app").hidden = false;
+  const listen = (name, sortFn) => unsubs.push(onSnapshot(col(name), snap => {
+    S[name] = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+    if(sortFn) S[name].sort(sortFn);
+    S.loaded[name] = true; render();
+  }, err => toast("Database error: " + err.code)));
+  listen("clients", (a,b) => (a.name||"").localeCompare(b.name||""));
+  listen("tasks");
+  listen("goals", (a,b) => (a.createdAt||0) - (b.createdAt||0));
+  unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.name = (d && d.data().name) || "Oiza"; $("#whoname").textContent = S.name; render(); }));
+  unsubs.push(onSnapshot(col("reports"), snap => { S.reports = {}; snap.docs.forEach(d => S.reports[d.id] = d.data()); if(S.view === "report") render(); }));
+  const h = location.hash.slice(1);
+  if(["dashboard","tasks","clients","goals","report"].includes(h)) S.view = h;
+  render();
+});
+
+/* ---------------- Navigation ---------------- */
+document.querySelectorAll(".nav").forEach(b => b.onclick = () => go(b.dataset.view));
+function go(view, clientId = null){ S.view = view; S.clientId = clientId; if(view !== "client") history.replaceState(null, "", "#" + view); render(); window.scrollTo(0,0); }
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if(h && h !== S.view) go(h); });
+
+let raf = 0;
+function render(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); }
+let lastView = "";
+function draw(){
+  if(!S.uid) return;
+  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
+  const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
+  $("#odbadge").hidden = !od; $("#odbadge").textContent = od;
+  const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport }[S.view] || viewDashboard;
+  $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
+  if(S.view === "tasks") drawTaskList();
+}
+
+/* ---------------- Task rendering ---------------- */
+function dueLabel(t){
+  if(!t.due) return "";
+  const td = today();
+  if(t.status !== "done" && t.due < td) return `<span class="pill over">Overdue ${fmt(t.due)}</span>`;
+  if(t.due === td) return `<span class="pill today">Today</span>`;
+  if(t.due === addDays(td,1)) return `<span class="pill">Tomorrow</span>`;
+  return `<span class="pill">${fmt(t.due)}</span>`;
+}
+function taskRow(t, showClient = true){
+  const done = t.status === "done";
+  return `<div class="task ${done ? "done" : ""}">
+    <button class="chk ${done ? "on" : ""}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? "&#10003;" : ""}</button>
+    <div>
+      <div class="ttl">${esc(t.title)}</div>
+      <div class="meta">
+        ${showClient && t.clientId ? `<span class="pill client" data-act="openclient" data-id="${esc(t.clientId)}">${esc(clientName(t.clientId) || "Unknown client")}</span>` : ""}
+        ${showClient && !t.clientId ? `<span class="pill own">ZDoesMarketing</span>` : ""}
+        <span class="pill ${esc(t.priority)}">${PRI_LABEL[t.priority] || "Medium"}</span>
+        ${t.status === "doing" ? `<span class="pill doing">In progress</span>` : ""}
+        ${dueLabel(t)}
+        ${t.est ? `<span>${esc(t.est)}h</span>` : ""}
+        ${t.repeat && t.repeat !== "none" ? `<span>Repeats ${esc(t.repeat)}</span>` : ""}
+        ${done && t.completedAt ? `<span>Done ${fmt(msDay(t.completedAt))}</span>` : ""}
+      </div>
+      ${t.notes ? `<div class="small muted" style="margin-top:4px;white-space:pre-wrap">${esc(t.notes)}</div>` : ""}
+    </div>
+    <div class="row noprint" style="gap:0">
+      ${!done ? `<button class="icon" data-act="cycle" data-id="${esc(t.id)}" title="Change status">${t.status === "doing" ? "Pause" : "Start"}</button>` : ""}
+      <button class="icon" data-act="edittask" data-id="${esc(t.id)}">Edit</button>
+      <button class="icon" data-act="deltask" data-id="${esc(t.id)}">Delete</button>
+    </div>
+  </div>`;
+}
+const sortTasks = (arr, by = "due") => arr.sort((a,b) => {
+  if(by === "priority") return (PRI[a.priority]??1) - (PRI[b.priority]??1) || (a.due||"9999").localeCompare(b.due||"9999");
+  if(by === "created") return (b.createdAt||0) - (a.createdAt||0);
+  return (a.due||"9999").localeCompare(b.due||"9999") || (PRI[a.priority]??1) - (PRI[b.priority]??1);
+});
+
+/* ---------------- Dashboard ---------------- */
+function viewDashboard(){
+  const td = today(), ws = weekStart(td), we = addDays(ws,6);
+  const open = S.tasks.filter(t => t.status !== "done");
+  const overdue = sortTasks(open.filter(t => t.due && t.due < td));
+  const dueToday = sortTasks(open.filter(t => t.due === td), "priority");
+  const doing = open.filter(t => t.status === "doing" && t.due !== td && !(t.due && t.due < td));
+  const doneWeek = S.tasks.filter(t => t.status === "done" && t.completedAt && msDay(t.completedAt) >= ws && msDay(t.completedAt) <= we);
+  const upcoming = sortTasks(open.filter(t => t.due && t.due > td && t.due <= addDays(td,7))).slice(0,6);
+  const active = S.clients.filter(c => (c.status||"active") === "active" || c.status === "onboarding");
+  const dow = new Date().getDay();
+  const hr = new Date().getHours();
+  const hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const busy = active.map(c => ({ c, n: open.filter(t => t.clientId === c.id).length, od: overdue.filter(t => t.clientId === c.id).length }))
+                     .sort((a,b) => b.od - a.od || b.n - a.n).slice(0,5);
+  return `
+  <div class="hero"><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</span>
+    <div class="head" style="margin:0"><div><h1>${hello}, ${esc(S.name)}</h1><div class="sub">${dueToday.length + overdue.length ? `${dueToday.length + overdue.length} thing${dueToday.length + overdue.length === 1 ? "" : "s"} need you today. Let's get them done.` : "Your plate is clear today. Time to get ahead."}</div></div>
+    <div class="row"><button class="btn ghost" data-act="newclient">Add client</button><button class="btn accent" data-act="newtask">+ New task</button></div></div></div>
+  ${[5,6,0].includes(dow) ? `<div class="banner"><div><b>Your weekly report is ready.</b><div class="small" style="opacity:.8">${doneWeek.length} tasks done since Monday. Review the week and set next week's focus.</div></div><button class="btn accent" data-act="goto" data-view="report">Open report</button></div>` : ""}
+  <div class="tiles">
+    <div class="tile"><b>${dueToday.length}</b><span>Due today</span></div>
+    <div class="tile ${overdue.length ? "alert" : ""}"><b>${overdue.length}</b><span>Overdue</span></div>
+    <div class="tile"><b>${doneWeek.length}</b><span>Done this week</span></div>
+    <div class="tile"><b>${active.length}</b><span>Active clients</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Focus now</h2>
+      ${overdue.length ? `<div class="grp">Overdue</div>${overdue.map(t => taskRow(t)).join("")}` : ""}
+      ${dueToday.length ? `<div class="grp">Today</div>${dueToday.map(t => taskRow(t)).join("")}` : ""}
+      ${doing.length ? `<div class="grp">In progress</div>${doing.map(t => taskRow(t)).join("")}` : ""}
+      ${!overdue.length && !dueToday.length && !doing.length ? `<div class="empty"><span class="big">All caught up</span>Nothing due today. Pull something forward from the week ahead.</div>` : ""}
+      ${upcoming.length ? `<div class="grp">Next 7 days</div>${upcoming.map(t => taskRow(t)).join("")}` : ""}
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Goals</h2><button class="icon" data-act="goto" data-view="goals">All goals</button></div>
+        ${S.goals.length ? S.goals.slice(0,5).map(g => goalMini(g)).join("") : `<div class="empty">No goals yet. <button class="icon" data-act="goto" data-view="goals">Set your ZDoesMarketing goals</button></div>`}
+      </div>
+      <div class="card"><h2>Client load</h2>
+        ${busy.length ? `<table><thead><tr><th>Client</th><th class="n">Open</th><th class="n">Overdue</th></tr></thead><tbody>
+          ${busy.map(x => `<tr><td><button class="icon" style="padding-left:0;color:var(--ink)" data-act="openclient" data-id="${esc(x.c.id)}">${esc(x.c.name)}</button></td><td class="n">${x.n}</td><td class="n" style="${x.od ? "color:var(--berry);font-weight:700" : ""}">${x.od}</td></tr>`).join("")}
+        </tbody></table>` : `<div class="empty">Add or import your clients to see their workload here.</div>`}
+      </div>
+    </div>
+  </div>`;
+}
+function goalMini(g){
+  const pct = g.target ? Math.min(100, Math.round(num(g.current) / num(g.target) * 100)) : 0;
+  return `<div class="goal" style="margin:12px 0"><div class="row" style="justify-content:space-between"><b class="small">${esc(g.title)}</b><span class="small muted">${esc(g.current)}/${esc(g.target)} ${esc(g.unit||"")}</span></div>
+    <div class="bar ${pct >= 100 ? "done" : ""}" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>`;
+}
+
+/* ---------------- Tasks view ---------------- */
+function viewTasks(){
+  const f = S.f;
+  return `<div class="head"><div><h1>Tasks</h1><div class="muted">${S.tasks.filter(t => t.status !== "done").length} open across ${S.clients.length} clients</div></div>
+    <button class="btn accent" data-act="newtask">New task</button></div>
+  <div class="filters noprint">
+    <input class="q" id="fq" placeholder="Search tasks" value="${esc(f.q)}">
+    <select id="fclient"><option value="">All clients</option><option value="__none" ${f.client==="__none"?"selected":""}>ZDoesMarketing (no client)</option>${S.clients.map(c => `<option value="${esc(c.id)}" ${f.client===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+    <select id="fstatus">${[["open","Open"],["todo","To do"],["doing","In progress"],["done","Done"],["all","All"]].map(([v,l]) => `<option value="${v}" ${f.status===v?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="fpri"><option value="">Any priority</option>${["high","med","low"].map(p => `<option value="${p}" ${f.pri===p?"selected":""}>${PRI_LABEL[p]}</option>`).join("")}</select>
+    <select id="fsort">${[["due","Sort: due date"],["priority","Sort: priority"],["created","Sort: newest"]].map(([v,l]) => `<option value="${v}" ${f.sort===v?"selected":""}>${l}</option>`).join("")}</select>
+  </div>
+  <div class="card" id="tasklist"></div>`;
+}
+function drawTaskList(){
+  const f = S.f, td = today(), we = addDays(weekStart(td),6), q = f.q.toLowerCase();
+  let list = S.tasks.filter(t => {
+    if(f.status === "open" && t.status === "done") return false;
+    if(!["open","all"].includes(f.status) && t.status !== f.status) return false;
+    if(f.client === "__none" && t.clientId) return false;
+    if(f.client && f.client !== "__none" && t.clientId !== f.client) return false;
+    if(f.pri && t.priority !== f.pri) return false;
+    if(q && !(`${t.title} ${t.notes||""} ${clientName(t.clientId)}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  sortTasks(list, f.sort);
+  const box = $("#tasklist"); if(!box) return;
+  if(!list.length){ box.innerHTML = `<div class="empty">No tasks match. ${S.tasks.length ? "Try changing the filters." : "Create your first task."}</div>`; return; }
+  if(f.sort !== "due"){ box.innerHTML = list.map(t => taskRow(t)).join(""); return; }
+  const groups = [["Overdue",[]],["Today",[]],["This week",[]],["Later",[]],["No due date",[]],["Done",[]]];
+  list.forEach(t => {
+    const i = t.status === "done" ? 5 : !t.due ? 4 : t.due < td ? 0 : t.due === td ? 1 : t.due <= we ? 2 : 3;
+    groups[i][1].push(t);
+  });
+  groups[5][1].sort((a,b) => (b.completedAt||0) - (a.completedAt||0));
+  box.innerHTML = groups.filter(g => g[1].length).map(([n, ts]) => `<div class="grp">${n} (${ts.length})</div>${ts.map(t => taskRow(t)).join("")}`).join("");
+}
+document.addEventListener("input", e => {
+  const id = e.target.id;
+  if(id === "fq"){ S.f.q = e.target.value; drawTaskList(); }
+});
+document.addEventListener("change", e => {
+  const map = { fclient:"client", fstatus:"status", fpri:"pri", fsort:"sort" };
+  if(map[e.target.id]){ S.f[map[e.target.id]] = e.target.value; drawTaskList(); }
+});
+
+/* ---------------- Clients ---------------- */
+function viewClients(){
+  return `<div class="head"><div><h1>Clients</h1><div class="muted">${S.clients.length} total</div></div>
+    <div class="row"><button class="btn ghost" data-act="importclients">Import CSV</button><button class="btn accent" data-act="newclient">Add client</button></div></div>
+  ${S.clients.length ? `<div class="grid3">${S.clients.map(c => {
+    const ts = S.tasks.filter(t => t.clientId === c.id);
+    const open = ts.filter(t => t.status !== "done"), od = open.filter(t => t.due && t.due < today());
+    return `<div class="card ccard">
+      <div class="top"><div class="mono" style="background:${monoBg(c.name)}">${esc((c.name||"?").trim().charAt(0).toUpperCase())}</div>
+        <div style="flex:1"><h3>${esc(c.name)}</h3><div class="small muted">${esc(c.service || "No service set")}${c.retainer ? " &middot; " + esc(c.retainer) : ""}</div></div></div>
+      <span class="status st-${esc(c.status||"active")}">${esc(cap(c.status||"active"))}</span>
+      <div class="stats"><div><b>${open.length}</b>open</div><div><b style="${od.length ? "color:var(--berry)" : ""}">${od.length}</b>overdue</div><div><b>${ts.length - open.length}</b>done</div></div>
+      <div class="row"><button class="btn sm plum" data-act="openclient" data-id="${esc(c.id)}">Open</button><button class="btn sm ghost" data-act="newtask" data-client="${esc(c.id)}">Add task</button><button class="icon" data-act="editclient" data-id="${esc(c.id)}">Edit</button></div>
+    </div>`; }).join("")}</div>`
+  : `<div class="card empty"><span class="big">No clients yet</span><p>Start with your current roster in one click, or add and import your own.</p><div class="row" style="justify-content:center"><button class="btn yellow" data-act="myclients">Add Antropee, Corperland, Ziona and Blacksmith Experience</button><button class="btn accent" data-act="newclient">Add a client</button><button class="btn ghost" data-act="importclients">Import CSV</button></div></div>`}`;
+}
+const monoBg = n => ["var(--pink)","var(--yellow)","var(--lilac)","var(--blush)","var(--mint)"][[...(n||"")].reduce((a,c) => a + c.charCodeAt(0), 0) % 5];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function viewClient(){
+  const c = S.clients.find(x => x.id === S.clientId);
+  if(!c) return `<p class="muted">Client not found. <button class="icon" data-act="goto" data-view="clients">Back to clients</button></p>`;
+  const ts = S.tasks.filter(t => t.clientId === c.id);
+  const open = sortTasks(ts.filter(t => t.status !== "done"));
+  const done = ts.filter(t => t.status === "done").sort((a,b) => (b.completedAt||0) - (a.completedAt||0));
+  const ws = weekStart(today());
+  const doneWk = done.filter(t => t.completedAt && msDay(t.completedAt) >= ws).length;
+  const hrs = done.reduce((s,t) => s + num(t.est), 0);
+  return `<button class="icon noprint" data-act="goto" data-view="clients" style="padding-left:0">&larr; All clients</button>
+  <div class="head"><div><h1>${esc(c.name)}</h1><div class="row" style="margin-top:8px"><span class="status st-${esc(c.status||"active")}">${esc(cap(c.status||"active"))}</span><span class="muted" style="font-weight:600">${esc(c.service||"")}</span></div></div>
+    <div class="row"><button class="btn ghost" data-act="editclient" data-id="${esc(c.id)}">Edit client</button><button class="btn ghost" data-act="delclient" data-id="${esc(c.id)}">Delete</button><button class="btn accent" data-act="newtask" data-client="${esc(c.id)}">Add task</button></div></div>
+  <div class="tiles"><div class="tile"><b>${open.length}</b><span>Open tasks</span></div><div class="tile"><b>${doneWk}</b><span>Done this week</span></div><div class="tile"><b>${done.length}</b><span>Done all time</span></div><div class="tile"><b>${hrs}</b><span>Hours logged (est.)</span></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Open tasks</h2>${open.length ? open.map(t => taskRow(t,false)).join("") : `<div class="empty">All clear for ${esc(c.name)}.</div>`}
+      ${done.length ? `<details style="margin-top:12px"><summary class="small" style="cursor:pointer;font-weight:700">Completed (${done.length})</summary>${done.map(t => taskRow(t,false)).join("")}</details>` : ""}</div>
+    <div class="card"><h2>Details</h2><table><tbody>
+      ${[["Contact",c.contact],["Email",c.email],["Phone",c.phone],["Service",c.service],["Retainer / fee",c.retainer],["Started",c.start ? fmtY(c.start) : ""]].filter(r => r[1]).map(r => `<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join("") || `<tr><td class="muted">No details yet.</td></tr>`}
+      </tbody></table>${c.notes ? `<h3 style="margin-top:14px">Notes</h3><div class="small" style="white-space:pre-wrap">${esc(c.notes)}</div>` : ""}</div>
+  </div>`;
+}
+
+/* ---------------- Goals ---------------- */
+function viewGoals(){
+  const td = today();
+  return `<div class="head"><div><h1>ZDoesMarketing goals</h1><div class="muted">Track the numbers that grow the brand.</div></div>
+    <div class="row">${S.goals.length ? "" : `<button class="btn ghost" data-act="startergoals">Add starter goals</button>`}<button class="btn accent" data-act="newgoal">New goal</button></div></div>
+  ${S.goals.length ? `<div class="grid3">${S.goals.map(g => {
+    const cur = num(g.current), tgt = num(g.target), pct = tgt ? Math.min(100, Math.round(cur/tgt*100)) : 0;
+    let pace = "";
+    if(g.deadline && cur < tgt){
+      const dl = daysBetween(td, g.deadline);
+      pace = dl < 0 ? `<span style="color:var(--berry)">Deadline passed ${fmt(g.deadline)}</span>`
+           : `${dl} days left. Need about ${Math.ceil((tgt-cur) / Math.max(dl/7, 1/7) * 10)/10} ${esc(g.unit||"")} per week.`;
+    } else if(cur >= tgt && tgt) pace = `<span class="pill today">Achieved</span>`;
+    return `<div class="card goal gcard">
+      <div class="row" style="justify-content:space-between"><span class="pill">${esc(g.category||"Other")}</span>${g.deadline ? `<span class="small muted">By ${fmtY(g.deadline)}</span>` : ""}</div>
+      <h3 style="margin-top:10px;font-size:17px">${esc(g.title)}</h3>
+      <div class="nums"><span><b>${esc(g.current)}</b> / ${esc(g.target)} ${esc(g.unit||"")}</span><b>${pct}%</b></div>
+      <div class="bar ${pct>=100?"done":""}"><i style="width:${pct}%"></i></div>
+      <div class="small muted" style="margin:8px 0 12px">${pace}</div>
+      <div class="row"><button class="btn sm accent" data-act="progress" data-id="${esc(g.id)}">Update progress</button><button class="icon" data-act="editgoal" data-id="${esc(g.id)}">Edit</button><button class="icon" data-act="delgoal" data-id="${esc(g.id)}">Delete</button></div>
+    </div>`; }).join("")}</div>`
+  : `<div class="card empty"><p>No goals yet. Start with a few measurable targets for ZDoesMarketing.</p></div>`}`;
+}
+
+/* ---------------- Weekly report ---------------- */
+function weekStats(ws){
+  const we = addDays(ws,6), td = today();
+  const inWk = ms => { if(!ms) return false; const d = msDay(ms); return d >= ws && d <= we; };
+  const completed = S.tasks.filter(t => t.status === "done" && inWk(t.completedAt));
+  const created = S.tasks.filter(t => inWk(t.createdAt));
+  const dueWk = S.tasks.filter(t => t.due && t.due >= ws && t.due <= we);
+  const dueDone = dueWk.filter(t => t.status === "done" && t.completedAt && msDay(t.completedAt) <= we);
+  const carried = sortTasks(dueWk.filter(t => !(t.status === "done" && t.completedAt && msDay(t.completedAt) <= we)));
+  const onTime = completed.filter(t => !t.due || msDay(t.completedAt) <= t.due);
+  const hours = completed.reduce((s,t) => s + num(t.est), 0);
+  const days = Array.from({length:7}, (_,i) => { const d = addDays(ws,i); return { d, n: completed.filter(t => msDay(t.completedAt) === d).length }; });
+  const per = {};
+  completed.forEach(t => { const k = t.clientId || "__z"; (per[k] ||= { done:0, hrs:0, open:0 }); per[k].done++; per[k].hrs += num(t.est); });
+  carried.forEach(t => { const k = t.clientId || "__z"; (per[k] ||= { done:0, hrs:0, open:0 }); per[k].open++; });
+  const pri = { high:0, med:0, low:0 }; completed.forEach(t => pri[t.priority] = (pri[t.priority]||0) + 1);
+  const goals = S.goals.filter(g => (g.createdAt||0) <= parse(we).getTime() + 864e5).map(g => {
+    const h = (g.history || []).slice().sort((a,b) => a.at - b.at);
+    const before = h.filter(x => msDay(x.at) < ws).pop();
+    const inside = h.filter(x => inWk(x.at));
+    const start = before ? num(before.v) : (inside.length ? num(inside[0].v) : num(g.current));
+    const startFromZero = !before && inside.length && inside[0] === h[0];
+    const end = inside.length ? num(inside[inside.length-1].v) : start;
+    const delta = startFromZero ? end - num(h[0].v) : end - start;
+    return { g, start: startFromZero ? num(h[0].v) : start, end, delta };
+  });
+  const rate = dueWk.length ? dueDone.length / dueWk.length : (completed.length ? 1 : 0);
+  const onTimeRate = completed.length ? onTime.length / completed.length : 0;
+  const active = goals.filter(x => num(x.g.target) > x.start);
+  const goalFactor = active.length ? active.filter(x => x.delta > 0).length / active.length : rate;
+  const score = (completed.length || dueWk.length) ? Math.round(100 * (0.55*rate + 0.25*onTimeRate + 0.2*goalFactor)) : 0;
+  const isCurrent = ws === weekStart(td);
+  return { ws, we, completed, created, dueWk, dueDone, carried, onTime, hours, days, per, pri, goals, rate, onTimeRate, score, isCurrent };
+}
+const verdict = s => s >= 85 ? "Excellent week" : s >= 70 ? "Strong week" : s >= 50 ? "Steady week" : s > 0 ? "Tough week. Reset and go again" : "No activity logged";
+function viewReport(){
+  const R = weekStats(S.week), saved = S.reports[S.week] || {};
+  const maxDay = Math.max(1, ...R.days.map(d => d.n));
+  const perRows = Object.entries(R.per).map(([k,v]) => ({ name: k === "__z" ? "ZDoesMarketing (own)" : (clientName(k) || "Deleted client"), ...v })).sort((a,b) => b.done - a.done);
+  const wins = R.completed.filter(t => t.priority === "high").slice(0,6);
+  const label = `${fmt(R.ws)} to ${fmtY(R.we)}`;
+  return `<div class="head"><div><h1>Weekly productivity report</h1><div class="muted">${label}${R.isCurrent ? " (week in progress)" : ""}</div></div>
+    <div class="row noprint"><button class="btn ghost sm" data-act="wk" data-d="-7">&larr; Previous</button>${R.isCurrent ? "" : `<button class="btn ghost sm" data-act="wk" data-d="0">This week</button>`}<button class="btn ghost sm" data-act="wk" data-d="7" ${R.isCurrent ? "disabled" : ""}>Next &rarr;</button>
+    <button class="btn sm plum" data-act="copyreport">Copy as text</button><button class="btn sm ghost" data-act="print">Print / PDF</button></div></div>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card score"><div class="ring" style="--p:${R.score}"><div><div><b>${R.score}</b><div class="small muted">out of 100</div></div></div></div>
+      <div><h2 style="margin-bottom:4px">${verdict(R.score)}</h2><div class="small muted">Score blends completion of tasks due this week (55%), on-time delivery (25%) and goal movement (20%).</div></div></div>
+    <div class="card"><h2>Tasks completed per day</h2>
+      <div class="days">${R.days.map(d => `<div class="col"><b>${d.n || ""}</b><i style="height:${Math.round(d.n/maxDay*100)}%"></i><span>${parse(d.d).toLocaleDateString("en-GB",{weekday:"short"})}</span></div>`).join("")}</div></div>
+  </div>
+  <div class="tiles">
+    <div class="tile"><b>${R.completed.length}</b><span>Tasks completed</span></div>
+    <div class="tile"><b>${Math.round(R.rate*100)}%</b><span>Due tasks finished (${R.dueDone.length}/${R.dueWk.length})</span></div>
+    <div class="tile"><b>${Math.round(R.onTimeRate*100)}%</b><span>On time</span></div>
+    <div class="tile"><b>${R.hours}</b><span>Hours delivered (est.)</span></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>By client</h2>${perRows.length ? `<table><thead><tr><th>Client</th><th class="n">Done</th><th class="n">Hours</th><th class="n">Carried over</th></tr></thead><tbody>
+      ${perRows.map(r => `<tr><td>${esc(r.name)}</td><td class="n">${r.done}</td><td class="n">${r.hrs}</td><td class="n" style="${r.open ? "color:var(--berry);font-weight:700" : ""}">${r.open}</td></tr>`).join("")}</tbody></table>` : `<div class="empty">No client work logged this week.</div>`}
+      <div class="small muted" style="margin-top:10px">Priority mix of completed work: ${R.pri.high} high, ${R.pri.med} medium, ${R.pri.low} low. ${R.created.length} new tasks added.</div></div>
+    <div class="card"><h2>Goal movement</h2>${R.goals.length ? R.goals.map(x => {
+      const pct = num(x.g.target) ? Math.min(100, Math.round(x.end / num(x.g.target) * 100)) : 0;
+      return `<div class="goal" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">${esc(x.g.title)}</b><span class="small" style="font-weight:700;color:${x.delta > 0 ? "var(--plum)" : "var(--muted)"}">${x.delta > 0 ? "+" : ""}${Math.round(x.delta*100)/100} ${esc(x.g.unit||"")}</span></div>
+        <div class="bar ${pct>=100?"done":""}" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:3px">${x.end} of ${esc(x.g.target)} by week end</div></div>`; }).join("") : `<div class="empty">No goals set yet.</div>`}</div>
+    <div class="card"><h2>Key wins (high priority done)</h2>${wins.length ? wins.map(t => taskRow(t)).join("") : `<div class="empty">No high-priority tasks completed this week.</div>`}</div>
+    <div class="card"><h2>Carried over (${R.carried.length})</h2>${R.carried.length ? R.carried.slice(0,10).map(t => taskRow(t)).join("") + (R.carried.length > 10 ? `<div class="small muted">and ${R.carried.length-10} more</div>` : "") : `<div class="empty">Nothing slipped. Clean week.</div>`}</div>
+  </div>
+  <div class="card refl" style="margin-top:16px"><h2 style="margin:0">Reflection</h2>
+    <div><label for="r_wins">Biggest wins</label><textarea id="r_wins" placeholder="What moved the needle for clients and for ZDoesMarketing?">${esc(saved.wins||"")}</textarea></div>
+    <div><label for="r_block">Blockers and lessons</label><textarea id="r_block" placeholder="What slowed you down? What will you do differently?">${esc(saved.blockers||"")}</textarea></div>
+    <div><label for="r_next">Top 3 focus for next week</label><textarea id="r_next" placeholder="1.&#10;2.&#10;3.">${esc(saved.next||"")}</textarea></div>
+    <div class="row noprint"><button class="btn accent" data-act="savereport">Save reflection</button>${saved.savedAt ? `<span class="small muted">Saved ${new Date(saved.savedAt).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}</span>` : ""}</div>
+  </div>`;
+}
+function reportText(){
+  const R = weekStats(S.week), s = S.reports[S.week] || {};
+  const L = [];
+  L.push(`ZDoesMarketing weekly report: ${fmt(R.ws)} to ${fmtY(R.we)}`, "");
+  L.push(`Productivity score: ${R.score}/100 (${verdict(R.score)})`);
+  L.push(`Tasks completed: ${R.completed.length}`, `Due tasks finished: ${R.dueDone.length} of ${R.dueWk.length} (${Math.round(R.rate*100)}%)`, `On time: ${Math.round(R.onTimeRate*100)}%`, `Hours delivered (est.): ${R.hours}`, "");
+  const per = Object.entries(R.per);
+  if(per.length){ L.push("By client:"); per.forEach(([k,v]) => L.push(`- ${k === "__z" ? "ZDoesMarketing (own)" : clientName(k) || "Deleted client"}: ${v.done} done, ${v.hrs}h, ${v.open} carried over`)); L.push(""); }
+  if(R.goals.length){ L.push("Goals:"); R.goals.forEach(x => L.push(`- ${x.g.title}: ${x.end}/${x.g.target} ${x.g.unit||""} (${x.delta >= 0 ? "+" : ""}${Math.round(x.delta*100)/100} this week)`)); L.push(""); }
+  if(R.completed.length){ L.push("Completed:"); R.completed.forEach(t => L.push(`- ${t.title}${t.clientId ? " [" + clientName(t.clientId) + "]" : ""}`)); L.push(""); }
+  if(R.carried.length){ L.push("Carried over:"); R.carried.forEach(t => L.push(`- ${t.title}${t.clientId ? " [" + clientName(t.clientId) + "]" : ""}`)); L.push(""); }
+  if(s.wins) L.push("Wins:", s.wins, "");
+  if(s.blockers) L.push("Blockers and lessons:", s.blockers, "");
+  if(s.next) L.push("Next week focus:", s.next);
+  return L.join("\n").trim();
+}
+
+/* ---------------- Modal ---------------- */
+let onSubmitFn = null;
+function modal(title, body, label, fn, danger = false){
+  $("#mtitle").textContent = title; $("#mbody").innerHTML = body;
+  $("#msubmit").textContent = label || "Save"; $("#msubmit").className = "btn " + (danger ? "danger" : "accent");
+  onSubmitFn = fn; $("#modal").hidden = false;
+  setTimeout(() => $("#mbody input:not([type=file]),#mbody textarea,#mbody select")?.focus(), 30);
+}
+const closeModal = () => { $("#modal").hidden = true; onSubmitFn = null; };
+$("#mcancel").onclick = closeModal;
+$("#modal").addEventListener("mousedown", e => { if(e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#modal").hidden) closeModal(); });
+$("#mform").addEventListener("submit", async e => {
+  e.preventDefault();
+  const fd = Object.fromEntries(new FormData(e.target));
+  const btn = $("#msubmit"); btn.disabled = true;
+  try { await onSubmitFn?.(fd); closeModal(); } catch(err){ toast(err.message || "Could not save"); }
+  btn.disabled = false;
+});
+const field = (name, lab, val = "", type = "text", extra = "", full = false) =>
+  `<div class="${full ? "full" : ""}"><label for="f_${name}">${lab}</label><input id="f_${name}" name="${name}" type="${type}" value="${esc(val)}" ${extra}></div>`;
+const sel = (name, lab, opts, val, full = false) =>
+  `<div class="${full ? "full" : ""}"><label for="f_${name}">${lab}</label><select id="f_${name}" name="${name}">${opts.map(([v,l]) => `<option value="${esc(v)}" ${v === val ? "selected" : ""}>${esc(l)}</option>`).join("")}</select></div>`;
+const area = (name, lab, val = "") => `<div class="full"><label for="f_${name}">${lab}</label><textarea id="f_${name}" name="${name}">${esc(val)}</textarea></div>`;
+
+/* ---------------- Forms ---------------- */
+function taskForm(t = {}, presetClient = ""){
+  const isNew = !t.id;
+  modal(isNew ? "New task" : "Edit task", `<div class="fgrid">
+    ${field("title","Task","" + (t.title||""),"text","required",true)}
+    ${sel("clientId","Client",[["","ZDoesMarketing (own work)"], ...S.clients.map(c => [c.id, c.name])], t.clientId ?? presetClient)}
+    ${sel("priority","Priority",[["high","High"],["med","Medium"],["low","Low"]], t.priority || "med")}
+    ${field("due","Due date", t.due || (isNew ? today() : ""), "date")}
+    ${sel("status","Status",[["todo","To do"],["doing","In progress"],["done","Done"]], t.status || "todo")}
+    ${field("est","Estimated hours", t.est ?? "", "number", 'min="0" step="0.25"')}
+    ${sel("repeat","Repeat",[["none","Does not repeat"],["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"]], t.repeat || "none")}
+    ${area("notes","Notes", t.notes)}
+  </div>`, isNew ? "Add task" : "Save", async d => {
+    const data = { title:d.title.trim(), clientId:d.clientId || "", priority:d.priority, due:d.due || "", status:d.status, est:num(d.est), repeat:d.repeat, notes:d.notes.trim() };
+    if(isNew){ data.createdAt = Date.now(); data.completedAt = d.status === "done" ? Date.now() : null; await addDoc(col("tasks"), data); toast("Task added"); }
+    else {
+      if(d.status === "done" && t.status !== "done") data.completedAt = Date.now();
+      if(d.status !== "done") data.completedAt = null;
+      await updateDoc(dref("tasks", t.id), data); toast("Task saved");
+      if(d.status === "done" && t.status !== "done") await spawnRepeat({ ...t, ...data });
+    }
+  });
+}
+async function spawnRepeat(t){
+  if(!t.repeat || t.repeat === "none" || t.spawned) return;
+  const base = t.due || today();
+  const next = t.repeat === "daily" ? addDays(base,1) : t.repeat === "weekly" ? addDays(base,7) : (() => { const d = parse(base); d.setMonth(d.getMonth()+1); return ymd(d); })();
+  await addDoc(col("tasks"), { title:t.title, clientId:t.clientId||"", priority:t.priority, due:next, status:"todo", est:num(t.est), repeat:t.repeat, notes:t.notes||"", createdAt:Date.now(), completedAt:null });
+  await updateDoc(dref("tasks", t.id), { spawned:true });
+  toast("Next one scheduled for " + fmt(next));
+}
+function clientForm(c = {}){
+  const isNew = !c.id;
+  modal(isNew ? "Add client" : "Edit client", `<div class="fgrid">
+    ${field("name","Client / brand name", c.name, "text", "required", true)}
+    ${field("contact","Contact person", c.contact)}
+    ${field("email","Email", c.email, "email")}
+    ${field("phone","Phone / WhatsApp", c.phone, "tel")}
+    ${field("service","Service", c.service, "text", 'list="services"')}
+    ${field("retainer","Retainer / fee", c.retainer, "text", 'placeholder="e.g. NGN 150,000 / month"')}
+    ${sel("status","Status",[["active","Active"],["onboarding","Onboarding"],["paused","Paused"],["past","Past"]], c.status || "active")}
+    ${field("start","Start date", c.start, "date")}
+    ${area("notes","Notes", c.notes)}
+    <datalist id="services"><option>Meta ads</option><option>TikTok ads</option><option>Social media management</option><option>Content creation</option><option>Strategy / consultation</option><option>Website / landing page</option><option>Copywriting</option></datalist>
+  </div>`, isNew ? "Add client" : "Save", async d => {
+    const data = { name:d.name.trim(), contact:d.contact.trim(), email:d.email.trim(), phone:d.phone.trim(), service:d.service.trim(), retainer:d.retainer.trim(), status:d.status, start:d.start, notes:d.notes.trim() };
+    if(isNew){ data.createdAt = Date.now(); await addDoc(col("clients"), data); toast("Client added"); }
+    else { await updateDoc(dref("clients", c.id), data); toast("Client saved"); }
+  });
+}
+function parseCSV(text){
+  const rows = []; let row = [], cur = "", q = false;
+  for(let i = 0; i < text.length; i++){
+    const ch = text[i];
+    if(q){ if(ch === '"' && text[i+1] === '"'){ cur += '"'; i++; } else if(ch === '"') q = false; else cur += ch; }
+    else if(ch === '"') q = true;
+    else if(ch === ","){ row.push(cur); cur = ""; }
+    else if(ch === "\n" || ch === "\r"){ if(ch === "\r" && text[i+1] === "\n") i++; row.push(cur); rows.push(row); row = []; cur = ""; }
+    else cur += ch;
+  }
+  if(cur || row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim()));
+}
+function importForm(){
+  modal("Import clients", `
+    <p class="small muted" style="margin-top:0">Upload a CSV (export from Google Sheets or Excel as .csv) or paste rows below. First row should be headers. Recognised columns: <b>name</b>, contact, email, phone, service, retainer, status, start, notes. A plain list of names, one per line, also works. Clients you already have are skipped.</p>
+    <div style="margin-bottom:10px"><label for="csvfile">CSV file</label><input type="file" id="csvfile" accept=".csv,text/csv,text/plain"></div>
+    <div><label for="f_csv">Or paste here</label><textarea id="f_csv" name="csv" style="min-height:160px" placeholder="name,service,retainer,status&#10;KJ Kilishi,Meta ads,,active&#10;Dr Purejoie Skincare,Social media management,,active"></textarea></div>
+    <div class="small muted" id="csvprev" style="margin-top:6px"></div>`, "Import", async d => {
+    const items = csvToClients(d.csv);
+    if(!items.length) throw new Error("No client names found");
+    const have = new Set(S.clients.map(c => c.name.toLowerCase()));
+    const fresh = items.filter(c => !have.has(c.name.toLowerCase()));
+    for(let i = 0; i < fresh.length; i += 450){
+      const b = writeBatch(db);
+      fresh.slice(i, i+450).forEach(c => b.set(doc(col("clients")), { ...c, createdAt:Date.now() }));
+      await b.commit();
+    }
+    toast(`Imported ${fresh.length} client${fresh.length === 1 ? "" : "s"}${items.length - fresh.length ? `, skipped ${items.length - fresh.length} already in your list` : ""}`);
+  });
+  const ta = $("#f_csv"), prev = () => { const n = csvToClients(ta.value).length; $("#csvprev").textContent = n ? `${n} client${n === 1 ? "" : "s"} detected` : ""; };
+  ta.addEventListener("input", prev);
+  $("#csvfile").addEventListener("change", async e => { const f = e.target.files[0]; if(f){ ta.value = await f.text(); prev(); } });
+}
+function csvToClients(text){
+  const rows = parseCSV(text || ""); if(!rows.length) return [];
+  const keys = ["name","contact","email","phone","service","retainer","status","start","notes"];
+  const alias = { client:"name", "client name":"name", brand:"name", company:"name", "contact person":"contact", whatsapp:"phone", fee:"retainer", price:"retainer", "start date":"start", note:"notes" };
+  const head = rows[0].map(h => { const k = h.trim().toLowerCase(); return alias[k] || (keys.includes(k) ? k : null); });
+  const hasHead = head.includes("name");
+  const body = hasHead ? rows.slice(1) : rows;
+  const okStatus = ["active","onboarding","paused","past"];
+  return body.map(r => {
+    const c = { name:"", contact:"", email:"", phone:"", service:"", retainer:"", status:"active", start:"", notes:"" };
+    if(hasHead) head.forEach((k,i) => { if(k) c[k] = (r[i] || "").trim(); }); else c.name = (r[0] || "").trim();
+    c.status = okStatus.includes(c.status.toLowerCase()) ? c.status.toLowerCase() : "active";
+    if(c.start && !/^\d{4}-\d{2}-\d{2}$/.test(c.start)) { c.notes = (c.notes ? c.notes + "\n" : "") + "Start: " + c.start; c.start = ""; }
+    return c;
+  }).filter(c => c.name);
+}
+function goalForm(g = {}){
+  const isNew = !g.id;
+  modal(isNew ? "New goal" : "Edit goal", `<div class="fgrid">
+    ${field("title","Goal", g.title, "text", 'required placeholder="e.g. Sign new retainer clients"', true)}
+    ${sel("category","Category",[["Clients","Clients"],["Revenue","Revenue"],["Content","Content"],["Audience","Audience"],["Products","Products"],["Learning","Learning"],["Other","Other"]], g.category || "Clients")}
+    ${field("unit","Unit", g.unit, "text", 'placeholder="clients, posts, NGN, sales"')}
+    ${field("current","Current value", g.current ?? 0, "number", 'step="any" required')}
+    ${field("target","Target", g.target, "number", 'step="any" min="0" required')}
+    ${field("deadline","Deadline", g.deadline, "date", "", true)}
+  </div>`, isNew ? "Add goal" : "Save", async d => {
+    const data = { title:d.title.trim(), category:d.category, unit:d.unit.trim(), current:num(d.current), target:num(d.target), deadline:d.deadline };
+    if(isNew){ data.createdAt = Date.now(); data.history = [{ at:Date.now(), v:data.current }]; await addDoc(col("goals"), data); toast("Goal added"); }
+    else {
+      const upd = { ...data };
+      if(num(d.current) !== num(g.current)) upd.history = arrayUnion({ at:Date.now(), v:num(d.current) });
+      await updateDoc(dref("goals", g.id), upd); toast("Goal saved");
+    }
+  });
+}
+function progressForm(g){
+  modal(`Update: ${g.title}`, `<div class="fgrid">
+    ${field("add","Add to current", "", "number", 'step="any" placeholder="e.g. 1"')}
+    ${field("set","Or set new total", "", "number", `step="any" placeholder="Now ${esc(g.current)}"`)}
+  </div><p class="small muted">Current: ${esc(g.current)} of ${esc(g.target)} ${esc(g.unit||"")}. Every update is logged so the weekly report can show movement.</p>`, "Update", async d => {
+    let v = d.set !== "" ? num(d.set) : num(g.current) + num(d.add);
+    if(d.set === "" && d.add === "") throw new Error("Enter an amount");
+    await updateDoc(dref("goals", g.id), { current:v, history:arrayUnion({ at:Date.now(), v }) });
+    toast(v >= num(g.target) ? "Goal achieved. Nice work!" : "Progress logged");
+  });
+}
+function confirmDel(title, text, fn){ modal(title, `<p>${text}</p>`, "Delete", fn, true); }
+
+/* ---------------- Actions ---------------- */
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const { act, id } = el.dataset;
+  const task = () => S.tasks.find(t => t.id === id);
+  try {
+    switch(act){
+      case "goto": go(el.dataset.view); break;
+      case "newtask": taskForm({}, el.dataset.client || (S.view === "client" ? S.clientId : "")); break;
+      case "edittask": taskForm(task()); break;
+      case "deltask": confirmDel("Delete task?", `"${esc(task()?.title)}" will be removed for good.`, () => deleteDoc(dref("tasks", id))); break;
+      case "toggle": {
+        const t = task(); const done = t.status !== "done";
+        await updateDoc(dref("tasks", id), { status: done ? "done" : "todo", completedAt: done ? Date.now() : null });
+        if(done) await spawnRepeat(t);
+        break; }
+      case "cycle": { const t = task(); await updateDoc(dref("tasks", id), { status: t.status === "doing" ? "todo" : "doing" }); break; }
+      case "newclient": clientForm(); break;
+      case "editclient": clientForm(S.clients.find(c => c.id === id)); break;
+      case "openclient": go("client", id); break;
+      case "importclients": importForm(); break;
+      case "myclients": {
+        const have = new Set(S.clients.map(c => c.name.toLowerCase()));
+        const mine = [["Antropee","Marketing management + paid media"],["Corperland","Product marketing"],["Ziona","Content + design"],["Blacksmith Experience","Social media content"]].filter(([n]) => !have.has(n.toLowerCase()));
+        const b = writeBatch(db);
+        mine.forEach(([name, service]) => b.set(doc(col("clients")), { name, service, contact:"", email:"", phone:"", retainer:"", status:"active", start:"", notes:"", createdAt:Date.now() }));
+        await b.commit(); toast(mine.length ? `Added ${mine.length} clients` : "They're already in your list");
+        break; }
+      case "delclient": {
+        const c = S.clients.find(x => x.id === id), ts = S.tasks.filter(t => t.clientId === id);
+        confirmDel("Delete client?", `This removes <b>${esc(c.name)}</b> and its ${ts.length} task${ts.length === 1 ? "" : "s"}. This cannot be undone. Tip: set status to "Past" instead to keep history in your reports.`, async () => {
+          const b = writeBatch(db); ts.slice(0,450).forEach(t => b.delete(dref("tasks", t.id))); b.delete(dref("clients", id)); await b.commit(); go("clients");
+        });
+        break; }
+      case "newgoal": goalForm(); break;
+      case "editgoal": goalForm(S.goals.find(g => g.id === id)); break;
+      case "progress": progressForm(S.goals.find(g => g.id === id)); break;
+      case "delgoal": confirmDel("Delete goal?", "Its progress history will be removed too.", () => deleteDoc(dref("goals", id))); break;
+      case "startergoals": {
+        const end = (() => { const d = new Date(); d.setMonth(d.getMonth()+3); return ymd(d); })();
+        const starters = [
+          ["Sign new retainer clients","Clients","clients",3],
+          ["Publish ZDoesMarketing posts","Content","posts",36],
+          ["Book discovery consultations","Clients","calls",10],
+          ["Sell Lazy Gurl ebooks","Products","sales",25],
+          ["Grow Instagram followers","Audience","followers",500]
+        ];
+        const b = writeBatch(db);
+        starters.forEach(([title,category,unit,target]) => b.set(doc(col("goals")), { title, category, unit, target, current:0, deadline:end, createdAt:Date.now(), history:[{ at:Date.now(), v:0 }] }));
+        await b.commit(); toast("Starter goals added. Edit the targets to suit you.");
+        break; }
+      case "wk": { const d = Number(el.dataset.d); S.week = d === 0 ? weekStart(today()) : addDays(S.week, d); render(); break; }
+      case "savereport": {
+        const R = weekStats(S.week);
+        await setDoc(dref("reports", S.week), {
+          wins:$("#r_wins").value, blockers:$("#r_block").value, next:$("#r_next").value, savedAt:Date.now(),
+          snapshot:{ score:R.score, completed:R.completed.length, due:R.dueWk.length, dueDone:R.dueDone.length, onTime:Math.round(R.onTimeRate*100), hours:R.hours }
+        }, { merge:true });
+        toast("Reflection saved"); break; }
+      case "copyreport": await navigator.clipboard.writeText(reportText()); toast("Report copied. Paste it anywhere."); break;
+      case "print": window.print(); break;
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+</script>
+</body>
+</html>
