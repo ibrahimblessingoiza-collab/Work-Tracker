@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZDoesMarketing Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FFE06F">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ZDM Tracker">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -198,6 +206,29 @@ td.n,th.n{text-align:right;white-space:nowrap}
 #toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,10px);background:var(--plum);color:var(--yellow);padding:11px 18px;border-radius:999px;font-weight:800;z-index:60;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:3px 3px 0 var(--pink)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* settings */
+.set{display:grid;gap:18px;max-width:780px}
+.set .card h2{margin-bottom:4px}
+.opt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-bottom:2px dashed var(--line)}
+.opt:last-child{border-bottom:0}
+.opt b{display:block}
+.opt .small{font-weight:600}
+.opt input[type=time],.opt select{width:auto;min-width:130px}
+.switch{position:relative;width:54px;height:32px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0;z-index:1}
+.switch i{position:absolute;inset:0;border-radius:99px;background:var(--line);border:2px solid var(--plum);transition:background .2s}
+.switch i::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--white);border:2px solid var(--plum);top:4px;left:4px;transition:transform .2s}
+.switch input:checked+i{background:var(--pink)}
+.switch input:checked+i::after{transform:translateX(22px)}
+.switch input:focus-visible+i{outline:3px solid var(--pink);outline-offset:2px}
+.note{background:var(--cream);border-radius:16px;padding:12px 14px;font-size:14px;font-weight:600}
+.note.pink{background:var(--blush)}
+.state{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;border-radius:99px;padding:4px 12px;border:1.5px solid}
+.state.ok{background:var(--mint);border-color:#A6E3C3}.state.no{background:var(--blush);border-color:var(--pink)}.state.wait{background:var(--cream);border-color:#F3D25A}
+ol.steps{margin:8px 0 0;padding-left:20px;font-weight:600}
+@media (max-width:600px){.opt{grid-template-columns:1fr;gap:10px}.opt>.row,.opt>.switch{justify-self:start}.opt .small{display:block}}
+ol.steps li{margin:4px 0}
+
 /* phones and tablets */
 @media (max-width:900px){
   #app{grid-template-columns:1fr}
@@ -247,7 +278,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
     <button class="nav" data-view="clients"><span>Clients</span><span class="dot"></span></button>
     <button class="nav" data-view="goals"><span>Goals</span><span class="dot"></span></button>
     <button class="nav" data-view="report"><span>Weekly report</span><span class="dot"></span></button>
-    <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon" id="rename" style="padding-left:0">Change name</button> <button class="icon" id="signout">Sign out</button></div>
+    <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
+    <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
 </div>
@@ -307,7 +339,7 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.classList.add
 
 /* ---------------- State ---------------- */
 const S = {
-  uid:null, name:"Oiza", clients:[], tasks:[], goals:[], reports:{},
+  uid:null, name:"Oiza", settings:{}, clients:[], tasks:[], goals:[], reports:{},
   view:"dashboard", clientId:null, week: weekStart(today()),
   f:{ q:"", client:"", status:"open", pri:"", sort:"due" },
   loaded:{ clients:false, tasks:false, goals:false }
@@ -350,7 +382,7 @@ function niceAuthError(code){
   })[code] || ("Something went wrong (" + code + ").");
 }
 $("#signout").onclick = () => signOut(auth);
-$("#rename").onclick = () => modal("What should I call you?", field("name","Name", S.name, "text", "required"), "Save", d => setDoc(dref("settings","profile"), { name:d.name.trim() || "Oiza" }, { merge:true }));
+
 
 onAuthStateChanged(auth, user => {
   unsubs.forEach(u => u()); unsubs = [];
@@ -365,10 +397,10 @@ onAuthStateChanged(auth, user => {
   listen("clients", (a,b) => (a.name||"").localeCompare(b.name||""));
   listen("tasks");
   listen("goals", (a,b) => (a.createdAt||0) - (b.createdAt||0));
-  unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.name = (d && d.data().name) || "Oiza"; $("#whoname").textContent = S.name; render(); }));
+  unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.settings = (d && d.data()) || {}; S.name = S.settings.name || "Oiza"; $("#whoname").textContent = S.name; if(S.view !== "settings") render(); checkReminders(); }));
   unsubs.push(onSnapshot(col("reports"), snap => { S.reports = {}; snap.docs.forEach(d => S.reports[d.id] = d.data()); if(S.view === "report") render(); }));
   const h = location.hash.slice(1);
-  if(["dashboard","tasks","clients","goals","report"].includes(h)) S.view = h;
+  if(["dashboard","tasks","clients","goals","report","settings"].includes(h)) S.view = h;
   render();
 });
 
@@ -385,7 +417,7 @@ function draw(){
   document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
   const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
   $("#odbadge").hidden = !od; $("#odbadge").textContent = od;
-  const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport }[S.view] || viewDashboard;
+  const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings }[S.view] || viewDashboard;
   $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
   if(S.view === "tasks") drawTaskList();
 }
@@ -395,9 +427,10 @@ function dueLabel(t){
   if(!t.due) return "";
   const td = today();
   if(t.status !== "done" && t.due < td) return `<span class="pill over">Overdue ${fmt(t.due)}</span>`;
-  if(t.due === td) return `<span class="pill today">Today</span>`;
-  if(t.due === addDays(td,1)) return `<span class="pill">Tomorrow</span>`;
-  return `<span class="pill">${fmt(t.due)}</span>`;
+  const tm = t.dueTime ? " " + esc(t.dueTime) : "";
+  if(t.due === td) return `<span class="pill today">Today${tm}</span>`;
+  if(t.due === addDays(td,1)) return `<span class="pill">Tomorrow${tm}</span>`;
+  return `<span class="pill">${fmt(t.due)}${tm}</span>`;
 }
 function taskRow(t, showClient = true){
   const done = t.status === "done";
@@ -419,6 +452,7 @@ function taskRow(t, showClient = true){
     </div>
     <div class="row noprint" style="gap:0">
       ${!done ? `<button class="icon" data-act="cycle" data-id="${esc(t.id)}" title="Change status">${t.status === "doing" ? "Pause" : "Start"}</button>` : ""}
+      ${!done && t.due ? `<a class="icon" href="${esc(calUrl(t))}" target="_blank" rel="noopener" title="Add to Google Calendar for a phone reminder">Calendar</a>` : ""}
       <button class="icon" data-act="edittask" data-id="${esc(t.id)}">Edit</button>
       <button class="icon" data-act="deltask" data-id="${esc(t.id)}">Delete</button>
     </div>
@@ -427,8 +461,22 @@ function taskRow(t, showClient = true){
 const sortTasks = (arr, by = "due") => arr.sort((a,b) => {
   if(by === "priority") return (PRI[a.priority]??1) - (PRI[b.priority]??1) || (a.due||"9999").localeCompare(b.due||"9999");
   if(by === "created") return (b.createdAt||0) - (a.createdAt||0);
-  return (a.due||"9999").localeCompare(b.due||"9999") || (PRI[a.priority]??1) - (PRI[b.priority]??1);
+  return ((a.due||"9999") + (a.dueTime||"99")).localeCompare((b.due||"9999") + (b.dueTime||"99")) || (PRI[a.priority]??1) - (PRI[b.priority]??1);
 });
+function calUrl(t){
+  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Africa/Lagos";
+  const c = s => s.replace(/-/g, "");
+  let dates;
+  if(t.dueTime){
+    const [h,m] = t.dueTime.split(":").map(Number);
+    const end = new Date(2000,0,1,h,m + 30);
+    const endDay = end.getDate() > 1 ? addDays(t.due,1) : t.due;
+    dates = `${c(t.due)}T${pad(h)}${pad(m)}00/${c(endDay)}T${pad(end.getHours())}${pad(end.getMinutes())}00`;
+  } else dates = `${c(t.due)}/${c(addDays(t.due,1))}`;
+  const who = t.clientId ? clientName(t.clientId) : "ZDoesMarketing";
+  const q = new URLSearchParams({ action:"TEMPLATE", text:`${t.title} (${who})`, dates, details:(t.notes ? t.notes + "\n\n" : "") + "From your ZDoesMarketing tracker", ctz:tz });
+  return "https://calendar.google.com/calendar/render?" + q.toString();
+}
 
 /* ---------------- Dashboard ---------------- */
 function viewDashboard(){
@@ -683,6 +731,142 @@ function reportText(){
   return L.join("\n").trim();
 }
 
+/* ---------------- Settings, reminders, install ---------------- */
+const DEF = { enabled:false, digestOn:true, digest:"08:30", dueOn:true, lead:30, weeklyOn:true, weeklyDay:5, weeklyTime:"17:00", overdueOn:true };
+const N = () => ({ ...DEF, ...(S.settings.notif || {}) });
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const canNotify = () => "Notification" in window;
+const perm = () => canNotify() ? Notification.permission : "unsupported";
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+let installEvt = null, swReg = null;
+
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#sideinstall").hidden = false; if(S.view === "settings") render(); });
+window.addEventListener("appinstalled", () => { installEvt = null; $("#sideinstall").hidden = true; toast("Installed. Find ZDM Tracker on your home screen."); if(S.view === "settings") render(); });
+if("serviceWorker" in navigator && !window.ZDM_PREVIEW && (location.protocol === "https:" || location.hostname === "localhost")){
+  navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; }).catch(() => {});
+}
+async function installApp(){
+  if(installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; if(r.outcome === "accepted") installEvt = null; $("#sideinstall").hidden = !installEvt; render(); }
+  else go("settings");
+}
+async function enableNotifications(){
+  if(window.ZDM_PREVIEW) { toast("Notifications only work on your hosted tracker, not in this preview"); return; }
+  if(!canNotify()){ toast(isIOS && !standalone() ? "On iPhone, install the app to your Home Screen first" : "This browser does not support notifications"); return; }
+  let p = Notification.permission;
+  if(p === "default") p = await Notification.requestPermission();
+  if(p !== "granted"){ toast("Notifications are blocked. Allow them in your browser's site settings."); render(); return; }
+  await setDoc(dref("settings","profile"), { notif:{ ...N(), enabled:true } }, { merge:true });
+  toast("Reminders are on"); render();
+  notify("You're all set", "Reminders from your ZDoesMarketing tracker will show up like this.", "zdm-welcome");
+}
+async function saveSettings(){
+  const v = id => $(id)?.value, c = id => !!$(id)?.checked;
+  const notif = { ...N(), enabled:c("#n_enabled"), digestOn:c("#n_digestOn"), digest:v("#n_digest") || DEF.digest, dueOn:c("#n_dueOn"), lead:Number(v("#n_lead")) || 30,
+                  overdueOn:c("#n_overdueOn"), weeklyOn:c("#n_weeklyOn"), weeklyDay:Number(v("#n_weeklyDay")), weeklyTime:v("#n_weeklyTime") || DEF.weeklyTime };
+  const name = (v("#s_name") || "").trim() || "Oiza";
+  await setDoc(dref("settings","profile"), { name, notif }, { merge:true });
+  if(notif.enabled && perm() === "default") await enableNotifications();
+  render();
+}
+async function notify(title, body, tag){
+  if(perm() !== "granted") return false;
+  const opts = { body, tag, icon:"icons/icon-192.png", badge:"icons/badge-96.png", renotify:true };
+  try {
+    const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
+    if(reg){ await reg.showNotification(title, opts); return true; }
+  } catch(e) {}
+  try { new Notification(title, opts); return true; } catch(e) { return false; }
+}
+function sentLog(){ try { return JSON.parse(localStorage.getItem("zdm_sent") || "{}"); } catch(e){ return {}; } }
+function markSent(key){
+  const log = sentLog(), cut = Date.now() - 21*864e5;
+  for(const k in log) if(log[k] < cut) delete log[k];
+  log[key] = Date.now();
+  try { localStorage.setItem("zdm_sent", JSON.stringify(log)); } catch(e) {}
+}
+let checking = false;
+async function checkReminders(){
+  const n = N();
+  if(checking || !S.uid || !n.enabled || perm() !== "granted" || !S.loaded.tasks) return;
+  checking = true;
+  try {
+    const now = new Date(), td = today(), hm = pad(now.getHours()) + ":" + pad(now.getMinutes()), log = sentLog();
+    const open = S.tasks.filter(t => t.status !== "done");
+    const label = t => t.clientId ? clientName(t.clientId) : "ZDoesMarketing";
+    // 1. morning digest
+    if(n.digestOn && hm >= n.digest && !log["digest:" + td]){
+      const dueT = open.filter(t => t.due === td), od = open.filter(t => t.due && t.due < td);
+      markSent("digest:" + td);
+      const top = sortTasks([...od, ...dueT], "priority").slice(0,3).map(t => t.title).join(", ");
+      await notify(`${dueT.length} due today${od.length ? `, ${od.length} overdue` : ""}`,
+        dueT.length || od.length ? `Start with: ${top}` : "Nothing due today. Pull something forward from the week ahead.", "zdm-digest");
+    }
+    // 2. task due-time reminders
+    if(n.dueOn){
+      for(const t of open){
+        if(!t.due || !t.dueTime) continue;
+        const [h,m] = t.dueTime.split(":").map(Number);
+        const at = parse(t.due); at.setHours(h, m, 0, 0);
+        const remind = at.getTime() - n.lead * 60000, key = `task:${t.id}:${t.due}:${t.dueTime}`;
+        if(Date.now() >= remind && Date.now() < at.getTime() + 3600000 && !log[key]){
+          markSent(key);
+          await notify(t.title, `${label(t)} · due ${Date.now() < at.getTime() ? "at " + t.dueTime : "now"}`, "zdm-" + t.id);
+        }
+      }
+    }
+    // 3. afternoon overdue nudge
+    if(n.overdueOn && hm >= "15:00" && !log["overdue:" + td]){
+      const od = open.filter(t => t.due && t.due < td);
+      if(od.length){ markSent("overdue:" + td); await notify(`${od.length} overdue task${od.length === 1 ? "" : "s"}`, sortTasks(od, "priority").slice(0,3).map(t => `${t.title} (${label(t)})`).join(", "), "zdm-overdue"); }
+    }
+    // 4. weekly report
+    const wk = weekStart(td);
+    if(n.weeklyOn && now.getDay() === Number(n.weeklyDay) && hm >= n.weeklyTime && !log["weekly:" + wk]){
+      markSent("weekly:" + wk);
+      const R = weekStats(wk);
+      await notify("Your weekly report is ready", `${R.completed.length} tasks done this week. Score so far: ${R.score}/100. Tap to review and plan next week.`, "zdm-weekly");
+    }
+  } finally { checking = false; }
+}
+setInterval(checkReminders, 30000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) checkReminders(); });
+
+function sw(id, on){ return `<label class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></label>`; }
+function viewSettings(){
+  const n = N(), p = perm();
+  const st = window.ZDM_PREVIEW ? `<span class="state wait">Preview: notifications need the hosted app</span>`
+    : p === "granted" ? `<span class="state ok">Allowed on this device</span>`
+    : p === "denied" ? `<span class="state no">Blocked on this device</span>`
+    : p === "unsupported" ? `<span class="state no">${isIOS && !standalone() ? "Install to Home Screen first" : "Not supported in this browser"}</span>`
+    : `<span class="state wait">Not turned on yet</span>`;
+  const installed = standalone();
+  return `<div class="head"><div><h1>Settings</h1><div class="sub">Reminders, the app install, and what to call you.</div></div></div>
+  <div class="set">
+    <div class="card"><h2>Reminders</h2>
+      <div class="row" style="margin:6px 0 4px">${st}${p !== "granted" && !window.ZDM_PREVIEW ? `<button class="btn sm accent" data-act="notifon">Turn on notifications</button>` : ""}${p === "granted" ? `<button class="btn sm" data-act="notiftest">Send a test</button>` : ""}</div>
+      ${p === "denied" ? `<div class="note pink" style="margin-top:8px">Your browser has blocked notifications for this site. Click the padlock or settings icon next to the address, set Notifications to Allow, then reload.</div>` : ""}
+      <div class="opt"><div><b>Reminders on</b><span class="small muted">Master switch for every reminder below</span></div>${sw("n_enabled", n.enabled)}</div>
+      <div class="opt"><div><b>Morning plan</b><span class="small muted">What's due today and what's overdue</span></div><div class="row"><input type="time" id="n_digest" value="${esc(n.digest)}" aria-label="Morning plan time">${sw("n_digestOn", n.digestOn)}</div></div>
+      <div class="opt"><div><b>Task reminders</b><span class="small muted">Before a task's due time (set a time on the task)</span></div><div class="row"><select id="n_lead" aria-label="Remind me before">${[[0,"At due time"],[10,"10 min before"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"],[120,"2 hours before"]].map(([v,l]) => `<option value="${v}" ${Number(n.lead) === v ? "selected" : ""}>${l}</option>`).join("")}</select>${sw("n_dueOn", n.dueOn)}</div></div>
+      <div class="opt"><div><b>Overdue nudge</b><span class="small muted">A 3pm heads-up if anything has slipped</span></div>${sw("n_overdueOn", n.overdueOn)}</div>
+      <div class="opt"><div><b>Weekly report</b><span class="small muted">A nudge to review your week</span></div><div class="row"><select id="n_weeklyDay" aria-label="Weekly report day">${DAYS.map((d,i) => `<option value="${i}" ${Number(n.weeklyDay) === i ? "selected" : ""}>${d}</option>`).join("")}</select><input type="time" id="n_weeklyTime" value="${esc(n.weeklyTime)}" aria-label="Weekly report time">${sw("n_weeklyOn", n.weeklyOn)}</div></div>
+      <div class="note" style="margin-top:14px">Reminders arrive while the tracker is open in a tab or as the installed app, even minimised. If it was closed at reminder time, you get the morning plan and the weekly nudge as soon as you open it. For a task you can't miss, tap <b>Calendar</b> on the task to put it in Google Calendar, which alerts your phone even when the tracker is closed.</div>
+      <div class="row" style="margin-top:16px"><button class="btn plum" data-act="savenotif">Save settings</button><button class="icon" data-act="resetsent">Resend today's reminders</button></div>
+    </div>
+    <div class="card"><h2>Install the app</h2>
+      ${installed ? `<p><span class="state ok">Installed</span> You're using the app version. It opens in its own window with no browser bars.</p>`
+      : installEvt ? `<p class="muted" style="font-weight:600">Add ZDM Tracker to your home screen or desktop. It opens like a normal app and keeps working offline.</p><button class="btn accent" data-act="install">Install ZDM Tracker</button>`
+      : isIOS ? `<p class="muted" style="font-weight:600">On iPhone or iPad, use Safari:</p><ol class="steps"><li>Tap the Share button</li><li>Choose <b>Add to Home Screen</b>, then Add</li><li>Open ZDM Tracker from your Home Screen and turn on notifications there</li></ol>`
+      : `<p class="muted" style="font-weight:600">Your browser didn't offer a one-tap install here. You can still install it:</p><ol class="steps"><li><b>Android Chrome:</b> menu (three dots) then <b>Add to Home screen</b> or <b>Install app</b></li><li><b>Chrome or Edge on a computer:</b> the install icon at the right of the address bar</li><li><b>iPhone:</b> open in Safari, Share, <b>Add to Home Screen</b></li></ol>${window.ZDM_PREVIEW ? `<div class="note pink" style="margin-top:10px">Installing works from your hosted GitHub Pages link, not from this preview.</div>` : ""}`}
+    </div>
+    <div class="card"><h2>Profile</h2>
+      <div style="max-width:360px"><label for="s_name">What should the tracker call you?</label><input id="s_name" value="${esc(S.name)}"></div>
+      <div class="row" style="margin-top:14px"><button class="btn plum" data-act="savenotif">Save</button></div>
+    </div>
+  </div>`;
+}
+
 /* ---------------- Modal ---------------- */
 let onSubmitFn = null;
 function modal(title, body, label, fn, danger = false){
@@ -716,12 +900,13 @@ function taskForm(t = {}, presetClient = ""){
     ${sel("clientId","Client",[["","ZDoesMarketing (own work)"], ...S.clients.map(c => [c.id, c.name])], t.clientId ?? presetClient)}
     ${sel("priority","Priority",[["high","High"],["med","Medium"],["low","Low"]], t.priority || "med")}
     ${field("due","Due date", t.due || (isNew ? today() : ""), "date")}
+    ${field("dueTime","Due time (for reminders)", t.dueTime || "", "time")}
     ${sel("status","Status",[["todo","To do"],["doing","In progress"],["done","Done"]], t.status || "todo")}
     ${field("est","Estimated hours", t.est ?? "", "number", 'min="0" step="0.25"')}
     ${sel("repeat","Repeat",[["none","Does not repeat"],["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"]], t.repeat || "none")}
     ${area("notes","Notes", t.notes)}
   </div>`, isNew ? "Add task" : "Save", async d => {
-    const data = { title:d.title.trim(), clientId:d.clientId || "", priority:d.priority, due:d.due || "", status:d.status, est:num(d.est), repeat:d.repeat, notes:d.notes.trim() };
+    const data = { title:d.title.trim(), clientId:d.clientId || "", priority:d.priority, due:d.due || "", dueTime:d.due ? (d.dueTime || "") : "", status:d.status, est:num(d.est), repeat:d.repeat, notes:d.notes.trim() };
     if(isNew){ data.createdAt = Date.now(); data.completedAt = d.status === "done" ? Date.now() : null; await addDoc(col("tasks"), data); toast("Task added"); }
     else {
       if(d.status === "done" && t.status !== "done") data.completedAt = Date.now();
@@ -735,7 +920,7 @@ async function spawnRepeat(t){
   if(!t.repeat || t.repeat === "none" || t.spawned) return;
   const base = t.due || today();
   const next = t.repeat === "daily" ? addDays(base,1) : t.repeat === "weekly" ? addDays(base,7) : (() => { const d = parse(base); d.setMonth(d.getMonth()+1); return ymd(d); })();
-  await addDoc(col("tasks"), { title:t.title, clientId:t.clientId||"", priority:t.priority, due:next, status:"todo", est:num(t.est), repeat:t.repeat, notes:t.notes||"", createdAt:Date.now(), completedAt:null });
+  await addDoc(col("tasks"), { title:t.title, clientId:t.clientId||"", priority:t.priority, due:next, dueTime:t.dueTime||"", status:"todo", est:num(t.est), repeat:t.repeat, notes:t.notes||"", createdAt:Date.now(), completedAt:null });
   await updateDoc(dref("tasks", t.id), { spawned:true });
   toast("Next one scheduled for " + fmt(next));
 }
@@ -901,6 +1086,13 @@ document.addEventListener("click", async e => {
         toast("Reflection saved"); break; }
       case "copyreport": await navigator.clipboard.writeText(reportText()); toast("Report copied. Paste it anywhere."); break;
       case "print": window.print(); break;
+      case "install": await installApp(); break;
+      case "notifon": await enableNotifications(); break;
+      case "notiftest": {
+        const ok = await notify("Reminders are working", "This is how your ZDoesMarketing reminders will look.", "zdm-test");
+        toast(ok ? "Test sent" : "Notifications are not allowed on this device yet"); break; }
+      case "savenotif": await saveSettings(); toast("Settings saved"); break;
+      case "resetsent": try { localStorage.removeItem("zdm_sent"); } catch(e) {} toast("Today's reminders will fire again"); break;
     }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
