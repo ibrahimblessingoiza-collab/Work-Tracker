@@ -6,12 +6,13 @@
 <title>ZDoesMarketing Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFE06F">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ZDM Tracker">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<script>window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.__bip = e; });</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,700;12..96,800&display=swap" rel="stylesheet">
 <style>
@@ -739,13 +740,19 @@ const canNotify = () => "Notification" in window;
 const perm = () => canNotify() ? Notification.permission : "unsupported";
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-let installEvt = null, swReg = null;
+let installEvt = window.__bip || null, swReg = null, swState = "checking";
 
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#sideinstall").hidden = false; if(S.view === "settings") render(); });
 window.addEventListener("appinstalled", () => { installEvt = null; $("#sideinstall").hidden = true; toast("Installed. Find ZDM Tracker on your home screen."); if(S.view === "settings") render(); });
 if("serviceWorker" in navigator && !window.ZDM_PREVIEW && (location.protocol === "https:" || location.hostname === "localhost")){
-  navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; }).catch(() => {});
+  navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; swState = "ok"; if(S.view === "settings") render(); }).catch(() => { swState = "failed"; if(S.view === "settings") render(); });
+} else { swState = "unsupported"; }
+async function sendTest(){
+  if(perm() !== "granted"){ await enableNotifications(); return; }
+  const ok = await notify("Reminders are working", "This is how your ZDoesMarketing reminders will look.", "zdm-test");
+  toast(ok ? "Test sent. If nothing popped up, check your computer's notification settings." : "The browser refused the notification");
 }
+if(installEvt) setTimeout(() => { $("#sideinstall").hidden = false; }, 0);
 async function installApp(){
   if(installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; if(r.outcome === "accepted") installEvt = null; $("#sideinstall").hidden = !installEvt; render(); }
   else go("settings");
@@ -771,7 +778,7 @@ async function saveSettings(){
 }
 async function notify(title, body, tag){
   if(perm() !== "granted") return false;
-  const opts = { body, tag, icon:"icons/icon-192.png", badge:"icons/badge-96.png", renotify:true };
+  const opts = { body, tag, icon:"icon-192.png", badge:"badge-96.png", renotify:true };
   try {
     const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration());
     if(reg){ await reg.showNotification(title, opts); return true; }
@@ -788,6 +795,7 @@ function markSent(key){
 let checking = false;
 async function checkReminders(){
   const n = N();
+  S.lastCheck = Date.now();
   if(checking || !S.uid || !n.enabled || perm() !== "granted" || !S.loaded.tasks) return;
   checking = true;
   try {
@@ -832,6 +840,21 @@ async function checkReminders(){
 setInterval(checkReminders, 30000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) checkReminders(); });
 
+function diag(n, p){
+  const row = (ok, label, fix) => `<li style="margin:6px 0"><span class="state ${ok ? "ok" : "no"}" style="padding:2px 9px">${ok ? "OK" : "Fix"}</span> <b>${label}</b>${ok ? "" : `<div class="small muted" style="margin:3px 0 0 4px">${fix}</div>`}</li>`;
+  const secs = S.lastCheck ? Math.round((Date.now() - S.lastCheck) / 1000) : null;
+  const items = [
+    row(p === "granted", "Browser permission", p === "denied" ? "Blocked. Click the icon at the left of the address bar, set Notifications to Allow, then reload." : "Tap Turn on notifications above and choose Allow."),
+    row(n.enabled, "Reminders switch", "Turn on Reminders on below, then Save settings."),
+    row(swState === "ok", "Background helper", swState === "checking" ? "Still starting. Tap Check again in a few seconds." : "It couldn't start. Make sure sw.js is in your repo, then hard refresh (Ctrl+Shift+R)."),
+    row(secs !== null && secs < 90, "Reminder clock", "The page hasn't checked recently. Keep the tracker open or install it as an app.")
+  ];
+  const all = p === "granted" && n.enabled && swState === "ok";
+  return `<div class="note ${all ? "" : "pink"}" style="margin:10px 0 4px"><b>${all ? "Everything is set. If a test still doesn't pop up, it's your computer's settings (see below)." : "Reminders won't fire until these are fixed:"}</b>
+    <ul style="list-style:none;padding:0;margin:8px 0 0">${items.join("")}</ul>
+    <div class="small" style="margin-top:8px">Windows: Settings, then System, then Notifications. Make sure <b>Google Chrome</b> is on and <b>Do not disturb</b> is off. Mac: System Settings, then Notifications, then Google Chrome, set to Allow.</div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="notiftest">Send a test</button><button class="icon" data-act="recheck">Check again</button></div></div>`;
+}
 function sw(id, on){ return `<label class="switch"><input type="checkbox" id="${id}" ${on ? "checked" : ""}><i></i></label>`; }
 function viewSettings(){
   const n = N(), p = perm();
@@ -846,6 +869,7 @@ function viewSettings(){
     <div class="card"><h2>Reminders</h2>
       <div class="row" style="margin:6px 0 4px">${st}${p !== "granted" && !window.ZDM_PREVIEW ? `<button class="btn sm accent" data-act="notifon">Turn on notifications</button>` : ""}${p === "granted" ? `<button class="btn sm" data-act="notiftest">Send a test</button>` : ""}</div>
       ${p === "denied" ? `<div class="note pink" style="margin-top:8px">Your browser has blocked notifications for this site. Click the padlock or settings icon next to the address, set Notifications to Allow, then reload.</div>` : ""}
+      ${window.ZDM_PREVIEW ? "" : diag(n, p)}
       <div class="opt"><div><b>Reminders on</b><span class="small muted">Master switch for every reminder below</span></div>${sw("n_enabled", n.enabled)}</div>
       <div class="opt"><div><b>Morning plan</b><span class="small muted">What's due today and what's overdue</span></div><div class="row"><input type="time" id="n_digest" value="${esc(n.digest)}" aria-label="Morning plan time">${sw("n_digestOn", n.digestOn)}</div></div>
       <div class="opt"><div><b>Task reminders</b><span class="small muted">Before a task's due time (set a time on the task)</span></div><div class="row"><select id="n_lead" aria-label="Remind me before">${[[0,"At due time"],[10,"10 min before"],[15,"15 min before"],[30,"30 min before"],[60,"1 hour before"],[120,"2 hours before"]].map(([v,l]) => `<option value="${v}" ${Number(n.lead) === v ? "selected" : ""}>${l}</option>`).join("")}</select>${sw("n_dueOn", n.dueOn)}</div></div>
@@ -1088,9 +1112,8 @@ document.addEventListener("click", async e => {
       case "print": window.print(); break;
       case "install": await installApp(); break;
       case "notifon": await enableNotifications(); break;
-      case "notiftest": {
-        const ok = await notify("Reminders are working", "This is how your ZDoesMarketing reminders will look.", "zdm-test");
-        toast(ok ? "Test sent" : "Notifications are not allowed on this device yet"); break; }
+      case "notiftest": await sendTest(); break;
+      case "recheck": render(); break;
       case "savenotif": await saveSettings(); toast("Settings saved"); break;
       case "resetsent": try { localStorage.removeItem("zdm_sent"); } catch(e) {} toast("Today's reminders will fire again"); break;
     }
