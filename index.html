@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZDoesMarketing Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FFE06F">
@@ -72,6 +72,7 @@ h3{font-size:16px;font-weight:800;margin:0 0 6px}
 .btn.danger{background:var(--berry);color:#fff}
 .icon{border:0;background:transparent;cursor:pointer;padding:7px 9px;border-radius:999px;color:var(--muted);font-size:13px;font-weight:700}
 .icon:hover{background:var(--blush);color:var(--plum)}
+a.icon{text-decoration:none}
 
 /* logo */
 .brand{font-family:var(--display);font-size:26px;line-height:.95;color:var(--plum);text-shadow:2px 2px 0 var(--pink);letter-spacing:.005em}
@@ -230,18 +231,122 @@ ol.steps{margin:8px 0 0;padding-left:20px;font-weight:600}
 @media (max-width:600px){.opt{grid-template-columns:1fr;gap:10px}.opt>.row,.opt>.switch{justify-self:start}.opt .small{display:block}}
 ol.steps li{margin:4px 0}
 
-/* phones and tablets */
-@media (max-width:900px){
-  #app{grid-template-columns:1fr}
-  aside{position:sticky;top:0;height:auto;flex-direction:row;overflow-x:auto;padding:10px 12px;z-index:10;border-right:0;border-bottom:2px solid var(--line);gap:6px}
-  aside .brand,aside .foot{display:none}
-  .nav{flex:none}
+/* mobile app shell: hidden on desktop */
+.mtop,.mnav,.fab,.more,.ftog{display:none}
+.task .body{cursor:pointer}
+.mlist{display:grid;gap:8px;margin-top:6px}
+.mlist>*{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:12px 16px;border-radius:16px;border:2px solid var(--line);background:var(--white);font-weight:800;font-size:16px;color:var(--plum);text-decoration:none;cursor:pointer;text-align:left}
+.mlist>*:active{background:var(--blush)}
+.mlist .ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;border:2px solid var(--plum)}
+.mlist .danger{color:var(--berry)}
+.sheet-sum{background:var(--blush);border-radius:18px;padding:12px 14px;margin-bottom:6px}
+.sheet-sum .ttl{font-size:17px}
+#modal.menu .actions{display:none}
+button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+
+/* tablets: two columns become one */
+@media (max-width:1000px){
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid2{grid-template-columns:1fr}
-  .filters{grid-template-columns:1fr 1fr}
-  .filters .q{grid-column:1/-1}
 }
-@media (max-width:520px){.fgrid{grid-template-columns:1fr}.task{grid-template-columns:30px minmax(0,1fr)}.task>.row{grid-column:2}}
+
+/* phones and small tablets: app layout */
+@media (max-width:900px){
+  #app{display:block}
+  aside{display:none}
+  main{padding:14px 16px calc(104px + env(safe-area-inset-bottom));max-width:none}
+  .mtop{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:20;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+  .mtop .brand{font-size:21px;text-shadow:2px 2px 0 var(--pink)}
+  .mtop .row{gap:6px}
+  .roundbtn{width:42px;height:42px;border-radius:50%;border:2px solid var(--plum);background:var(--white);display:grid;place-items:center;cursor:pointer;color:var(--plum);box-shadow:2px 2px 0 var(--plum);padding:0}
+  .roundbtn.on{background:var(--yellow)}
+  .mnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:2px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+  .tab{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;padding:4px 0;cursor:pointer;font-size:11px;font-weight:800;color:var(--muted)}
+  .tab .ico{width:52px;height:32px;border-radius:999px;display:grid;place-items:center;border:2px solid transparent;transition:background .2s}
+  .tab.on{color:var(--plum)}
+  .tab.on .ico{background:var(--yellow);border-color:var(--plum)}
+  .tab .badge{position:absolute;top:0;left:calc(50% + 10px);font-size:10px;padding:0 6px;border:2px solid var(--white)}
+  .fab{display:grid;place-items:center;position:fixed;right:18px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:31;width:60px;height:60px;border-radius:50%;background:var(--pink);border:2px solid var(--plum);box-shadow:3px 3px 0 var(--plum);cursor:pointer;color:var(--plum);padding:0}
+  .fab:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--plum)}
+  .fab[hidden]{display:none}
+
+  /* headings and page headers */
+  h1{font-size:clamp(28px,8vw,36px)}
+  .head{margin-bottom:16px;gap:10px}
+  .head .btn.accent{display:none}
+  .head>.row{width:100%}
+  .head .btn{min-height:40px;padding:8px 14px;font-size:14px}
+  .scrollrow{flex-wrap:nowrap;overflow-x:auto;padding:2px 4px 6px 2px;margin:0 -2px;scrollbar-width:none}
+  .scrollrow::-webkit-scrollbar{display:none}
+  .scrollrow>*{flex:none}
+
+  /* hero + tiles */
+  .hero{padding:18px;border-radius:24px;margin-bottom:14px}
+  .hero::after{width:170px;height:170px;right:-60px;top:-80px}
+  .hero .stick{font-size:12px;padding:4px 10px;margin-bottom:10px}
+  .hero h1{text-shadow:2px 2px 0 var(--pink)}
+  .hero .head .row{display:none}
+  .tiles{gap:10px;margin-bottom:14px}
+  .tile{padding:12px 14px;border-radius:18px;box-shadow:2px 2px 0 var(--plum)}
+  .tile b{font-size:28px}
+  .tile span{font-size:12px;margin-top:4px}
+  .banner{padding:14px 16px;border-radius:20px}
+  .banner b{font-size:19px}
+
+  /* cards */
+  .card{padding:16px;border-radius:20px}
+  .grid2,.grid3{gap:14px}
+  h2{font-size:20px}
+
+  /* tasks: tap a task (or the dots) for actions */
+  .task{grid-template-columns:32px minmax(0,1fr) 36px;gap:10px;padding:12px 2px}
+  .task .acts{display:none}
+  .more{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:var(--blush);color:var(--plum);cursor:pointer;padding:0}
+  .chk{width:28px;height:28px;border-radius:9px;position:relative}
+  .chk::after{content:"";position:absolute;inset:-9px}
+  .ttl{font-size:15.5px;line-height:1.35}
+  .meta{gap:5px;margin-top:5px}
+  .pill{font-size:11.5px;padding:2px 8px}
+
+  /* filters collapse behind a button */
+  .filters{grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:12px}
+  .filters .q{grid-column:auto}
+  .ftog{display:inline-flex;min-height:46px}
+  .filters .fx{display:none}
+  .filters.open .fx{display:block;grid-column:span 1}
+  .filters.open{grid-template-columns:minmax(0,1fr) auto}
+  .filters.open .fx:nth-of-type(odd){grid-column:1}
+  .filters.open .fx:nth-of-type(even){grid-column:2/3}
+
+  /* clients */
+  .ccard .stats{margin:12px 0}
+  .ccard .stats b{font-size:20px}
+
+  /* forms become bottom sheets */
+  #modal{place-items:end stretch;padding:0}
+  .sheet{width:100%;max-height:92vh;border-radius:26px 26px 0 0;border-width:2px 0 0;box-shadow:0 -12px 40px rgba(78,25,71,.22);padding:8px 18px 0;animation:sheetup .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet::before{content:"";display:block;width:44px;height:5px;border-radius:99px;background:var(--line);margin:4px auto 12px}
+  .sheet h2{font-size:22px;margin-bottom:12px}
+  .sheet .actions{position:sticky;bottom:0;background:var(--white);margin:16px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line)}
+  .sheet .actions .btn{flex:1}
+  #modal.menu .sheet{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .fgrid{gap:12px}
+
+  /* report */
+  .score{gap:16px}
+  .ring{width:112px;height:112px}
+  .ring>div{width:82px;height:82px}
+  .ring b{font-size:30px}
+  .days{height:120px}
+  table{font-size:13.5px}
+  th,td{padding:9px 4px}
+}
+@keyframes sheetup{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (max-width:380px){
+  .fgrid{grid-template-columns:1fr}
+  .tab .ico{width:44px}
+  .tile b{font-size:24px}
+}
 @media print{
   aside,.noprint,#toast{display:none!important}
   #app{display:block}
@@ -280,8 +385,11 @@ ol.steps li{margin:4px 0}
     <button class="nav" data-view="goals"><span>Goals</span><span class="dot"></span></button>
     <button class="nav" data-view="report"><span>Weekly report</span><span class="dot"></span></button>
     <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
-    <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
+    <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
+  <header class="mtop"><div class="brand">Z Does Marketing</div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+  <nav class="mnav" aria-label="Main"><button class="tab" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab" data-view="goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab" data-view="report" aria-label="Report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.5" height="6" rx="1"/><rect x="10.5" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/></svg></span>Report</button></nav>
+  <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
 </div>
 
@@ -406,7 +514,8 @@ onAuthStateChanged(auth, user => {
 });
 
 /* ---------------- Navigation ---------------- */
-document.querySelectorAll(".nav").forEach(b => b.onclick = () => go(b.dataset.view));
+document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
+$("#fab").onclick = () => { const v = S.view; if(v === "clients") clientForm(); else if(v === "goals") goalForm(); else taskForm({}, v === "client" ? S.clientId : ""); };
 function go(view, clientId = null){ S.view = view; S.clientId = clientId; if(view !== "client") history.replaceState(null, "", "#" + view); render(); window.scrollTo(0,0); }
 window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if(h && h !== S.view) go(h); });
 
@@ -415,9 +524,11 @@ function render(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
 let lastView = "";
 function draw(){
   if(!S.uid) return;
-  document.querySelectorAll(".nav").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
+  document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
+  $("#mset").classList.toggle("on", S.view === "settings");
+  $("#fab").hidden = ["report","settings"].includes(S.view);
   const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
-  $("#odbadge").hidden = !od; $("#odbadge").textContent = od;
+  for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings }[S.view] || viewDashboard;
   $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
   if(S.view === "tasks") drawTaskList();
@@ -437,7 +548,7 @@ function taskRow(t, showClient = true){
   const done = t.status === "done";
   return `<div class="task ${done ? "done" : ""}">
     <button class="chk ${done ? "on" : ""}" data-act="toggle" data-id="${esc(t.id)}" aria-label="${done ? "Mark not done" : "Mark done"}">${done ? "&#10003;" : ""}</button>
-    <div>
+    <div class="body" data-act="taskmenu" data-id="${esc(t.id)}">
       <div class="ttl">${esc(t.title)}</div>
       <div class="meta">
         ${showClient && t.clientId ? `<span class="pill client" data-act="openclient" data-id="${esc(t.clientId)}">${esc(clientName(t.clientId) || "Unknown client")}</span>` : ""}
@@ -451,7 +562,8 @@ function taskRow(t, showClient = true){
       </div>
       ${t.notes ? `<div class="small muted" style="margin-top:4px;white-space:pre-wrap">${esc(t.notes)}</div>` : ""}
     </div>
-    <div class="row noprint" style="gap:0">
+    <button class="more noprint" data-act="taskmenu" data-id="${esc(t.id)}" aria-label="Task options"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg></button>
+    <div class="row noprint acts" style="gap:0">
       ${!done ? `<button class="icon" data-act="cycle" data-id="${esc(t.id)}" title="Change status">${t.status === "doing" ? "Pause" : "Start"}</button>` : ""}
       ${!done && t.due ? `<a class="icon" href="${esc(calUrl(t))}" target="_blank" rel="noopener" title="Add to Google Calendar for a phone reminder">Calendar</a>` : ""}
       <button class="icon" data-act="edittask" data-id="${esc(t.id)}">Edit</button>
@@ -495,7 +607,7 @@ function viewDashboard(){
   const busy = active.map(c => ({ c, n: open.filter(t => t.clientId === c.id).length, od: overdue.filter(t => t.clientId === c.id).length }))
                      .sort((a,b) => b.od - a.od || b.n - a.n).slice(0,5);
   return `
-  <div class="hero"><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}</span>
+  <div class="hero"><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span>
     <div class="head" style="margin:0"><div><h1>${hello}, ${esc(S.name)}</h1><div class="sub">${dueToday.length + overdue.length ? `${dueToday.length + overdue.length} thing${dueToday.length + overdue.length === 1 ? "" : "s"} need you today. Let's get them done.` : "Your plate is clear today. Time to get ahead."}</div></div>
     <div class="row"><button class="btn ghost" data-act="newclient">Add client</button><button class="btn accent" data-act="newtask">+ New task</button></div></div></div>
   ${[5,6,0].includes(dow) ? `<div class="banner"><div><b>Your weekly report is ready.</b><div class="small" style="opacity:.8">${doneWeek.length} tasks done since Monday. Review the week and set next week's focus.</div></div><button class="btn accent" data-act="goto" data-view="report">Open report</button></div>` : ""}
@@ -536,12 +648,13 @@ function viewTasks(){
   const f = S.f;
   return `<div class="head"><div><h1>Tasks</h1><div class="muted">${S.tasks.filter(t => t.status !== "done").length} open across ${S.clients.length} clients</div></div>
     <button class="btn accent" data-act="newtask">New task</button></div>
-  <div class="filters noprint">
-    <input class="q" id="fq" placeholder="Search tasks" value="${esc(f.q)}">
-    <select id="fclient"><option value="">All clients</option><option value="__none" ${f.client==="__none"?"selected":""}>ZDoesMarketing (no client)</option>${S.clients.map(c => `<option value="${esc(c.id)}" ${f.client===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
-    <select id="fstatus">${[["open","Open"],["todo","To do"],["doing","In progress"],["done","Done"],["all","All"]].map(([v,l]) => `<option value="${v}" ${f.status===v?"selected":""}>${l}</option>`).join("")}</select>
-    <select id="fpri"><option value="">Any priority</option>${["high","med","low"].map(p => `<option value="${p}" ${f.pri===p?"selected":""}>${PRI_LABEL[p]}</option>`).join("")}</select>
-    <select id="fsort">${[["due","Sort: due date"],["priority","Sort: priority"],["created","Sort: newest"]].map(([v,l]) => `<option value="${v}" ${f.sort===v?"selected":""}>${l}</option>`).join("")}</select>
+  <div class="filters noprint ${S.fOpen ? "open" : ""}">
+    <input class="q" id="fq" placeholder="Search tasks" value="${esc(f.q)}" type="search">
+    <button class="btn ghost ftog" data-act="filters">${S.fOpen ? "Done" : "Filters"}${!S.fOpen && (f.client || f.pri || f.status !== "open" || f.sort !== "due") ? " &bull;" : ""}</button>
+    <select id="fclient" class="fx"><option value="">All clients</option><option value="__none" ${f.client==="__none"?"selected":""}>ZDoesMarketing (no client)</option>${S.clients.map(c => `<option value="${esc(c.id)}" ${f.client===c.id?"selected":""}>${esc(c.name)}</option>`).join("")}</select>
+    <select id="fstatus" class="fx">${[["open","Open"],["todo","To do"],["doing","In progress"],["done","Done"],["all","All"]].map(([v,l]) => `<option value="${v}" ${f.status===v?"selected":""}>${l}</option>`).join("")}</select>
+    <select id="fpri" class="fx"><option value="">Any priority</option>${["high","med","low"].map(p => `<option value="${p}" ${f.pri===p?"selected":""}>${PRI_LABEL[p]}</option>`).join("")}</select>
+    <select id="fsort" class="fx">${[["due","Sort: due date"],["priority","Sort: priority"],["created","Sort: newest"]].map(([v,l]) => `<option value="${v}" ${f.sort===v?"selected":""}>${l}</option>`).join("")}</select>
   </div>
   <div class="card" id="tasklist"></div>`;
 }
@@ -683,7 +796,7 @@ function viewReport(){
   const wins = R.completed.filter(t => t.priority === "high").slice(0,6);
   const label = `${fmt(R.ws)} to ${fmtY(R.we)}`;
   return `<div class="head"><div><h1>Weekly productivity report</h1><div class="muted">${label}${R.isCurrent ? " (week in progress)" : ""}</div></div>
-    <div class="row noprint"><button class="btn ghost sm" data-act="wk" data-d="-7">&larr; Previous</button>${R.isCurrent ? "" : `<button class="btn ghost sm" data-act="wk" data-d="0">This week</button>`}<button class="btn ghost sm" data-act="wk" data-d="7" ${R.isCurrent ? "disabled" : ""}>Next &rarr;</button>
+    <div class="row noprint scrollrow"><button class="btn ghost sm" data-act="wk" data-d="-7">&larr; Previous</button>${R.isCurrent ? "" : `<button class="btn ghost sm" data-act="wk" data-d="0">This week</button>`}<button class="btn ghost sm" data-act="wk" data-d="7" ${R.isCurrent ? "disabled" : ""}>Next &rarr;</button>
     <button class="btn sm plum" data-act="copyreport">Copy as text</button><button class="btn sm ghost" data-act="print">Print / PDF</button></div></div>
   <div class="grid2" style="margin-bottom:16px">
     <div class="card score"><div class="ring" style="--p:${R.score}"><div><div><b>${R.score}</b><div class="small muted">out of 100</div></div></div></div>
@@ -742,8 +855,8 @@ const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platfo
 const standalone = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 let installEvt = window.__bip || null, swReg = null, swState = "checking";
 
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("#sideinstall").hidden = false; if(S.view === "settings") render(); });
-window.addEventListener("appinstalled", () => { installEvt = null; $("#sideinstall").hidden = true; toast("Installed. Find ZDM Tracker on your home screen."); if(S.view === "settings") render(); });
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; showInstall(true); if(S.view === "settings") render(); });
+window.addEventListener("appinstalled", () => { installEvt = null; showInstall(false); toast("Installed. Find ZDM Tracker on your home screen."); if(S.view === "settings") render(); });
 if("serviceWorker" in navigator && !window.ZDM_PREVIEW && (location.protocol === "https:" || location.hostname === "localhost")){
   navigator.serviceWorker.register("./sw.js").then(r => { swReg = r; swState = "ok"; if(S.view === "settings") render(); }).catch(() => { swState = "failed"; if(S.view === "settings") render(); });
 } else { swState = "unsupported"; }
@@ -752,9 +865,10 @@ async function sendTest(){
   const ok = await notify("Reminders are working", "This is how your ZDoesMarketing reminders will look.", "zdm-test");
   toast(ok ? "Test sent. If nothing popped up, check your computer's notification settings." : "The browser refused the notification");
 }
-if(installEvt) setTimeout(() => { $("#sideinstall").hidden = false; }, 0);
+const showInstall = on => document.querySelectorAll(".instbtn").forEach(b => b.hidden = !on);
+if(installEvt) setTimeout(() => showInstall(true), 0);
 async function installApp(){
-  if(installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; if(r.outcome === "accepted") installEvt = null; $("#sideinstall").hidden = !installEvt; render(); }
+  if(installEvt){ installEvt.prompt(); const r = await installEvt.userChoice; if(r.outcome === "accepted") installEvt = null; showInstall(!!installEvt); render(); }
   else go("settings");
 }
 async function enableNotifications(){
@@ -893,15 +1007,17 @@ function viewSettings(){
 
 /* ---------------- Modal ---------------- */
 let onSubmitFn = null;
+const touch = window.matchMedia("(pointer:coarse)").matches;
 function modal(title, body, label, fn, danger = false){
+  $("#modal").classList.toggle("menu", label === null);
   $("#mtitle").textContent = title; $("#mbody").innerHTML = body;
   $("#msubmit").textContent = label || "Save"; $("#msubmit").className = "btn " + (danger ? "danger" : "accent");
   onSubmitFn = fn; $("#modal").hidden = false;
-  setTimeout(() => $("#mbody input:not([type=file]),#mbody textarea,#mbody select")?.focus(), 30);
+  if(!touch && label !== null) setTimeout(() => $("#mbody input:not([type=file]),#mbody textarea,#mbody select")?.focus(), 30);
 }
 const closeModal = () => { $("#modal").hidden = true; onSubmitFn = null; };
 $("#mcancel").onclick = closeModal;
-$("#modal").addEventListener("mousedown", e => { if(e.target.id === "modal") closeModal(); });
+$("#modal").addEventListener("pointerdown", e => { if(e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#modal").hidden) closeModal(); });
 $("#mform").addEventListener("submit", async e => {
   e.preventDefault();
@@ -939,6 +1055,20 @@ function taskForm(t = {}, presetClient = ""){
       if(d.status === "done" && t.status !== "done") await spawnRepeat({ ...t, ...data });
     }
   });
+}
+function taskMenu(t){
+  if(!t) return;
+  const done = t.status === "done", i = (bg, svg) => `<span class="ic" style="background:${bg}">${svg}</span>`;
+  const sv = d => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  modal("Task", `<div class="sheet-sum"><div class="ttl">${esc(t.title)}</div><div class="meta">${t.clientId ? `<span class="pill client">${esc(clientName(t.clientId))}</span>` : `<span class="pill own">ZDoesMarketing</span>`}<span class="pill ${esc(t.priority)}">${PRI_LABEL[t.priority] || "Medium"}</span>${dueLabel(t)}</div>${t.notes ? `<div class="small muted" style="margin-top:6px;white-space:pre-wrap">${esc(t.notes)}</div>` : ""}</div>
+  <div class="mlist">
+    <button type="button" data-act="toggle" data-id="${esc(t.id)}">${i("var(--pink)", sv('<path d="m5 12 5 5 9-10"/>'))}${done ? "Mark as not done" : "Mark as done"}</button>
+    ${!done ? `<button type="button" data-act="cycle" data-id="${esc(t.id)}">${i("var(--lilac)", sv(t.status === "doing" ? '<path d="M9 5v14M15 5v14"/>' : '<path d="m8 5 11 7-11 7z"/>'))}${t.status === "doing" ? "Pause (back to to do)" : "Start working on it"}</button>` : ""}
+    <button type="button" data-act="edittask" data-id="${esc(t.id)}">${i("var(--yellow)", sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>'))}Edit task</button>
+    ${!done && t.due ? `<a href="${esc(calUrl(t))}" target="_blank" rel="noopener" data-act="closemodal">${i("var(--mint)", sv('<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M9 3v4M15 3v4"/>'))}Add to Google Calendar</a>` : ""}
+    ${t.clientId ? `<button type="button" data-act="openclient" data-id="${esc(t.clientId)}">${i("var(--white)", sv('<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'))}Open ${esc(clientName(t.clientId))}</button>` : ""}
+    <button type="button" class="danger" data-act="deltask" data-id="${esc(t.id)}">${i("var(--blush)", sv('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'))}Delete task</button>
+  </div>`, null, null);
 }
 async function spawnRepeat(t){
   if(!t.repeat || t.repeat === "none" || t.spawned) return;
@@ -1054,9 +1184,13 @@ document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]"); if(!el) return;
   const { act, id } = el.dataset;
   const task = () => S.tasks.find(t => t.id === id);
+  if(el.closest("#modal.menu") && act !== "taskmenu") closeModal();
   try {
     switch(act){
       case "goto": go(el.dataset.view); break;
+      case "closemodal": break;
+      case "filters": S.fOpen = !S.fOpen; render(); break;
+      case "taskmenu": taskMenu(task()); break;
       case "newtask": taskForm({}, el.dataset.client || (S.view === "client" ? S.clientId : "")); break;
       case "edittask": taskForm(task()); break;
       case "deltask": confirmDel("Delete task?", `"${esc(task()?.title)}" will be removed for good.`, () => deleteDoc(dref("tasks", id))); break;
