@@ -418,6 +418,27 @@ form:has(#f_monthly:checked) .reveal{display:grid!important}
 .reftable table{font-size:13px}.reftable td{vertical-align:top;white-space:pre-wrap;min-width:140px}
 .mnav{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
 
+/* everyday cost kinds */
+.evrow{padding:12px 0;border-bottom:2px dashed var(--line)}
+.evrow:last-of-type{border-bottom:0}
+.evtop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.evtop .body{min-width:0}.evtop b{display:block}.evtop .small{display:block;font-weight:600}
+.evrow .bar{margin-top:8px}
+.evsub{font-size:13px;font-weight:700;color:var(--muted);margin-top:5px}
+.evsub .state{padding:1px 8px;font-size:11px;margin-left:4px}
+.kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.kinds label{margin:0;cursor:pointer}
+.kinds input{position:absolute;opacity:0;pointer-events:none}
+.kinds span{display:block;height:100%;border:2px solid var(--line);border-radius:16px;padding:10px 12px;color:var(--plum)}
+.kinds span b{display:block;font-size:14px}.kinds span small{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:2px}
+.kinds input:checked+span{background:var(--yellow);border-color:var(--plum);box-shadow:2px 2px 0 var(--plum)}
+.kinds input:focus-visible+span{outline:3px solid var(--pink)}
+.k-days,.k-weekly,.k-pot{display:none}
+form:has(input[name=kind][value=days]:checked) .k-days{display:revert}
+form:has(input[name=kind][value=weekly]:checked) .k-weekly{display:revert}
+form:has(input[name=kind][value=pot]:checked) .k-pot{display:revert}
+form:has(input[name=kind][value=days]:checked) div.k-days{display:block}
+
 /* mobile app shell: hidden on desktop */
 .mtop,.mnav,.fab,.more,.ftog{display:none}
 .task .body{cursor:pointer}
@@ -529,6 +550,8 @@ button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipul
   .wrow.four.g{grid-template-columns:1fr 1fr}
   .plegend{font-size:12px;gap:6px 12px}
   .scorecard .sgrid{grid-template-columns:1fr 1fr}
+  .kinds{grid-template-columns:1fr}
+  .evtop{flex-wrap:wrap}
   .mtop .space button{padding:6px 11px;font-size:13px}
   .board{grid-template-columns:repeat(5,82vw);scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 10px}
   .ccol{scroll-snap-align:start}
@@ -1383,7 +1406,14 @@ function goalMonthly(g){
 function planOf(k){
   const cur = k === mKey(today()), past = k < mKey(today()), dayNow = cur ? parse(today()).getDate() : past ? daysIn(k) : 0;
   const bl = bills().map(b => { const p = billPaid(b, k), due = `${k}-${pad(Math.min(daysIn(k), b.day || 1))}`; return { b, planned:num(b.amount), paid:p ? num(p.amount) : 0, done:!!p, onTime: p ? p.date <= due : null, late: !p && (past || (cur && due < today())) }; });
-  const ev = routines().map(r => { const days = countDays(k, r.days), soFar = countDays(k, r.days, dayNow); const spent = tsum(live().filter(t => t.ruleId === r.id && mKey(t.date) === k)); return { r, days, planned:num(r.amount) * days, plannedSoFar:num(r.amount) * soFar, spent }; });
+  const ws0 = weekStart(today()), we0 = addDays(ws0, 6);
+  const ev = routines().map(r => { const kind = r.kind || "days", a = num(r.amount), mine = t => t.ruleId === r.id;
+    const spent = tsum(live().filter(t => mine(t) && mKey(t.date) === k)), weekSpent = tsum(live().filter(t => mine(t) && t.date >= ws0 && t.date <= we0));
+    let days = 0, planned, soFar;
+    if(kind === "weekly"){ planned = Math.round(a * daysIn(k) / 7); const toWeekEnd = cur ? Math.min(daysIn(k), dayNow + (7 - ((parse(today()).getDay() + 6) % 7) - 1)) : dayNow; soFar = Math.round(a * toWeekEnd / 7); }
+    else if(kind === "pot"){ planned = a; soFar = dayNow ? a : 0; }
+    else { days = countDays(k, r.days); planned = a * days; soFar = a * countDays(k, r.days, dayNow); }
+    return { r, kind, days, planned, plannedSoFar:soFar, spent, weekSpent }; });
   const by = buysOf(k).map(b => { const s = buySpent(b); return { b, planned:num(b.amount), spent:s, done: s > 0 }; });
   const gl = M.goals.filter(g => !g.done).map(g => ({ g, planned:goalMonthly(g), saved:tsum(live().filter(t => t.type === "goal" && t.goalId === g.id && t.dir === "in" && mKey(t.date) === k)) }));
   const T = f => (arr, key) => arr.reduce((s,x) => s + x[key], 0);
@@ -1399,7 +1429,8 @@ function getSplit(k){
   const used = {}, out = {}, list = live().filter(t => isSpend(t) && mKey(t.date) === k).sort((a,b) => a.date.localeCompare(b.date) || (a.createdAt||0) - (b.createdAt||0));
   for(const t of list){
     const a = num(t.amount); let cap = 0, key = null;
-    if(t.ruleId){ cap = Infinity; }
+    if(t.ruleId){ const r = MC().rules.find(x => x.id === t.ruleId), kd = r ? (r.kind || "days") : "days";
+      if(kd === "weekly"){ cap = Math.round(num(r.amount) * daysIn(k) / 7); key = "u" + t.ruleId; } else if(kd === "pot"){ cap = num(r.amount); key = "u" + t.ruleId; } else cap = Infinity; }
     else if(t.recId){ const b = MC().recurring.find(x => x.id === t.recId); cap = b ? num(b.amount) : a; key = "r" + t.recId; }
     else if(t.planId){ const b = buysOf(k).find(x => x.id === t.planId); cap = b ? num(b.amount) : a; key = "p" + t.planId; }
     const u = key ? (used[key] || 0) : 0, w = Math.max(0, Math.min(a, cap - u)); if(key) used[key] = u + a;
@@ -1444,7 +1475,7 @@ async function runAutoRules(){
   try {
     const td = today(), first = td.slice(0,8) + "01", have = new Set(M.tx.map(t => t.id));
     for(const r of routines()){
-      if(!r.auto) continue;
+      if(!r.auto || (r.kind && r.kind !== "days")) continue;
       let d = r.start && r.start > first ? r.start : first;
       while(d <= td){
         if((r.days || []).includes(parse(d).getDay())){ const id = `auto_${r.id}_${d}`; if(!have.has(id)){ have.add(id); await setDoc(dref("fin_tx", id), ruleTx(r, d)); } }
@@ -1594,17 +1625,37 @@ function viewMToday(){
     </div>
   </div>`;
 }
+const KINDS = [["days","On set days","like work transport"],["weekly","A weekly budget","like feeding and groceries"],["pot","A monthly pot","pay as you go, like water"]];
+const daysTxt = r => (r.days || []).slice().sort().map(i => SHORTDAYS[i]).join(", ") || "no set days";
+function evRow(x, k, home){
+  const r = x.r, a = num(r.amount), cur = k === mKey(today()), td = today();
+  const name = `<div class="body" data-act="m:rule" data-id="${esc(r.id)}" style="cursor:pointer"><b>${esc(r.name)}</b>`;
+  const log = `<button class="btn sm accent" data-act="m:rulespend" data-id="${esc(r.id)}">Log spend</button>`;
+  if(x.kind === "weekly"){
+    const left = a - x.weekSpent;
+    return `<div class="evrow"><div class="evtop">${name}<span class="small muted">${money(a)} a week${home ? "" : ` &middot; about ${money(x.planned)} for ${mShort(k)}`}</span></div>${cur ? log : ""}</div>
+      ${cur ? `${mbar(x.weekSpent, a)}<div class="evsub">This week: <b>${money(x.weekSpent)}</b> of ${money(a)} &middot; ${left >= 0 ? `${money(left)} left` : `<span class="neg">${money(-left)} over</span>`}</div>` : ""}
+      ${home ? "" : `<div class="evsub">${mShort(k)} so far: ${money(x.spent)} ${diffText(x.spent, k < mKey(td) ? x.planned : x.plannedSoFar)}</div>`}</div>`;
+  }
+  if(x.kind === "pot"){
+    const left = a - x.spent;
+    return `<div class="evrow"><div class="evtop">${name}<span class="small muted">${money(a)} for the month &middot; pay as you go</span></div>${cur ? log : ""}</div>
+      ${mbar(x.spent, a)}<div class="evsub"><b>${money(x.spent)}</b> spent &middot; ${left >= 0 ? `${money(left)} left in the pot` : `<span class="neg">${money(-left)} over</span>`}</div></div>`;
+  }
+  let right = "";
+  if(cur){
+    const id = `auto_${r.id}_${td}`, t = M.tx.find(y => y.id === id), on = (r.days || []).includes(parse(td).getDay());
+    if(t && !t.skipped) right = `<span class="state ok">Today ${money(t.amount)}</span><button class="icon" data-act="m:skip" data-id="${esc(id)}">Undo</button><button class="icon" data-act="m:rulespend" data-id="${esc(r.id)}">+ Extra</button>`;
+    else if(t && t.skipped) right = `<span class="state wait">Skipped</span><button class="icon" data-act="m:logrule" data-id="${esc(r.id)}">Log it</button>`;
+    else right = `<button class="btn sm ${on ? "accent" : "ghost"}" data-act="m:logrule" data-id="${esc(r.id)}">${on ? "Log" : "Log today"} ${money(a)}</button>`;
+  }
+  return `<div class="evrow"><div class="evtop">${name}<span class="small muted">${money(a)} a day on ${daysTxt(r)}${r.auto ? ", logs itself" : ""}${home ? "" : ` &middot; ${x.days} days = ${money(x.planned)}`}</span></div><div class="row" style="gap:4px;flex-wrap:nowrap">${right}</div></div>
+    ${home ? "" : `<div class="evsub">Spent so far: <b>${money(x.spent)}</b> ${diffText(x.spent, k < mKey(td) ? x.planned : x.plannedSoFar)}</div>`}</div>`;
+}
 function routinesCard(){
-  const td = today(), dow = parse(td).getDay();
-  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Everyday costs</h2><button class="icon" data-act="goto" data-view="m-plan">Edit</button></div>
-    ${routines().map(r => {
-      const id = `auto_${r.id}_${td}`, t = M.tx.find(x => x.id === id), on = (r.days || []).includes(dow);
-      let right;
-      if(t && !t.skipped) right = `<span class="state ok">Logged ${money(t.amount)}</span><button class="icon" data-act="m:skip" data-id="${esc(id)}">Undo</button>`;
-      else if(t && t.skipped) right = `<span class="state wait">Skipped</span><button class="icon" data-act="m:logrule" data-id="${esc(r.id)}">Log it</button>`;
-      else right = `<button class="btn sm ${on ? "accent" : "ghost"}" data-act="m:logrule" data-id="${esc(r.id)}">${on ? "Log" : "Log today"} ${money(r.amount)}</button>`;
-      return `<div class="lrow"><div><b>${esc(r.name)}</b><span class="small muted">${money(r.amount)} on ${(r.days || []).slice().sort().map(i => SHORTDAYS[i]).join(", ") || "no set days"}${r.auto ? ". Logs itself" : ""}</span></div><div class="row" style="gap:4px;flex-wrap:nowrap">${right}</div></div>`;
-    }).join("")}</div>`;
+  const k = mKey(today()), pl = planOf(k);
+  return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Everyday costs</h2><button class="icon" data-act="m:rule">+ Add</button></div>
+    ${pl.ev.map(x => evRow(x, k, true)).join("")}</div>`;
 }
 
 /* ---------- Plan ---------- */
@@ -1647,8 +1698,8 @@ function viewMPlan(){
     </div>
     <div style="display:grid;gap:18px;align-content:start">
       <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">3. Everyday costs</h2><button class="icon" data-act="m:rule">+ Add</button></div>
-        <p class="small muted pexp">What you spend on set days, like work transport. Logs itself on those days.</p>
-        ${pl.ev.map(x => `<div class="lrow" data-act="m:rule" data-id="${esc(x.r.id)}" style="cursor:pointer"><div><b>${esc(x.r.name)}</b><span class="small muted">${money(x.r.amount)} x ${x.days} days (${(x.r.days||[]).slice().sort().map(i => SHORTDAYS[i]).join(", ")}) &middot; spent ${money(x.spent)}</span></div><b>${money(x.planned)}</b></div>`).join("") || `<div class="empty small">e.g. Work transport, ${money(6000)} on Tuesdays and Thursdays.<br><button class="btn sm yellow" data-act="m:rule" style="margin-top:10px">Add one</button></div>`}</div>
+        <p class="small muted pexp">Money you spend as you go: <b>on set days</b> (work transport), <b>a weekly budget</b> (feeding, groceries) or <b>a monthly pot</b> (water). Tap <b>Log spend</b> each time.</p>
+        ${pl.ev.map(x => evRow(x, k, false)).join("") + (pl.ev.length ? `<div class="lrow total"><b>${money(pl.ev.reduce((s,x) => s + x.spent, 0))} spent</b><b>of ${money(pl.evP)}</b></div>` : "") || `<div class="empty small">Work transport on set days, a weekly food budget, a pot for water...<br><button class="btn sm yellow" data-act="m:rule" style="margin-top:10px">Add one</button></div>`}</div>
       <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">4. Planned buys</h2><button class="icon" data-act="m:buynew" data-k="${k}">+ Add</button></div>
         <p class="small muted pexp">One-off things you mean to buy in ${mShort(k)}. Tap <b>Bought it</b> and log what it really cost.</p>
         ${pl.by.length ? pl.by.map(x => buyRow(x, k)).join("") + `<div class="lrow total"><b>${money(bought.reduce((s,x) => s + x.spent, 0))} spent</b><b>of ${money(pl.buysP)} planned</b></div>`
@@ -1803,16 +1854,18 @@ function expenseForm(pre = {}, t = null){
     ${whenField(v.date)}${amountField(v.amount)}
     ${field("note","On what?",v.note || "","text",'placeholder="e.g. Shawarma, Uber to office, Netflix" autocomplete="off"',true)}
     ${catSelect(v.category || "food")}
-    ${!pre.recId && !pre.ruleId && !(t && (t.recId || t.ruleId)) && open.length ? `<div><label for="f_planId">Was it a planned buy?</label><select id="f_planId" name="planId"><option value="">No</option>${open.map(b => `<option value="${esc(b.id)}" ${v.planId === b.id ? "selected" : ""}>${esc(b.name)} (${money(b.amount)})</option>`).join("")}</select></div>` : "<div></div>"}
+    ${!pre.recId && !(t && t.recId) && (open.length || routines().length) ? `<div><label for="f_link">Part of your plan?</label><select id="f_link" name="link"><option value="">No, unplanned</option>${routines().length ? `<optgroup label="Everyday costs">${routines().map(r => `<option value="r:${esc(r.id)}" data-cat="${esc(r.category)}" ${v.ruleId === r.id ? "selected" : ""}>${esc(r.name)}</option>`).join("")}</optgroup>` : ""}${open.length ? `<optgroup label="Planned buys">${open.map(b => `<option value="p:${esc(b.id)}" data-cat="${esc(b.category)}" ${v.planId === b.id ? "selected" : ""}>${esc(b.name)} (${money(b.amount)})</option>`).join("")}</optgroup>` : ""}</select></div>` : "<div></div>"}
     ${!t && !pre.recId && !pre.ruleId && !pre.planId ? `${chk("monthly","This is a monthly bill (Netflix, rent, light, data...)")}<div class="reveal fgrid full">${dayField(parse(v.date || today()).getDate())}<p class="small muted full" style="margin:0;font-weight:600">It'll be added to your bills and marked paid for this month. Next month you just tick it.</p></div>` : ""}</div>`,
     t ? "Save" : "Add", async d => {
     const a = amt(d.amount); if(!(a > 0)) throw new Error("Enter an amount");
     const data = { type:"expense", amount:a, note:(d.note || "").trim(), category:d.category, date:d.date || today() };
-    if(d.planId !== undefined) data.planId = d.planId || "";
+    if(d.link !== undefined){ data.planId = d.link.startsWith("p:") ? d.link.slice(2) : ""; data.ruleId = d.link.startsWith("r:") ? d.link.slice(2) : ""; }
     if(t){ await updateDoc(dref("fin_tx", t.id), data); toast("Saved"); return; }
     data.createdAt = Date.now();
     if(pre.recId) data.recId = pre.recId;
-    if(pre.planId) data.planId = pre.planId;
+    if(pre.planId && d.link === undefined) data.planId = pre.planId;
+    if(pre.ruleId && d.link === undefined) data.ruleId = pre.ruleId;
+    if(!data.planId) delete data.planId; if(!data.ruleId) delete data.ruleId;
     if(d.monthly){
       const b = { id:rid(), type:"expense", name: data.note || catOf(data.category).name, amount:a, category:data.category, day:Math.min(31, Math.max(1, Number(d.day) || 1)), active:true };
       await saveCfg({ recurring:[...MC().recurring, b] });
@@ -1822,6 +1875,7 @@ function expenseForm(pre = {}, t = null){
     else { await addDoc(col("fin_tx"), data); toast(data.date < today() ? `Logged for ${fmt(data.date)}` : "Logged"); }
   });
 }
+document.addEventListener("change", e => { if(e.target.id === "f_link"){ const o = e.target.selectedOptions[0], c = $("#f_category"); if(o && o.dataset.cat && c && !c.dataset.touched) c.value = o.dataset.cat; } });
 function incomeForm(pre = {}, t = null){
   const v = t || pre;
   modal(t ? "Edit money received" : (pre.title || "I received money"), `<div class="fgrid">
@@ -1928,17 +1982,21 @@ function buyPicker(){
   modal("Planned buy", `${open.length ? `<p class="small muted" style="font-weight:600;margin-top:0">Which one did you buy?</p><div class="mlist">${open.map(b => `<button type="button" data-act="m:buylog" data-id="${esc(b.id)}" data-k="${k}"><span class="ic" style="background:var(--lilac)">${ICO.buy}</span><span style="flex:1">${esc(b.name)}</span>${money(b.amount)}</button>`).join("")}</div>` : `<p class="small" style="font-weight:700">Nothing left on ${mShort(k)}'s list.</p>`}
     <div class="mlist" style="margin-top:8px"><button type="button" data-act="m:buynew" data-k="${k}"><span class="ic" style="background:var(--white)">+</span>Plan a new buy</button></div>`, null, null);
 }
-function routineForm(r = null){
-  const C = MC(), v = r || { name:"Work transport", amount:6000, category:"worktransport", days:[2,4], auto:true };
+function routineForm(r = null, kind = ""){
+  const C = MC(), v = r || { name:"", amount:"", category:"food", days:[2,4], auto:false, kind: kind || "weekly" }, kd = v.kind || "days";
   modal(r ? "Edit everyday cost" : "Add an everyday cost", `<div class="fgrid">
-    ${field("name","Name",v.name,"text","required",true)}${amountField(v.amount, "Each day")}
-    <div class="full"><label>Which days?</label><div class="daypick">${[1,2,3,4,5,6,0].map(i => `<label><input type="checkbox" name="d${i}" ${(v.days || []).includes(i) ? "checked" : ""}><span>${SHORTDAYS[i]}</span></label>`).join("")}</div></div>
+    <div class="full"><label>How do you spend it?</label><div class="kinds">${KINDS.map(([k,l,h]) => `<label><input type="radio" name="kind" value="${k}" ${kd === k ? "checked" : ""}><span><b>${l}</b><small>${h}</small></span></label>`).join("")}</div></div>
+    ${field("name","Name",v.name,"text",'required placeholder="e.g. Feeding & groceries, Water, Work transport" autocomplete="off"',true)}
+    <div class="full"><label for="f_amount"><span class="k-days">Amount each day</span><span class="k-weekly">Budget for each week</span><span class="k-pot">Amount set aside for the month</span> (${esc(C.currency)})</label><input id="f_amount" name="amount" class="bigamt" inputmode="decimal" autocomplete="off" placeholder="0" value="${v.amount ? esc(num(v.amount)) : ""}" required></div>
+    <div class="full k-days"><label>Which days, usually?</label><div class="daypick">${[1,2,3,4,5,6,0].map(i => `<label><input type="checkbox" name="d${i}" ${(v.days || []).includes(i) ? "checked" : ""}><span>${SHORTDAYS[i]}</span></label>`).join("")}</div><p class="small muted" style="font-weight:600;margin:6px 0 0">Going in more one week? Just log the extra day.</p></div>
     ${catSelect(v.category)}<div></div>
-    ${chk("auto","Log it for me automatically on these days (you can undo any day)", v.auto !== false)}</div>
+    <div class="full k-days">${chk("auto","Log it for me automatically on these days (you can undo any day)", !!v.auto)}</div></div>
     ${r ? `<button type="button" class="icon" style="color:var(--berry);margin-top:12px" data-act="m:ruledel" data-id="${esc(r.id)}">Remove this everyday cost</button>` : ""}`, "Save", async d => {
     const a = amt(d.amount); if(!(a > 0)) throw new Error("Enter an amount");
-    const days = [0,1,2,3,4,5,6].filter(i => d["d" + i]);
-    const rule = { id: r ? r.id : rid(), name:d.name.trim(), amount:a, category:d.category, days, auto:!!d.auto, active:true, start: r ? (r.start || today()) : today() };
+    if(!d.name.trim()) throw new Error("Give it a name");
+    const k2 = d.kind || "days", days = k2 === "days" ? [0,1,2,3,4,5,6].filter(i => d["d" + i]) : [];
+    if(k2 === "days" && !days.length) throw new Error("Pick at least one day");
+    const rule = { ...(r || {}), id: r ? r.id : rid(), kind:k2, name:d.name.trim(), amount:a, category:d.category, days, auto: k2 === "days" && !!d.auto, active:true, start: r ? (r.start || today()) : today() };
     await saveCfg({ rules:[...C.rules.filter(x => x.id !== rule.id), rule] }); toast("Saved");
   });
 }
@@ -2042,7 +2100,7 @@ const TOUR = [
   ["Log as you go", ICO.spend, "var(--pink)", "Tap <b>+</b> or <b>Spent</b> when money leaves your hand. Type what it was, like \"shawarma\", and the category fills itself. Pick <b>Today</b>, <b>Yesterday</b> or any date. <b>Past days</b> adds a whole day at once."],
   ["Bills: paid or not paid", ICO.bill, "var(--yellow)", "Add Netflix, rent or the light bill <b>once</b>. Each month it shows <b>Not paid</b>. Tap it when you pay. You'll see if you paid on time and if it cost more than planned."],
   ["Planned buys", ICO.buy, "var(--lilac)", "Going to buy a microwave this month? Add it to <b>Planned buys</b> with a rough price. When you get it, tap <b>Bought it</b> and log the real price. You'll see if you went over or under."],
-  ["The Plan page", ICO.plan, "var(--cream)", "<b>Plan</b> shows your month: wallet on the 1st, bills, everyday costs (like work transport, which logs itself), planned buys and savings. At the top: what's left after your plans, and how the month is going."],
+  ["The Plan page", ICO.plan, "var(--cream)", "<b>Plan</b> shows your month: wallet on the 1st, bills, everyday costs (on set days, a weekly budget, or a monthly pot), planned buys and savings. At the top: what's left after your plans, and how the month is going."],
   ["Savings, debts, reports", ICO.report, "var(--blush)", "Money in <b>Goals</b> stays out of your wallet. Lending takes money out of the wallet, and being paid back puts it in. <b>Reports</b> shows each week and month, with every entry underneath."]
 ];
 function tour(step = 0){
@@ -2054,7 +2112,7 @@ function tour(step = 0){
 }
 const HELP = {
   home:"<b>In my wallet now</b> is what you had on the 1st, plus everything received, minus everything spent, saved or lent. <b>Free after your plans</b> takes off bills you haven't paid, everyday costs still to come, planned buys you haven't bought, and savings you still mean to put aside.",
-  plan:"Your month in five parts: <b>1</b> the wallet you started with, <b>2</b> bills, <b>3</b> everyday costs, <b>4</b> planned buys, <b>5</b> savings. Bills and everyday costs repeat every month on their own. Planned buys are for one month only. <b>How the month is going</b> compares what you planned with what really happened.",
+  plan:"Your month in five parts: <b>1</b> the wallet you started with, <b>2</b> bills, <b>3</b> everyday costs (on set days like transport, a weekly budget like feeding, or a monthly pot like water: you tap <b>Log spend</b> each time), <b>4</b> planned buys, <b>5</b> savings. Bills and everyday costs repeat every month on their own. Planned buys are for one month only. <b>How the month is going</b> compares what you planned with what really happened.",
   goals:"Create a goal with a target and, if you like, a deadline. The app works out a monthly amount. <b>Add money</b> takes it out of your wallet and into the goal, and <b>Take out</b> moves it back. Savings never show in your wallet.",
   debts:"<b>I lent money</b> takes it out of your wallet, and it comes back when they pay. <b>I borrowed</b> adds to your wallet, and it leaves when you pay back. For debts from before you started, use <b>Add an old debt</b>, which doesn't touch your wallet."
 };
@@ -2102,12 +2160,21 @@ function wizard(step){
     return;
   }
   if(step === 3){
-    const r = routines()[0];
-    modal("Everyday costs", `${head(3)}<p class="small muted wizp"><b>Work transport:</b> how much a day, and which days? It logs itself on those days, and you can undo any day.</p>
-      <div class="wrow two"><input name="ra" inputmode="decimal" placeholder="Amount per day" value="${r ? num(r.amount) : 6000}"><span class="small muted" style="align-self:center;font-weight:700">per work day</span></div>
-      <div class="daypick" style="margin:4px 0 8px">${[1,2,3,4,5,6,0].map(i => `<label><input type="checkbox" name="rd${i}" ${(r ? r.days : [2,4]).includes(i) ? "checked" : ""}><span>${SHORTDAYS[i]}</span></label>`).join("")}</div>`, "Next", next(async d => {
-      const days = [0,1,2,3,4,5,6].filter(i => d["rd" + i]), a = amt(d.ra);
-      if(a > 0 && days.length){ const rule = { id: r ? r.id : rid(), name:"Work transport", amount:a, category:"worktransport", days, auto:true, active:true, start: r ? r.start || today() : today() }; await saveCfg({ rules:[...MC().rules.filter(x => x.id !== rule.id), rule] }); }
+    const R0 = routines(), tr = R0.find(r => (r.kind || "days") === "days"), fd = R0.find(r => r.kind === "weekly"), pt = R0.find(r => r.kind === "pot");
+    modal("Everyday costs", `${head(3)}<p class="small muted wizp">Money you spend as you go. You log each spend yourself. Leave blank to skip.</p>
+      <p class="small wizp" style="margin-bottom:6px"><b>On set days</b>: work transport</p>
+      <div class="wrow two"><input name="ra" inputmode="decimal" placeholder="Amount per day" value="${tr ? num(tr.amount) : 6000}"><span class="small muted" style="align-self:center;font-weight:700">per work day</span></div>
+      <div class="daypick" style="margin:4px 0 14px">${[1,2,3,4,5,6,0].map(i => `<label><input type="checkbox" name="rd${i}" ${(tr ? tr.days : [2,4]).includes(i) ? "checked" : ""}><span>${SHORTDAYS[i]}</span></label>`).join("")}</div>
+      <p class="small wizp" style="margin-bottom:6px"><b>A weekly budget</b>: feeding and groceries</p>
+      <div class="wrow two"><input name="wa" inputmode="decimal" placeholder="Amount per week" value="${fd ? num(fd.amount) : ""}"><span class="small muted" style="align-self:center;font-weight:700">per week</span></div>
+      <p class="small wizp" style="margin:14px 0 6px"><b>A monthly pot</b>: water, or anything you buy when needed</p>
+      <div class="wrow two"><input name="pn" placeholder="Name" value="${esc(pt ? pt.name : "Water")}"><input name="pa" inputmode="decimal" placeholder="Amount for the month" value="${pt ? num(pt.amount) : ""}"></div>`, "Next", next(async d => {
+      let rules = MC().rules.slice(); const put = x => { rules = rules.filter(y => y.id !== x.id); rules.push(x); };
+      const days = [0,1,2,3,4,5,6].filter(i => d["rd" + i]);
+      if(amt(d.ra) > 0 && days.length) put({ ...(tr || {}), id: tr ? tr.id : rid(), kind:"days", name:"Work transport", amount:amt(d.ra), category:"worktransport", days, auto: tr ? !!tr.auto : false, active:true, start: tr ? tr.start || today() : today() });
+      if(amt(d.wa) > 0) put({ ...(fd || {}), id: fd ? fd.id : rid(), kind:"weekly", name: fd ? fd.name : "Feeding & groceries", amount:amt(d.wa), category:"food", days:[], auto:false, active:true, start: today() });
+      if(amt(d.pa) > 0) put({ ...(pt || {}), id: pt ? pt.id : rid(), kind:"pot", name:(d.pn || "Water").trim(), amount:amt(d.pa), category: guessCat(d.pn) || "bills", days:[], auto:false, active:true, start: today() });
+      await saveCfg({ rules });
     }));
     return;
   }
@@ -2161,6 +2228,7 @@ document.addEventListener("click", async e => {
         else confirmDel("Delete this entry?", `${esc(txTitle(t))}, ${money(t.amount)}. Your wallet and reports will update.`, () => deleteDoc(dref("fin_tx", t.id)));
         break; }
       case "m:skip": await updateDoc(dref("fin_tx", id), { skipped:true }); toast("Skipped today"); break;
+      case "m:rulespend": { const r = C.rules.find(x => x.id === id); if(!r) break; expenseForm({ ruleId:r.id, category:r.category, note:r.name, title:r.name, amount:(r.kind || "days") === "days" ? r.amount : "" }); break; }
       case "m:logrule": { const r = C.rules.find(x => x.id === id); if(!r) break; await setDoc(dref("fin_tx", `auto_${r.id}_${today()}`), ruleTx(r, today())); toast(`${r.name} logged`); break; }
       case "m:billnew": billForm(); break;
       case "m:billedit": billForm(C.recurring.find(b => b.id === id)); break;
