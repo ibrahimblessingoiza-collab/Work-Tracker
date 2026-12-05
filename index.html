@@ -236,7 +236,8 @@ body.sp-money .only-work,body.sp-content .only-work,body:not(.sp-money) .only-mo
 .space{display:inline-flex;gap:2px;padding:3px;border:2px solid var(--plum);border-radius:999px;background:var(--white);box-shadow:2px 2px 0 var(--plum)}
 .space button{border:0;background:none;border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;cursor:pointer;color:var(--muted)}
 .space button.on{background:var(--plum);color:var(--yellow)}
-aside .space{margin:0 10px 18px;align-self:flex-start}
+aside .space{margin:0 10px 18px;align-self:stretch;display:grid;grid-template-columns:1fr 1fr;border-radius:22px}
+aside .space button{padding:7px 8px}
 .mhero{background:linear-gradient(135deg,var(--mint),var(--cream))}
 .mhero::after{background:rgba(255,255,255,.55)}
 .bigmoney{font-family:var(--display);font-size:clamp(38px,6vw,56px);line-height:1;letter-spacing:-.01em;text-shadow:3px 3px 0 var(--pink)}
@@ -591,6 +592,174 @@ button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipul
   .card,.tile{box-shadow:none;break-inside:avoid}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* ---------- 2027 space ---------- */
+body.sp-year .only-work{display:none!important}
+body:not(.sp-year) .only-year{display:none!important}
+.yhero{background:linear-gradient(135deg,var(--cream),var(--blush) 60%,var(--lilac))}
+.ytiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.ytiles>div{background:rgba(255,255,255,.75);border:2px solid var(--plum);border-radius:18px;padding:11px 14px;box-shadow:2px 2px 0 var(--plum);display:flex;flex-direction:column;gap:2px;min-width:0}
+.ytiles span{font-size:12px;font-weight:800;color:var(--muted)}
+.ytiles b{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ytiles small{font-size:12px;font-weight:700;color:var(--muted)}
+.ysec{margin:26px 0 12px}
+.ystrip{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.ymcard{text-align:left;font:inherit;color:var(--plum);background:var(--white);border:2px solid var(--line);border-radius:20px;padding:12px 14px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;display:flex;flex-direction:column;gap:3px;min-width:0}
+.ymcard:hover{border-color:var(--plum);box-shadow:3px 3px 0 var(--plum);transform:translate(-1px,-1px)}
+.ymcard.now{border-color:var(--plum);background:var(--cream);box-shadow:3px 3px 0 var(--plum)}
+.ymcard.past{background:#FCFAFB}
+.ymn{font-family:var(--display);font-weight:400;font-size:22px}
+.ykv{display:flex;justify-content:space-between;gap:8px;font-size:13px}.ykv span{color:var(--muted);font-weight:700}.ykv b{white-space:nowrap}
+.ymcard .bar{height:9px}
+.ymact{margin-top:6px;font-size:12px;font-weight:800;border:1.5px dashed var(--pink);border-radius:10px;padding:4px 8px;background:var(--blush);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ymact.on{border-style:solid;background:var(--mint);border-color:#1E8E5A}
+.ychart{width:100%;height:auto;display:block;margin-top:8px}
+.ylegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;font-weight:800;margin-top:6px}
+.ylegend i{display:inline-block;width:12px;height:12px;border-radius:4px;border:1.5px solid var(--plum);margin-right:6px;vertical-align:-1px}
+.ylegend i.ln{border:0;border-top:2.5px dashed var(--plum);border-radius:0;height:0;vertical-align:3px;width:18px}
+.ysplit{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 78px;gap:10px;align-items:center;font-size:13px;font-weight:700;padding:5px 0}
+.ysplit span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ysplit b{white-space:nowrap;text-align:right}
+.yb{height:12px;border:1.5px solid var(--plum);border-radius:99px;overflow:hidden;background:var(--white)}.yb i{display:block;height:100%}
+.yfund{padding:12px 0;border-bottom:2px dashed var(--line)}.yfund:last-child{border-bottom:0}
+.ydates{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.ydate{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;background:var(--white);border:2px solid var(--line);border-radius:18px;padding:12px 14px}
+.ydate.on{background:var(--mint);border-color:var(--plum)}
+.ydate b{display:block;font-size:15px;margin:2px 0}.ydate .small{display:block}
+.yrules{margin:6px 0 0;padding-left:22px;display:grid;gap:6px;font-weight:600}
+.ymonths{display:flex;flex-wrap:wrap;gap:6px}
+.ygroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ygcard{padding:0;overflow:hidden}
+.yghead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 16px;border-bottom:2px solid var(--line)}
+.yghead b{font-size:15px}.yghead span{font-size:13px;font-weight:800;white-space:nowrap}
+.yline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 16px;border-bottom:2px dashed var(--line)}
+.yline .body{cursor:pointer;min-width:0}
+.yline .ttl{font-weight:700;line-height:1.3;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.yline.done .ttl{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.yline.maybe{background:repeating-linear-gradient(135deg,#fff,#fff 10px,#FFFBEA 10px,#FFFBEA 20px)}
+.yline.skip{opacity:.5}
+.ynote{font-size:13px;color:var(--muted);font-weight:600;margin-top:3px;line-height:1.4;white-space:pre-wrap}
+.yamt{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:104px}
+.yamt b{white-space:nowrap}
+.yamt small{font-size:12px;font-weight:800}
+.yact{width:104px!important;padding:5px 9px!important;font-size:13px!important;min-height:0!important;border-radius:10px!important;text-align:right}
+.pill.ymaybe{background:var(--cream);border-color:#E8C547}
+.yadd{margin:8px 12px 10px}
+.ywgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ywcard{background:var(--white);border:2px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:6px;transition:border-color .15s,box-shadow .15s}
+.ywcard:hover{border-color:var(--plum);box-shadow:3px 3px 0 var(--plum)}
+.ywcard.bought{background:var(--mint)}.ywcard.saving{background:#FFFDF2}.ywcard.dropped{opacity:.6}
+.ywcard .ttl{font-weight:800;font-size:17px;cursor:pointer;line-height:1.25}
+.ywp{font-family:var(--display);font-size:20px}
+.ywst{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+.ywst button{border:1.5px solid var(--line);background:var(--white);border-radius:99px;padding:4px 10px;font-weight:800;font-size:12px;cursor:pointer;color:var(--plum)}
+.ywst button.on{background:var(--sb);border-color:var(--plum)}
+
+/* ---------- content: Notion-style calendar ---------- */
+.ncaltop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ncaltop h2{margin:0;font-size:clamp(24px,3vw,32px)}
+.ncal{background:var(--white);border:2px solid var(--plum);border-radius:22px;overflow:hidden;box-shadow:var(--pop)}
+.ncal .wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:2px solid var(--line);background:#FCF8FB}
+.ncal .wk span{font-size:12px;font-weight:800;color:var(--muted);padding:9px 10px;text-transform:uppercase;letter-spacing:.04em}
+.ncal .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.ncell{min-height:150px;border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:4px;position:relative;cursor:pointer;min-width:0;transition:background .12s}
+.ncell:nth-child(7n){border-right:0}
+.ncell:hover{background:#FFFBFD}
+.ncell.out{background:#FAF8F9}.ncell.out .nday{opacity:.45}
+.ncell.sel{background:var(--cream)}
+.ncell.over{background:var(--blush);outline:2px dashed var(--pink);outline-offset:-4px}
+.ncell.wkend{background:#FDFBFC}
+.nhead{display:flex;justify-content:space-between;align-items:center;min-height:26px}
+.nday{font-weight:800;font-size:13px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%}
+.ncell.now .nday{background:var(--pink);color:var(--plum);border:2px solid var(--plum)}
+.nadd{opacity:0;border:0;background:var(--blush);border-radius:8px;width:24px;height:24px;font-weight:800;cursor:pointer;color:var(--plum);transition:opacity .12s}
+.ncell:hover .nadd{opacity:1}
+.nchip{display:block;width:100%;text-align:left;font:inherit;background:var(--white);border:1.5px solid var(--line);border-left:5px solid var(--cc);border-radius:9px;padding:4px 7px;cursor:pointer;color:var(--plum);min-width:0;transition:box-shadow .12s,border-color .12s}
+.nchip:hover{border-color:var(--plum);box-shadow:2px 2px 0 var(--plum)}
+.nchip .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;font-weight:700;line-height:1.3}
+.nchip .m{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden}
+.nchip .sd{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--plum);flex:none}
+.nchip.done{opacity:.55}.nchip.done .t{text-decoration:line-through}
+.nchip.drag{opacity:.35}
+.nmore{border:0;background:none;font-size:12px;font-weight:800;color:var(--muted);cursor:pointer;text-align:left;padding:2px 4px}
+.ndots{display:none;gap:3px;flex-wrap:wrap;justify-content:center}
+.ndots i{width:7px;height:7px;border-radius:50%;background:var(--cc);border:1px solid var(--plum)}
+.nweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.nweek .ncol{background:#FCF8FB;border:2px solid var(--line);border-radius:18px;min-height:340px;padding:8px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.nweek .ncol.now{border-color:var(--pink);background:var(--blush)}
+.nweek .ncol.over{border-color:var(--plum)}
+.nweek .ncolh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;padding:2px 4px}
+.nweek .ccard2 .ttl{font-size:13px}
+.npanel{margin-top:16px}
+.nlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:800;margin-top:10px}
+.nlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--plum);margin-right:5px;vertical-align:-1px}
+
+/* ---------- content: interactive Today ---------- */
+.thero{background:linear-gradient(135deg,var(--lilac),var(--blush) 55%,var(--cream))}
+.tday{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tday h1{margin:0}
+.tring{--p:0;width:92px;height:92px;border-radius:50%;background:conic-gradient(var(--pink) calc(var(--p)*1%),var(--white) 0);border:2px solid var(--plum);display:grid;place-items:center;box-shadow:var(--pop);flex:none}
+.tring>div{width:66px;height:66px;border-radius:50%;background:var(--white);border:2px solid var(--plum);display:grid;place-items:center;text-align:center;line-height:1}
+.tring b{font-family:var(--display);font-weight:400;font-size:22px}.tring small{font-size:10px;font-weight:800;color:var(--muted)}
+.tstrip{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;margin-top:14px}
+.tstrip::-webkit-scrollbar{display:none}
+.tdbtn{flex:none;border:2px solid var(--line);background:rgba(255,255,255,.8);border-radius:16px;padding:7px 10px;min-width:62px;text-align:center;cursor:pointer;font:inherit;color:var(--plum)}
+.tdbtn b{display:block;font-size:18px;font-family:var(--display);font-weight:400}.tdbtn span{display:block;font-size:11px;font-weight:800;color:var(--muted)}
+.tdbtn i{display:flex;justify-content:center;gap:2px;margin-top:3px;min-height:6px}.tdbtn i em{width:6px;height:6px;border-radius:50%;background:var(--cc);border:1px solid var(--plum)}
+.tdbtn.on{background:var(--plum);border-color:var(--plum);color:var(--yellow)}.tdbtn.on span{color:var(--blush)}
+.tdbtn.now:not(.on){border-color:var(--pink)}
+.tgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tcard{background:var(--white);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .15s,box-shadow .15s,transform .15s}
+.tcard:hover{border-color:var(--plum);box-shadow:3px 3px 0 var(--plum);transform:translate(-1px,-1px)}
+.tcard .band{height:10px;background:var(--cc);border-bottom:2px solid var(--line)}
+.tcard .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tcard.posted{background:#F6FCF8}.tcard.posted .ttl{text-decoration:line-through;text-decoration-color:var(--pink)}
+.tcard .ttl{font-weight:800;font-size:16px;line-height:1.3;cursor:pointer}
+.tcard .hook{font-size:13px;color:var(--muted);font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.tcard.open .hook{-webkit-line-clamp:unset}
+.tcard .more{font-size:13px;white-space:pre-wrap;border-top:2px dashed var(--line);padding-top:8px}
+.tcard .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tcard .acts button{border:1.5px solid var(--line);background:var(--white);border-radius:99px;padding:5px 11px;font-weight:800;font-size:12px;cursor:pointer;color:var(--plum)}
+.tcard .acts button:hover{border-color:var(--plum)}
+.tcard .acts button.go{background:var(--mint);border-color:var(--plum)}
+.cstsel{appearance:none;-webkit-appearance:none;border:1.5px solid var(--plum);border-radius:99px;padding:3px 24px 3px 10px!important;font-size:12px!important;font-weight:800;min-height:0!important;width:auto!important;background-image:linear-gradient(45deg,transparent 50%,var(--plum) 50%),linear-gradient(135deg,var(--plum) 50%,transparent 50%)!important;background-position:calc(100% - 12px) 52%,calc(100% - 7px) 52%!important;background-size:5px 5px!important;background-repeat:no-repeat!important;cursor:pointer;color:var(--plum)}
+.tgrp{display:flex;align-items:center;gap:10px;margin:18px 0 10px}
+.tgrp b{font-family:var(--display);font-weight:400;font-size:19px}
+.tgrp span{font-size:12px;font-weight:800;border:1.5px solid var(--plum);border-radius:99px;padding:1px 9px;background:var(--white)}
+.tlate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:2px dashed var(--line)}
+.tlate:last-child{border-bottom:0}
+.tlate .ttl{font-weight:700;font-size:14px;cursor:pointer;line-height:1.3}
+.tlate button.mk{border:1.5px solid var(--plum);background:var(--mint);border-radius:99px;padding:5px 10px;font-weight:800;font-size:12px;cursor:pointer;color:var(--plum);white-space:nowrap}
+.tup{display:grid;gap:10px}
+.tup .d{font-size:12px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.ttable{width:100%;border-collapse:separate;border-spacing:0}
+.ttable th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:10px;border-bottom:2px solid var(--line);background:#FCF8FB;position:sticky;top:0}
+.ttable td{padding:9px 10px;border-bottom:1.5px solid var(--line);font-size:14px;vertical-align:middle}
+.ttable tr:hover td{background:#FFFBFD}
+.ttable td.t{font-weight:700;cursor:pointer;max-width:380px}
+@media (max-width:1000px){.ygroups{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .ncell{min-height:64px;padding:4px;align-items:center}
+  .ncell .nchip,.ncell .nmore,.nadd{display:none}
+  .ndots{display:flex}
+  .nday{width:24px;height:24px;font-size:12px}
+  .ncal .wk span{padding:8px 0;text-align:center;font-size:11px}
+  .nweek{grid-template-columns:1fr;gap:10px}
+  .nweek .ncol{min-height:0}
+  .ytiles{grid-template-columns:1fr 1fr}
+  .yline{grid-template-columns:auto minmax(0,1fr);padding:12px 14px}
+  .yamt{grid-column:2;flex-direction:row;align-items:center;justify-content:space-between;min-width:0}
+  .ystrip{grid-template-columns:repeat(13,150px);overflow-x:auto;margin:0 -16px;padding:2px 16px 8px;scrollbar-width:none}
+  .ymonths{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 6px}
+  .ymonths .chip{flex:none}
+  .tring{display:none}
+  .thero .tday{flex-wrap:nowrap;gap:8px;width:100%}.thero .tday>div{flex:1;min-width:0}
+  .thero .tday .roundbtn{width:36px;height:36px}
+  .thero .tday h1{font-size:36px}
+  .tgal{grid-template-columns:1fr}
+  .ttable .hm{display:none}
+}
+.tlay{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:18px;align-items:start}
+@media (max-width:1100px){.tlay{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -617,7 +786,7 @@ button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipul
 <div id="app" hidden>
   <aside>
     <div class="brand">Z Does Marketing<small>Work and money tracker</small></div>
-    <div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button></div>
+    <div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button></div>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
     <button class="nav only-work" data-view="clients"><span>Clients</span><span class="dot"></span></button>
@@ -633,11 +802,14 @@ button,a,[data-act]{-webkit-tap-highlight-color:transparent;touch-action:manipul
     <button class="nav only-content" data-view="c-board"><span>Board</span><span class="dot"></span></button>
     <button class="nav only-content" data-view="c-cal"><span>Calendar</span><span class="dot"></span></button>
     <button class="nav only-content" data-view="c-clients"><span>Clients</span><span class="dot"></span></button>
+    <button class="nav only-year" data-view="y-home"><span>Overview</span><span class="dot"></span></button>
+    <button class="nav only-year" data-view="y-month"><span>Months</span><span class="dot"></span></button>
+    <button class="nav only-year" data-view="y-wish"><span>Wishlist</span><span class="dot"></span></button>
     <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
-  <header class="mtop"><div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-work" data-view="report" aria-label="Report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.5" height="6" rx="1"/><rect x="10.5" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/></svg></span>Report</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button></nav>
+  <header class="mtop"><div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-work" data-view="report" aria-label="Report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.5" height="6" rx="1"/><rect x="10.5" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/></svg></span>Report</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button></nav>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
 </div>
@@ -762,6 +934,9 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("fin_goals"), snap => { M.goals = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); M.loaded.goals = true; if(S.view.startsWith("m-")) render(); }));
   unsubs.push(onSnapshot(col("fin_debts"), snap => { M.debts = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.loaded.debts = true; if(S.view.startsWith("m-")) render(); }));
   unsubs.push(onSnapshot(col("fin_budgets"), snap => { M.budgets = {}; snap.docs.forEach(d => M.budgets[d.id] = d.data()); M.loaded.budgets = true; MSPLIT = {}; migrateMoney(); if(S.view.startsWith("m-")) render(); }));
+  unsubs.push(onSnapshot(col("plan"), snap => { Y.lines = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.lines = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
+  unsubs.push(onSnapshot(col("wish"), snap => { Y.wish = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.wish = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
+  unsubs.push(onSnapshot(dref("settings", "plan"), snap => { Y.cfg = snap.exists() ? snap.data() : {}; Y.loaded.cfg = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("reports"), snap => { S.reports = {}; snap.docs.forEach(d => S.reports[d.id] = d.data()); if(S.view === "report") render(); }));
   const h = location.hash.slice(1);
   if(VIEWS.includes(h)) S.view = h; else if(OLDVIEWS[h]) S.view = OLDVIEWS[h];
@@ -769,10 +944,11 @@ onAuthStateChanged(auth, user => {
 });
 
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","y-home","y-month","y-wish"];
 const OLDVIEWS = { "m-activity":"m-report", "m-budget":"m-plan" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
+  if(v.startsWith("y-")){ if(v === "y-wish") yWishForm(); else yLineForm(null, v === "y-month" ? Y.month : curYM()); return; }
   if(v.startsWith("c-")){ cAdd(); return; }
   if(v.startsWith("m-")){ if(v === "m-plan") planAdd(); else if(v === "m-goals") mGoalForm(); else if(v === "m-debts") debtForm("lent"); else quickAdd(); return; }
   if(v === "clients") clientForm(); else if(v === "goals") goalForm(); else taskForm({}, v === "client" ? S.clientId : ""); };
@@ -784,9 +960,9 @@ function render(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
 let lastView = "";
 function draw(){
   if(!S.uid) return;
-  const space = S.view.startsWith("m-") ? "money" : S.view.startsWith("c-") ? "content" : S.view === "settings" ? (S.space || "work") : "work";
-  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content");
-  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  const space = S.view.startsWith("m-") ? "money" : S.view.startsWith("c-") ? "content" : S.view.startsWith("y-") ? "year" : S.view === "settings" ? (S.space || "work") : "work";
+  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year");
+  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
   $("#mset").classList.toggle("on", S.view === "settings");
@@ -795,7 +971,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
+    "c-today":viewCToday, "y-home":viewYHome, "y-month":viewYMonth, "y-wish":viewYWish, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
   $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
   if(S.view === "tasks") drawTaskList();
 }
@@ -2280,7 +2456,7 @@ setInterval(() => runAutoRules(), 60000);
      content       one document per post (date, client, pillar, format, hook, caption...)
      content_refs  sheets without dates, kept as reference (strategy notes, legends, guides)
    ===================================================================== */
-const CT = { items:[], refs:[], loaded:false, client:"", range:"week", q:"", calMonth: today().slice(0,7), dragging:null };
+const CT = { items:[], refs:[], loaded:false, client:"", range:"week", q:"", calMonth: today().slice(0,7), dragging:null, calMode:"month", calSel:"", day:"", tgroup:"status", open:{}, bmode:"board" };
 const CSTAT = [["planned","Planned","#FFFFFF"],["progress","In progress","#E7D4FF"],["ready","Ready","#FFF5CC"],["scheduled","Scheduled","#CFE8FF"],["posted","Posted","#D9F5E6"]];
 const statusLabel = s => (CSTAT.find(x => x[0] === s) || CSTAT[0])[1];
 const statusOf = s => { s = String(s || "").toLowerCase(); if(/post|publish|live|sent|done|complete/.test(s)) return "posted"; if(/sched/.test(s)) return "scheduled"; if(/ready|approved|final/.test(s)) return "ready"; if(/progress|draft|design|edit|film|writ|shoot|record|review/.test(s)) return "progress"; return "planned"; };
@@ -2305,7 +2481,8 @@ function toISO(v){
 const cell = v => v === null || v === undefined ? "" : typeof v === "number" ? String(v) : String(v).trim();
 const firstLine = s => String(s || "").split(/\n/).map(x => x.trim()).find(Boolean) || "";
 const clip = (s, n) => { s = String(s || ""); return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s; };
-const clientColor = id => monoBg(clientName(id) || id || "");
+const CCOLORS = ["#FD7AC0","#FFC93C","#9B6BFF","#2FB59A","#FF8A3D","#4DA3FF","#E0457B","#7BC74D"];
+const clientColor = id => { const i = S.clients.findIndex(c => c.id === id); return i < 0 ? "#C9B8C5" : CCOLORS[i % CCOLORS.length]; };
 const cTitle = x => x.title || firstLine(x.hook) || firstLine(x.direction) || firstLine(x.caption) || x.pillar || "Untitled post";
 let xlsxLoading = null;
 const loadXLSX = () => window.XLSX ? Promise.resolve() : (xlsxLoading ||= new Promise((ok, no) => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.onload = ok; s.onerror = () => { xlsxLoading = null; no(new Error("Couldn't load the Excel reader. Check your internet and try again.")); }; document.head.appendChild(s); }));
@@ -2427,26 +2604,51 @@ function cCard(x, showClient = true){
 }
 
 /* ---------- views ---------- */
+const cMine = x => !CT.client || x.clientId === CT.client;
+const cSearch = x => { const q = CT.q.toLowerCase(); return !q || `${cTitle(x)} ${x.caption || ""} ${x.hook || ""} ${x.pillar || ""} ${x.platform || ""} ${x.format || ""}`.toLowerCase().includes(q); };
+const cStatSel = x => `<select class="cstsel" data-cst="${esc(x.id)}" aria-label="Status" style="background-color:${(CSTAT.find(s => s[0] === x.status) || CSTAT[0])[2]}">${CSTAT.map(([s, l]) => `<option value="${s}" ${x.status === s ? "selected" : ""}>${l}</option>`).join("")}</select>`;
+function tCard(x){
+  const open = !!CT.open[x.id], posted = x.status === "posted", lead = x.hook || x.direction || "";
+  return `<div class="tcard ${posted ? "posted" : ""} ${open ? "open" : ""}" style="--cc:${clientColor(x.clientId)}"><div class="band"></div><div class="in">
+    <div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><span class="cclient"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId) || "Client")}</span>${cStatSel(x)}</div>
+    <div class="ttl" data-act="c:open" data-id="${esc(x.id)}">${esc(cTitle(x))}</div>
+    <div class="meta">${x.date !== (CT.day || today()) ? `<span class="pill">${fmt(x.date)}</span>` : ""}${x.format ? `<span class="pill">${esc(clip(x.format, 26))}</span>` : ""}${x.pillar ? `<span class="pill own">${esc(clip(x.pillar, 24))}</span>` : ""}${/high|urgent/i.test(x.priority || "") ? `<span class="pill high">High</span>` : ""}${x.platform ? `<span>${esc(clip(x.platform, 34))}</span>` : ""}</div>
+    ${lead ? `<div class="hook">${esc(lead)}</div>` : ""}
+    ${open ? `${x.caption ? `<div class="more"><b class="small">Caption</b><br>${esc(x.caption)}</div>` : ""}${x.cta ? `<div class="more"><b class="small">CTA / link</b><br>${esc(x.cta)}</div>` : ""}${x.visual ? `<div class="more"><b class="small">Visual</b><br>${esc(x.visual)}</div>` : ""}${x.notes ? `<div class="more"><b class="small">Notes</b><br>${esc(x.notes)}</div>` : ""}` : ""}
+    <div class="acts">${!posted ? `<button class="go" data-act="c:posted" data-id="${esc(x.id)}">&#10003; Mark posted</button>` : ""}${x.caption ? `<button data-act="c:copy2" data-id="${esc(x.id)}" data-f="caption">Copy caption</button>` : ""}${x.hook ? `<button data-act="c:copy2" data-id="${esc(x.id)}" data-f="hook">Copy hook</button>` : ""}${(x.caption || x.cta || x.visual || x.notes) ? `<button data-act="c:texp" data-id="${esc(x.id)}">${open ? "Show less" : "Expand"}</button>` : ""}<button data-act="c:edit" data-id="${esc(x.id)}">Edit</button></div>
+  </div></div>`;
+}
 function viewCToday(){
-  const td = today(), mine = x => !CT.client || x.clientId === CT.client;
-  const todays = CT.items.filter(x => x.date === td && mine(x)).sort((a,b) => num(a.postNo) - num(b.postNo));
-  const late = CT.items.filter(x => x.date < td && x.status !== "posted" && mine(x)).sort((a,b) => b.date.localeCompare(a.date));
-  const soon = CT.items.filter(x => x.date > td && x.date <= addDays(td, 3) && mine(x)).sort((a,b) => a.date.localeCompare(b.date));
-  const ws = weekStart(td), we = addDays(ws, 6);
-  const per = cClients().map(c => { const w = CT.items.filter(x => x.clientId === c.id && x.date >= ws && x.date <= we); return { c, total:w.length, posted:w.filter(x => x.status === "posted").length, ready:w.filter(x => ["ready","scheduled","posted"].includes(x.status)).length }; }).filter(x => x.total);
   if(!CT.items.length) return `<div class="head"><div><h1>Content</h1><div class="sub">Every client's content calendar in one place.</div></div></div>${cEmpty()}`;
-  return `<div class="hero chero"><span class="stick">Content &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span>
-    <div class="head" style="margin:0"><div><h1>${todays.length ? `${todays.length} post${todays.length === 1 ? "" : "s"} today` : "Nothing due today"}</h1><div class="sub">${todays.filter(x => x.status === "posted").length} posted &middot; ${late.length ? `<b style="color:var(--berry)">${late.length} behind</b>` : "nothing behind"} &middot; ${soon.length} in the next 3 days</div></div>
-    <div class="row"><button class="btn ghost" data-act="c:import">Import calendar</button><button class="btn accent" data-act="goto" data-view="c-board">Open board</button></div></div></div>
+  const td = today(), day = CT.day || td;
+  const L = CT.items.filter(x => x.date === day && cMine(x) && cSearch(x)).sort((a, b) => num(a.postNo) - num(b.postNo) || cTitle(a).localeCompare(cTitle(b)));
+  const posted = L.filter(x => x.status === "posted").length;
+  const late = CT.items.filter(x => x.date < td && x.status !== "posted" && cMine(x)).sort((a, b) => b.date.localeCompare(a.date));
+  const ahead = CT.items.filter(x => x.date > day && x.date <= addDays(day, 7) && cMine(x)).sort((a, b) => a.date.localeCompare(b.date));
+  const byD = {}; ahead.forEach(x => (byD[x.date] ||= []).push(x));
+  const strip = Array.from({ length:17 }, (_, i) => addDays(day, i - 3));
+  const ws = weekStart(td), we = addDays(ws, 6);
+  const per = cClients().map(c => { const w = CT.items.filter(x => x.clientId === c.id && x.date >= ws && x.date <= we); return { c, total:w.length, posted:w.filter(x => x.status === "posted").length }; }).filter(x => x.total);
+  let groups;
+  if(CT.tgroup === "client") groups = [...new Set(L.map(x => x.clientId))].map(id => ({ label:clientName(id) || "Client", dot:clientColor(id), xs:L.filter(x => x.clientId === id) }));
+  else if(CT.tgroup === "status") groups = CSTAT.map(([s, l, bg]) => ({ label:l, dot:bg, xs:L.filter(x => x.status === s) })).filter(g => g.xs.length);
+  else groups = [{ label:"", xs:L }];
+  const dl = parse(day).toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
+  return `<div class="hero thero"><span class="stick">Content &middot; ${new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</span>
+    <div class="row" style="justify-content:space-between;align-items:center;gap:16px;flex-wrap:nowrap">
+      <div class="tday"><button class="roundbtn" data-act="c:tday" data-v="${addDays(day, -1)}" aria-label="Previous day">&larr;</button><div><h1>${day === td ? "Today" : day === addDays(td, 1) ? "Tomorrow" : day === addDays(td, -1) ? "Yesterday" : esc(parse(day).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }))}</h1><div class="sub">${day === td ? dl + " &middot; " : ""}${L.length ? `${posted} of ${L.length} posted` : "No posts"}${late.length ? ` &middot; <b style="color:var(--berry)">${late.length} behind</b>` : ""}</div></div><button class="roundbtn" data-act="c:tday" data-v="${addDays(day, 1)}" aria-label="Next day">&rarr;</button></div>
+      <div class="tring" style="--p:${pct(posted, L.length)}"><div><b>${posted}/${L.length}</b><small>posted</small></div></div></div>
+    <div class="tstrip">${strip.map(d => { const xs = CT.items.filter(x => x.date === d && cMine(x)); return `<button class="tdbtn ${d === day ? "on" : ""} ${d === td ? "now" : ""}" data-act="c:tday" data-v="${d}"><span>${parse(d).toLocaleDateString("en-GB", { weekday:"short" })}</span><b>${parse(d).getDate()}</b><i>${xs.slice(0, 4).map(x => `<em style="--cc:${clientColor(x.clientId)}"></em>`).join("")}</i></button>`; }).join("")}</div>
+    <div class="row" style="justify-content:space-between;margin-top:6px"><div class="row">${day !== td ? `<button class="btn ghost sm" data-act="c:tday" data-v="${td}">Back to today</button>` : ""}<button class="btn ghost sm" data-act="c:import">Import calendar</button></div><button class="btn accent sm" data-act="c:newon" data-v="${day}">+ Post on this day</button></div></div>
   ${cFilterBar(false)}
-  <div class="grid2">
-    <div style="display:grid;gap:18px;align-content:start">
-      <div class="card"><h2>Today</h2>${todays.length ? todays.map(x => cRow(x)).join("") : `<div class="empty">No posts scheduled for today.</div>`}</div>
-      ${late.length ? `<div class="card"><h2>Behind (${late.length})</h2><p class="small muted pexp">Dates that have passed and aren't marked posted.</p>${late.slice(0, 12).map(x => cRow(x)).join("")}${late.length > 12 ? `<button class="icon" data-act="goto" data-view="c-board">See all on the board</button>` : ""}</div>` : ""}
-    </div>
-    <div style="display:grid;gap:18px;align-content:start">
-      <div class="card"><h2>This week by client</h2>${per.length ? per.map(p => `<div class="lim" data-act="c:client" data-id="${esc(p.c.id)}" data-then="c-board"><div class="row" style="justify-content:space-between"><span><span class="dotc" style="background:${clientColor(p.c.id)}"></span><b>${esc(p.c.name)}</b></span><span class="small" style="font-weight:800">${p.posted} of ${p.total} posted</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(p.posted, p.total)}%"></i></div><div class="small muted" style="font-weight:700;margin-top:4px">${p.ready} ready or done</div></div>`).join("") : `<div class="empty small">No posts this week.</div>`}</div>
-      <div class="card"><h2>Next 3 days</h2>${soon.length ? soon.map(x => cRow(x)).join("") : `<div class="empty small">Nothing coming up.</div>`}</div>
+  <div class="row noprint" style="justify-content:space-between;margin-bottom:4px"><div class="row"><span class="small muted" style="font-weight:800">Group by</span><div class="seg">${[["status", "Status"], ["client", "Client"], ["none", "None"]].map(([v, l]) => `<button class="${CT.tgroup === v ? "on" : ""}" data-act="c:tgroup" data-v="${v}">${l}</button>`).join("")}</div></div></div>
+  <div class="tlay">
+    <div>${L.length ? groups.map(g => `${g.label ? `<div class="tgrp"><i class="dotc" style="background:${g.dot};border:1.5px solid var(--plum)"></i><b>${esc(g.label)}</b><span>${g.xs.length}</span></div>` : `<div style="height:14px"></div>`}<div class="tgal">${g.xs.map(tCard).join("")}</div>`).join("")
+      : `<div class="card empty" style="margin-top:14px"><span class="big">${day === td ? "Nothing due today" : "Nothing on this day"}</span>${ahead.length ? "Next up is on " + fmt(ahead[0].date) + "." : "Enjoy the breather."}<br><button class="btn accent" data-act="c:newon" data-v="${day}" style="margin-top:12px">+ Add a post</button></div>`}</div>
+    <div style="display:grid;gap:16px;align-content:start;margin-top:14px">
+      ${late.length ? `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Behind</h2><span class="pill over">${late.length}</span></div><p class="small muted pexp">Dates that passed without being marked posted.</p>${late.slice(0, 6).map(x => `<div class="tlate"><div style="min-width:0"><div class="ttl" data-act="c:open" data-id="${esc(x.id)}">${esc(clip(cTitle(x), 70))}</div><div class="small muted" style="font-weight:700"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId))} &middot; ${fmt(x.date)}</div></div><button class="mk" data-act="c:posted" data-id="${esc(x.id)}">&#10003; Posted</button></div>`).join("")}${late.length > 6 ? `<button class="icon" data-act="c:bmode" data-v="table" data-then="c-board">See all ${late.length} in the table</button>` : ""}</div>` : ""}
+      <div class="card"><h2>Coming up</h2>${Object.keys(byD).length ? `<div class="tup">${Object.keys(byD).slice(0, 4).map(d => `<div><div class="row" style="justify-content:space-between"><div class="d">${dayName(d)}</div><button class="icon" style="padding:0" data-act="c:tday" data-v="${d}">${byD[d].length} post${byD[d].length === 1 ? "" : "s"} &rarr;</button></div>${byD[d].slice(0, 3).map(x => `<div class="tlate"><div style="min-width:0"><div class="ttl" data-act="c:open" data-id="${esc(x.id)}">${esc(clip(cTitle(x), 64))}</div><div class="small muted" style="font-weight:700"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId))}${x.format ? ` &middot; ${esc(clip(x.format, 20))}` : ""}</div></div>${cStatSel(x)}</div>`).join("")}</div>`).join("")}</div>` : `<div class="empty small">Nothing in the next 7 days.</div>`}</div>
+      <div class="card"><h2>This week by client</h2>${per.length ? per.map(p => `<div class="lim" data-act="c:client" data-id="${esc(p.c.id)}" data-then="c-cal"><div class="row" style="justify-content:space-between"><span><span class="dotc" style="background:${clientColor(p.c.id)}"></span><b>${esc(p.c.name)}</b></span><span class="small" style="font-weight:800">${p.posted} of ${p.total} posted</span></div><div class="bar"><i style="width:${pct(p.posted, p.total)}%"></i></div></div>`).join("") : `<div class="empty small">No posts this week.</div>`}</div>
     </div>
   </div>`;
 }
@@ -2456,24 +2658,44 @@ function cRow(x){
 }
 function viewCBoard(){
   if(!CT.items.length) return `<div class="head"><div><h1>Board</h1></div></div>${cEmpty()}`;
-  const L = cList(), [,, label] = cRange();
-  return `<div class="head"><div><h1>Board</h1><div class="sub">${label}: ${L.length} post${L.length === 1 ? "" : "s"}${CT.client ? ` for ${esc(clientName(CT.client))}` : ""}. Drag a card to change its status, or tap it.</div></div><div class="row"><button class="btn ghost" data-act="c:import">Import</button><button class="btn accent" data-act="c:new">+ Post</button></div></div>
+  const L = cList(), [,, label] = cRange(), tbl = CT.bmode === "table";
+  return `<div class="head"><div><h1>${tbl ? "Table" : "Board"}</h1><div class="sub">${label}: ${L.length} post${L.length === 1 ? "" : "s"}${CT.client ? ` for ${esc(clientName(CT.client))}` : ""}. ${tbl ? "Change status right in the table, tap a title to open it." : "Drag a card to change its status, or tap it."}</div></div><div class="row"><div class="seg">${[["board", "Board"], ["table", "Table"]].map(([v, l]) => `<button class="${(CT.bmode || "board") === v ? "on" : ""}" data-act="c:bmode" data-v="${v}">${l}</button>`).join("")}</div><button class="btn accent" data-act="c:new">+ Post</button></div></div>
   ${cFilterBar(true)}
-  <div class="board">${CSTAT.map(([s, label, bg]) => { const cs = L.filter(x => x.status === s); return `<div class="ccol" data-status="${s}"><div class="ccolh" style="background:${bg}"><b>${label}</b><span>${cs.length}</span></div><div class="ccolb">${cs.map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Drop here</div>`}</div></div>`; }).join("")}</div>`;
+  ${tbl ? `<div class="card scroll" style="padding:0"><table class="ttable"><thead><tr><th>Date</th><th>Client</th><th>Post</th><th class="hm">Format</th><th class="hm">Platform</th><th>Status</th></tr></thead><tbody>${L.map(x => `<tr><td style="white-space:nowrap;font-weight:700;${x.status !== "posted" && x.date < today() ? "color:var(--berry)" : ""}">${parse(x.date).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</td><td style="white-space:nowrap"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId))}</td><td class="t" data-act="c:open" data-id="${esc(x.id)}">${esc(clip(cTitle(x), 90))}</td><td class="hm">${esc(clip(x.format || "", 24))}</td><td class="hm small">${esc(clip(x.platform || "", 30))}</td><td>${cStatSel(x)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">Nothing in this range.</td></tr>`}</tbody></table></div>`
+  : `<div class="board">${CSTAT.map(([s, label, bg]) => { const cs = L.filter(x => x.status === s); return `<div class="ccol" data-status="${s}"><div class="ccolh" style="background:${bg}"><b>${label}</b><span>${cs.length}</span></div><div class="ccolb">${cs.map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Drop here</div>`}</div></div>`; }).join("")}</div>`}`;
+}
+function nChip(x){
+  const st = CSTAT.find(s => s[0] === x.status) || CSTAT[0];
+  return `<button class="nchip ${x.status === "posted" ? "done" : ""}" draggable="true" data-act="c:open" data-id="${esc(x.id)}" style="--cc:${clientColor(x.clientId)}" title="${esc(clientName(x.clientId))}: ${esc(cTitle(x))}"><span class="t">${esc(clip(cTitle(x), 70))}</span><span class="m"><span class="sd" style="background:${st[2]}"></span>${esc(clip(x.format || st[1], 22))}${!CT.client ? ` &middot; ${esc(clientName(x.clientId))}` : ""}</span></button>`;
 }
 function viewCCal(){
   if(!CT.items.length) return `<div class="head"><div><h1>Calendar</h1></div></div>${cEmpty()}`;
-  const k = CT.calMonth, [y, m] = k.split("-").map(Number), first = new Date(y, m-1, 1), startPad = (first.getDay() + 6) % 7, days = new Date(y, m, 0).getDate();
-  const L = CT.items.filter(x => (!CT.client || x.clientId === CT.client) && x.date.startsWith(k)).sort((a,b) => a.date.localeCompare(b.date) || num(a.postNo) - num(b.postNo));
-  const byDay = {}; L.forEach(x => (byDay[x.date] ||= []).push(x));
-  const cells = []; for(let i = 0; i < startPad; i++) cells.push(`<div class="cday off"></div>`);
-  for(let d = 1; d <= days; d++){ const ds = `${k}-${pad(d)}`, xs = byDay[ds] || [];
-    cells.push(`<div class="cday ${ds === today() ? "now" : ""}" ${xs.length ? `data-act="c:day" data-v="${ds}"` : ""}><span class="dnum">${d}</span>${xs.slice(0,3).map(x => `<span class="cchip ${x.status === "posted" ? "done" : ""}" style="--cc:${clientColor(x.clientId)}">${esc(clip(x.format || cTitle(x), 18))}</span>`).join("")}${xs.length > 3 ? `<span class="small muted" style="font-weight:800">+${xs.length - 3} more</span>` : ""}</div>`); }
-  return `<div class="head"><div><h1>Calendar</h1><div class="sub">${L.length} post${L.length === 1 ? "" : "s"} in ${new Date(y, m-1, 1).toLocaleDateString("en-GB",{month:"long"})}${CT.client ? ` for ${esc(clientName(CT.client))}` : ""}</div></div><div class="row"><button class="btn accent" data-act="c:new">+ Post</button></div></div>
+  const td = today(), week = CT.calMode === "week";
+  const byDay = {}; CT.items.filter(x => cMine(x) && cSearch(x)).forEach(x => (byDay[x.date] ||= []).push(x));
+  Object.values(byDay).forEach(a => a.sort((p, n) => num(p.postNo) - num(n.postNo)));
+  const k = CT.calMonth, [y, m] = k.split("-").map(Number);
+  const sel = CT.calSel && (week || CT.calSel.startsWith(k)) ? CT.calSel : (td.startsWith(k) ? td : `${k}-01`);
+  let title, body, count;
+  if(week){
+    const ws = weekStart(CT.calSel || td), days = Array.from({ length:7 }, (_, i) => addDays(ws, i));
+    count = days.reduce((s, d) => s + (byDay[d] || []).length, 0);
+    title = `${fmt(ws)} to ${fmtY(addDays(ws, 6))}`;
+    body = `<div class="nweek">${days.map(d => `<div class="ncol ${d === td ? "now" : ""}" data-date="${d}"><div class="ncolh"><span>${parse(d).toLocaleDateString("en-GB", { weekday:"short", day:"numeric" })}</span><button class="nadd" style="opacity:1" data-act="c:newon" data-v="${d}" aria-label="Add post">+</button></div>${(byDay[d] || []).map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Nothing yet</div>`}</div>`).join("")}</div>`;
+  } else {
+    const first = `${k}-01`, start = weekStart(first), days = new Date(y, m, 0).getDate(), weeks = Math.ceil((daysBetween(start, first) + days) / 7);
+    count = Object.keys(byDay).filter(d => d.startsWith(k)).reduce((s, d) => s + byDay[d].length, 0);
+    title = new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month:"long", year:"numeric" });
+    const cells = Array.from({ length:weeks * 7 }, (_, i) => { const d = addDays(start, i), xs = byDay[d] || [], n = parse(d).getDate(), wd = (i % 7) > 4;
+      return `<div class="ncell ${d.startsWith(k) ? "" : "out"} ${d === td ? "now" : ""} ${d === sel ? "sel" : ""} ${wd ? "wkend" : ""}" data-act="c:sel" data-v="${d}" data-date="${d}"><div class="nhead"><span class="nday">${n}</span><button class="nadd" data-act="c:newon" data-v="${d}" aria-label="Add post on ${fmt(d)}">+</button></div>${xs.slice(0, 4).map(nChip).join("")}${xs.length > 4 ? `<button class="nmore" data-act="c:day" data-v="${d}">+${xs.length - 4} more</button>` : ""}<div class="ndots">${xs.slice(0, 6).map(x => `<i style="--cc:${clientColor(x.clientId)}"></i>`).join("")}</div></div>`; });
+    body = `<div class="ncal"><div class="wk">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => `<span>${d}</span>`).join("")}</div><div class="grid">${cells.join("")}</div></div>`;
+  }
+  const sx = byDay[sel] || [], cs = cClients();
+  return `<div class="ncaltop"><div><h2>${title}</h2><div class="small muted" style="font-weight:700">${count} post${count === 1 ? "" : "s"}${CT.client ? ` for ${esc(clientName(CT.client))}` : ""}${week ? "" : " &middot; drag a post to another day to move it"}</div></div>
+    <div class="row"><div class="seg">${[["month", "Month"], ["week", "Week"]].map(([v, l]) => `<button class="${(CT.calMode || "month") === v ? "on" : ""}" data-act="c:cmode" data-v="${v}">${l}</button>`).join("")}</div><button class="btn ghost sm" data-act="c:ctoday">Today</button><button class="roundbtn" data-act="c:cnav" data-d="-1" aria-label="Previous">&larr;</button><button class="roundbtn" data-act="c:cnav" data-d="1" aria-label="Next">&rarr;</button><button class="btn accent sm" data-act="c:newon" data-v="${sel}">+ Post</button></div></div>
   ${cFilterBar(false)}
-  <div class="mnavrow noprint"><button class="roundbtn" data-act="c:cm" data-d="-1" aria-label="Previous month">&larr;</button><div><b>${new Date(y, m-1, 1).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}</b></div><button class="roundbtn" data-act="c:cm" data-d="1" aria-label="Next month">&rarr;</button></div>
-  <div class="card calgrid"><div class="cwk">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d => `<span>${d}</span>`).join("")}</div><div class="cdays">${cells.join("")}</div></div>
-  <div class="agenda">${Object.keys(byDay).length ? Object.keys(byDay).map(d => `<div class="grp">${dayName(d)}</div><div class="card" style="padding:6px 14px">${byDay[d].map(x => cRow(x)).join("")}</div>`).join("") : `<div class="card empty">No posts this month.</div>`}</div>`;
+  ${body}
+  ${cs.length > 1 && !CT.client ? `<div class="nlegend">${cs.map(c => `<span><i style="background:${clientColor(c.id)}"></i>${esc(c.name)}</span>`).join("")}</div>` : ""}
+  ${week ? "" : `<div class="npanel" id="npanel"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0">${dayName(sel)}</h2><button class="btn ghost sm" data-act="c:newon" data-v="${sel}">+ Add post</button></div>${sx.length ? `<div class="tgal">${sx.map(tCard).join("")}</div>` : `<div class="card empty small">Nothing on this day. Tap + to plan something.</div>`}</div>`}`;
 }
 function viewCClients(){
   const cs = cClients(), ws = weekStart(today()), we = addDays(ws, 6);
@@ -2500,8 +2722,8 @@ function cOpen(x){
     ${(x.extra || []).map(e => sec(esc(e.k), e.v)).join("")}
     <div class="row" style="justify-content:space-between;margin-top:16px"><button type="button" class="icon" style="color:var(--berry)" data-act="c:del" data-id="${esc(x.id)}">Delete</button><button type="button" class="btn accent" data-act="c:edit" data-id="${esc(x.id)}">Edit post</button></div>`, null, null);
 }
-function cEdit(x = null){
-  const v = x || { date:today(), clientId:CT.client || (S.clients[0] || {}).id, status:"planned" };
+function cEdit(x = null, date = ""){
+  const v = x || { date:date || today(), clientId:CT.client || (S.clients[0] || {}).id, status:"planned" };
   modal(x ? "Edit post" : "New post", `<div class="fgrid">${field("date","Date",v.date,"date")}${sel("clientId","Client",S.clients.map(c => [c.id, c.name]),v.clientId)}
     ${sel("status","Status",CSTAT.map(([s,l]) => [s,l]),v.status)}${field("format","Format",v.format || "","text",'placeholder="Reel, Carousel, Static..."')}
     ${field("pillar","Pillar / category",v.pillar || "")}${field("platform","Platforms",v.platform || "","text",'placeholder="IG, FB, TikTok"')}
@@ -2529,7 +2751,7 @@ document.addEventListener("click", async e => {
   if(el.closest("#modal")) closeModal();
   try {
     switch(act){
-      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : (S.lastWork || "dashboard")); break; }
+      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : (S.lastWork || "dashboard")); break; }
       case "c:import": importContent(); break;
       case "c:new": cEdit(); break;
       case "c:open": if(!CT.justDragged) cOpen(item()); break;
@@ -2541,6 +2763,17 @@ document.addEventListener("click", async e => {
       case "c:range": CT.range = el.dataset.v; render(); break;
       case "c:cm": { const [y, m] = CT.calMonth.split("-").map(Number); const d = new Date(y, m - 1 + Number(el.dataset.d), 1); CT.calMonth = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; render(); break; }
       case "c:day": { const xs = CT.items.filter(x => x.date === el.dataset.v && (!CT.client || x.clientId === CT.client)); modal(dayName(el.dataset.v), `<div>${xs.map(x => cRow(x)).join("")}</div>`, null, null); break; }
+      case "c:sel": CT.calSel = el.dataset.v; if(!CT.calSel.startsWith(CT.calMonth)) CT.calMonth = CT.calSel.slice(0,7); render(); if(innerWidth <= 900) setTimeout(() => $("#npanel")?.scrollIntoView({ behavior:"smooth", block:"start" }), 60); break;
+      case "c:newon": cEdit(null, el.dataset.v); break;
+      case "c:cmode": CT.calMode = el.dataset.v; if(!CT.calSel) CT.calSel = CT.calMonth === today().slice(0,7) ? today() : CT.calMonth + "-01"; render(); break;
+      case "c:ctoday": CT.calMonth = today().slice(0,7); CT.calSel = today(); render(); break;
+      case "c:cnav": { const d = Number(el.dataset.d); if(CT.calMode === "week"){ CT.calSel = addDays(CT.calSel || today(), 7 * d); CT.calMonth = CT.calSel.slice(0,7); } else { const [y, m] = CT.calMonth.split("-").map(Number); const nd = new Date(y, m - 1 + d, 1); CT.calMonth = `${nd.getFullYear()}-${pad(nd.getMonth()+1)}`; CT.calSel = ""; } render(); break; }
+      case "c:tday": CT.day = el.dataset.v === today() ? "" : el.dataset.v; render(); break;
+      case "c:tgroup": CT.tgroup = el.dataset.v; render(); break;
+      case "c:bmode": CT.bmode = el.dataset.v; if(el.dataset.then){ CT.range = "all"; go(el.dataset.then); } else render(); break;
+      case "c:texp": CT.open[id] = !CT.open[id]; render(); break;
+      case "c:posted": { const x = item(); if(!x) break; x.status = "posted"; render(); await updateDoc(dref("content", id), { status:"posted", updatedAt:Date.now() }); toast("Marked posted"); break; }
+      case "c:copy2": { const x = item(); await navigator.clipboard.writeText(x[el.dataset.f] || ""); toast("Copied"); break; }
       case "c:ref": cRef(CT.refs.find(r => r.id === id)); break;
       case "c:refdel": await deleteDoc(dref("content_refs", id)); toast("Removed"); break;
       case "c:wipe": { const c = S.clients.find(x => x.id === id), xs = CT.items.filter(x => x.clientId === id), rs = CT.refs.filter(r => r.clientId === id);
@@ -2549,13 +2782,352 @@ document.addEventListener("click", async e => {
     }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
+document.addEventListener("change", async e => { const t = e.target; if(!t.dataset || !t.dataset.cst) return; const x = CT.items.find(i => i.id === t.dataset.cst); if(!x) return; x.status = t.value; render(); try { await updateDoc(dref("content", x.id), { status:t.value, updatedAt:Date.now() }); toast(`Marked ${statusLabel(t.value).toLowerCase()}`); } catch(err){ toast(err.message); } });
 document.addEventListener("input", e => { if(e.target.id === "cq"){ CT.q = e.target.value; const pos = e.target.selectionStart; render(); requestAnimationFrame(() => { const i = $("#cq"); if(i){ i.focus(); i.setSelectionRange(pos, pos); } }); } });
 // drag and drop between board columns
-document.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".ccard2"); if(!c) return; CT.dragging = c.dataset.id; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", c.dataset.id); } catch(_) {} });
-document.addEventListener("dragend", e => { document.querySelectorAll(".ccard2.drag,.ccol.over").forEach(x => x.classList.remove("drag","over")); CT.justDragged = true; setTimeout(() => CT.justDragged = false, 120); });
-document.addEventListener("dragover", e => { const col = e.target.closest && e.target.closest(".ccol"); if(!col || !CT.dragging) return; e.preventDefault(); document.querySelectorAll(".ccol.over").forEach(x => x !== col && x.classList.remove("over")); col.classList.add("over"); });
-document.addEventListener("drop", async e => { const col = e.target.closest && e.target.closest(".ccol"); if(!col || !CT.dragging) return; e.preventDefault(); const id = CT.dragging, s = col.dataset.status; CT.dragging = null;
+document.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".ccard2,.nchip"); if(!c) return; CT.dragging = c.dataset.id; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", c.dataset.id); } catch(_) {} });
+document.addEventListener("dragend", e => { document.querySelectorAll(".ccard2.drag,.nchip.drag,.ccol.over,.ncell.over,.ncol.over").forEach(x => x.classList.remove("drag","over")); CT.justDragged = true; setTimeout(() => CT.justDragged = false, 120); });
+document.addEventListener("dragover", e => { const col = e.target.closest && e.target.closest(".ccol,.ncell,.ncol[data-date]"); if(!col || !CT.dragging) return; e.preventDefault(); document.querySelectorAll(".ccol.over,.ncell.over,.ncol.over").forEach(x => x !== col && x.classList.remove("over")); col.classList.add("over"); });
+document.addEventListener("drop", async e => { const col = e.target.closest && e.target.closest(".ccol,.ncell,.ncol[data-date]"); if(!col || !CT.dragging) return; e.preventDefault(); const id = CT.dragging, s = col.dataset.status; CT.dragging = null;
+  if(col.dataset.date){ const x = CT.items.find(i => i.id === id), d = col.dataset.date; if(x && x.date !== d){ x.date = d; render(); try { await updateDoc(dref("content", id), { date:d, updatedAt:Date.now() }); toast(`Moved to ${fmt(d)}`); } catch(err){ toast(err.message); } } return; }
   const x = CT.items.find(i => i.id === id); if(x && x.status !== s){ x.status = s; render(); try { await updateDoc(dref("content", id), { status:s, updatedAt:Date.now() }); toast(`Moved to ${statusLabel(s)}`); } catch(err){ toast(err.message); } } });
+
+/* ---------------- 2027 plan space ---------------- */
+const Y = { lines:[], wish:[], cfg:{}, loaded:{ lines:false, wish:false, cfg:false }, month:"", wf:"all", wc:"", seeding:false };
+const YMONTHS = ["2026-12", ...Array.from({ length:12 }, (_, i) => `2027-${pad(i + 1)}`)];
+const ymLabel = (k, o = { month:"long", year:"numeric" }) => { const [y, m] = k.split("-").map(Number); return new Date(y, m - 1, 1).toLocaleDateString("en-GB", o); };
+const ymShort = k => ymLabel(k, { month:"short" }) + (k.startsWith("2026") ? " '26" : "");
+const curYM = () => { const k = today().slice(0, 7); return YMONTHS.includes(k) ? k : k < YMONTHS[0] ? YMONTHS[0] : YMONTHS[YMONTHS.length - 1]; };
+// id, label, colour, done label, kind
+const YG = [
+  ["in", "Money in", "#D9F5E6", "Received", "in"],
+  ["bills", "Bills and transport", "#CFE8FF", "Paid", "out"],
+  ["food", "Feeding", "#FFF5CC", "Done", "out"],
+  ["care", "Skincare, maintenance and household", "#FFE1EC", "Bought", "out"],
+  ["rent", "Rent", "#E7D4FF", "Paid", "out"],
+  ["family", "Black tax and family", "#FFE6CC", "Sent", "out"],
+  ["debt", "Debts", "#FFD6D6", "Paid", "out"],
+  ["save", "Savings and funds", "#D4F1EF", "Saved", "save"],
+  ["fun", "Outings and experiences", "#FBE3F6", "Went", "out"],
+  ["buy", "Planned buys", "#EDE7FF", "Bought", "out"],
+  ["next", "Set aside for next month", "#F0EDE6", "Set aside", "save"],
+  ["act", "Activities", "#FFF0B8", "Went", "act"],
+  ["todo", "To do", "#FFFFFF", "Done", "todo"]
+];
+const yg = id => YG.find(g => g[0] === id) || YG[1];
+const YSTAT = [["plan", "Planned"], ["done", "Done"], ["maybe", "Maybe"], ["skip", "Skipped"]];
+const WSTAT = [["want", "Want", "#FFFFFF"], ["saving", "Saving for it", "#FFF5CC"], ["bought", "Bought", "#D9F5E6"], ["dropped", "Dropped", "#F0EDE6"]];
+const WCAT = ["Phone and tech", "Skincare", "Personal care", "Beauty", "Wardrobe", "Home", "Fitness", "Gifts", "Other"];
+const WPRI = [["high", "High"], ["med", "Medium"], ["low", "Low"]];
+const hasAct = l => l.actual !== null && l.actual !== undefined && l.actual !== "";
+const counts = l => l.status !== "maybe" && l.status !== "skip";
+const yLines = k => Y.lines.filter(l => l.month === k).sort((a, b) => (a.order || 0) - (b.order || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+const isIn = l => yg(l.group)[4] === "in";
+const isOut = l => ["out", "save"].includes(yg(l.group)[4]) || (l.group === "act" && num(l.planned) > 0);
+const best = l => hasAct(l) ? num(l.actual) : num(l.planned);
+
+function yTotals(k){
+  const L = yLines(k), c = L.filter(counts);
+  const inPlan = c.filter(isIn).reduce((s, l) => s + num(l.planned), 0);
+  const outPlan = c.filter(isOut).reduce((s, l) => s + num(l.planned), 0);
+  const inAct = L.filter(l => isIn(l) && hasAct(l)).reduce((s, l) => s + num(l.actual), 0);
+  const outAct = L.filter(l => isOut(l) && hasAct(l)).reduce((s, l) => s + num(l.actual), 0);
+  const inBest = c.filter(isIn).reduce((s, l) => s + best(l), 0) + L.filter(l => isIn(l) && !counts(l) && hasAct(l)).reduce((s, l) => s + num(l.actual), 0);
+  const outBest = c.filter(isOut).reduce((s, l) => s + best(l), 0) + L.filter(l => isOut(l) && !counts(l) && hasAct(l)).reduce((s, l) => s + num(l.actual), 0);
+  const maybes = L.filter(l => l.status === "maybe" && isOut(l) && !hasAct(l)).reduce((s, l) => s + num(l.planned), 0);
+  const saved = L.filter(l => ["save", "next"].includes(l.group) && l.status === "done").reduce((s, l) => s + best(l), 0);
+  const money = L.filter(l => !["act", "todo"].includes(l.group));
+  const ticks = L.filter(l => counts(l) && l.group !== "in");
+  return { L, inPlan, outPlan, inAct, outAct, inBest, outBest, maybes, saved, anyAct: L.some(hasAct), done: ticks.filter(l => l.status === "done").length, total: ticks.length, moneyLines: money.length };
+}
+function yCarry(){ // brought forward chain
+  const out = {}; let prev = 0;
+  YMONTHS.forEach(k => { const o = (Y.cfg.bf || {})[k]; const bf = o !== undefined && o !== null && o !== "" ? num(o) : prev; const t = yTotals(k); out[k] = { bf, manual: o !== undefined && o !== null && o !== "", left: bf + t.inBest - t.outBest, t }; prev = out[k].left; });
+  return out;
+}
+
+/* ---------- seed from the chats ---------- */
+function ySeed(){
+  const L = [], W = [];
+  const add = (month, group, name, planned = 0, o = {}) => L.push({ month, group, name, planned, actual:null, status:o.status || "plan", note:o.note || "", date:o.date || "", order:L.length });
+  const secondSat = k => { const [y, m] = k.split("-").map(Number); const d = new Date(y, m - 1, 1); const first = (6 - d.getDay() + 7) % 7 + 1; return `${k}-${pad(first + 7)}`; };
+  // December 2026
+  const D = "2026-12";
+  add(D, "in", "Salary", 600000);
+  add(D, "in", "KJ, email work and other income", 300000, { note:"Roughly ₦60k + ₦75k for emails and KJ, rounded to ₦300k." });
+  add(D, "in", "Possible bonus", 20000, { status:"maybe", note:"Not counted until it actually arrives." });
+  add(D, "in", "Christmas bonuses", 0, { status:"maybe", note:"If at least ₦50k lands: black office flats, office bag, office blouses (see wishlist)." });
+  add(D, "fun", "Brunch with Ivy at Erikesa", 25000, { note:"Croissant and ice cream, that's it. Ivy is driving. ₦20k plan plus a little buffer." });
+  add(D, "fun", "Time with Isi before she leaves", 35000, { note:"Candle making (₦17k) plus the café. You mentioned about ₦70k for the hangout, the chat used ₦35k, so set your real number. No farewell gift: the time together is the memory." });
+  add(D, "fun", "Uber, transport and flexibility", 40000, { note:"From your handout." });
+  add(D, "fun", "Bar hopping with Michelle", 0, { status:"maybe", note:"If it happens, it happens. Not planning around it." });
+  add(D, "save", "iPhone fund contribution", 500000, { note:"Plus ₦150k already in Cowrywise = ₦650k phone budget. Only buy it if the numbers still make sense once December money has actually landed." });
+  add(D, "next", "January living expenditure", 220000, { note:"Includes ₦60k transport. Check whether the extra ₦50k January transport you mentioned is separate or already inside this." });
+  add(D, "buy", "Skincare restock", 70000, { status:"maybe", note:"Target ₦70k. Full list is ₦85k: serum + Dr Teal's roll-on ₦20k, sunscreen ₦35k, body moisturiser ₦30k. Postpone one item to fit." });
+  add(D, "buy", "Nails, brows and braids", 40000, { status:"maybe", note:"Nails ₦10k, braids / attachment ₦25k, brows + toenails ₦4k. A bob wig instead of braids if a gift or bonus covers it." });
+  add(D, "buy", "Makeup kit completion", 20000, { status:"maybe" });
+  add(D, "buy", "Temu office clothing order", 0, { status:"maybe", note:"Price to be confirmed." });
+  ["Decide the real Isi hangout budget (₦35k or ₦70k)", "Is the extra ₦50k January transport inside the ₦220k?", "Reassess the shopping list once all December income has arrived", "Buy the phone only after essentials are covered", "Make sure January transport is funded", "Confirm the January gym membership cost", "Start the January experience fund cycle", "Don't restock skincare and toiletries you still have"].forEach(t => add(D, "todo", t));
+  // 2027 months
+  const DATES = [["Fresh Start: botanical garden", "Admire the flowers and ease into the new year surrounded by nature."], ["Spa / self-care", "Nails, a massage, time to relax and be looked after."], ["A date with art", "Visit a gallery or exhibition solo and take your time with the pieces."], ["A picnic date", "Favourite snacks, a book, a slow afternoon outdoors."], ["Get creative", "Pottery, painting or jewellery making. Make something with your hands."], ["Cinema matinee: Spider-Man", "Afternoon screening in a quiet theatre with your snacks."], ["City Gworl", "Explore a new side of the city: a cute café and a local shop that catches your eye."], ["Solo birthday brunch", "Celebrate your birthday month with a slow, indulgent brunch."], ["Flower market + Demon Slayer", "Fresh stems for the apartment in the morning, then Demon Slayer at the cinema."], ["A date with books", "Wander a bookstore with no title in mind, pick one, settle in and read."], ["Hotel lobby goal-mapping", "A quiet corner in a high-end hotel lobby, a pastry, and map out your goals."], ["Get festive", "A holiday pop-up or market for festive treats and decor."]];
+  YMONTHS.slice(1).forEach((k, i) => {
+    add(k, "in", "Salary", 600000, { note:"Edit if it changes." });
+    add(k, "in", "Commissions", 0, { note:"Add what comes in. The wardrobe fund comes from here." });
+    if(i === 0) add(k, "in", "Set aside in December", 220000, { note:"Your January living money from December income." });
+    [["Transport to work", 50000, "Revisit if office days go up (₦64k at three days a week)."], ["MTN fibre", 30000], ["Airtel emergency data", 4000], ["MTN + Airtel call credit", 1000], ["Water dispenser", 5200], ["Canva", 2800], ["Netflix", 2500], ["Spotify Family", 2500], ["Cooking gas", 4500, "₦9k every two months."], ["Electricity", 7000, "A ₦30k bulk purchase from a bonus is separate (see wishlist)."], ["Compound utility", 5000]].forEach(([n, a, note]) => add(k, "bills", n, a, { note:note || "" }));
+    add(k, "food", "Weekly food, protein, veg and fruit", 48000, { note:"₦12k a week." });
+    add(k, "food", "Bulk groceries and pantry restock", 20000, { note:"Rice, oil, eggs, onions, spices, pasta, moi-moi powder." });
+    add(k, "care", "Skincare", 35000, { note:"Flat amount. Restock whatever is due this month, no per-product split. If something new joins the routine it replaces something." });
+    add(k, "care", "Extra maintenance", 15000, { note:"Shampoo, conditioner, body mist, hair spray, roll-on. Pick what matters most this month." });
+    add(k, "care", "Household toiletries and cleaning", 19200, { note:"Hypo ₦1k, Omo ₦1k, Morning Fresh ₦2k, bath soap ₦700, air freshener ₦3k, wipes ₦1k, tissue ₦1k, period essentials ₦1k, vinegar ₦1k, plus the ₦7,500 you added. Check these." });
+    add(k, "care", "Mosquito spray", 4000, { note:"Price from an earlier chat. Confirm." });
+    add(k, "rent", "Rent", 0, { note:"Not in the shared chats. Set your monthly amount." });
+    add(k, "family", "Black tax", 0, { note:"Set your monthly amount." });
+    add(k, "debt", "Debt repayment", 0, { note:"Set your monthly amount." });
+    add(k, "save", "Emergency savings", 0, { note:"Set your monthly amount." });
+    if(i < 6) add(k, "save", "Wardrobe fund", 60000, { note:"From commissions, separate from your salary budget. Let it build up if nothing is worth buying. Jan to Jun = ₦360k." });
+    add(k, "fun", "Experience fund", 100000, { note:"Hair, nails, brows and outings, including this month's solo date. Keep the outfit slice flexible." });
+    add(k, "bills", "Gym membership", 0, { status:"maybe", note:"Price not confirmed yet. Use your existing gym clothes and shoes. Keep it outside the ₦250k until priced." });
+    add(k, "act", DATES[i][0], 0, { date:secondSat(k), note:DATES[i][1] + " Paid from the experience fund." });
+    if(i < 6) add(k, "act", "Wardrobe: did I get an outfit?", 0, { note:"Style it three ways, fit over quantity, and photograph it for content." });
+  });
+  add("2027-01", "todo", "Confirm gym membership cost");
+  add("2027-01", "todo", "Restock Olay body wash (₦20k) from January money");
+  add("2027-01", "todo", "Eucerin Urea: buy now or in February");
+  add("2027-01", "todo", "Price azelaic acid and Veet");
+  add("2027-02", "todo", "Restock black soap (₦10k) from February money");
+  add("2027-03", "todo", "Hair spray: not buying this month");
+  add("2027-08", "act", "Birthday month", 0, { note:"Solo brunch is already on the plan." });
+  // wishlist
+  const w = (name, cat, price, o = {}) => W.push({ name, cat, price, pri:o.pri || "med", status:o.status || "want", when:o.when || "", note:o.note || "", order:W.length });
+  w("iPhone 15", "Phone and tech", 650000, { pri:"high", status:"saving", when:"2026-12", note:"₦150k in Cowrywise + ₦500k from December. For Instagram content. Buy only if December still works after essentials." });
+  w("Serum + Dr Teal's roll-on", "Skincare", 20000, { pri:"high", when:"2026-12" });
+  w("Sunscreen", "Skincare", 35000, { pri:"high", when:"2026-12" });
+  w("Body moisturiser", "Skincare", 30000, { pri:"high", when:"2026-12" });
+  w("Brightening black soap", "Skincare", 10000, { when:"2027-02", note:"Lasts two months. New stash already covers January." });
+  w("Olay exfoliating body wash", "Skincare", 20000, { when:"2027-01", note:"Lasts about three months." });
+  w("Eucerin Urea moisturiser", "Skincare", 25000, { note:"Lasts two months. December, January or February." });
+  w("Face Facts body cream", "Skincare", 7000, { pri:"low", note:"Twice a year." });
+  w("Body sunscreen", "Skincare", 12000, { note:"Lasts about four months, so three times a year." });
+  w("Face sunscreen", "Skincare", 15000, { note:"Every two months." });
+  w("Azelaic acid", "Skincare", 0, { note:"Find the product and price first." });
+  w("Retinol", "Skincare", 0, { pri:"low", note:"Nice to have, not a regular commitment. Not for now." });
+  w("Body mist", "Personal care", 15000, { note:"Every three months." });
+  w("Dr Teal's roll-on", "Personal care", 8000, { note:"Every three months." });
+  w("Shampoo and conditioner", "Personal care", 5000, { pri:"low", note:"Twice a year." });
+  w("Hair / scalp spray", "Personal care", 2500, { pri:"low", note:"Every two months. Not buying in March." });
+  w("Veet", "Personal care", 0, { note:"Every two months. Price to confirm." });
+  w("Baking soda", "Personal care", 0, { pri:"low", note:"Every three months." });
+  w("Toothpaste", "Personal care", 0, { pri:"low" });
+  w("Nails", "Beauty", 10000, { when:"2026-12" });
+  w("Braids / attachment", "Beauty", 25000, { when:"2026-12", note:"Or a bob wig instead." });
+  w("Brows + toenails", "Beauty", 4000, { when:"2026-12" });
+  w("Bob wig", "Beauty", 0, { pri:"low", note:"Instead of braids, if a gift or bonus makes it affordable. Price it." });
+  w("Makeup kit completion", "Beauty", 20000, { when:"2026-12" });
+  w("Black flat office shoes", "Wardrobe", 0, { pri:"high", note:"First pick if Christmas bonuses reach ₦50k." });
+  w("Office bag", "Wardrobe", 0, { note:"If Christmas bonuses reach ₦50k." });
+  w("Office blouses", "Wardrobe", 0, { note:"If Christmas bonuses reach ₦50k." });
+  w("Temu office clothing order", "Wardrobe", 0, { note:"Price to be confirmed." });
+  w("Everyday basics", "Wardrobe", 0, { note:"Good trousers, fitted tops, jeans. From the wardrobe fund." });
+  w("Date outfits", "Wardrobe", 0, { note:"Dresses, skirts, going-out looks. From the wardrobe fund." });
+  w("Work wardrobe", "Wardrobe", 0, { note:"Tailored trousers, shirts, versatile shoes. From the wardrobe fund." });
+  w("Weekend looks", "Wardrobe", 0, { note:"Casual outfits, sneakers, accessories. From the wardrobe fund." });
+  w("Bed sheets", "Home", 0, { pri:"low", note:"Occasional planned purchase." });
+  w("Bulk electricity", "Home", 30000, { pri:"low", note:"Only if a bonus comes. A prepaid one-off, not extra monthly spend." });
+  w("Repairs reserve", "Home", 0, { note:"For things like the toilet repair. Set a small buffer." });
+  w("Gym membership", "Fitness", 0, { note:"Price it. Possible ₦30k a month." });
+  w("Farewell gift for Isi", "Gifts", 0, { pri:"low", status:"dropped", note:"Decided: memories together instead of a gift." });
+  const rules = ["Don't count bonuses before they arrive.", "Don't spend expected money twice.", "Essentials before optional purchases.", "Keep the phone within its actual budget.", "Reassess the shopping list once all December income has arrived.", "Occasional purchases get their own pot, not your everyday money.", "Skincare: if something new comes in, it replaces something.", "Wardrobe fund never competes with rent, emergency savings or debt.", "Buy outfits you can style at least three ways. Fit over quantity.", "Build around cream, black, brown, denim and colours you love. No trend buys.", "Photograph your outfits. We need the content.", "Solo date on the second Saturday of each month.", "Gym stays outside the ₦250k until it's priced."];
+  return { L, W, rules };
+}
+async function ySeedRun(force = false){
+  if(Y.seeding) return; Y.seeding = true;
+  try {
+    const { L, W, rules } = ySeed(), now = Date.now(), ops = [];
+    L.forEach((l, i) => ops.push(b => b.set(dref("plan", `s${pad(i)}_${l.month}`), { ...l, createdAt:now + i })));
+    W.forEach((x, i) => ops.push(b => b.set(dref("wish", `s${pad(i)}`), { ...x, createdAt:now + i })));
+    ops.push(b => b.set(dref("settings", "plan"), { seeded:true, rules, bf:{} }, { merge:true }));
+    for(let i = 0; i < ops.length; i += 400){ const b = writeBatch(db); ops.slice(i, i + 400).forEach(f => f(b)); await b.commit(); }
+    if(force) toast("Plan loaded from your chats");
+  } catch(err){ toast(err.message || "Couldn't load the plan"); }
+  Y.seeding = false;
+}
+function yMaybeSeed(){
+  if(!Y.loaded.cfg || !Y.loaded.lines || !Y.loaded.wish || Y.cfg.seeded || Y.seeding) return;
+  if(Y.lines.length || Y.wish.length){ setDoc(dref("settings", "plan"), { seeded:true }, { merge:true }); return; }
+  ySeedRun();
+}
+
+/* ---------- small pieces ---------- */
+const yMoney = n => num(n) ? money(n) : "₦0";
+const yBig = n => Math.abs(num(n)) >= 1e6 ? (num(n) < 0 ? "-" : "") + "₦" + (Math.abs(num(n)) / 1e6).toFixed(2).replace(/\.?0+$/, "") + "m" : money(n);
+const yStatPill = l => l.status === "maybe" ? `<span class="pill ymaybe">Maybe</span>` : l.status === "skip" ? `<span class="pill">Skipped</span>` : "";
+function yChart(C){
+  const ks = YMONTHS, data = ks.map(k => ({ k, plan:C[k].t.outPlan, act:C[k].t.outAct, left:C[k].left }));
+  const max = Math.max(1, ...data.map(d => Math.max(d.plan, d.act))), lmax = Math.max(1, ...data.map(d => Math.abs(d.left)));
+  const W = 780, H = 240, pl = 8, pb = 30, ch = H - pb - 14, bw = (W - pl * 2) / ks.length;
+  const yv = v => 14 + ch - (Math.max(0, v) / max) * ch;
+  const bars = data.map((d, i) => { const x = pl + i * bw; const cur = d.k === curYM();
+    return `<g data-act="y:month" data-k="${d.k}" style="cursor:pointer"><rect x="${x + 2}" y="10" width="${bw - 4}" height="${H - pb - 6}" rx="10" fill="${cur ? "#FFF5CC" : "transparent"}"/>
+      <rect x="${x + bw * .18}" y="${yv(d.plan)}" width="${bw * .3}" height="${14 + ch - yv(d.plan)}" rx="5" fill="#E7D4FF" stroke="#4E1947" stroke-width="1.5"/>
+      <rect x="${x + bw * .52}" y="${yv(d.act)}" width="${bw * .3}" height="${14 + ch - yv(d.act)}" rx="5" fill="#FF7BAC" stroke="#4E1947" stroke-width="1.5"/>
+      <text x="${x + bw / 2}" y="${H - 10}" text-anchor="middle" font-size="12" font-weight="800" fill="#4E1947">${ymLabel(d.k, { month:"short" })}</text></g>`; }).join("");
+  const yl = v => 14 + ch - (Math.max(0, v) / lmax) * ch * .9;
+  const pts = data.map((d, i) => `${pl + i * bw + bw / 2},${yl(d.left)}`).join(" ");
+  return `<svg viewBox="0 0 ${W} ${H}" class="ychart" role="img" aria-label="Planned and actual spending by month"><line x1="0" x2="${W}" y1="${14 + ch}" y2="${14 + ch}" stroke="#EADCE6" stroke-width="2"/>${bars}<polyline points="${pts}" fill="none" stroke="#4E1947" stroke-width="2.5" stroke-dasharray="5 5"/>${data.map((d, i) => `<circle cx="${pl + i * bw + bw / 2}" cy="${yl(d.left)}" r="4" fill="${d.left < 0 ? "#C2185B" : "#FFE06F"}" stroke="#4E1947" stroke-width="2"/>`).join("")}</svg>
+  <div class="ylegend"><span><i style="background:#E7D4FF"></i>Planned out</span><span><i style="background:#FF7BAC"></i>Actually spent</span><span><i class="ln"></i>Left over, rolling (own scale)</span></div>`;
+}
+
+/* ---------- views ---------- */
+function yLoading(){ return `<div class="card empty"><span class="big">Setting up your 2027 plan...</span>Pulling in everything from your chats.</div>`; }
+function viewYHome(){
+  if(!Y.loaded.lines || !Y.loaded.cfg || (!Y.lines.length && !Y.cfg.seeded) || Y.seeding) return yLoading();
+  const C = yCarry(), all = YMONTHS.map(k => C[k].t);
+  const acts = Y.lines.filter(l => l.group === "act" && !/^Wardrobe|^Birthday/.test(l.name)).sort((a, b) => a.month.localeCompare(b.month));
+  const went = acts.filter(l => l.status === "done").length;
+  const wb = Y.wish.filter(x => x.status === "bought").length, wl = Y.wish.filter(x => x.status !== "dropped").length;
+  const fund = re => Y.lines.filter(l => re.test(l.name) && counts(l));
+  const fundCard = (title, re, target, extra = 0, sub = "") => { const ls = fund(re), plan = target || ls.reduce((s, l) => s + num(l.planned), 0) + extra, got = ls.filter(l => l.status === "done").reduce((s, l) => s + best(l), 0) + extra;
+    return `<div class="yfund"><div class="row" style="justify-content:space-between"><b>${title}</b><span class="small" style="font-weight:800">${yMoney(got)} of ${yMoney(plan)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(got, plan)}%"></i></div>${sub ? `<div class="small muted" style="font-weight:700;margin-top:5px">${sub}</div>` : ""}</div>`; };
+  const ck = curYM();
+  return `<div class="hero yhero"><div class="row" style="justify-content:space-between;align-items:flex-start"><span class="stick">December 2026 into 2027</span></div>
+    <div class="head" style="margin:0"><div><h1>The 2027 plan</h1><div class="sub">My goals have a plan. Every month, what goes where, what rolls over, and what actually happened.</div></div>
+    <div class="row"><button class="btn ghost" data-act="y:wishnew">+ Wishlist item</button><button class="btn accent" data-act="y:month" data-k="${ck}">Open ${ymLabel(ck, { month:"long" })}</button></div></div>
+    <div class="ytiles"><div><span>Money in, planned</span><b>${yBig(all.reduce((s, t) => s + t.inPlan, 0))}</b><small>Dec to Dec</small></div><div><span>Going out, planned</span><b>${yBig(all.reduce((s, t) => s + t.outPlan, 0))}</b><small>incl. savings</small></div><div><span>Saved so far</span><b>${yBig(all.reduce((s, t) => s + t.saved, 0))}</b><small>ticked as saved</small></div><div><span>Solo dates</span><b>${went} of ${acts.length}</b><small>went</small></div><div><span>Wishlist</span><b>${wb} of ${wl}</b><small>bought</small></div></div></div>
+  <h2 class="ysec">Month by month</h2>
+  <div class="ystrip">${YMONTHS.map(k => { const c = C[k], t = c.t, act = t.L.find(l => l.group === "act");
+    return `<button class="ymcard ${k === ck ? "now" : ""} ${k < ck ? "past" : ""}" data-act="y:month" data-k="${k}"><div class="row" style="justify-content:space-between"><b class="ymn">${ymLabel(k, { month:"short" })}</b><span class="small" style="font-weight:800">${k.slice(0, 4)}</span></div>
+      <div class="ykv"><span>In</span><b>${yMoney(t.inPlan)}</b></div><div class="ykv"><span>Out</span><b>${yMoney(t.outPlan)}</b></div><div class="ykv"><span>Rolls over</span><b style="color:${c.left < 0 ? "var(--berry)" : "var(--plum)"}">${money(c.left)}</b></div>
+      <div class="bar" style="margin-top:8px"><i style="width:${pct(t.done, t.total)}%"></i></div><div class="small" style="font-weight:700;margin-top:5px">${t.done} of ${t.total} ticked</div>
+      ${act ? `<div class="ymact ${act.status === "done" ? "on" : ""}">${act.status === "done" ? "&#10003; " : ""}${esc(clip(act.name, 30))}</div>` : ""}</button>`; }).join("")}</div>
+  <div class="grid2" style="margin-top:18px">
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Plan vs reality</h2><span class="small muted" style="font-weight:700">Tap a month</span></div>${yChart(C)}
+      <h3 style="margin:18px 0 6px">Where the year's money goes</h3>${(() => { const rows = YG.filter(g => !["in", "act", "todo"].includes(g[0])).map(g => { const ls = Y.lines.filter(l => l.group === g[0] && counts(l)); return { g, plan:ls.reduce((s, l) => s + num(l.planned), 0), act:ls.filter(hasAct).reduce((s, l) => s + num(l.actual), 0) }; }).filter(r => r.plan || r.act), top = Math.max(1, ...rows.map(r => r.plan));
+        return rows.map(r => `<div class="ysplit"><span>${esc(r.g[1])}</span><div class="yb"><i style="width:${Math.max(2, r.plan / top * 100)}%;background:${r.g[2]}"></i></div><b>${yBig(r.plan)}</b></div>`).join("") || `<div class="small muted">Nothing planned yet.</div>`; })()}</div>
+    <div class="card"><h2>Funds</h2>
+      ${fundCard("Phone fund", /^iPhone fund/, 650000, 150000, "₦150k in Cowrywise + ₦500k from December. Tick it as saved when it moves.")}
+      ${fundCard("Wardrobe fund", /^Wardrobe fund/, 0, 0, "₦60k a month from commissions, January to June.")}
+      ${fundCard("Experience fund", /^Experience fund/, 0, 0, "Ticked as used each month.")}
+      ${fundCard("Emergency savings", /^Emergency savings/, 0, 0, "Set your monthly amount in each month.")}
+    </div>
+  </div>
+  <h2 class="ysec">2027 solo dates</h2>
+  <div class="ydates">${acts.map(l => `<div class="ydate ${l.status === "done" ? "on" : ""}"><button class="chk ${l.status === "done" ? "on" : ""}" data-act="y:tick" data-id="${esc(l.id)}" aria-label="Did I go?">${l.status === "done" ? "&#10003;" : ""}</button><div data-act="y:edit" data-id="${esc(l.id)}" style="cursor:pointer;min-width:0"><span class="small" style="font-weight:800">${ymLabel(l.month, { month:"long" })}${l.date ? ` &middot; ${fmt(l.date)}` : ""}</span><b>${esc(l.name)}</b><span class="small muted">${esc(clip(l.note, 90))}</span></div></div>`).join("") || `<div class="empty small">No dates planned.</div>`}</div>
+  <div class="card" style="margin-top:18px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Money rules</h2><button class="icon" data-act="y:rules">Edit</button></div>
+    <ol class="yrules">${(Y.cfg.rules || []).map(r => `<li>${esc(r)}</li>`).join("") || `<li class="muted">No rules yet.</li>`}</ol></div>
+  <div class="row noprint" style="justify-content:flex-end;margin-top:12px"><button class="icon" data-act="y:reseed">Reload everything from the chats</button></div>`;
+}
+
+function yLineRow(l){
+  const g = yg(l.group), done = l.status === "done", money_ = !["act", "todo"].includes(l.group) || num(l.planned);
+  const diff = hasAct(l) && isOut(l) ? num(l.actual) - num(l.planned) : 0;
+  return `<div class="yline ${done ? "done" : ""} ${l.status === "maybe" ? "maybe" : ""} ${l.status === "skip" ? "skip" : ""}">
+    <button class="chk ${done ? "on" : ""}" data-act="y:tick" data-id="${esc(l.id)}" title="${g[3]}?" aria-label="Mark ${g[3].toLowerCase()}">${done ? "&#10003;" : ""}</button>
+    <div class="body" data-act="y:edit" data-id="${esc(l.id)}"><div class="ttl">${esc(l.name)} ${yStatPill(l)}${l.date ? `<span class="pill">${fmt(l.date)}</span>` : ""}</div>${l.note ? `<div class="ynote">${esc(l.note)}</div>` : ""}${done ? `<div class="small" style="font-weight:800;color:var(--plum)">${g[3]}</div>` : ""}</div>
+    ${money_ ? `<div class="yamt"><b>${yMoney(l.planned)}</b>${["todo"].includes(l.group) ? "" : `<input class="yact" type="number" inputmode="decimal" min="0" step="any" data-id="${esc(l.id)}" value="${hasAct(l) ? esc(l.actual) : ""}" placeholder="actual" aria-label="Actual amount for ${esc(l.name)}">`}${diff ? `<small style="color:${diff > 0 ? "var(--berry)" : "#1E8E5A"}">${diff > 0 ? "+" : "-"}${money(Math.abs(diff))}</small>` : ""}</div>` : ""}
+  </div>`;
+}
+function viewYMonth(){
+  if(!Y.loaded.lines || Y.seeding) return yLoading();
+  const k = Y.month || curYM(); Y.month = k;
+  const C = yCarry(), c = C[k], t = c.t, i = YMONTHS.indexOf(k);
+  const avail = c.bf + t.inPlan, leftPlan = avail - t.outPlan;
+  const groups = YG.map(g => ({ g, ls: t.L.filter(l => l.group === g[0]) })).filter(x => x.ls.length);
+  const sum = ls => ls.filter(counts).reduce((s, l) => s + num(l.planned), 0), sumA = ls => ls.filter(hasAct).reduce((s, l) => s + num(l.actual), 0);
+  return `<div class="ymonths scrollrow noprint">${YMONTHS.map(m => `<button class="chip ${m === k ? "on" : ""}" data-act="y:month" data-k="${m}">${ymShort(m)}</button>`).join("")}</div>
+  <div class="hero yhero" style="margin-top:12px"><div class="row" style="justify-content:space-between;align-items:center"><button class="roundbtn" data-act="y:month" data-k="${YMONTHS[i - 1] || k}" ${i ? "" : "disabled"} aria-label="Previous month">&larr;</button><span class="stick" style="position:static">${k === curYM() ? "This month" : k < curYM() ? "Looking back" : "Coming up"}</span><button class="roundbtn" data-act="y:month" data-k="${YMONTHS[i + 1] || k}" ${i < YMONTHS.length - 1 ? "" : "disabled"} aria-label="Next month">&rarr;</button></div>
+    <h1 style="margin:10px 0 4px">${ymLabel(k)}</h1><div class="sub">${t.done} of ${t.total} things ticked${t.maybes ? ` &middot; maybes would cost ${money(t.maybes)}` : ""}</div>
+    <div class="ytiles"><div data-act="y:bf" data-k="${k}" style="cursor:pointer"><span>Brought forward</span><b>${money(c.bf)}</b><small>${c.manual ? "set by you" : i ? `from ${ymLabel(YMONTHS[i - 1], { month:"short" })}` : "starting point"} &middot; edit</small></div><div><span>Money in</span><b>${yMoney(t.inPlan)}</b><small>${t.inAct ? `${money(t.inAct)} received` : "planned"}</small></div><div><span>Going out</span><b>${yMoney(t.outPlan)}</b><small>${t.outAct ? `${money(t.outAct)} spent so far` : "planned"}</small></div><div><span>Left to roll over</span><b style="color:${c.left < 0 ? "var(--berry)" : "inherit"}">${money(c.left)}</b><small>${t.anyAct ? "using actuals where filled" : `planned: ${money(leftPlan)}`}</small></div></div>
+    ${t.outPlan ? `<div class="bar" style="margin-top:14px;height:12px"><i style="width:${pct(t.outAct, t.outPlan)}%"></i></div><div class="small" style="font-weight:700;margin-top:5px">${pct(t.outAct, t.outPlan)}% of the plan spent</div>` : ""}</div>
+  <div class="row noprint" style="justify-content:space-between;margin:16px 0 10px"><div class="small muted" style="font-weight:700">Tick when it's done. Type the real amount in "actual". Tap any line to edit, move or delete it.</div><div class="row"><button class="btn ghost sm" data-act="y:copy" data-k="${k}">Copy from a month</button><button class="btn accent sm" data-act="y:new" data-k="${k}">+ Add line</button></div></div>
+  ${groups.length ? `<div class="ygroups">${groups.map(({ g, ls }) => `<div class="card ygcard"><div class="yghead" style="background:${g[2]}"><b>${g[1]}</b><span>${["act", "todo"].includes(g[0]) ? `${ls.filter(l => l.status === "done").length}/${ls.length}` : `${yMoney(sum(ls))}${sumA(ls) ? ` &middot; ${money(sumA(ls))} actual` : ""}`}</span></div>${ls.map(yLineRow).join("")}<button class="icon yadd" data-act="y:new" data-k="${k}" data-g="${g[0]}">+ Add to ${esc(g[1].toLowerCase())}</button></div>`).join("")}</div>` : `<div class="card empty"><span class="big">Nothing planned yet</span>Add lines or copy a month you've already planned.</div>`}`;
+}
+function viewYWish(){
+  if(!Y.loaded.wish || Y.seeding) return yLoading();
+  const L = Y.wish.filter(x => (Y.wf === "all" ? x.status !== "dropped" : x.status === Y.wf) && (!Y.wc || x.cat === Y.wc)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.createdAt || 0) - (b.createdAt || 0));
+  const live = Y.wish.filter(x => x.status !== "dropped" && x.status !== "bought"), tot = live.reduce((s, x) => s + num(x.price), 0), unpriced = live.filter(x => !num(x.price)).length;
+  const cats = WCAT.filter(c => Y.wish.some(x => x.cat === c));
+  return `<div class="head"><div><h1>Wishlist</h1><div class="sub">${live.length} things still wanted &middot; ${money(tot)}${unpriced ? ` plus ${unpriced} not priced yet` : ""}</div></div><div class="row"><button class="btn accent" data-act="y:wishnew">+ Add item</button></div></div>
+  <div class="cbar noprint"><div class="chips scrollrow">${[["all", "All"], ...WSTAT.map(s => [s[0], s[1]])].map(([v, l]) => `<button class="chip ${Y.wf === v ? "on" : ""}" data-act="y:wf" data-v="${v}">${l} (${v === "all" ? Y.wish.filter(x => x.status !== "dropped").length : Y.wish.filter(x => x.status === v).length})</button>`).join("")}</div>
+    <select id="ywc" style="max-width:220px"><option value="">Every category</option>${cats.map(c => `<option ${Y.wc === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+  ${L.length ? `<div class="ywgrid">${L.map(x => { const st = WSTAT.find(s => s[0] === x.status) || WSTAT[0];
+    return `<div class="ywcard ${x.status}"><div class="row" style="justify-content:space-between;gap:6px"><span class="pill own">${esc(x.cat || "Other")}</span>${x.pri === "high" ? `<span class="pill high">High</span>` : x.pri === "low" ? `<span class="pill low">Low</span>` : ""}</div>
+      <div class="ttl" data-act="y:wishedit" data-id="${esc(x.id)}">${esc(x.name)}</div><div class="ywp">${num(x.price) ? money(x.price) : `<span class="muted">Price to confirm</span>`}${x.when && YMONTHS.includes(x.when) ? `<span class="small muted" style="font-weight:700"> &middot; ${ymShort(x.when)}</span>` : ""}</div>
+      ${x.note ? `<div class="ynote">${esc(x.note)}</div>` : ""}
+      <div class="ywst">${WSTAT.map(s => `<button class="${x.status === s[0] ? "on" : ""}" style="--sb:${s[2]}" data-act="y:wst" data-id="${esc(x.id)}" data-v="${s[0]}">${s[1]}</button>`).join("")}</div></div>`; }).join("")}</div>` : `<div class="card empty">Nothing here.</div>`}`;
+}
+
+/* ---------- forms ---------- */
+function yLineForm(l = null, k = "", g = ""){
+  const v = l || { month:k || Y.month || curYM(), group:g || "bills", planned:"", actual:null, status:"plan", note:"", date:"", name:"" };
+  modal(l ? "Edit line" : "Add to the plan", `<div class="fgrid">${field("name", "What is it?", v.name, "text", "required", true)}
+    ${sel("month", "Month", YMONTHS.map(m => [m, ymLabel(m)]), v.month)}${sel("group", "Section", YG.map(x => [x[0], x[1]]), v.group)}
+    ${field("planned", "Planned amount (₦)", v.planned || "", "number", 'min="0" step="any" inputmode="decimal"')}${field("actual", "Actual amount (₦)", hasAct(v) ? v.actual : "", "number", 'min="0" step="any" inputmode="decimal" placeholder="Leave empty until it happens"')}
+    ${sel("status", "Status", YSTAT, v.status)}${field("date", "Date (optional)", v.date || "", "date")}
+    ${area("note", "Notes", v.note)}</div>${l ? `<div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="y:del" data-id="${esc(l.id)}">Delete this line</button><button type="button" class="icon" data-act="y:dup" data-id="${esc(l.id)}">Use this amount for every later month</button></div>` : ""}`, l ? "Save" : "Add", async d => {
+    const data = { name:d.name.trim(), month:d.month, group:d.group, planned:num(d.planned), actual:d.actual === "" ? null : num(d.actual), status:d.status, date:d.date || "", note:d.note.trim() };
+    if(!data.name) throw new Error("Give it a name");
+    if(l) await updateDoc(dref("plan", l.id), { ...data, updatedAt:Date.now() });
+    else await addDoc(col("plan"), { ...data, order:Math.max(0, ...Y.lines.filter(x => x.month === data.month).map(x => x.order || 0)) + 1, createdAt:Date.now() });
+    toast(l ? "Saved" : "Added");
+  });
+}
+function yWishForm(x = null){
+  const v = x || { name:"", cat:"Other", price:"", pri:"med", status:"want", when:"", note:"" };
+  modal(x ? "Edit wishlist item" : "Add to the wishlist", `<div class="fgrid">${field("name", "Item", v.name, "text", "required", true)}
+    ${sel("cat", "Category", WCAT.map(c => [c, c]), v.cat)}${field("price", "Price (₦)", v.price || "", "number", 'min="0" step="any" inputmode="decimal" placeholder="Leave empty if not priced"')}
+    ${sel("pri", "Priority", WPRI, v.pri)}${sel("status", "Status", WSTAT.map(s => [s[0], s[1]]), v.status)}
+    ${sel("when", "When", [["", "Not decided"], ...YMONTHS.map(m => [m, ymLabel(m)])], v.when)}${area("note", "Notes", v.note)}</div>
+    ${x ? `<div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="y:wishdel" data-id="${esc(x.id)}">Delete item</button><button type="button" class="icon" data-act="y:wishplan" data-id="${esc(x.id)}">Add to that month's plan</button></div>` : ""}`, x ? "Save" : "Add", async d => {
+    const data = { name:d.name.trim(), cat:d.cat, price:num(d.price), pri:d.pri, status:d.status, when:d.when, note:d.note.trim() };
+    if(!data.name) throw new Error("Give it a name");
+    if(x) await updateDoc(dref("wish", x.id), { ...data, updatedAt:Date.now() }); else await addDoc(col("wish"), { ...data, order:Y.wish.length, createdAt:Date.now() });
+    toast(x ? "Saved" : "Added to your wishlist");
+  });
+}
+
+/* ---------- actions ---------- */
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const act = el.dataset.act; if(!act.startsWith("y:")) return;
+  const id = el.dataset.id, line = () => Y.lines.find(l => l.id === id), wi = () => Y.wish.find(x => x.id === id);
+  if(el.closest("#modal") && !["y:dup"].includes(act)) closeModal();
+  try {
+    switch(act){
+      case "y:month": Y.month = el.dataset.k; go("y-month"); break;
+      case "y:new": yLineForm(null, el.dataset.k, el.dataset.g); break;
+      case "y:edit": yLineForm(line()); break;
+      case "y:tick": { const l = line(); if(!l) break; const done = l.status !== "done"; const upd = { status:done ? "done" : "plan", updatedAt:Date.now() };
+        if(done && !hasAct(l) && num(l.planned) && !["act", "todo"].includes(l.group)) upd.actual = num(l.planned);
+        Object.assign(l, upd); render(); await updateDoc(dref("plan", id), upd); if(done) toast(`${yg(l.group)[3]}${upd.actual !== undefined ? `: ${money(upd.actual)} logged as actual` : ""}`); break; }
+      case "y:del": { const l = line(); confirmDel("Delete this line?", `${esc(l.name)} in ${ymLabel(l.month)}.`, () => deleteDoc(dref("plan", id))); break; }
+      case "y:dup": { const l = line(); closeModal(); const later = YMONTHS.filter(m => m > l.month); const have = new Set(Y.lines.filter(x => x.name === l.name).map(x => x.month));
+        const b = writeBatch(db); let n = 0; later.forEach(m => { const ex = Y.lines.find(x => x.month === m && x.name === l.name); if(ex){ if(ex.status !== "done" && !hasAct(ex) && num(ex.planned) !== num(l.planned)){ b.update(dref("plan", ex.id), { planned:num(l.planned), updatedAt:Date.now() }); n++; } } else { b.set(doc(col("plan")), { month:m, group:l.group, name:l.name, planned:num(l.planned), actual:null, status:l.status === "done" ? "plan" : l.status, note:l.note || "", date:"", order:99, createdAt:Date.now() }); n++; } });
+        if(n) await b.commit(); toast(n ? `Set for ${n} later month${n === 1 ? "" : "s"}` : "Every later month already matches"); break; }
+      case "y:copy": { const k = el.dataset.k; modal(`Copy into ${ymLabel(k)}`, `<p class="small muted" style="font-weight:600;margin-top:0">Copies the money lines from another month as planned (not ticked, no actuals). Lines that already exist here by name are skipped.</p><div class="fgrid">${sel("from", "Copy from", YMONTHS.filter(m => m !== k).map(m => [m, ymLabel(m)]), YMONTHS[Math.max(0, YMONTHS.indexOf(k) - 1)], true)}</div>`, "Copy", async d => {
+          const have = new Set(yLines(k).map(l => l.name)), src = yLines(d.from).filter(l => !have.has(l.name) && !["todo"].includes(l.group));
+          const b = writeBatch(db); src.forEach((l, i) => b.set(doc(col("plan")), { month:k, group:l.group, name:l.name, planned:num(l.planned), actual:null, status:l.status === "done" ? "plan" : l.status, note:l.note || "", date:"", order:(l.order || 0), createdAt:Date.now() + i }));
+          if(src.length) await b.commit(); toast(`${src.length} line${src.length === 1 ? "" : "s"} copied`); }); break; }
+      case "y:bf": { const k = el.dataset.k, cur = (Y.cfg.bf || {})[k]; modal(`Brought into ${ymLabel(k)}`, `<p class="small muted" style="font-weight:600;margin-top:0">By default this is whatever was left from the month before. Type your real balance to override it, or leave it empty to go back to automatic.</p><div class="fgrid">${field("bf", "Amount (₦)", cur ?? "", "number", 'step="any" inputmode="decimal"', true)}</div>`, "Save", async d => {
+          await setDoc(dref("settings", "plan"), { bf:{ ...(Y.cfg.bf || {}), [k]:d.bf === "" ? null : num(d.bf) } }, { merge:true }); toast("Saved"); }); break; }
+      case "y:rules": modal("Money rules", `<p class="small muted" style="font-weight:600;margin-top:0">One rule per line.</p><div class="fgrid">${area("rules", "Rules", (Y.cfg.rules || []).join("\n"))}</div>`, "Save", async d => {
+          await setDoc(dref("settings", "plan"), { rules:d.rules.split("\n").map(s => s.trim()).filter(Boolean) }, { merge:true }); toast("Rules saved"); }); setTimeout(() => { const t = $("#f_rules"); if(t) t.style.minHeight = "280px"; }, 10); break;
+      case "y:reseed": confirmDel("Reload from the chats?", "This puts back every line and wishlist item from the chats, replacing the ones with the same names. Lines you added yourself stay. Ticks and actuals on the chat lines reset.", async () => {
+          const b = writeBatch(db); Y.lines.filter(l => /^s\d/.test(l.id)).forEach(l => b.delete(dref("plan", l.id))); Y.wish.filter(x => /^s\d/.test(x.id)).forEach(x => b.delete(dref("wish", x.id))); await b.commit(); await ySeedRun(true); }); break;
+      case "y:wf": Y.wf = el.dataset.v; render(); break;
+      case "y:wishnew": yWishForm(); break;
+      case "y:wishedit": yWishForm(wi()); break;
+      case "y:wst": { const x = wi(); if(!x || x.status === el.dataset.v) break; x.status = el.dataset.v; render(); await updateDoc(dref("wish", id), { status:el.dataset.v, updatedAt:Date.now() }); toast(WSTAT.find(s => s[0] === el.dataset.v)[1]); break; }
+      case "y:wishdel": { const x = wi(); confirmDel("Delete this item?", esc(x.name), () => deleteDoc(dref("wish", id))); break; }
+      case "y:wishplan": { const x = wi(); const k = YMONTHS.includes(x.when) ? x.when : curYM(); await addDoc(col("plan"), { month:k, group:"buy", name:x.name, planned:num(x.price), actual:null, status:"plan", note:x.note || "", date:"", order:99, createdAt:Date.now() }); if(x.status === "want") await updateDoc(dref("wish", id), { status:"saving" }); toast(`Added to ${ymLabel(k)}`); break; }
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if(t.classList && t.classList.contains("yact")){ const v = t.value === "" ? null : num(t.value); const l = Y.lines.find(x => x.id === t.dataset.id); if(!l) return; const upd = { actual:v, updatedAt:Date.now() }; if(v !== null && l.status === "plan") upd.status = "done"; Object.assign(l, upd); render(); try { await updateDoc(dref("plan", l.id), upd); toast(v === null ? "Actual cleared" : `Logged ${money(v)}`); } catch(err){ toast(err.message); } }
+  if(t.id === "ywc"){ Y.wc = t.value; render(); }
+});
 
 /* ---------------- Modal ---------------- */
 let onSubmitFn = null;
