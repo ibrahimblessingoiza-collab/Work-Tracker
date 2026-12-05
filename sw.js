@@ -1,6 +1,6 @@
 /* ZDM Tracker service worker: offline app shell + notification clicks.
    Bump CACHE when you upload a new index.html so phones pick up the update. */
-const CACHE = "zdm-tracker-v8";
+const CACHE = "zdm-tracker-v9";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./badge-96.png"];
 
 self.addEventListener("install", e => {

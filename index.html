@@ -760,6 +760,95 @@ body:not(.sp-year) .only-year{display:none!important}
 .tlay{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:18px;align-items:start}
 @media (max-width:1100px){.tlay{grid-template-columns:1fr}}
 
+/* ---------- Trends ---------- */
+body.sp-trends .only-work,body.sp-skills .only-work{display:none!important}
+body:not(.sp-trends) .only-trends{display:none!important}
+body:not(.sp-skills) .only-skills{display:none!important}
+.sheet.wide{width:min(860px,100%)}
+.tjump{display:none;gap:6px;margin-bottom:10px}
+.tdeck{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 14px;align-items:stretch;scroll-snap-type:x proximity;height:calc(100vh - 250px);min-height:520px}
+.tcol{flex:0 0 340px;display:flex;flex-direction:column;background:#FCF8FB;border:2px solid var(--line);border-radius:22px;overflow:hidden;scroll-snap-align:start;min-height:0}
+.tcol header{padding:12px 14px;background:var(--white);border-bottom:2px solid var(--line)}
+.tcol header b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlinks{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tlinks a{font-size:12px;font-weight:800;border:1.5px solid var(--plum);border-radius:99px;padding:3px 9px;background:var(--cream);color:var(--plum);text-decoration:none}
+.tbody{overflow-y:auto;padding:8px;display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+.titem{display:flex;gap:10px;background:var(--white);border:1.5px solid var(--line);border-radius:16px;padding:10px 12px;transition:border-color .12s}
+.titem:hover{border-color:var(--plum)}
+.titem.new{border-left:5px solid var(--pink)}
+.tib{min-width:0;flex:1}
+.titem .tt{font-weight:700;font-size:14px;line-height:1.35;color:var(--plum);text-decoration:none;display:block}
+.titem .tt:hover{text-decoration:underline;text-decoration-color:var(--pink)}
+.titem .td{font-size:13px;color:var(--muted);font-weight:600;margin-top:4px;line-height:1.4}
+.titem .tm{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:700;color:var(--muted);margin-top:5px}
+.tnew{color:var(--berry);text-transform:uppercase;font-size:10px;letter-spacing:.06em}
+.titem .ta{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.titem .ta button,.titem .ta a{border:1.5px solid var(--line);background:var(--white);border-radius:99px;padding:3px 9px;font-weight:800;font-size:11.5px;cursor:pointer;color:var(--plum);text-decoration:none;font-family:inherit}
+.titem .ta button:hover,.titem .ta a:hover{border-color:var(--plum)}
+.titem .ta button.on{background:var(--cream);border-color:var(--plum)}
+.trank{font-family:var(--display);font-size:20px;color:var(--pink);-webkit-text-stroke:1px var(--plum);min-width:22px;text-align:center;line-height:1.1}
+.tart{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--plum);object-fit:cover;flex:none}
+.tnote{font-size:13px;font-weight:700;color:var(--muted);padding:10px;background:var(--white);border:1.5px dashed var(--line);border-radius:14px}
+.tsk{height:84px;border-radius:16px;background:linear-gradient(90deg,#F6EEF3,#FFF,#F6EEF3);background-size:200% 100%;animation:tsk 1.2s linear infinite;border:1.5px solid var(--line)}
+@keyframes tsk{to{background-position:-200% 0}}
+.tadd{flex:0 0 200px;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:800;color:var(--muted);cursor:pointer;border-style:dashed;background:var(--white)}
+.tadd span{font-size:34px;font-family:var(--display);color:var(--pink)}
+.tadd:hover{border-color:var(--plum);color:var(--plum)}
+.tsrc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-bottom:2px dashed var(--line)}
+.tsrc:last-child{border-bottom:0}.tsrc.off{opacity:.5}
+.tpre{display:flex;flex-wrap:wrap;gap:6px}
+.tsv .ttl{font-size:16px}
+/* ---------- Skills ---------- */
+.skhero{background:linear-gradient(135deg,var(--mint),var(--cream) 55%,var(--blush))}
+.skbars{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:16px}
+.skbar{font:inherit;color:var(--plum);text-align:left;background:rgba(255,255,255,.8);border:2px solid var(--plum);border-radius:16px;padding:10px 12px;cursor:pointer;box-shadow:2px 2px 0 var(--plum)}
+.skbar b{font-size:14px;display:flex;align-items:center;gap:6px}.skbar b i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--plum);display:inline-block}
+.skbar span{font-size:13px;font-weight:800}.skbar .bar{margin-top:6px;height:9px}
+.lrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:11px 4px 11px 10px;border-bottom:2px dashed var(--line);border-left:4px solid var(--sc)}
+.lrow:last-child{border-bottom:0}
+.lrow .body{cursor:pointer;min-width:0}
+.lrow .ttl{font-weight:700;line-height:1.35}
+.lrow.done .ttl{text-decoration:line-through;text-decoration-color:var(--pink);opacity:.7}
+.lrow .meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;align-items:center}
+.lplay{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#FF4D4D;color:#fff;font-size:9px;margin-right:6px;vertical-align:1px;border:1.5px solid var(--plum)}
+.lsk{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:800}.lsk i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--plum);display:inline-block}
+.skweeks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.skweek{background:var(--white);border:2px solid var(--line);border-radius:20px;padding:14px}
+.skweek.now{border-color:var(--plum);box-shadow:3px 3px 0 var(--plum);background:var(--cream)}
+.skdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}
+.skday{text-align:center;border-radius:12px;padding:5px 2px;background:#FCF8FB;min-height:72px}
+.skday.now{background:var(--blush);outline:2px solid var(--pink)}.skday.out{opacity:.35}
+.skday span{font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}.skday span b{color:var(--plum);font-size:13px}
+.skday>div{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;margin-top:5px}
+.skdot{width:11px;height:11px;border-radius:50%;border:1.5px solid var(--sc);background:var(--white);cursor:pointer;padding:0}
+.skdot.on{background:var(--sc);border-color:var(--plum)}
+.skdot.exam{border-radius:3px;transform:rotate(45deg)}
+.skcert{border:2px solid var(--line);border-left:5px solid var(--sc,var(--pink));border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.skcert:last-child{margin-bottom:0}
+.skcert .cstat,.skcard .cstat{flex:none;white-space:nowrap}
+.skbar b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.skgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.skcard{border-top:8px solid var(--sc)}
+.skhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.ytwrap{position:relative;padding-top:56.25%;border-radius:18px;overflow:hidden;border:2px solid var(--plum);background:#000}
+.ytwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sknotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.sknote{cursor:pointer}.sknote:hover{border-color:var(--plum)}
+.sknotetxt{white-space:pre-wrap;font-size:14px;font-weight:500;line-height:1.5}
+@media (max-width:1000px){.skgrid,.skweeks{grid-template-columns:1fr}}
+@media (max-width:900px){
+  .tjump{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:0 16px}
+  .tjump .chip{flex:none}
+  .tdeck{margin:0 -16px;padding:2px 16px 10px;gap:12px;scroll-snap-type:x mandatory;height:calc(100vh - 290px);min-height:440px}
+  .tcol{flex:0 0 calc(100vw - 32px)}
+  .tadd{flex:0 0 calc(100vw - 32px)}
+  .mtop .space{max-width:calc(100vw - 86px);overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+  .mtop .space::-webkit-scrollbar{display:none}
+  .mtop .space button{flex:none}
+  .skbars{grid-template-columns:1fr 1fr}
+}
+@media print{.sknote{break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -786,7 +875,7 @@ body:not(.sp-year) .only-year{display:none!important}
 <div id="app" hidden>
   <aside>
     <div class="brand">Z Does Marketing<small>Work and money tracker</small></div>
-    <div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button></div>
+    <div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button><button data-act="space" data-space="trends">Trends</button><button data-act="space" data-space="skills">Skills</button></div>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
     <button class="nav only-work" data-view="clients"><span>Clients</span><span class="dot"></span></button>
@@ -805,11 +894,17 @@ body:not(.sp-year) .only-year{display:none!important}
     <button class="nav only-year" data-view="y-home"><span>Overview</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-month"><span>Months</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-wish"><span>Wishlist</span><span class="dot"></span></button>
+    <button class="nav only-trends" data-view="t-deck"><span>Deck</span><span class="dot"></span></button>
+    <button class="nav only-trends" data-view="t-saved"><span>Saved</span><span class="dot"></span></button>
+    <button class="nav only-trends" data-view="t-sources"><span>Sources</span><span class="dot"></span></button>
+    <button class="nav only-skills" data-view="s-plan"><span>Plan</span><span class="dot"></span></button>
+    <button class="nav only-skills" data-view="s-skills"><span>Skills</span><span class="dot"></span></button>
+    <button class="nav only-skills" data-view="s-notes"><span>Notes</span><span class="dot"></span></button>
     <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
-  <header class="mtop"><div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-work" data-view="report" aria-label="Report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.5" height="6" rx="1"/><rect x="10.5" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/></svg></span>Report</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button></nav>
+  <header class="mtop"><div class="space"><button data-act="space" data-space="work">Work</button><button data-act="space" data-space="money">Money</button><button data-act="space" data-space="content">Content</button><button data-act="space" data-space="year">2027</button><button data-act="space" data-space="trends">Trends</button><button data-act="space" data-space="skills">Skills</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-work" data-view="report" aria-label="Report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="5.5" y="11" width="3.5" height="6" rx="1"/><rect x="10.5" y="6" width="3.5" height="11" rx="1"/><rect x="15.5" y="9" width="3.5" height="8" rx="1"/></svg></span>Report</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="s-notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></span>Notes</button></nav>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
 </div>
@@ -934,6 +1029,11 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("fin_goals"), snap => { M.goals = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); M.loaded.goals = true; if(S.view.startsWith("m-")) render(); }));
   unsubs.push(onSnapshot(col("fin_debts"), snap => { M.debts = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.loaded.debts = true; if(S.view.startsWith("m-")) render(); }));
   unsubs.push(onSnapshot(col("fin_budgets"), snap => { M.budgets = {}; snap.docs.forEach(d => M.budgets[d.id] = d.data()); M.loaded.budgets = true; MSPLIT = {}; migrateMoney(); if(S.view.startsWith("m-")) render(); }));
+  unsubs.push(onSnapshot(col("trends"), snap => { TR.saved = snap.docs.map(d => ({ id:d.id, ...d.data() })); TR.loaded.saved = true; if(S.view === "t-saved") render(); else if(S.view === "t-deck") tCols().forEach(c => tPaint(c.id)); }));
+  unsubs.push(onSnapshot(dref("settings", "trends"), snap => { TR.cfg = snap.exists() ? snap.data() : {}; TR.loaded.cfg = true; if(S.view === "t-sources" || (S.view === "t-deck" && !document.querySelector(".tcol[data-col]"))) render(); }));
+  unsubs.push(onSnapshot(col("skills"), snap => { SK.skills = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0)); SK.loaded.skills = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
+  unsubs.push(onSnapshot(col("lessons"), snap => { SK.lessons = snap.docs.map(d => ({ id:d.id, ...d.data() })); SK.loaded.lessons = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
+  unsubs.push(onSnapshot(dref("settings", "skills"), snap => { SK.cfg = snap.exists() ? snap.data() : {}; SK.loaded.cfg = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
   unsubs.push(onSnapshot(col("plan"), snap => { Y.lines = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.lines = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
   unsubs.push(onSnapshot(col("wish"), snap => { Y.wish = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.wish = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "plan"), snap => { Y.cfg = snap.exists() ? snap.data() : {}; Y.loaded.cfg = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
@@ -944,10 +1044,12 @@ onAuthStateChanged(auth, user => {
 });
 
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","y-home","y-month","y-wish"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","y-home","y-month","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes"];
 const OLDVIEWS = { "m-activity":"m-report", "m-budget":"m-plan" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
+  if(v.startsWith("t-")){ if(v === "t-sources") tColForm(); else tSpotForm(); return; }
+  if(v.startsWith("s-")){ if(v === "s-skills" || v === "s-notes") lessonForm(); else lessonForm(null, { d:today() }); return; }
   if(v.startsWith("y-")){ if(v === "y-wish") yWishForm(); else yLineForm(null, v === "y-month" ? Y.month : curYM()); return; }
   if(v.startsWith("c-")){ cAdd(); return; }
   if(v.startsWith("m-")){ if(v === "m-plan") planAdd(); else if(v === "m-goals") mGoalForm(); else if(v === "m-debts") debtForm("lent"); else quickAdd(); return; }
@@ -960,10 +1062,11 @@ function render(){ cancelAnimationFrame(raf); raf = requestAnimationFrame(draw);
 let lastView = "";
 function draw(){
   if(!S.uid) return;
-  const space = S.view.startsWith("m-") ? "money" : S.view.startsWith("c-") ? "content" : S.view.startsWith("y-") ? "year" : S.view === "settings" ? (S.space || "work") : "work";
-  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year");
-  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  const space = S.view.startsWith("m-") ? "money" : S.view.startsWith("c-") ? "content" : S.view.startsWith("y-") ? "year" : S.view.startsWith("t-") ? "trends" : S.view.startsWith("s-") ? "skills" : S.view === "settings" ? (S.space || "work") : "work";
+  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills");
+  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
+  document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.offsetLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
   $("#mset").classList.toggle("on", S.view === "settings");
   $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view);
@@ -971,7 +1074,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "y-home":viewYHome, "y-month":viewYMonth, "y-wish":viewYWish, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
+    "c-today":viewCToday, "y-home":viewYHome, "y-month":viewYMonth, "y-wish":viewYWish, "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
   $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
   if(S.view === "tasks") drawTaskList();
 }
@@ -2722,8 +2825,8 @@ function cOpen(x){
     ${(x.extra || []).map(e => sec(esc(e.k), e.v)).join("")}
     <div class="row" style="justify-content:space-between;margin-top:16px"><button type="button" class="icon" style="color:var(--berry)" data-act="c:del" data-id="${esc(x.id)}">Delete</button><button type="button" class="btn accent" data-act="c:edit" data-id="${esc(x.id)}">Edit post</button></div>`, null, null);
 }
-function cEdit(x = null, date = ""){
-  const v = x || { date:date || today(), clientId:CT.client || (S.clients[0] || {}).id, status:"planned" };
+function cEdit(x = null, date = "", pre = null){
+  const v = x || { date:date || today(), clientId:CT.client || (S.clients[0] || {}).id, status:"planned", ...(pre || {}) };
   modal(x ? "Edit post" : "New post", `<div class="fgrid">${field("date","Date",v.date,"date")}${sel("clientId","Client",S.clients.map(c => [c.id, c.name]),v.clientId)}
     ${sel("status","Status",CSTAT.map(([s,l]) => [s,l]),v.status)}${field("format","Format",v.format || "","text",'placeholder="Reel, Carousel, Static..."')}
     ${field("pillar","Pillar / category",v.pillar || "")}${field("platform","Platforms",v.platform || "","text",'placeholder="IG, FB, TikTok"')}
@@ -2751,7 +2854,7 @@ document.addEventListener("click", async e => {
   if(el.closest("#modal")) closeModal();
   try {
     switch(act){
-      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : (S.lastWork || "dashboard")); break; }
+      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : sp === "trends" ? (S.lastTrends || "t-deck") : sp === "skills" ? (S.lastSkills || "s-plan") : (S.lastWork || "dashboard")); break; }
       case "c:import": importContent(); break;
       case "c:new": cEdit(); break;
       case "c:open": if(!CT.justDragged) cOpen(item()); break;
@@ -3129,11 +3232,451 @@ document.addEventListener("change", async e => {
   if(t.id === "ywc"){ Y.wc = t.value; render(); }
 });
 
+/* ---------------- Trends space ---------------- */
+const TR = { saved:[], cfg:{}, loaded:{ saved:false, cfg:false }, feeds:{}, busy:{}, q:"", client:"", sf:"all", sc:"", queue:[], running:false, mcol:"" };
+const gnURL = (q, R = "US", d = 7) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + (d ? ` when:${d}d` : ""))}&hl=en-${R}&gl=${R}&ceid=${R}:en`;
+const CC_LINKS = r => [["TikTok trending songs", `https://ads.tiktok.com/business/creativecenter/inspiration/popular/music/pc/en?region=${r}`], ["TikTok hashtags", `https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en?region=${r}`], ["TikTok creators", `https://ads.tiktok.com/business/creativecenter/inspiration/popular/creator/pc/en?region=${r}`]];
+const TDEF = [
+  { id:"ng-trends", title:"Trending in Nigeria", type:"trends", geo:"NG", client:"", links:[["Google Trends NG", "https://trends.google.com/trending?geo=NG"], ["X trends NG", "https://trends24.in/nigeria/"]] },
+  { id:"us-trends", title:"Trending in the US", type:"trends", geo:"US", client:"", links:[["Google Trends US", "https://trends.google.com/trending?geo=US"], ["X trends US", "https://trends24.in/united-states/"]] },
+  { id:"meta-ads", title:"Meta ads updates", type:"news", q:'"Meta ads" OR "Facebook ads" OR "Instagram ads" OR "Advantage+"', region:"US", days:7, client:"" },
+  { id:"tiktok-ads", title:"TikTok ads updates", type:"news", q:'"TikTok ads" OR "TikTok for Business" OR "TikTok Shop" OR "TikTok Ads Manager"', region:"US", days:7, client:"" },
+  { id:"smt", title:"Platform updates", type:"rss", url:"https://www.socialmediatoday.com/feeds/news/", client:"" },
+  { id:"mdive", title:"Marketing industry", type:"rss", url:"https://www.marketingdive.com/feeds/news/", client:"" },
+  { id:"ng-mkt", title:"Nigerian marketing and brands", type:"news", q:"(marketing OR advertising OR campaign OR brand) Nigeria", region:"NG", days:7, client:"Antropee" },
+  { id:"nysc", title:"NYSC news", type:"news", q:'NYSC OR "corps members" OR "Youth Corps"', region:"NG", days:7, client:"Corperland" },
+  { id:"ng-jobs", title:"Jobs and young Nigerians", type:"news", q:'("graduate jobs" OR "job vacancies" OR internship OR "youth unemployment") Nigeria', region:"NG", days:7, client:"Corperland" },
+  { id:"techcabal", title:"African tech", type:"rss", url:"https://techcabal.com/feed/", client:"Blacksmith Experience" },
+  { id:"tc", title:"Global tech", type:"rss", url:"https://techcrunch.com/feed/", client:"Blacksmith Experience" },
+  { id:"ai", title:"AI news", type:"news", q:'AI OR "artificial intelligence" OR OpenAI OR ChatGPT', region:"US", days:3, client:"Blacksmith Experience" },
+  { id:"faith", title:"Faith and Gen Z", type:"news", q:'("Gen Z" OR youth OR app OR "social media") (Christian OR church OR faith)', region:"US", days:7, client:"Ziona" },
+  { id:"ng-music", title:"Top songs Nigeria", type:"music", geo:"ng", client:"", links:CC_LINKS("NG") },
+  { id:"us-music", title:"Top songs US", type:"music", geo:"us", client:"", links:CC_LINKS("US") },
+  { id:"sounds", title:"Viral sounds and trends", type:"news", q:'"trending sound" OR "viral sound" OR "TikTok trend" OR "trending audio"', region:"US", days:7, client:"" },
+  { id:"afro", title:"Afrobeats news", type:"rss", url:"https://notjustok.com/feed/", client:"" }
+];
+const TPRESETS = [
+  ...TDEF,
+  { id:"adweek", title:"Adweek", type:"rss", url:"https://www.adweek.com/feed/", client:"" },
+  { id:"smx", title:"Social Media Examiner", type:"rss", url:"https://www.socialmediaexaminer.com/feed/", client:"" },
+  { id:"metanews", title:"Meta newsroom", type:"rss", url:"https://about.fb.com/news/feed/", client:"" },
+  { id:"verge", title:"The Verge", type:"rss", url:"https://www.theverge.com/rss/index.xml", client:"Blacksmith Experience" },
+  { id:"punch", title:"Punch Nigeria", type:"rss", url:"https://punchng.com/feed/", client:"" },
+  { id:"legit", title:"Legit.ng", type:"rss", url:"https://www.legit.ng/rss/all.rss", client:"" },
+  { id:"ctoday", title:"Christianity Today", type:"rss", url:"https://www.christianitytoday.com/feed/", client:"Ziona" },
+  { id:"yt-ads", title:"YouTube and Google ads", type:"news", q:'"YouTube ads" OR "Google Ads" OR "Performance Max"', region:"US", days:7, client:"" },
+  { id:"snap-x-pin", title:"Snapchat, X and Pinterest ads", type:"news", q:'"Snapchat ads" OR "X ads" OR "Pinterest ads"', region:"US", days:14, client:"" },
+  { id:"ng-fintech", title:"Nigerian fintech", type:"news", q:"fintech Nigeria", region:"NG", days:7, client:"" },
+  { id:"gb-trends", title:"Trending in the UK", type:"trends", geo:"GB", client:"" }
+];
+const tCols = () => (Array.isArray(TR.cfg.cols) && TR.cfg.cols.length ? TR.cfg.cols : TDEF);
+const tURL = c => c.type === "news" ? gnURL(c.q || "", c.region || "US", num(c.days)) : c.type === "trends" ? `https://trends.google.com/trending/rss?geo=${c.geo || "NG"}` : c.type === "music" ? `https://rss.applemarketingtools.com/api/v2/${(c.geo || "ng").toLowerCase()}/music/most-played/25/songs.rss` : (c.url || "");
+const TKIND = [["news", "News search (Google News)"], ["rss", "Website RSS feed"], ["trends", "Google Trends (daily searches)"], ["music", "Top songs (Apple Music)"]];
+const TREG = [["NG", "Nigeria"], ["US", "United States"], ["GB", "United Kingdom"], ["GH", "Ghana"], ["KE", "Kenya"], ["ZA", "South Africa"]];
+const tCache = () => { try { return JSON.parse(localStorage.getItem("zdm_feeds") || "{}"); } catch(e){ return {}; } };
+const tCacheSet = (k, v) => { try { const c = tCache(); c[k] = v; Object.keys(c).forEach(x => { if(Date.now() - (c[x].at || 0) > 864e5) delete c[x]; }); localStorage.setItem("zdm_feeds", JSON.stringify(c)); } catch(e){} };
+const tSeen = () => { try { return JSON.parse(localStorage.getItem("zdm_seen") || "{}"); } catch(e){ return {}; } };
+const ago = s => { const t = Date.parse(String(s || "").replace(" ", "T") + (/Z|[+-]\d\d:?\d\d$/.test(s || "") ? "" : "Z")); if(!t) return ""; const m = Math.round((Date.now() - t) / 6e4); if(m < 1) return "now"; if(m < 60) return m + "m"; const h = Math.round(m / 60); if(h < 24) return h + "h"; const d = Math.round(h / 24); return d < 30 ? d + "d" : fmt(new Date(t).toISOString().slice(0, 10)); };
+const tTime = s => Date.parse(String(s || "").replace(" ", "T") + (/Z|[+-]\d\d:?\d\d$/.test(s || "") ? "" : "Z")) || 0;
+function tClean(c, it){
+  let title = (it.title || "").replace(/&amp;/g, "&").replace(/&#39;|&#039;/g, "'").replace(/&quot;/g, '"'), source = it.author || "";
+  if(c.type === "news"){ const m = title.match(/^(.*) - ([^-]{2,60})$/); if(m){ title = m[1]; source = m[2]; } }
+  let desc = (it.description || "").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  if(c.type === "news" || desc.startsWith(title.slice(0, 30))) desc = "";
+  let link = it.link || "";
+  if(c.type === "trends" && (!link || /trending\/rss/.test(link))) link = `https://www.google.com/search?q=${encodeURIComponent(title)}`;
+  if(c.type === "music") source = source || "Apple Music";
+  if(!link) link = `https://www.google.com/search?q=${encodeURIComponent(title)}&tbm=nws`;
+  return { title, source:source || "", desc:desc.slice(0, 220), link, at:it.pubDate || "", img:it.thumbnail || (it.enclosure && it.enclosure.link) || "" };
+}
+async function tFetch(c, force = false){
+  const url = tURL(c); if(!url) return;
+  const cached = tCache()[url];
+  if(!force && cached && Date.now() - cached.at < 20 * 6e4){ TR.feeds[c.id] = { items:cached.items, at:cached.at }; return; }
+  if(cached && !TR.feeds[c.id]) TR.feeds[c.id] = { items:cached.items, at:cached.at, stale:true };
+  TR.busy[c.id] = true; tPaint(c.id);
+  let err = "";
+  for(let a = 0; a < (window.ZDM_PREVIEW ? 1 : 3); a++){
+    try {
+      const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=" + encodeURIComponent(url), { cache:"no-store" });
+      const j = await r.json();
+      if(j.status === "ok"){ const items = (j.items || []).map(it => tClean(c, it)); TR.feeds[c.id] = { items, at:Date.now() }; tCacheSet(url, { items, at:Date.now() }); err = ""; break; }
+      err = j.message || "Feed error"; if(/too many/i.test(err)){ await new Promise(r => setTimeout(r, 3500 + a * 2500)); continue; } break;
+    } catch(e){ err = "Couldn't reach the feed service"; await new Promise(r => setTimeout(r, 1500)); }
+  }
+  if(err){ if(window.ZDM_PREVIEW && window.ZDM_FEEDS && window.ZDM_FEEDS[c.id]) TR.feeds[c.id] = { items:window.ZDM_FEEDS[c.id].map(it => tClean(c, it)), at:Date.now(), sample:true }; else TR.feeds[c.id] = { ...(TR.feeds[c.id] || { items:[] }), err }; }
+  TR.busy[c.id] = false; tPaint(c.id);
+}
+function tLoadAll(force = false){
+  const cols = tCols().filter(c => !c.off);
+  TR.queue = cols.map(c => c.id); if(TR.running) return; TR.running = true;
+  (async () => { while(TR.queue.length){ const id = TR.queue.shift(), c = tCols().find(x => x.id === id); if(!c) continue; const fresh = !force && tCache()[tURL(c)] && Date.now() - tCache()[tURL(c)].at < 20 * 6e4; await tFetch(c, force); if(!fresh && !window.ZDM_PREVIEW) await new Promise(r => setTimeout(r, 1300)); } TR.running = false; })();
+}
+function tPaint(id){ // repaint one column without re-rendering the whole deck (keeps scroll)
+  if(S.view !== "t-deck") return;
+  const el = document.querySelector(`.tcol[data-col="${CSS.escape(id)}"]`); const c = tCols().find(x => x.id === id);
+  if(el && c){ const b = el.querySelector(".tbody"), st = b ? b.scrollTop : 0; el.outerHTML = tColHTML(c); const nb = document.querySelector(`.tcol[data-col="${CSS.escape(id)}"] .tbody`); if(nb) nb.scrollTop = st; }
+}
+const tClientId = name => (S.clients.find(c => c.name.toLowerCase() === String(name || "").toLowerCase()) || {}).id || "";
+const tTag = name => name ? `<span class="pill own" style="border-color:${clientColor(tClientId(name))}"><span class="dotc" style="background:${clientColor(tClientId(name))}"></span>${esc(name)}</span>` : "";
+function tItemHTML(c, it, i, seenAt){
+  const isNew = seenAt && tTime(it.at) > seenAt, q = TR.q.toLowerCase();
+  if(q && !`${it.title} ${it.desc} ${it.source}`.toLowerCase().includes(q)) return "";
+  const saved = TR.saved.some(s => s.link && s.link === it.link);
+  return `<div class="titem ${isNew ? "new" : ""}">${c.type === "music" && it.img ? `<img src="${esc(it.img)}" alt="" loading="lazy" class="tart">` : ""}${c.type === "trends" || c.type === "music" ? `<span class="trank">${i + 1}</span>` : ""}
+    <div class="tib"><a class="tt" href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>${it.desc ? `<div class="td">${esc(clip(it.desc, 150))}</div>` : ""}
+    <div class="tm">${it.source ? `<span>${esc(clip(it.source, 34))}</span>` : ""}${it.at ? `<span>${ago(it.at)}</span>` : ""}${isNew ? `<b class="tnew">new</b>` : ""}</div>
+    <div class="ta"><button class="${saved ? "on" : ""}" data-act="t:save" data-col="${esc(c.id)}" data-i="${i}">${saved ? "&#9733; Saved" : "&#9734; Save"}</button><button data-act="t:idea" data-col="${esc(c.id)}" data-i="${i}">+ Post idea</button>${c.type === "music" || c.type === "trends" ? `<a href="https://www.tiktok.com/search?q=${encodeURIComponent(it.title)}" target="_blank" rel="noopener">TikTok</a>` : ""}</div></div></div>`;
+}
+function tColHTML(c){
+  const f = TR.feeds[c.id], busy = TR.busy[c.id], seenAt = (tSeen()[c.id] || 0);
+  const items = f && f.items ? f.items : [];
+  const newN = seenAt ? items.filter(it => tTime(it.at) > seenAt).length : 0;
+  return `<section class="tcol" data-col="${esc(c.id)}"><header><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><div style="min-width:0"><b>${esc(c.title)}</b><div class="small muted" style="font-weight:700">${esc(TKIND.find(k => k[0] === c.type)?.[1].split(" (")[0] || "")}${c.type === "news" && c.region ? ` &middot; ${esc(c.region)}` : ""}${f && f.at ? ` &middot; ${ago(new Date(f.at).toISOString())}` : ""}${newN ? ` &middot; <b style="color:var(--berry)">${newN} new</b>` : ""}</div></div>
+    <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="icon" data-act="t:refresh" data-col="${esc(c.id)}" title="Refresh" aria-label="Refresh ${esc(c.title)}">${busy ? "&#8230;" : "&#8635;"}</button><button class="icon" data-act="t:colmenu" data-col="${esc(c.id)}" title="Column settings" aria-label="Settings for ${esc(c.title)}">&#8943;</button></div></div>
+    ${c.client ? `<div style="margin-top:6px">${tTag(c.client)}</div>` : ""}
+    ${c.links && c.links.length ? `<div class="tlinks">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &#8599;</a>`).join("")}</div>` : ""}</header>
+    <div class="tbody">${f && f.sample ? `<div class="tnote">Sample items. Live feeds load on your hosted version.</div>` : ""}${f && f.err && !items.length ? `<div class="tnote">${esc(f.err)}. <button class="icon" data-act="t:refresh" data-col="${esc(c.id)}">Try again</button></div>` : ""}
+    ${!f && !busy ? `<div class="tnote">Waiting to load...</div>` : ""}${busy && !items.length ? `<div class="tsk"></div><div class="tsk"></div><div class="tsk"></div>` : ""}
+    ${items.map((it, i) => tItemHTML(c, it, i, seenAt)).join("") || (f && !f.err && !busy ? `<div class="tnote">Nothing here right now.</div>` : "")}</div></section>`;
+}
+function viewTDeck(){
+  const cols = tCols().filter(c => !c.off && (!TR.client || (TR.client === "_none" ? !c.client : c.client === TR.client)));
+  const clients = [...new Set(tCols().map(c => c.client).filter(Boolean))];
+  if(!TR.started){ TR.started = true; setTimeout(() => tLoadAll(false), 30); }
+  setTimeout(() => { const d = $("#tdeck"); if(d && TR.dx) d.scrollLeft = TR.dx; }, 0);
+  const mc = TR.mcol && cols.some(c => c.id === TR.mcol) ? TR.mcol : (cols[0] || {}).id;
+  return `<div class="head"><div><h1>Trends</h1><div class="sub">Live news, platform updates, what Nigeria and the US are searching, and top songs. Save anything useful or turn it into a post idea.</div></div>
+    <div class="row"><button class="btn ghost" data-act="t:refreshall">&#8635; Refresh all</button><button class="btn accent" data-act="t:spot">+ Spotted a trend</button></div></div>
+  <div class="cbar noprint"><div class="chips scrollrow"><button class="chip ${!TR.client ? "on" : ""}" data-act="t:client" data-v="">Everything</button><button class="chip ${TR.client === "_none" ? "on" : ""}" data-act="t:client" data-v="_none">General</button>${clients.map(n => `<button class="chip ${TR.client === n ? "on" : ""}" data-act="t:client" data-v="${esc(n)}"><span class="dotc" style="background:${clientColor(tClientId(n))}"></span>${esc(n)}</button>`).join("")}</div>
+    <input id="tq" type="search" placeholder="Filter every column" value="${esc(TR.q)}" style="max-width:260px"></div>
+  <div class="tjump scrollrow">${cols.map(c => `<button class="chip ${c.id === mc ? "on" : ""}" data-act="t:jump" data-col="${esc(c.id)}">${esc(c.title)}</button>`).join("")}</div>
+  <div class="tdeck" id="tdeck">${cols.map(tColHTML).join("") || `<div class="card empty">No columns. Add some in Sources.</div>`}
+    <button class="tcol tadd" data-act="t:addcol"><span>+</span>Add a column</button></div>`;
+}
+function viewTSaved(){
+  const L = TR.saved.filter(s => (TR.sf === "all" ? s.status !== "skip" : s.status === TR.sf) && (!TR.sc || s.client === TR.sc)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const ST = [["spotted", "Spotted", "#FFF5CC"], ["idea", "Idea", "#E7D4FF"], ["used", "Used", "#D9F5E6"], ["skip", "Skipped", "#F0EDE6"]];
+  const clients = [...new Set([...S.clients.map(c => c.name), ...TR.saved.map(s => s.client).filter(Boolean)])];
+  return `<div class="head"><div><h1>Saved trends</h1><div class="sub">${TR.saved.filter(s => s.status !== "skip" && s.status !== "used").length} waiting to be used. Tag them to a client, jot the idea, then send them to the content calendar.</div></div><div class="row"><button class="btn accent" data-act="t:spot">+ Spotted a trend</button></div></div>
+  <div class="cbar noprint"><div class="chips scrollrow">${[["all", "All"], ...ST.map(s => [s[0], s[1]])].map(([v, l]) => `<button class="chip ${TR.sf === v ? "on" : ""}" data-act="t:sf" data-v="${v}">${l} (${v === "all" ? TR.saved.filter(s => s.status !== "skip").length : TR.saved.filter(s => s.status === v).length})</button>`).join("")}</div>
+    <select id="tsc" style="max-width:220px"><option value="">Every client</option>${clients.map(c => `<option ${TR.sc === c ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+  ${L.length ? `<div class="ywgrid">${L.map(s => `<div class="ywcard tsv"><div class="row" style="justify-content:space-between;gap:6px"><span class="pill">${esc(s.platform || s.source || "Trend")}</span>${tTag(s.client)}</div>
+    <div class="ttl" data-act="t:edit" data-id="${esc(s.id)}">${esc(s.title)}</div>${s.link ? `<a class="small" style="font-weight:800;word-break:break-all" href="${esc(s.link)}" target="_blank" rel="noopener">${esc(clip(s.link.replace(/^https?:\/\/(www\.)?/, ""), 60))} &#8599;</a>` : ""}
+    ${s.note ? `<div class="ynote">${esc(s.note)}</div>` : ""}<div class="small muted" style="font-weight:700">Saved ${fmt(new Date(s.createdAt || Date.now()).toISOString().slice(0, 10))}${s.colTitle ? ` from ${esc(s.colTitle)}` : ""}</div>
+    <div class="ywst">${ST.map(x => `<button class="${s.status === x[0] ? "on" : ""}" style="--sb:${x[2]}" data-act="t:st" data-id="${esc(s.id)}" data-v="${x[0]}">${x[1]}</button>`).join("")}<button data-act="t:topost" data-id="${esc(s.id)}">&#8594; Post</button></div></div>`).join("")}</div>`
+  : `<div class="card empty"><span class="big">Nothing saved yet</span>Tap Save on anything in the deck, or add a trend you spotted on TikTok, Instagram or X.</div>`}`;
+}
+function viewTSources(){
+  const cols = tCols(), have = new Set(cols.map(c => c.id));
+  return `<div class="head"><div><h1>Sources</h1><div class="sub">Your columns, in order. Add a Google News search for anything (a client, a competitor, a hashtag), a website's RSS feed, Google Trends for a country, or top songs.</div></div><div class="row"><button class="btn accent" data-act="t:addcol">+ Add column</button></div></div>
+  <div class="card" style="padding:0">${cols.map((c, i) => `<div class="tsrc ${c.off ? "off" : ""}"><div style="min-width:0"><b>${esc(c.title)}</b> ${tTag(c.client)}<div class="small muted" style="font-weight:700;word-break:break-word">${esc(TKIND.find(k => k[0] === c.type)?.[1] || "")}${c.type === "news" ? `: ${esc(c.q)} &middot; ${esc(c.region)}, last ${num(c.days) || "any"} days` : c.type === "rss" ? `: ${esc(c.url)}` : c.geo ? `: ${esc(String(c.geo).toUpperCase())}` : ""}</div></div>
+    <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="icon" data-act="t:move" data-col="${esc(c.id)}" data-d="-1" ${i ? "" : "disabled"} aria-label="Move up">&uarr;</button><button class="icon" data-act="t:move" data-col="${esc(c.id)}" data-d="1" ${i < cols.length - 1 ? "" : "disabled"} aria-label="Move down">&darr;</button><button class="icon" data-act="t:toggle" data-col="${esc(c.id)}">${c.off ? "Show" : "Hide"}</button><button class="icon" data-act="t:editcol" data-col="${esc(c.id)}">Edit</button></div></div>`).join("")}</div>
+  <h2 class="ysec">Quick add</h2><div class="tpre">${TPRESETS.filter(p => !have.has(p.id)).map(p => `<button class="chip" data-act="t:preset" data-id="${esc(p.id)}">+ ${esc(p.title)}${p.client ? ` <span class="muted">(${esc(p.client)})</span>` : ""}</button>`).join("") || `<span class="small muted">Every preset is already in your deck.</span>`}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="icon" data-act="t:reset">Reset columns to the defaults</button></div>`;
+}
+async function tSaveCols(cols){ TR.cfg.cols = cols; render(); await setDoc(dref("settings", "trends"), { cols }, { merge:true }); }
+function tColForm(c = null){
+  const v = c || { type:"news", title:"", q:"", region:"NG", days:7, url:"", geo:"NG", client:"" };
+  modal(c ? "Edit column" : "Add a column", `<div class="fgrid">${field("title", "Column name", v.title, "text", 'required placeholder="e.g. Competitor watch"', true)}
+    ${sel("type", "Type", TKIND, v.type, true)}
+    ${field("q", "Search for (Google News)", v.q || "", "text", 'placeholder="e.g. NYSC OR \\"corps members\\""', true)}
+    ${sel("region", "News region", TREG, v.region || "NG")}${field("days", "From the last (days)", v.days ?? 7, "number", 'min="0" max="60"')}
+    ${field("url", "RSS feed address (website feed)", v.url || "", "url", 'placeholder="https://site.com/feed/"', true)}
+    ${sel("geo", "Country (Trends / Songs)", TREG, String(v.geo || "NG").toUpperCase())}${sel("client", "Tag to a client", [["", "General"], ...S.clients.map(x => [x.name, x.name])], v.client || "")}
+    <div class="full small muted" style="font-weight:600">News search uses the search box, region and days. RSS uses the feed address. Trends and Songs use the country.</div></div>
+    ${c ? `<div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="t:delcol" data-col="${esc(c.id)}">Remove this column</button></div>` : ""}`, c ? "Save" : "Add column", async d => {
+    if(!d.title.trim()) throw new Error("Name the column");
+    if(d.type === "news" && !d.q.trim()) throw new Error("Type what to search for");
+    if(d.type === "rss" && !/^https?:\/\//.test(d.url.trim())) throw new Error("Add the feed address");
+    const nc = { id:c ? c.id : "c" + Date.now().toString(36), title:d.title.trim(), type:d.type, q:d.q.trim(), region:d.region, days:num(d.days), url:d.url.trim(), geo:d.type === "music" ? d.geo.toLowerCase() : d.geo, client:d.client, links:c ? (c.links || []) : (d.type === "music" ? CC_LINKS(d.geo) : []) };
+    const cols = tCols().map(x => ({ ...x })); if(c){ const i = cols.findIndex(x => x.id === c.id); cols[i] = { ...cols[i], ...nc }; } else cols.push(nc);
+    delete TR.feeds[nc.id]; await tSaveCols(cols); tFetch(nc, true); toast(c ? "Column saved" : "Column added");
+  });
+}
+function tSpotForm(s = null, pre = {}){
+  const v = s || { title:"", link:"", platform:"TikTok", client:"", note:"", status:"spotted", ...pre };
+  modal(s ? "Edit trend" : "Spotted a trend", `<div class="fgrid">${field("title", "What's the trend?", v.title, "text", 'required placeholder="Sound, format, meme, news..."', true)}${field("link", "Link", v.link || "", "url", 'placeholder="TikTok, IG, X or article link"', true)}
+    ${sel("platform", "Where", ["TikTok", "Instagram", "X", "YouTube", "News", "Google Trends", "Music", "Other"].map(p => [p, p]), v.platform || "Other")}${sel("client", "For which client?", [["", "Not sure yet"], ...S.clients.map(x => [x.name, x.name])], v.client || "")}
+    ${sel("status", "Status", [["spotted", "Spotted"], ["idea", "Idea"], ["used", "Used"], ["skip", "Skipped"]], v.status || "spotted")}${area("note", "The idea / why it matters", v.note || "")}</div>
+    ${s ? `<div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="t:del" data-id="${esc(s.id)}">Delete</button></div>` : ""}`, s ? "Save" : "Save trend", async d => {
+    const data = { title:d.title.trim(), link:d.link.trim(), platform:d.platform, client:d.client, status:d.status, note:d.note.trim() };
+    if(!data.title) throw new Error("Describe the trend");
+    if(s) await updateDoc(dref("trends", s.id), { ...data, updatedAt:Date.now() }); else await addDoc(col("trends"), { ...data, source:v.source || "", colTitle:v.colTitle || "", createdAt:Date.now() });
+    toast(s ? "Saved" : "Trend saved");
+  });
+}
+function tToPost(t){
+  const cid = tClientId(t.client) || CT.client || (S.clients[0] || {}).id;
+  cEdit(null, today(), { clientId:cid, status:"planned", title:t.title, hook:t.title, notes:[t.note, t.link].filter(Boolean).join("\n"), cta:"" });
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("t:")) return;
+  const colId = el.dataset.col, c = () => tCols().find(x => x.id === colId), item = () => (TR.feeds[colId] || { items:[] }).items[Number(el.dataset.i)];
+  if(el.closest("#modal")) closeModal();
+  try {
+    switch(act){
+      case "t:refresh": tFetch(c(), true); break;
+      case "t:refreshall": tLoadAll(true); toast("Refreshing every column"); break;
+      case "t:client": TR.client = el.dataset.v; render(); break;
+      case "t:jump": TR.mcol = colId; document.querySelectorAll(".tjump .chip").forEach(b => b.classList.toggle("on", b.dataset.col === colId)); document.querySelector(`.tcol[data-col="${CSS.escape(colId)}"]`)?.scrollIntoView({ behavior:"smooth", inline:"start", block:"nearest" }); break;
+      case "t:seen": break;
+      case "t:save": { const it = item(), col_ = c(); if(!it) break; const ex = TR.saved.find(s => s.link && s.link === it.link); if(ex){ await deleteDoc(dref("trends", ex.id)); toast("Removed from saved"); break; }
+        await addDoc(col("trends"), { title:it.title, link:it.link, source:it.source || "", platform:col_.type === "music" ? "Music" : col_.type === "trends" ? "Google Trends" : "News", client:col_.client || "", colTitle:col_.title, note:"", status:"spotted", createdAt:Date.now() }); toast("Saved to trends"); break; }
+      case "t:idea": { const it = item(), col_ = c(); if(!it) break; tToPost({ title:it.title, link:it.link, client:col_.client, note:`From ${col_.title}${it.source ? ` (${it.source})` : ""}` }); break; }
+      case "t:spot": tSpotForm(); break;
+      case "t:edit": tSpotForm(TR.saved.find(s => s.id === el.dataset.id)); break;
+      case "t:del": { const s = TR.saved.find(x => x.id === el.dataset.id); confirmDel("Delete this trend?", esc(s.title), () => deleteDoc(dref("trends", s.id))); break; }
+      case "t:st": { const s = TR.saved.find(x => x.id === el.dataset.id); if(!s) break; s.status = el.dataset.v; render(); await updateDoc(dref("trends", s.id), { status:el.dataset.v, updatedAt:Date.now() }); break; }
+      case "t:topost": { const s = TR.saved.find(x => x.id === el.dataset.id); tToPost(s); if(s.status !== "used") updateDoc(dref("trends", s.id), { status:"used", updatedAt:Date.now() }); break; }
+      case "t:sf": TR.sf = el.dataset.v; render(); break;
+      case "t:addcol": tColForm(); break;
+      case "t:editcol": case "t:colmenu": tColForm(c()); break;
+      case "t:delcol": { const cc = c(); confirmDel("Remove this column?", esc(cc.title), () => tSaveCols(tCols().filter(x => x.id !== cc.id))); break; }
+      case "t:toggle": await tSaveCols(tCols().map(x => x.id === colId ? { ...x, off:!x.off } : x)); break;
+      case "t:move": { const cols = tCols().map(x => ({ ...x })), i = cols.findIndex(x => x.id === colId), j = i + Number(el.dataset.d); if(j < 0 || j >= cols.length) break; [cols[i], cols[j]] = [cols[j], cols[i]]; await tSaveCols(cols); break; }
+      case "t:preset": { const p = TPRESETS.find(x => x.id === el.dataset.id); await tSaveCols([...tCols().map(x => ({ ...x })), { ...p }]); tFetch(p, false); toast(`${p.title} added`); break; }
+      case "t:reset": confirmDel("Reset your columns?", "Your columns go back to the default set. Saved trends stay.", () => tSaveCols(TDEF.map(x => ({ ...x })))); break;
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("input", e => { if(e.target.id === "tq"){ TR.q = e.target.value; tCols().forEach(c => tPaint(c.id)); } });
+document.addEventListener("change", e => { if(e.target.id === "tsc"){ TR.sc = e.target.value; render(); } });
+// mark columns as seen when leaving the deck
+function tMarkSeen(){ try { const s = tSeen(); Object.entries(TR.feeds).forEach(([id, f]) => { const mx = Math.max(0, ...(f.items || []).map(it => tTime(it.at))); if(mx) s[id] = mx; }); localStorage.setItem("zdm_seen", JSON.stringify(s)); } catch(e){} }
+window.addEventListener("hashchange", () => { if(!location.hash.startsWith("#t-deck")) tMarkSeen(); });
+document.addEventListener("visibilitychange", () => { if(document.hidden && S.view === "t-deck") tMarkSeen(); });
+document.addEventListener("scroll", e => { const d = e.target; if(d && d.id === "tdeck") TR.dx = d.scrollLeft; if(d && d.id === "tdeck" && innerWidth <= 900){ const cols = [...d.querySelectorAll(".tcol[data-col]")]; const i = Math.round(d.scrollLeft / Math.max(1, d.clientWidth)); const id = cols[i]?.dataset.col; if(id && id !== TR.mcol){ TR.mcol = id; document.querySelectorAll(".tjump .chip").forEach(b => b.classList.toggle("on", b.dataset.col === id)); document.querySelector(`.tjump .chip[data-col="${CSS.escape(id)}"]`)?.scrollIntoView({ inline:"center", block:"nearest" }); } } }, true);
+
+/* ---------------- Skills space ---------------- */
+const SK = { skills:[], lessons:[], cfg:{}, loaded:{ skills:false, lessons:false, cfg:false }, seeding:false, open:"", nf:"" };
+const SK_END = "2027-01-04";
+const LKIND = [["video", "Video"], ["course", "Course"], ["practice", "Practice"], ["exam", "Exam"], ["task", "Task"]];
+const CSTAT2 = [["none", "No certificate", "#F0EDE6"], ["todo", "Not started", "#FFFFFF"], ["registered", "Registered", "#FFF5CC"], ["booked", "Exam booked", "#E7D4FF"], ["passed", "Passed", "#D9F5E6"], ["failed", "Retake needed", "#FFD6D6"]];
+const ytId = u => { const m = String(u || "").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : ""; };
+const skOf = id => SK.skills.find(s => s.id === id) || { name:"General", color:"#C9B8C5", id:"" };
+const lSort = (a, b) => (a.date || "9").localeCompare(b.date || "9") || (a.order || 0) - (b.order || 0);
+const mins = l => num(l.mins);
+const minTxt = m => m >= 60 ? `${Math.floor(m / 60)}h ${m % 60 ? (m % 60) + "m" : ""}` : `${m}m`;
+
+function skSeed(){
+  const S_ = [
+    { key:"tiktok", name:"TikTok Ads", color:"#FD7AC0", goal:"Run TikTok campaigns confidently and pass the TikTok Media Buying Certification.", cert:{ name:"TikTok Media Buying Certification", url:"https://ads.tiktok.com/business/en/academy/tiktok-certification", status:"todo", date:"2026-12-22", notes:"2-hour proctored online exam booked through Webassessor (Kryterion). Paid exam: the fee shows at registration. Credential lasts 2 years. You get a study guide and practice test after registering. Need ID, a quiet room and stable internet on the day." } },
+    { key:"pinterest", name:"Pinterest Ads", color:"#E60023", goal:"Learn Pinterest Ads Manager and pass the Pinterest Media Buyer Certification.", cert:{ name:"Pinterest Media Buyer Certification", url:"https://www.pinterestacademy.com/student/path/3244796", status:"todo", date:"2026-12-19", notes:"Free. 60 questions, 90 minutes, one sitting, 70% to pass. If you fail you wait 14 days to retake, which is why it's scheduled early (a retake would land on 2 January)." } },
+    { key:"x", name:"X Ads basics", color:"#14171A", goal:"Know how to set up an X ads account and run a simple campaign for a client.", cert:{ name:"", url:"https://business.x.com/en/help", status:"none", date:"", notes:"X doesn't run a current public ads certification, so the goal here is working knowledge." } },
+    { key:"snap", name:"Snapchat Ads basics", color:"#F5C400", goal:"Set up Snapchat Ads Manager, run a basic campaign, and earn the free Snap Focus certification.", cert:{ name:"Snap Focus certification", url:"https://focus.snapchat.com", status:"todo", date:"2027-01-03", notes:"Free courses and exam on Snapchat's Snap Focus learning platform. Log in with your Snapchat account. Having an Ads Manager account helps." } }
+  ];
+  const L = [], add = (sk, date, kind, title, o = {}) => L.push({ sk, date, kind, title, url:o.url || "", mins:o.mins || 0, by:o.by || "", note:o.note || "", order:L.length });
+  const yt = (id, by = "Innocent Popka") => ({ url:`https://www.youtube.com/watch?v=${id}`, by });
+  const P = (id, m) => ({ ...yt(id), mins:m });
+  // Week 1: TikTok foundations
+  add("tiktok", "2026-12-07", "video", "Create a TikTok Ads Manager account (2026)", P("8pIHToU9vvg", 11));
+  add("tiktok", "2026-12-07", "video", "Verify your TikTok Business Center", P("AEr7XtmhT5M", 3));
+  add("tiktok", "2026-12-07", "video", "Link a TikTok account to Ads Manager", P("vyAlBtc9QIE", 3));
+  add("tiktok", "2026-12-08", "video", "New way to fund TikTok ads in Nigeria", P("Ey0axdJ2mWw", 3));
+  add("tiktok", "2026-12-08", "video", "Bank cards that work for TikTok ads in Nigeria", P("rxGAagG-_9g", 4));
+  add("tiktok", "2026-12-08", "video", "TikTok ads for beginners: full walkthrough", P("B3xjZ2U2wRc", 23));
+  add("tiktok", "2026-12-09", "video", "Target your ideal audience in Ads Manager", P("b1yx2e66bN0", 8));
+  add("tiktok", "2026-12-09", "video", "Target specific states and cities", P("oaRWHjZRbjE", 4));
+  add("tiktok", "2026-12-09", "video", "Master TikTok audience targeting", P("-kWVXv4PLV0", 15));
+  add("tiktok", "2026-12-10", "video", "TikTok Pixel setup", P("dZDVKQIKwwA", 5));
+  add("tiktok", "2026-12-10", "video", "TikTok Pixel on Selar (new method)", P("z8odVhcoH2I", 10));
+  add("tiktok", "2026-12-10", "video", "Audience retargeting", P("rv-oqrJcpFg", 11));
+  add("tiktok", "2026-12-11", "video", "Run TikTok sales ads (2026)", P("248vTWTpf4o", 8));
+  add("tiktok", "2026-12-11", "video", "Sales ads: targeting and budget optimisation", P("U2_CQ-CI4M0", 8));
+  add("tiktok", "2026-12-11", "video", "TikTok ads for followers", P("x1oV3mZViyA", 5));
+  add("tiktok", "2026-12-12", "video", "TikTok ads to WhatsApp", P("hgVSk1MwisE", 15));
+  add("tiktok", "2026-12-12", "video", "TikTok messaging ads for leads", P("kbpT3zuffRw", 12));
+  add("tiktok", "2026-12-12", "video", "Running TikTok ads for clients (agency setup)", P("aqzmFYiqZkg", 8));
+  add("tiktok", "2026-12-12", "task", "Register for the TikTok exam and book a slot for 22 December", { url:"https://ads.tiktok.com/business/en/academy/tiktok-certification", note:"Registration unlocks the study guide and practice test." });
+  add("tiktok", "2026-12-13", "course", "TikTok Academy: work through the Ads Manager courses", { url:"https://ads.tiktok.com/business/en/academy", mins:90 });
+  add("tiktok", "2026-12-13", "practice", "Build a full practice campaign in Ads Manager (draft for a client, don't launch)", { mins:45 });
+  // Week 2: Pinterest + TikTok exam prep
+  add("pinterest", "2026-12-14", "video", "Set up a Pinterest Business account (2026)", yt("mgHd9i8O6tw", "Pin Generator"));
+  add("pinterest", "2026-12-14", "course", "Enrol in Pinterest Academy (free) and start Advertising Essentials", { url:"https://www.pinterestacademy.com/", mins:45 });
+  add("tiktok", "2026-12-14", "task", "Read the TikTok study guide and exam topic coverage guide", { mins:45 });
+  add("pinterest", "2026-12-15", "video", "Pinterest ads tutorial for beginners", yt("sYDz1CntliE", "ZoCo Marketing"));
+  add("pinterest", "2026-12-15", "video", "Create a Pinterest ads campaign step by step (2026)", yt("O5eJmjHHunA", "Learn With Igor"));
+  add("pinterest", "2026-12-15", "course", "Advertising Essentials: courses 1 to 5", { url:"https://www.pinterestacademy.com/", mins:60 });
+  add("pinterest", "2026-12-16", "video", "Everything you need to know about Pinterest ads (2026)", yt("zAtEaVCL9O8", "Grow Pinterest with Jabed"));
+  add("pinterest", "2026-12-16", "video", "Pinterest catalog ads step by step", yt("uDei5UyIi5k", "Grow Pinterest with Jabed"));
+  add("pinterest", "2026-12-16", "course", "Advertising Essentials: courses 6 to 10 and the badge", { url:"https://www.pinterestacademy.com/", mins:60 });
+  add("tiktok", "2026-12-16", "exam", "TikTok practice test: note your weak areas", { mins:60 });
+  add("pinterest", "2026-12-17", "video", "A to Z Pinterest ads strategy (2026)", yt("VL3BLQbxtag", "Grow Pinterest with Jabed"));
+  add("pinterest", "2026-12-17", "video", "Pinterest ads that convert (creative)", yt("cRYrWM4qkxQ", "HubSpot Marketing"));
+  add("pinterest", "2026-12-17", "course", "Performance Essentials badge (10 short courses + quiz)", { url:"https://www.pinterestacademy.com/", mins:75 });
+  add("pinterest", "2026-12-18", "exam", "Pinterest study guide and practice exam", { url:"https://www.pinterestacademy.com/student/path/3244796", mins:60 });
+  add("tiktok", "2026-12-18", "task", "Revise TikTok weak areas from your notes", { mins:45 });
+  add("pinterest", "2026-12-19", "exam", "Sit the Pinterest Media Buyer Certification exam", { url:"https://www.pinterestacademy.com/student/path/3244796", mins:90, note:"60 questions, 90 minutes, 70% to pass. Do it in one sitting." });
+  // Week 3: TikTok exam + X
+  add("tiktok", "2026-12-21", "exam", "Final TikTok revision and practice test again", { mins:90 });
+  add("tiktok", "2026-12-22", "exam", "Sit the TikTok Media Buying Certification exam", { url:"https://ads.tiktok.com/business/en/academy/tiktok-certification", mins:120, note:"Proctored. ID ready, quiet room, stable internet." });
+  add("x", "2026-12-23", "video", "Create an X ads account step by step", P("trFtdlN1UoE", 5));
+  add("x", "2026-12-23", "video", "How to run X ads (2026)", P("MzxKVw0Gqc8", 12));
+  add("x", "2026-12-27", "course", "X Business help centre: objectives, targeting and ad formats", { url:"https://business.x.com/en/help", mins:45 });
+  add("x", "2026-12-27", "practice", "Draft one X campaign for a client (don't launch)", { mins:30 });
+  // Week 4: Snapchat + wrap up
+  add("snap", "2026-12-28", "video", "Create a Snapchat ads account", P("f7qRx64x_aI", 5));
+  add("snap", "2026-12-28", "video", "Run Snapchat ads step by step (beginner's guide)", P("l3BNVOBgAMw", 21));
+  add("snap", "2026-12-29", "course", "Snap Focus: intro to Snapchat and ad formats", { url:"https://focus.snapchat.com", mins:60 });
+  add("snap", "2026-12-30", "course", "Snap Focus: Ads Manager campaign activation", { url:"https://focus.snapchat.com", mins:75 });
+  add("snap", "2026-12-31", "practice", "Draft a Snapchat campaign for a client (don't launch)", { mins:30 });
+  add("pinterest", "2027-01-02", "task", "Only if needed: Pinterest retake window opens", { note:"14 days after the 19 December attempt." });
+  add("snap", "2027-01-03", "exam", "Snap Focus final exam", { url:"https://focus.snapchat.com", mins:45 });
+  add("", "2027-01-04", "task", "Wrap up: add certificates to LinkedIn, your CV and the Z Does Marketing site", { mins:30 });
+  return { S_, L };
+}
+async function skSeedRun(force = false){
+  if(SK.seeding) return; SK.seeding = true;
+  try {
+    const { S_, L } = skSeed(), now = Date.now(), b = writeBatch(db);
+    S_.forEach((s, i) => { const { key, ...d } = s; b.set(dref("skills", `s_${key}`), { ...d, order:i, createdAt:now + i }); });
+    L.forEach((l, i) => { const { sk, ...d } = l; b.set(dref("lessons", `l${pad(i)}`), { ...d, skillId:sk ? `s_${sk}` : "", done:false, notes:"", createdAt:now + i }); });
+    b.set(dref("settings", "skills"), { seeded:true, end:SK_END }, { merge:true });
+    await b.commit(); if(force) toast("Study plan loaded");
+  } catch(err){ toast(err.message || "Couldn't load the plan"); }
+  SK.seeding = false;
+}
+function skMaybeSeed(){
+  if(!SK.loaded.cfg || !SK.loaded.skills || !SK.loaded.lessons || SK.cfg.seeded || SK.seeding) return;
+  if(SK.skills.length || SK.lessons.length){ setDoc(dref("settings", "skills"), { seeded:true }, { merge:true }); return; }
+  skSeedRun();
+}
+const skReady = () => SK.loaded.skills && SK.loaded.lessons && SK.loaded.cfg && (SK.cfg.seeded || SK.skills.length) && !SK.seeding;
+function skLoading(){ return `<div class="card empty"><span class="big">Setting up your study plan...</span>Loading lessons and certifications.</div>`; }
+function skStreak(){ const days = new Set(SK.lessons.filter(l => l.done && l.doneAt).map(l => new Date(l.doneAt - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10))); let n = 0, d = today(); if(!days.has(d)) d = addDays(d, -1); while(days.has(d)){ n++; d = addDays(d, -1); } return n; }
+function lRow(l, showDate = false){
+  const s = skOf(l.skillId), late = !l.done && l.date && l.date < today();
+  return `<div class="lrow ${l.done ? "done" : ""}" style="--sc:${s.color}"><button class="chk ${l.done ? "on" : ""}" data-act="s:tick" data-id="${esc(l.id)}" aria-label="Mark done">${l.done ? "&#10003;" : ""}</button>
+    <div class="body" data-act="s:open" data-id="${esc(l.id)}"><div class="ttl">${ytId(l.url) ? `<span class="lplay">&#9654;</span>` : ""}${esc(l.title)}</div>
+    <div class="meta"><span class="lsk"><i style="background:${s.color}"></i>${esc(s.name)}</span><span class="pill">${esc((LKIND.find(k => k[0] === l.kind) || LKIND[0])[1])}</span>${mins(l) ? `<span>${minTxt(mins(l))}</span>` : ""}${showDate && l.date ? `<span style="${late ? "color:var(--berry);font-weight:800" : ""}">${late ? "Was due " : ""}${fmt(l.date)}</span>` : ""}${l.by ? `<span>${esc(l.by)}</span>` : ""}${l.notes ? `<span>&#9998; notes</span>` : ""}</div></div></div>`;
+}
+function viewSPlan(){
+  if(!skReady()) return skLoading();
+  const td = today(), end = SK.cfg.end || SK_END, L = SK.lessons.slice().sort(lSort);
+  const done = L.filter(l => l.done).length, left = Math.max(0, daysBetween(td, end));
+  const todayL = L.filter(l => l.date === td), late = L.filter(l => !l.done && l.date && l.date < td);
+  const nextUp = L.filter(l => !l.done && l.date > td).slice(0, 8);
+  const totalMin = L.reduce((s, l) => s + mins(l), 0), doneMin = L.filter(l => l.done).reduce((s, l) => s + mins(l), 0);
+  const certs = SK.skills.filter(s => s.cert && s.cert.name);
+  const start = L.find(l => l.date) ? weekStart(L.find(l => l.date).date) : weekStart(td);
+  const weeks = []; for(let w = start; w <= end; w = addDays(w, 7)) weeks.push(w);
+  return `<div class="hero thero skhero"><span class="stick">Skills sprint &middot; ends ${fmt(end)}</span>
+    <div class="row" style="justify-content:space-between;align-items:center;gap:16px;flex-wrap:nowrap"><div><h1 style="margin:0">${left ? `${left} day${left === 1 ? "" : "s"} to go` : td > end ? "Sprint finished" : "Last day!"}</h1>
+      <div class="sub">${done} of ${L.length} lessons done &middot; ${minTxt(doneMin)} of ${minTxt(totalMin)} watched or studied${skStreak() ? ` &middot; &#128293; ${skStreak()}-day streak` : ""}</div></div>
+      <div class="tring" style="--p:${pct(done, L.length)}"><div><b>${pct(done, L.length)}%</b><small>done</small></div></div></div>
+    <div class="skbars">${SK.skills.map(s => { const ls = L.filter(l => l.skillId === s.id), d = ls.filter(l => l.done).length; return `<button class="skbar" data-act="s:skill" data-id="${esc(s.id)}"><div class="row" style="justify-content:space-between;gap:8px"><b><i style="background:${s.color}"></i>${esc(s.name)}</b><span>${d}/${ls.length}</span></div><div class="bar"><i style="width:${pct(d, ls.length)}%;background:${s.color}"></i></div></button>`; }).join("")}</div></div>
+  <div class="tlay" style="margin-top:18px">
+    <div>
+      ${late.length ? `<div class="card" style="margin-bottom:16px;border-color:var(--pink)"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Catch up</h2><span class="pill over">${late.length}</span></div><p class="small muted pexp">Planned for earlier days and not ticked yet.</p>${late.map(l => lRow(l, true)).join("")}<div class="row" style="justify-content:flex-end;margin-top:8px"><button class="icon" data-act="s:shift">Move all of these to today</button></div></div>` : ""}
+      <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Today</h2><button class="btn ghost sm" data-act="s:new" data-d="${td}">+ Add</button></div>
+        ${todayL.length ? todayL.map(l => lRow(l)).join("") : `<div class="empty small">${td > end ? "The sprint is over. Look at you." : "Nothing planned today. Rest, or get ahead:"}</div>${nextUp.length && td <= end ? nextUp.slice(0, 3).map(l => lRow(l, true)).join("") : ""}`}</div>
+      <h2 class="ysec">Week by week</h2>
+      <div class="skweeks">${weeks.map((w, i) => { const ls = L.filter(l => l.date >= w && l.date <= addDays(w, 6)), d = ls.filter(l => l.done).length; const now = td >= w && td <= addDays(w, 6);
+        return `<div class="skweek ${now ? "now" : ""}"><div class="row" style="justify-content:space-between"><b>Week ${i + 1}</b><span class="small" style="font-weight:800">${fmt(w)} to ${fmt(addDays(w, 6))}</span></div><div class="small muted" style="font-weight:700;margin:2px 0 8px">${[...new Set(ls.map(l => skOf(l.skillId).name))].join(", ") || "Rest"} &middot; ${d}/${ls.length}</div><div class="bar"><i style="width:${pct(d, ls.length)}%"></i></div>
+          <div class="skdays">${Array.from({ length:7 }, (_, k) => { const dd = addDays(w, k), dl = ls.filter(l => l.date === dd); return `<div class="skday ${dd === td ? "now" : ""} ${dd > end ? "out" : ""}"><span>${parse(dd).toLocaleDateString("en-GB", { weekday:"narrow" })}<br><b>${parse(dd).getDate()}</b></span><div>${dl.map(l => `<button class="skdot ${l.done ? "on" : ""} ${l.kind === "exam" ? "exam" : ""}" style="--sc:${skOf(l.skillId).color}" title="${esc(l.title)}" data-act="s:open" data-id="${esc(l.id)}"></button>`).join("")}</div></div>`; }).join("")}</div></div>`; }).join("")}</div>
+    </div>
+    <div style="display:grid;gap:16px;align-content:start">
+      <div class="card"><h2>Certifications</h2>${certs.map(s => { const st = CSTAT2.find(c => c[0] === (s.cert.status || "todo")) || CSTAT2[1]; const dl = s.cert.date ? daysBetween(td, s.cert.date) : null;
+        return `<div class="skcert" style="--sc:${s.color}"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b>${esc(s.cert.name)}</b><span class="cstat" style="background:${st[2]}">${st[1]}</span></div><div class="small muted" style="font-weight:700;margin-top:3px">${s.cert.date ? `${st[0] === "passed" ? "Passed" : "Target"} ${fmt(s.cert.date)}${dl !== null && dl >= 0 && st[0] !== "passed" ? ` &middot; ${dl ? `in ${dl} day${dl === 1 ? "" : "s"}` : "today"}` : ""}` : "No date set"}</div><div class="row" style="gap:6px;margin-top:8px"><button class="icon" data-act="s:cert" data-id="${esc(s.id)}">Update</button>${s.cert.url ? `<a class="icon" href="${esc(s.cert.url)}" target="_blank" rel="noopener">Open &#8599;</a>` : ""}</div></div>`; }).join("") || `<div class="empty small">No certifications set.</div>`}</div>
+      <div class="card"><h2>Coming up</h2>${nextUp.slice(todayL.length ? 0 : 3).length ? nextUp.slice(todayL.length ? 0 : 3).map(l => lRow(l, true)).join("") : `<div class="empty small">All caught up.</div>`}</div>
+    </div>
+  </div>`;
+}
+function viewSSkills(){
+  if(!skReady()) return skLoading();
+  const L = SK.lessons.slice().sort(lSort), groups = [...SK.skills.slice().sort((a, b) => (a.order || 0) - (b.order || 0)), ...(L.some(l => !l.skillId) ? [{ id:"", name:"General", color:"#C9B8C5", goal:"Everything not tied to one platform." }] : [])];
+  return `<div class="head"><div><h1>Skills</h1><div class="sub">Every lesson, video, course and exam by platform. Tap a lesson to watch it here and take notes.</div></div><div class="row"><button class="btn ghost" data-act="s:newskill">+ New skill</button><button class="btn accent" data-act="s:new">+ Add lesson</button></div></div>
+  <div class="skgrid">${groups.map(s => { const ls = L.filter(l => (l.skillId || "") === s.id), d = ls.filter(l => l.done).length, mm = ls.reduce((t, l) => t + mins(l), 0); const open = SK.open === s.id;
+    return `<div class="card skcard" id="sk_${esc(s.id || "gen")}" style="--sc:${s.color}"><div class="skhead"><div style="min-width:0"><h2 style="margin:0">${esc(s.name)}</h2><div class="small muted" style="font-weight:700">${d} of ${ls.length} done${mm ? ` &middot; ${minTxt(mm)} total` : ""}</div></div>${s.id ? `<button class="icon" data-act="s:editskill" data-id="${esc(s.id)}">Edit</button>` : ""}</div>
+      <div class="bar" style="margin:10px 0"><i style="width:${pct(d, ls.length)}%;background:${s.color}"></i></div>${s.goal ? `<p class="small" style="font-weight:600;margin:0 0 10px">${esc(s.goal)}</p>` : ""}
+      ${s.cert && s.cert.name ? `<div class="skcert" style="margin-bottom:10px"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:nowrap"><b class="small">${esc(s.cert.name)}</b><span class="cstat" style="background:${(CSTAT2.find(c => c[0] === s.cert.status) || CSTAT2[1])[2]}">${(CSTAT2.find(c => c[0] === s.cert.status) || CSTAT2[1])[1]}</span></div>${s.cert.notes ? `<div class="small muted" style="font-weight:600;margin-top:4px">${esc(s.cert.notes)}</div>` : ""}<div class="row" style="gap:6px;margin-top:6px"><button class="icon" data-act="s:cert" data-id="${esc(s.id)}">Update</button>${s.cert.url ? `<a class="icon" href="${esc(s.cert.url)}" target="_blank" rel="noopener">Open &#8599;</a>` : ""}</div></div>` : ""}
+      ${ls.filter(l => !l.done).map(l => lRow(l, true)).join("")}
+      ${d ? `<button class="icon" style="margin:8px 0" data-act="s:toggleopen" data-id="${esc(s.id)}">${open ? "Hide" : "Show"} ${d} done</button>${open ? ls.filter(l => l.done).map(l => lRow(l, true)).join("") : ""}` : ""}
+      <button class="icon yadd" style="margin:6px 0 0" data-act="s:new" data-sk="${esc(s.id)}">+ Add to ${esc(s.name)}</button></div>`; }).join("")}</div>
+  <div class="row" style="justify-content:flex-end;margin-top:14px"><button class="icon" data-act="s:reseed">Reload the study plan</button></div>`;
+}
+function viewSNotes(){
+  if(!skReady()) return skLoading();
+  const q = SK.nf.toLowerCase();
+  const L = SK.lessons.filter(l => (l.notes || "").trim() && (!q || `${l.title} ${l.notes}`.toLowerCase().includes(q))).sort(lSort);
+  const groups = [...SK.skills, { id:"", name:"General", color:"#C9B8C5" }].map(s => ({ s, ls:L.filter(l => (l.skillId || "") === s.id) })).filter(g => g.ls.length);
+  return `<div class="head"><div><h1>Notes</h1><div class="sub">Everything you wrote while learning, by platform. This is your revision sheet before each exam.</div></div><div class="row"><input id="snq" type="search" placeholder="Search notes" value="${esc(SK.nf)}" style="max-width:240px"><button class="btn ghost" data-act="s:print">Print</button></div></div>
+  ${groups.length ? groups.map(({ s, ls }) => `<h2 class="ysec"><span class="dotc" style="background:${s.color};border:1.5px solid var(--plum)"></span>${esc(s.name)}</h2><div class="sknotes">${ls.map(l => `<div class="card sknote" data-act="s:open" data-id="${esc(l.id)}"><b>${esc(l.title)}</b><div class="small muted" style="font-weight:700;margin:2px 0 8px">${l.date ? fmt(l.date) : ""}${l.by ? ` &middot; ${esc(l.by)}` : ""}</div><div class="sknotetxt">${esc(l.notes)}</div></div>`).join("")}</div>`).join("")
+  : `<div class="card empty"><span class="big">${q ? "No notes match" : "No notes yet"}</span>Open any lesson and write what you learned under the video. It all collects here.</div>`}`;
+}
+function lessonModal(l){
+  const s = skOf(l.skillId), id = ytId(l.url);
+  modal(l.title, `${id ? `<div class="ytwrap"><iframe src="https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1" title="${esc(l.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>` : ""}
+    <div class="row" style="gap:6px;margin:10px 0"><span class="lsk"><i style="background:${s.color}"></i>${esc(s.name)}</span><span class="pill">${esc((LKIND.find(k => k[0] === l.kind) || LKIND[0])[1])}</span>${mins(l) ? `<span class="pill">${minTxt(mins(l))}</span>` : ""}${l.by ? `<span class="small muted" style="font-weight:700">${esc(l.by)}</span>` : ""}${l.url ? `<a class="icon" href="${esc(l.url)}" target="_blank" rel="noopener">${id ? "Open on YouTube" : "Open link"} &#8599;</a>` : ""}</div>
+    ${l.note ? `<p class="small" style="font-weight:600;margin:0 0 10px">${esc(l.note)}</p>` : ""}
+    <div class="fgrid">${area("notes", "What I learned", l.notes || "")}${field("date", "Planned for", l.date || "", "date")}${sel("done", "Status", [["0", "To do"], ["1", "Done"]], l.done ? "1" : "0")}</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="s:del" data-id="${esc(l.id)}">Delete</button><button type="button" class="icon" data-act="s:edit" data-id="${esc(l.id)}">Edit details</button></div>`, "Save", async d => {
+    const done = d.done === "1"; await updateDoc(dref("lessons", l.id), { notes:d.notes, date:d.date, done, doneAt:done ? (l.doneAt || Date.now()) : null, updatedAt:Date.now() }); toast(done && !l.done ? "Nice one. Marked done" : "Saved");
+  });
+  setTimeout(() => { const m = document.querySelector("#modal .sheet, #modal > div"); if(m) m.classList.add("wide"); const t = $("#f_notes"); if(t) t.style.minHeight = "150px"; }, 10);
+}
+function lessonForm(l = null, pre = {}){
+  const v = l || { title:"", skillId:pre.sk ?? (SK.skills[0] || {}).id ?? "", kind:"video", url:"", date:pre.d || today(), mins:"", by:"", note:"" };
+  modal(l ? "Edit lesson" : "Add a lesson", `<div class="fgrid">${field("title", "Lesson", v.title, "text", 'required placeholder="Video, course, exam or task"', true)}${field("url", "Link (YouTube links play inside the app)", v.url || "", "url", 'placeholder="https://youtu.be/..."', true)}
+    ${sel("skillId", "Skill", [...SK.skills.map(s => [s.id, s.name]), ["", "General"]], v.skillId || "")}${sel("kind", "Type", LKIND, v.kind)}
+    ${field("date", "Planned for", v.date || "", "date")}${field("mins", "Minutes", v.mins || "", "number", 'min="0"')}${field("by", "Teacher / channel", v.by || "")}${area("note", "Instructions", v.note || "")}</div>`, l ? "Save" : "Add", async d => {
+    const data = { title:d.title.trim(), url:d.url.trim(), skillId:d.skillId, kind:d.kind, date:d.date, mins:num(d.mins), by:d.by.trim(), note:d.note.trim() };
+    if(!data.title) throw new Error("Name the lesson");
+    if(!data.by && ytId(data.url) && /popka/i.test(data.url)) data.by = "Innocent Popka";
+    if(l) await updateDoc(dref("lessons", l.id), { ...data, updatedAt:Date.now() }); else await addDoc(col("lessons"), { ...data, done:false, notes:"", order:SK.lessons.length, createdAt:Date.now() });
+    toast(l ? "Saved" : "Lesson added");
+  });
+}
+function skillForm(s = null){
+  const v = s || { name:"", color:"#9B6BFF", goal:"", cert:{ name:"", url:"", status:"none", date:"", notes:"" } };
+  modal(s ? "Edit skill" : "New skill", `<div class="fgrid">${field("name", "Skill", v.name, "text", 'required placeholder="e.g. LinkedIn Ads"')}${field("color", "Colour", v.color, "color")}${area("goal", "Goal", v.goal || "")}
+    ${field("cname", "Certification (optional)", v.cert?.name || "", "text", "", true)}${field("curl", "Certification link", v.cert?.url || "", "url", "", true)}</div>
+    ${s ? `<div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="s:delskill" data-id="${esc(s.id)}">Delete skill</button></div>` : ""}`, s ? "Save" : "Add skill", async d => {
+    if(!d.name.trim()) throw new Error("Name the skill");
+    const data = { name:d.name.trim(), color:d.color, goal:d.goal.trim(), cert:{ ...(v.cert || {}), name:d.cname.trim(), url:d.curl.trim(), status:d.cname.trim() ? ((v.cert && v.cert.status !== "none") ? v.cert.status : "todo") : "none" } };
+    if(s) await updateDoc(dref("skills", s.id), data); else await addDoc(col("skills"), { ...data, order:SK.skills.length, createdAt:Date.now() });
+    toast(s ? "Saved" : "Skill added");
+  });
+}
+function certForm(s){
+  const c = s.cert || {};
+  modal(c.name || "Certification", `<div class="fgrid">${sel("status", "Status", CSTAT2.filter(x => x[0] !== "none").map(x => [x[0], x[1]]), c.status || "todo")}${field("date", "Exam date", c.date || "", "date")}
+    ${field("url", "Link", c.url || "", "url", "", true)}${area("notes", "Notes (fees, booking ref, score)", c.notes || "")}</div>`, "Save", async d => {
+    await updateDoc(dref("skills", s.id), { cert:{ ...c, status:d.status, date:d.date, url:d.url.trim(), notes:d.notes } }); toast(d.status === "passed" ? "Certified! Add it to your profile" : "Saved");
+  });
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("s:")) return;
+  const id = el.dataset.id, L = () => SK.lessons.find(l => l.id === id), Sk = () => SK.skills.find(s => s.id === id);
+  if(el.closest("#modal")) closeModal();
+  try {
+    switch(act){
+      case "s:tick": { const l = L(); if(!l) break; const done = !l.done; Object.assign(l, { done, doneAt:done ? Date.now() : null }); render(); await updateDoc(dref("lessons", id), { done, doneAt:done ? Date.now() : null, updatedAt:Date.now() }); if(done){ const left = SK.lessons.filter(x => x.date === today() && !x.done).length; toast(left ? `Done. ${left} more today` : "Done. Today's list is clear"); } break; }
+      case "s:open": lessonModal(L()); break;
+      case "s:edit": lessonForm(L()); break;
+      case "s:new": lessonForm(null, { sk:el.dataset.sk, d:el.dataset.d }); break;
+      case "s:del": { const l = L(); confirmDel("Delete this lesson?", esc(l.title), () => deleteDoc(dref("lessons", l.id))); break; }
+      case "s:skill": SK.open = ""; go("s-skills"); setTimeout(() => document.getElementById("sk_" + (id || "gen"))?.scrollIntoView({ behavior:"smooth", block:"start" }), 80); break;
+      case "s:toggleopen": SK.open = SK.open === id ? "_" : id; render(); break;
+      case "s:newskill": skillForm(); break;
+      case "s:editskill": skillForm(Sk()); break;
+      case "s:delskill": { const s = Sk(); confirmDel("Delete this skill?", `${esc(s.name)}. Its lessons move to General.`, async () => { const b = writeBatch(db); SK.lessons.filter(l => l.skillId === s.id).forEach(l => b.update(dref("lessons", l.id), { skillId:"" })); b.delete(dref("skills", s.id)); await b.commit(); }); break; }
+      case "s:cert": certForm(Sk()); break;
+      case "s:shift": { const late = SK.lessons.filter(l => !l.done && l.date && l.date < today()); const b = writeBatch(db); late.forEach(l => b.update(dref("lessons", l.id), { date:today(), updatedAt:Date.now() })); await b.commit(); toast(`${late.length} moved to today`); break; }
+      case "s:print": window.print(); break;
+      case "s:reseed": confirmDel("Reload the study plan?", "Puts back the original lessons and certifications from the plan. Lessons you added yourself stay. Ticks and notes on the original lessons reset.", async () => {
+          const b = writeBatch(db); SK.lessons.filter(l => /^l\d/.test(l.id)).forEach(l => b.delete(dref("lessons", l.id))); SK.skills.filter(s => /^s_/.test(s.id)).forEach(s => b.delete(dref("skills", s.id))); await b.commit(); await skSeedRun(true); }); break;
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("input", e => { if(e.target.id === "snq"){ SK.nf = e.target.value; const p = e.target.selectionStart; render(); const n = $("#snq"); if(n){ n.focus(); n.setSelectionRange(p, p); } } });
+
 /* ---------------- Modal ---------------- */
 let onSubmitFn = null;
 const touch = window.matchMedia("(pointer:coarse)").matches;
 function modal(title, body, label, fn, danger = false){
-  $("#modal").classList.toggle("menu", label === null);
+  $("#modal").classList.toggle("menu", label === null); $("#mform").classList.remove("wide");
   $("#mtitle").textContent = title; $("#mbody").innerHTML = body;
   $("#msubmit").textContent = label || "Save"; $("#msubmit").className = "btn " + (danger ? "danger" : "accent");
   onSubmitFn = fn; $("#modal").hidden = false;
