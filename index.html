@@ -849,6 +849,27 @@ body:not(.sp-skills) .only-skills{display:none!important}
 }
 @media print{.sknote{break-inside:avoid}}
 
+
+/* ---------- connections ---------- */
+.task.lk{border-left:4px solid var(--lc);padding-left:10px}
+.task.lk .body{cursor:pointer}
+.pill.lksrc{background:var(--lilac)}.pill.lksrc.content{background:var(--blush)}
+.lkl{display:inline-flex;align-items:center;gap:5px;font-weight:800}.lkl i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--plum);display:inline-block}
+.lkmore{margin:4px 0 6px 34px}
+.lkbehind{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cream);border:1.5px dashed var(--plum);border-radius:14px;padding:9px 12px;margin:10px 0;font-size:14px}
+.ymlink{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:12px;font-weight:800}
+.ymlink span{background:var(--mint);border:1.5px solid #1E8E5A;border-radius:99px;padding:2px 9px}
+.ymlink.gone span{background:#FFD6D6;border-color:var(--berry)}
+.yline.linked{background:linear-gradient(90deg,#F4FBF7,#fff 40%)}
+.yfrom{display:flex;flex-direction:column;align-items:flex-end;font-weight:800;font-size:13px}.yfrom small{font-size:11px;color:var(--muted)}
+.ytomoney{border:1.5px solid var(--plum);background:var(--white);border-radius:99px;padding:3px 10px;font-weight:800;font-size:12px;cursor:pointer;color:var(--plum);white-space:nowrap}
+.ytomoney:hover{background:var(--mint)}
+.pill.y27{background:var(--cream);font-size:11px}
+.ybulk{display:grid;gap:8px;max-height:52vh;overflow:auto}
+.ybrow{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px}
+.ybrow label{display:flex;flex-direction:column;margin:0;cursor:pointer}.ybrow input[type=checkbox]{width:20px;height:20px;accent-color:var(--plum)}
+.ybrow select{font-size:13px!important;padding:6px 8px!important}
+@media (max-width:900px){.ybrow{grid-template-columns:auto minmax(0,1fr)}.ybrow select{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1022,17 +1043,17 @@ onAuthStateChanged(auth, user => {
   listen("clients", (a,b) => (a.name||"").localeCompare(b.name||""));
   listen("tasks");
   listen("goals", (a,b) => (a.createdAt||0) - (b.createdAt||0));
-  unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.settings = (d && d.data()) || {}; const mc = snap.docs.find(x => x.id === "money"); S.mcfg = (mc && mc.data()) || {}; S.mcfgLoaded = true; MSPLIT = {}; runAutoRules(); migrateMoney(); if(S.view.startsWith("m-") && S.view !== "m-setup") render(); S.name = S.settings.name || "Oiza"; $("#whoname").textContent = S.name; if(S.view !== "settings") render(); checkReminders(); }));
-  unsubs.push(onSnapshot(col("fin_tx"), snap => { M.tx = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.tx.sort((a,b) => (b.date||"").localeCompare(a.date||"") || (b.createdAt||0) - (a.createdAt||0)); M.loaded.tx = true; MSPLIT = {}; runAutoRules(); if(S.view.startsWith("m-")) render(); }, err => toast("Database error: " + err.code)));
-  unsubs.push(onSnapshot(col("content"), snap => { CT.items = snap.docs.map(d => ({ id:d.id, ...d.data() })).filter(x => x.date); CT.loaded = true; if(S.view.startsWith("c-") && !CT.dragging) render(); }, err => toast("Database error: " + err.code)));
+  unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.settings = (d && d.data()) || {}; const mc = snap.docs.find(x => x.id === "money"); S.mcfg = (mc && mc.data()) || {}; S.mcfgLoaded = true; MSPLIT = {}; runAutoRules(); migrateMoney(); if((S.view.startsWith("m-") && S.view !== "m-setup") || S.view.startsWith("y-")) render(); S.name = S.settings.name || "Oiza"; $("#whoname").textContent = S.name; if(S.view !== "settings") render(); checkReminders(); }));
+  unsubs.push(onSnapshot(col("fin_tx"), snap => { M.tx = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.tx.sort((a,b) => (b.date||"").localeCompare(a.date||"") || (b.createdAt||0) - (a.createdAt||0)); M.loaded.tx = true; MSPLIT = {}; runAutoRules(); if(S.view.startsWith("m-") || S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
+  unsubs.push(onSnapshot(col("content"), snap => { CT.items = snap.docs.map(d => ({ id:d.id, ...d.data() })).filter(x => x.date); CT.loaded = true; if((S.view.startsWith("c-") || S.view === "dashboard" || S.view === "report") && !CT.dragging) render(); if(S.view === "tasks") drawTaskList(); }, err => toast("Database error: " + err.code)));
   unsubs.push(onSnapshot(col("content_refs"), snap => { CT.refs = snap.docs.map(d => ({ id:d.id, ...d.data() })); if(S.view.startsWith("c-")) render(); }));
-  unsubs.push(onSnapshot(col("fin_goals"), snap => { M.goals = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); M.loaded.goals = true; if(S.view.startsWith("m-")) render(); }));
+  unsubs.push(onSnapshot(col("fin_goals"), snap => { M.goals = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); M.loaded.goals = true; if(S.view.startsWith("m-") || S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("fin_debts"), snap => { M.debts = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.loaded.debts = true; if(S.view.startsWith("m-")) render(); }));
-  unsubs.push(onSnapshot(col("fin_budgets"), snap => { M.budgets = {}; snap.docs.forEach(d => M.budgets[d.id] = d.data()); M.loaded.budgets = true; MSPLIT = {}; migrateMoney(); if(S.view.startsWith("m-")) render(); }));
+  unsubs.push(onSnapshot(col("fin_budgets"), snap => { M.budgets = {}; snap.docs.forEach(d => M.budgets[d.id] = d.data()); M.loaded.budgets = true; MSPLIT = {}; migrateMoney(); if(S.view.startsWith("m-") || S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("trends"), snap => { TR.saved = snap.docs.map(d => ({ id:d.id, ...d.data() })); TR.loaded.saved = true; if(S.view === "t-saved") render(); else if(S.view === "t-deck") tCols().forEach(c => tPaint(c.id)); }));
   unsubs.push(onSnapshot(dref("settings", "trends"), snap => { TR.cfg = snap.exists() ? snap.data() : {}; TR.loaded.cfg = true; if(S.view === "t-sources" || (S.view === "t-deck" && !document.querySelector(".tcol[data-col]"))) render(); }));
   unsubs.push(onSnapshot(col("skills"), snap => { SK.skills = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => (a.order || 0) - (b.order || 0)); SK.loaded.skills = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
-  unsubs.push(onSnapshot(col("lessons"), snap => { SK.lessons = snap.docs.map(d => ({ id:d.id, ...d.data() })); SK.loaded.lessons = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
+  unsubs.push(onSnapshot(col("lessons"), snap => { SK.lessons = snap.docs.map(d => ({ id:d.id, ...d.data() })); SK.loaded.lessons = true; skMaybeSeed(); if(S.view.startsWith("s-") || S.view === "dashboard" || S.view === "report") render(); if(S.view === "tasks") drawTaskList(); }));
   unsubs.push(onSnapshot(dref("settings", "skills"), snap => { SK.cfg = snap.exists() ? snap.data() : {}; SK.loaded.cfg = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
   unsubs.push(onSnapshot(col("plan"), snap => { Y.lines = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.lines = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
   unsubs.push(onSnapshot(col("wish"), snap => { Y.wish = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.wish = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
@@ -1149,16 +1170,19 @@ function viewDashboard(){
   const dow = new Date().getDay();
   const hr = new Date().getHours();
   const hello = hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const LK = linkedItems(), lkToday = LK.filter(x => x.due === td).sort((a, b) => a.done - b.done), lkTodayOpen = lkToday.filter(x => !x.done);
+  const lkLateLessons = LK.filter(x => x.lk === "lesson" && !x.done && x.due < td), lkLatePosts = LK.filter(x => x.lk === "content" && !x.done && x.due < td && x.due >= addDays(td, -14));
+  const lkNext = LK.filter(x => x.lk === "lesson" && !x.done && x.due > td && x.due <= addDays(td, 7)).sort((a, b) => a.due.localeCompare(b.due)).slice(0, 4), postsWeek = LK.filter(x => x.lk === "content" && x.due > td && x.due <= addDays(td, 7)).length;
   const busy = active.map(c => ({ c, n: open.filter(t => t.clientId === c.id).length, od: overdue.filter(t => t.clientId === c.id).length }))
                      .sort((a,b) => b.od - a.od || b.n - a.n).slice(0,5);
   return `
   <div class="hero"><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span>
-    <div class="head" style="margin:0"><div><h1>${hello}, ${esc(S.name)}</h1><div class="sub">${dueToday.length + overdue.length ? `${dueToday.length + overdue.length} thing${dueToday.length + overdue.length === 1 ? "" : "s"} need you today. Let's get them done.` : "Your plate is clear today. Time to get ahead."}</div></div>
+    <div class="head" style="margin:0"><div><h1>${hello}, ${esc(S.name)}</h1><div class="sub">${(() => { const n = dueToday.length + overdue.length + lkTodayOpen.length + lkLateLessons.length; return n ? `${n} thing${n === 1 ? "" : "s"} need you today${lkTodayOpen.length ? `, including ${lkTodayOpen.filter(x => x.lk === "content").length ? `${lkTodayOpen.filter(x => x.lk === "content").length} post${lkTodayOpen.filter(x => x.lk === "content").length === 1 ? "" : "s"}` : ""}${lkTodayOpen.filter(x => x.lk === "content").length && lkTodayOpen.filter(x => x.lk === "lesson").length ? " and " : ""}${lkTodayOpen.filter(x => x.lk === "lesson").length ? `${lkTodayOpen.filter(x => x.lk === "lesson").length} lesson${lkTodayOpen.filter(x => x.lk === "lesson").length === 1 ? "" : "s"}` : ""}` : ""}. Let's get them done.` : "Your plate is clear today. Time to get ahead."; })()}</div></div>
     <div class="row"><button class="btn ghost" data-act="newclient">Add client</button><button class="btn accent" data-act="newtask">+ New task</button></div></div></div>
   ${[5,6,0].includes(dow) ? `<div class="banner"><div><b>Your weekly report is ready.</b><div class="small" style="opacity:.8">${doneWeek.length} tasks done since Monday. Review the week and set next week's focus.</div></div><button class="btn accent" data-act="goto" data-view="report">Open report</button></div>` : ""}
   <div class="tiles">
-    <div class="tile"><b>${dueToday.length}</b><span>Due today</span></div>
-    <div class="tile ${overdue.length ? "alert" : ""}"><b>${overdue.length}</b><span>Overdue</span></div>
+    <div class="tile"><b>${dueToday.length + lkTodayOpen.length}</b><span>Due today</span></div>
+    <div class="tile ${overdue.length + lkLateLessons.length + lkLatePosts.length ? "alert" : ""}"><b>${overdue.length + lkLateLessons.length + lkLatePosts.length}</b><span>Overdue</span></div>
     <div class="tile"><b>${doneWeek.length}</b><span>Done this week</span></div>
     <div class="tile"><b>${active.length}</b><span>Active clients</span></div>
   </div>
@@ -1166,9 +1190,13 @@ function viewDashboard(){
     <div class="card"><h2>Focus now</h2>
       ${overdue.length ? `<div class="grp">Overdue</div>${overdue.map(t => taskRow(t)).join("")}` : ""}
       ${dueToday.length ? `<div class="grp">Today</div>${dueToday.map(t => taskRow(t)).join("")}` : ""}
+      ${lkBlock(lkToday, "Posts and lessons today")}
+      ${lkLateLessons.length ? lkBlock(lkLateLessons, "Lessons to catch up") : ""}
+      ${lkLatePosts.length ? `<div class="lkbehind"><span><b>${lkLatePosts.length} post${lkLatePosts.length === 1 ? "" : "s"}</b> from the last two weeks not marked posted</span><button class="icon" data-act="goto" data-view="c-today">Open Content</button></div>` : ""}
       ${doing.length ? `<div class="grp">In progress</div>${doing.map(t => taskRow(t)).join("")}` : ""}
-      ${!overdue.length && !dueToday.length && !doing.length ? `<div class="empty"><span class="big">All caught up</span>Nothing due today. Pull something forward from the week ahead.</div>` : ""}
-      ${upcoming.length ? `<div class="grp">Next 7 days</div>${upcoming.map(t => taskRow(t)).join("")}` : ""}
+      ${!overdue.length && !dueToday.length && !doing.length && !lkToday.length && !lkLateLessons.length ? `<div class="empty"><span class="big">All caught up</span>Nothing due today. Pull something forward from the week ahead.</div>` : ""}
+      ${upcoming.length || lkNext.length ? `<div class="grp">Next 7 days</div>${upcoming.map(t => taskRow(t)).join("")}${lkNext.map(lkRow).join("")}` : ""}
+      ${postsWeek ? `<div class="lkbehind"><span><b>${postsWeek} post${postsWeek === 1 ? "" : "s"}</b> planned in the next 7 days</span><button class="icon" data-act="goto" data-view="c-cal">See calendar</button></div>` : ""}
     </div>
     <div style="display:grid;gap:16px;align-content:start">
       <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Goals</h2><button class="icon" data-act="goto" data-view="goals">All goals</button></div>
@@ -1201,6 +1229,7 @@ function viewTasks(){
     <select id="fpri" class="fx"><option value="">Any priority</option>${["high","med","low"].map(p => `<option value="${p}" ${f.pri===p?"selected":""}>${PRI_LABEL[p]}</option>`).join("")}</select>
     <select id="fsort" class="fx">${[["due","Sort: due date"],["priority","Sort: priority"],["created","Sort: newest"]].map(([v,l]) => `<option value="${v}" ${f.sort===v?"selected":""}>${l}</option>`).join("")}</select>
   </div>
+  <div class="chips scrollrow noprint" style="margin-bottom:12px">${[["all", "Everything"], ["tasks", "Tasks"], ["content", "Posts"], ["lesson", "Lessons"]].map(([v, l]) => `<button class="chip ${LKF.src === v ? "on" : ""}" data-act="lk:src" data-v="${v}">${l}</button>`).join("")}</div>
   <div class="card" id="tasklist"></div>`;
 }
 function drawTaskList(){
@@ -1214,17 +1243,25 @@ function drawTaskList(){
     if(q && !(`${t.title} ${t.notes||""} ${clientName(t.clientId)}`.toLowerCase().includes(q))) return false;
     return true;
   });
+  if(LKF.src === "content" || LKF.src === "lesson") list = [];
+  if(LKF.src !== "tasks"){
+    const lk = linkedItems().filter(x => (LKF.src === "all" || LKF.src === x.lk) && (f.status === "all" || (f.status === "done" ? x.done : f.status === "doing" ? false : !x.done)) && (x.done || x.lk === "lesson" || x.due >= addDays(td, -14))
+      && (!f.client || (f.client === "__none" ? !x.clientId : x.clientId === f.client)) && !f.pri && (!q || `${x.title} ${x.label}`.toLowerCase().includes(q)))
+      .map(x => ({ ...x, status:x.done ? "done" : "todo", completedAt:x.done ? 1 : 0 }));
+    list = list.concat(lk);
+  }
   sortTasks(list, f.sort);
+  const row = t => t.lk ? lkRow(t) : taskRow(t);
   const box = $("#tasklist"); if(!box) return;
-  if(!list.length){ box.innerHTML = `<div class="empty">No tasks match. ${S.tasks.length ? "Try changing the filters." : "Create your first task."}</div>`; return; }
-  if(f.sort !== "due"){ box.innerHTML = list.map(t => taskRow(t)).join(""); return; }
+  if(!list.length){ box.innerHTML = `<div class="empty">Nothing matches. ${S.tasks.length ? "Try changing the filters." : "Create your first task."}</div>`; return; }
+  if(f.sort !== "due"){ box.innerHTML = list.map(row).join(""); return; }
   const groups = [["Overdue",[]],["Today",[]],["This week",[]],["Later",[]],["No due date",[]],["Done",[]]];
   list.forEach(t => {
     const i = t.status === "done" ? 5 : !t.due ? 4 : t.due < td ? 0 : t.due === td ? 1 : t.due <= we ? 2 : 3;
     groups[i][1].push(t);
   });
   groups[5][1].sort((a,b) => (b.completedAt||0) - (a.completedAt||0));
-  box.innerHTML = groups.filter(g => g[1].length).map(([n, ts]) => `<div class="grp">${n} (${ts.length})</div>${ts.map(t => taskRow(t)).join("")}`).join("");
+  box.innerHTML = groups.filter(g => g[1].length).map(([n, ts]) => `<div class="grp">${n} (${ts.length})</div>${ts.slice(0, n === "Done" || n === "Later" ? 60 : 400).map(row).join("")}${ts.length > 60 && (n === "Done" || n === "Later") ? `<div class="small muted" style="padding:8px 0">and ${ts.length - 60} more</div>` : ""}`).join("");
 }
 document.addEventListener("input", e => {
   const id = e.target.id;
@@ -1363,6 +1400,10 @@ function viewReport(){
       const pct = num(x.g.target) ? Math.min(100, Math.round(x.end / num(x.g.target) * 100)) : 0;
       return `<div class="goal" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">${esc(x.g.title)}</b><span class="small" style="font-weight:700;color:${x.delta > 0 ? "var(--plum)" : "var(--muted)"}">${x.delta > 0 ? "+" : ""}${Math.round(x.delta*100)/100} ${esc(x.g.unit||"")}</span></div>
         <div class="bar ${pct>=100?"done":""}" style="margin-top:6px"><i style="width:${pct}%"></i></div><div class="small muted" style="margin-top:3px">${x.end} of ${esc(x.g.target)} by week end</div></div>`; }).join("") : `<div class="empty">No goals set yet.</div>`}</div>
+    ${(() => { const W = lkWeek(R.ws); if(!W.posts.length && !W.lessons.length) return ""; return `<div class="card"><h2>Content and learning</h2>
+      ${W.posts.length ? `<div class="goal" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">Posts published</b><span class="small" style="font-weight:800">${W.posted.length} of ${W.posts.length}</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct(W.posted.length, W.posts.length)}%"></i></div></div>` : ""}
+      ${W.lessons.length ? `<div class="goal" style="margin:10px 0"><div class="row" style="justify-content:space-between"><b class="small">Lessons done</b><span class="small" style="font-weight:800">${W.lessonsDone.length} of ${W.lessons.length}</span></div><div class="bar" style="margin-top:6px"><i style="width:${pct(W.lessonsDone.length, W.lessons.length)}%"></i></div></div>` : ""}
+      <div class="small muted" style="font-weight:600">${[...new Set(W.posts.map(x => x.clientId))].map(c => { const a = W.posts.filter(x => x.clientId === c); return `${esc(clientName(c) || "Client")}: ${a.filter(x => x.status === "posted").length}/${a.length}`; }).join(" &middot; ")}</div></div>`; })()}
     <div class="card"><h2>Key wins (high priority done)</h2>${wins.length ? wins.map(t => taskRow(t)).join("") : `<div class="empty">No high-priority tasks completed this week.</div>`}</div>
     <div class="card"><h2>Carried over (${R.carried.length})</h2>${R.carried.length ? R.carried.slice(0,10).map(t => taskRow(t)).join("") + (R.carried.length > 10 ? `<div class="small muted">and ${R.carried.length-10} more</div>` : "") : `<div class="empty">Nothing slipped. Clean week.</div>`}</div>
   </div>
@@ -1382,6 +1423,7 @@ function reportText(){
   const per = Object.entries(R.per);
   if(per.length){ L.push("By client:"); per.forEach(([k,v]) => L.push(`- ${k === "__z" ? "ZDoesMarketing (own)" : clientName(k) || "Deleted client"}: ${v.done} done, ${v.hrs}h, ${v.open} carried over`)); L.push(""); }
   if(R.goals.length){ L.push("Goals:"); R.goals.forEach(x => L.push(`- ${x.g.title}: ${x.end}/${x.g.target} ${x.g.unit||""} (${x.delta >= 0 ? "+" : ""}${Math.round(x.delta*100)/100} this week)`)); L.push(""); }
+  { const W = lkWeek(R.ws); if(W.posts.length || W.lessons.length){ L.push(`Posts published: ${W.posted.length} of ${W.posts.length}`, `Lessons done: ${W.lessonsDone.length} of ${W.lessons.length}`, ""); } }
   if(R.completed.length){ L.push("Completed:"); R.completed.forEach(t => L.push(`- ${t.title}${t.clientId ? " [" + clientName(t.clientId) + "]" : ""}`)); L.push(""); }
   if(R.carried.length){ L.push("Carried over:"); R.carried.forEach(t => L.push(`- ${t.title}${t.clientId ? " [" + clientName(t.clientId) + "]" : ""}`)); L.push(""); }
   if(s.wins) L.push("Wins:", s.wins, "");
@@ -1470,6 +1512,8 @@ async function checkReminders(){
       await notify(`${dueT.length} due today${od.length ? `, ${od.length} overdue` : ""}`,
         dueT.length || od.length ? `Start with: ${top}` : "Nothing due today. Pull something forward from the week ahead.", "zdm-digest");
       const ctd = CT.items.filter(x => x.date === td && x.status !== "posted");
+      const ltd = SK.lessons.filter(l => l.date === td && !l.done);
+      if(ltd.length) await notify(`${ltd.length} lesson${ltd.length === 1 ? "" : "s"} planned today`, `${ltd.slice(0, 3).map(l => l.title).join(", ")}${ltd.reduce((s, l) => s + mins(l), 0) ? ` (about ${minTxt(ltd.reduce((s, l) => s + mins(l), 0))})` : ""}`, "zdm-skills");
       if(ctd.length){ const by = {}; ctd.forEach(x => by[clientName(x.clientId)] = (by[clientName(x.clientId)] || 0) + 1); await notify(`${ctd.length} post${ctd.length === 1 ? "" : "s"} to go out today`, Object.entries(by).map(([c,n]) => `${c}: ${n}`).join(", "), "zdm-content"); }
     }
     // 2. task due-time reminders
@@ -1490,12 +1534,30 @@ async function checkReminders(){
       const od = open.filter(t => t.due && t.due < td);
       if(od.length){ markSent("overdue:" + td); await notify(`${od.length} overdue task${od.length === 1 ? "" : "s"}`, sortTasks(od, "priority").slice(0,3).map(t => `${t.title} (${label(t)})`).join(", "), "zdm-overdue"); }
     }
+    // 3b. early evening: posts and lessons still open today
+    if(n.overdueOn && hm >= "18:00" && !log["eod:" + td]){
+      const cp = CT.items.filter(x => x.date === td && x.status !== "posted"), lp = SK.lessons.filter(l => l.date === td && !l.done);
+      if(cp.length || lp.length){ markSent("eod:" + td); await notify("Before the day ends", [cp.length ? `${cp.length} post${cp.length === 1 ? "" : "s"} not marked posted` : "", lp.length ? `${lp.length} lesson${lp.length === 1 ? "" : "s"} still to do: ${lp.slice(0, 2).map(l => l.title).join(", ")}` : ""].filter(Boolean).join(". "), "zdm-eod"); }
+    }
+    // 3c. money plan for today, and the week on Mondays
+    if(n.moneyOn && M.loaded.budgets && hm >= n.digest && !log["mplan:" + td]){
+      const k = mKey(td), dnum = parse(td).getDate();
+      const billsT = bills(k).filter(b => !billPaid(b, k) && Math.min(daysIn(k), b.day || 1) === dnum), buysT = buysOf(k).filter(b => b.date === td && !buySpent(b));
+      const items = [...billsT.map(b => `${b.name} ${money(b.amount)}`), ...buysT.map(b => `${b.name} ${money(b.amount)}`)];
+      if(items.length){ markSent("mplan:" + td); await notify(`Money plan today: ${money([...billsT, ...buysT].reduce((s, b) => s + num(b.amount), 0))}`, items.join(", "), "zdm-mplan"); }
+      if(now.getDay() === 1 && !log["mweek:" + td]){
+        markSent("mweek:" + td); const we7 = addDays(td, 6), ks = [...new Set([k, mKey(we7)])];
+        const due = []; ks.forEach(mk => { bills(mk).forEach(b => { const dd = `${mk}-${pad(Math.min(daysIn(mk), b.day || 1))}`; if(dd >= td && dd <= we7 && !billPaid(b, mk)) due.push([b.name, num(b.amount)]); }); buysOf(mk).forEach(b => { if(b.date && b.date >= td && b.date <= we7 && !buySpent(b)) due.push([b.name, num(b.amount)]); }); });
+        if(due.length) await notify(`This week you plan to spend ${money(due.reduce((s, x) => s + x[1], 0))}`, due.slice(0, 5).map(x => `${x[0]} ${money(x[1])}`).join(", ") + (due.length > 5 ? ` and ${due.length - 5} more` : ""), "zdm-mplan");
+      }
+    }
     // 4. weekly report
     const wk = weekStart(td);
     if(n.weeklyOn && now.getDay() === Number(n.weeklyDay) && hm >= n.weeklyTime && !log["weekly:" + wk]){
       markSent("weekly:" + wk);
       const R = weekStats(wk);
-      await notify("Your weekly report is ready", `${R.completed.length} tasks done this week. Score so far: ${R.score}/100. Tap to review and plan next week.`, "zdm-weekly");
+      const W = lkWeek(wk);
+      await notify("Your weekly report is ready", `${R.completed.length} tasks done this week${W.posts.length ? `, ${W.posted.length}/${W.posts.length} posts published` : ""}${W.lessons.length ? `, ${W.lessonsDone.length}/${W.lessons.length} lessons done` : ""}. Score so far: ${R.score}/100. Tap to review.`, "zdm-weekly");
       if(M.loaded.tx && M.tx.length){ const P = periodStats(wk, addDays(wk,6)); await notify("Your money this week", `Spent ${money(P.spent)}, received ${money(P.income)}, saved ${money(P.saved)}.${P.unplanned ? ` ${money(P.unplanned)} was unplanned.` : ""}`, "zdm-mweekly"); }
     }
     // 5. evening money check-in
@@ -1612,7 +1674,7 @@ const MC = () => {
     rules: c.rules || [], recurring: c.recurring || [], setupDone: !!c.setupDone, tour3: !!c.tour3 };
 };
 const saveCfg = patch => setDoc(dref("settings","money"), patch, { merge:true });
-const bills = () => MC().recurring.filter(r => r.active !== false && r.type !== "income");
+const bills = (k = mKey(today())) => MC().recurring.filter(r => r.active !== false && r.type !== "income" && (!r.from || r.from <= k) && (!r.until || r.until >= k));
 const routines = () => MC().rules.filter(r => r.active !== false);
 const money = n => { const v = Math.round(Math.abs(num(n))); return (num(n) < 0 ? "-" : "") + MC().currency + v.toLocaleString("en-NG"); };
 const amt = v => num(String(v ?? "").replace(/[^0-9.\-]/g, ""));
@@ -1684,7 +1746,7 @@ function goalMonthly(g){
 }
 function planOf(k){
   const cur = k === mKey(today()), past = k < mKey(today()), dayNow = cur ? parse(today()).getDate() : past ? daysIn(k) : 0;
-  const bl = bills().map(b => { const p = billPaid(b, k), due = `${k}-${pad(Math.min(daysIn(k), b.day || 1))}`; return { b, planned:num(b.amount), paid:p ? num(p.amount) : 0, done:!!p, onTime: p ? p.date <= due : null, late: !p && (past || (cur && due < today())) }; });
+  const bl = bills(k).map(b => { const p = billPaid(b, k), due = `${k}-${pad(Math.min(daysIn(k), b.day || 1))}`; return { b, planned:num(b.amount), paid:p ? num(p.amount) : 0, done:!!p, onTime: p ? p.date <= due : null, late: !p && (past || (cur && due < today())) }; });
   const ws0 = weekStart(today()), we0 = addDays(ws0, 6);
   const ev = routines().map(r => { const kind = r.kind || "days", a = num(r.amount), mine = t => t.ruleId === r.id;
     const spent = tsum(live().filter(t => mine(t) && mKey(t.date) === k)), weekSpent = tsum(live().filter(t => mine(t) && t.date >= ws0 && t.date <= we0));
@@ -1826,7 +1888,7 @@ function billRow(x, k){
 function buyRow(x, k){
   const { b } = x, c = catOf(b.category);
   return `<div class="brow"><span class="cic sm" style="background:${esc(c.color)};color:${inkOn(c.color)}">${esc(b.name.charAt(0).toUpperCase())}</span>
-    <div class="body" data-act="m:buyedit" data-id="${esc(b.id)}" data-k="${k}"><b>${esc(b.name)}</b><span class="small muted">${x.done ? `Planned ${money(x.planned)} &middot; spent ${money(x.spent)}` : `Planned ${money(x.planned)} &middot; ${esc(c.name)}`}</span></div>
+    <div class="body" data-act="m:buyedit" data-id="${esc(b.id)}" data-k="${k}"><b>${esc(b.name)}${b.yLine ? ` <span class="pill y27">2027 plan</span>` : ""}${b.date ? ` <span class="pill">${fmt(b.date)}</span>` : ""}</b><span class="small muted">${x.done ? `Planned ${money(x.planned)} &middot; spent ${money(x.spent)}` : `Planned ${money(x.planned)} &middot; ${esc(c.name)}`}</span></div>
     ${x.done ? `<span class="paidbtn on" style="cursor:default">${x.spent > x.planned + 0.5 ? `${money(x.spent - x.planned)} over` : x.spent < x.planned - 0.5 ? `${money(x.planned - x.spent)} under` : "&#10003; Bought"}</span>` : `<button class="paidbtn" data-act="m:buylog" data-id="${esc(b.id)}" data-k="${k}">Bought it</button>`}</div>`;
 }
 function dayBars(a, b){
@@ -2247,11 +2309,11 @@ function billPicker(){
 function buyForm(k, b = null){
   const v = b || {};
   modal(b ? "Edit planned buy" : `Plan a buy for ${mShort(k)}`, `<div class="fgrid">${field("name","What will you buy?",v.name || "","text",'required placeholder="e.g. Microwave, skincare restock" autocomplete="off"',true)}
-    ${amountField(v.amount, "About how much?")}${catSelect(v.category || "shopping")}<div></div>
+    ${amountField(v.amount, "About how much?")}${catSelect(v.category || "shopping")}${field("date","On which day? (optional, for a reminder)",v.date || "","date")}
     ${b && buySpent(b) ? `<p class="small full" style="font-weight:700;margin:0"><span class="state ok">Bought for ${money(buySpent(b))}</span></p>` : ""}</div>
     ${b ? `<button type="button" class="icon" style="color:var(--berry);margin-top:12px" data-act="m:buydel" data-id="${esc(b.id)}" data-k="${k}">Remove from the plan</button>` : ""}`, b ? "Save" : "Add to plan", async d => {
     const a = amt(d.amount); if(!(a > 0)) throw new Error("Roughly how much?");
-    const buys = buysOf(k).slice(), item = { id: b ? b.id : rid(), name:d.name.trim(), amount:a, category:d.category };
+    const buys = buysOf(k).slice(), item = { ...(b || {}), id: b ? b.id : rid(), name:d.name.trim(), amount:a, category:d.category, date:d.date || "" };
     const i = buys.findIndex(x => x.id === item.id); if(i >= 0) buys[i] = item; else buys.push(item);
     await setDoc(dref("fin_budgets", k), { buys }, { merge:true }); toast(b ? "Saved" : `${item.name} added to ${mShort(k)}'s plan`);
   });
@@ -2875,7 +2937,7 @@ document.addEventListener("click", async e => {
       case "c:tgroup": CT.tgroup = el.dataset.v; render(); break;
       case "c:bmode": CT.bmode = el.dataset.v; if(el.dataset.then){ CT.range = "all"; go(el.dataset.then); } else render(); break;
       case "c:texp": CT.open[id] = !CT.open[id]; render(); break;
-      case "c:posted": { const x = item(); if(!x) break; x.status = "posted"; render(); await updateDoc(dref("content", id), { status:"posted", updatedAt:Date.now() }); toast("Marked posted"); break; }
+      case "c:posted": { const x = item(); if(!x) break; x.status = "posted"; render(); await updateDoc(dref("content", id), { status:"posted", postedAt:Date.now(), updatedAt:Date.now() }); toast("Marked posted"); break; }
       case "c:copy2": { const x = item(); await navigator.clipboard.writeText(x[el.dataset.f] || ""); toast("Copied"); break; }
       case "c:ref": cRef(CT.refs.find(r => r.id === id)); break;
       case "c:refdel": await deleteDoc(dref("content_refs", id)); toast("Removed"); break;
@@ -2885,7 +2947,7 @@ document.addEventListener("click", async e => {
     }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
-document.addEventListener("change", async e => { const t = e.target; if(!t.dataset || !t.dataset.cst) return; const x = CT.items.find(i => i.id === t.dataset.cst); if(!x) return; x.status = t.value; render(); try { await updateDoc(dref("content", x.id), { status:t.value, updatedAt:Date.now() }); toast(`Marked ${statusLabel(t.value).toLowerCase()}`); } catch(err){ toast(err.message); } });
+document.addEventListener("change", async e => { const t = e.target; if(!t.dataset || !t.dataset.cst) return; const x = CT.items.find(i => i.id === t.dataset.cst); if(!x) return; x.status = t.value; render(); try { await updateDoc(dref("content", x.id), { status:t.value, ...(t.value === "posted" ? { postedAt:Date.now() } : {}), updatedAt:Date.now() }); toast(`Marked ${statusLabel(t.value).toLowerCase()}`); } catch(err){ toast(err.message); } });
 document.addEventListener("input", e => { if(e.target.id === "cq"){ CT.q = e.target.value; const pos = e.target.selectionStart; render(); requestAnimationFrame(() => { const i = $("#cq"); if(i){ i.focus(); i.setSelectionRange(pos, pos); } }); } });
 // drag and drop between board columns
 document.addEventListener("dragstart", e => { const c = e.target.closest && e.target.closest(".ccard2,.nchip"); if(!c) return; CT.dragging = c.dataset.id; c.classList.add("drag"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", c.dataset.id); } catch(_) {} });
@@ -2924,7 +2986,7 @@ const WCAT = ["Phone and tech", "Skincare", "Personal care", "Beauty", "Wardrobe
 const WPRI = [["high", "High"], ["med", "Medium"], ["low", "Low"]];
 const hasAct = l => l.actual !== null && l.actual !== undefined && l.actual !== "";
 const counts = l => l.status !== "maybe" && l.status !== "skip";
-const yLines = k => Y.lines.filter(l => l.month === k).sort((a, b) => (a.order || 0) - (b.order || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+const yLines = k => yLinesRaw(k).map(ySync);
 const isIn = l => yg(l.group)[4] === "in";
 const isOut = l => ["out", "save"].includes(yg(l.group)[4]) || (l.group === "act" && num(l.planned) > 0);
 const best = l => hasAct(l) ? num(l.actual) : num(l.planned);
@@ -3089,7 +3151,7 @@ function viewYHome(){
   const acts = Y.lines.filter(l => l.group === "act" && !/^Wardrobe|^Birthday/.test(l.name)).sort((a, b) => a.month.localeCompare(b.month));
   const went = acts.filter(l => l.status === "done").length;
   const wb = Y.wish.filter(x => x.status === "bought").length, wl = Y.wish.filter(x => x.status !== "dropped").length;
-  const fund = re => Y.lines.filter(l => re.test(l.name) && counts(l));
+  const fund = re => Y.lines.map(ySync).filter(l => re.test(l.name) && counts(l));
   const fundCard = (title, re, target, extra = 0, sub = "") => { const ls = fund(re), plan = target || ls.reduce((s, l) => s + num(l.planned), 0) + extra, got = ls.filter(l => l.status === "done").reduce((s, l) => s + best(l), 0) + extra;
     return `<div class="yfund"><div class="row" style="justify-content:space-between"><b>${title}</b><span class="small" style="font-weight:800">${yMoney(got)} of ${yMoney(plan)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(got, plan)}%"></i></div>${sub ? `<div class="small muted" style="font-weight:700;margin-top:5px">${sub}</div>` : ""}</div>`; };
   const ck = curYM();
@@ -3105,7 +3167,7 @@ function viewYHome(){
       ${act ? `<div class="ymact ${act.status === "done" ? "on" : ""}">${act.status === "done" ? "&#10003; " : ""}${esc(clip(act.name, 30))}</div>` : ""}</button>`; }).join("")}</div>
   <div class="grid2" style="margin-top:18px">
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Plan vs reality</h2><span class="small muted" style="font-weight:700">Tap a month</span></div>${yChart(C)}
-      <h3 style="margin:18px 0 6px">Where the year's money goes</h3>${(() => { const rows = YG.filter(g => !["in", "act", "todo"].includes(g[0])).map(g => { const ls = Y.lines.filter(l => l.group === g[0] && counts(l)); return { g, plan:ls.reduce((s, l) => s + num(l.planned), 0), act:ls.filter(hasAct).reduce((s, l) => s + num(l.actual), 0) }; }).filter(r => r.plan || r.act), top = Math.max(1, ...rows.map(r => r.plan));
+      <h3 style="margin:18px 0 6px">Where the year's money goes</h3>${(() => { const rows = YG.filter(g => !["in", "act", "todo"].includes(g[0])).map(g => { const ls = Y.lines.map(ySync).filter(l => l.group === g[0] && counts(l)); return { g, plan:ls.reduce((s, l) => s + num(l.planned), 0), act:ls.filter(hasAct).reduce((s, l) => s + num(l.actual), 0) }; }).filter(r => r.plan || r.act), top = Math.max(1, ...rows.map(r => r.plan));
         return rows.map(r => `<div class="ysplit"><span>${esc(r.g[1])}</span><div class="yb"><i style="width:${Math.max(2, r.plan / top * 100)}%;background:${r.g[2]}"></i></div><b>${yBig(r.plan)}</b></div>`).join("") || `<div class="small muted">Nothing planned yet.</div>`; })()}</div>
     <div class="card"><h2>Funds</h2>
       ${fundCard("Phone fund", /^iPhone fund/, 650000, 150000, "₦150k in Cowrywise + ₦500k from December. Tick it as saved when it moves.")}
@@ -3124,10 +3186,13 @@ function viewYHome(){
 function yLineRow(l){
   const g = yg(l.group), done = l.status === "done", money_ = !["act", "todo"].includes(l.group) || num(l.planned);
   const diff = hasAct(l) && isOut(l) ? num(l.actual) - num(l.planned) : 0;
-  return `<div class="yline ${done ? "done" : ""} ${l.status === "maybe" ? "maybe" : ""} ${l.status === "skip" ? "skip" : ""}">
-    <button class="chk ${done ? "on" : ""}" data-act="y:tick" data-id="${esc(l.id)}" title="${g[3]}?" aria-label="Mark ${g[3].toLowerCase()}">${done ? "&#10003;" : ""}</button>
-    <div class="body" data-act="y:edit" data-id="${esc(l.id)}"><div class="ttl">${esc(l.name)} ${yStatPill(l)}${l.date ? `<span class="pill">${fmt(l.date)}</span>` : ""}</div>${l.note ? `<div class="ynote">${esc(l.note)}</div>` : ""}${done ? `<div class="small" style="font-weight:800;color:var(--plum)">${g[3]}</div>` : ""}</div>
-    ${money_ ? `<div class="yamt"><b>${yMoney(l.planned)}</b>${["todo"].includes(l.group) ? "" : `<input class="yact" type="number" inputmode="decimal" min="0" step="any" data-id="${esc(l.id)}" value="${hasAct(l) ? esc(l.actual) : ""}" placeholder="actual" aria-label="Actual amount for ${esc(l.name)}">`}${diff ? `<small style="color:${diff > 0 ? "var(--berry)" : "#1E8E5A"}">${diff > 0 ? "+" : "-"}${money(Math.abs(diff))}</small>` : ""}</div>` : ""}
+  const sy = l.synced, canMoney = !sy && !l.mgone && ["out", "save"].includes(g[4]) && num(l.planned) > 0 && l.status !== "skip";
+  const tick = sy ? `data-act="${sy.tick.act}" data-id="${esc(sy.tick.id)}"${sy.tick.k ? ` data-k="${sy.tick.k}"` : ""}` : `data-act="y:tick" data-id="${esc(l.id)}"`;
+  return `<div class="yline ${done ? "done" : ""} ${l.status === "maybe" ? "maybe" : ""} ${l.status === "skip" ? "skip" : ""} ${sy ? "linked" : ""}">
+    <button class="chk ${done ? "on" : ""}" ${tick} title="${sy ? "Log it in Money" : g[3] + "?"}" aria-label="${sy ? "Log " + esc(l.name) + " in Money" : "Mark " + g[3].toLowerCase()}">${done ? "&#10003;" : ""}</button>
+    <div class="body" data-act="y:edit" data-id="${esc(l.id)}"><div class="ttl">${esc(l.name)} ${yStatPill(l)}${l.date ? `<span class="pill">${fmt(l.date)}</span>` : ""}</div>${l.note ? `<div class="ynote">${esc(l.note)}</div>` : ""}${done ? `<div class="small" style="font-weight:800;color:var(--plum)">${g[3]}${sy ? " in Money" : ""}</div>` : ""}
+      ${sy ? `<div class="ymlink"><span>&#8644; In Money: ${sy.label}</span></div>` : l.mgone ? `<div class="ymlink gone"><span>Removed from Money</span><button class="icon" data-act="ym:link" data-id="${esc(l.id)}">Add again</button></div>` : ""}</div>
+    ${money_ ? `<div class="yamt"><b>${yMoney(l.planned)}</b>${["todo"].includes(l.group) ? "" : sy ? `<span class="yfrom">${hasAct(l) ? money(l.actual) : "nothing yet"}<small>from Money</small></span>` : `<input class="yact" type="number" inputmode="decimal" min="0" step="any" data-id="${esc(l.id)}" value="${hasAct(l) ? esc(l.actual) : ""}" placeholder="actual" aria-label="Actual amount for ${esc(l.name)}">`}${canMoney ? `<button class="ytomoney" data-act="ym:link" data-id="${esc(l.id)}" title="Add to Money">&#8594; Money</button>` : ""}${diff ? `<small style="color:${diff > 0 ? "var(--berry)" : "#1E8E5A"}">${diff > 0 ? "+" : "-"}${money(Math.abs(diff))}</small>` : ""}</div>` : ""}
   </div>`;
 }
 function viewYMonth(){
@@ -3142,13 +3207,14 @@ function viewYMonth(){
     <h1 style="margin:10px 0 4px">${ymLabel(k)}</h1><div class="sub">${t.done} of ${t.total} things ticked${t.maybes ? ` &middot; maybes would cost ${money(t.maybes)}` : ""}</div>
     <div class="ytiles"><div data-act="y:bf" data-k="${k}" style="cursor:pointer"><span>Brought forward</span><b>${money(c.bf)}</b><small>${c.manual ? "set by you" : i ? `from ${ymLabel(YMONTHS[i - 1], { month:"short" })}` : "starting point"} &middot; edit</small></div><div><span>Money in</span><b>${yMoney(t.inPlan)}</b><small>${t.inAct ? `${money(t.inAct)} received` : "planned"}</small></div><div><span>Going out</span><b>${yMoney(t.outPlan)}</b><small>${t.outAct ? `${money(t.outAct)} spent so far` : "planned"}</small></div><div><span>Left to roll over</span><b style="color:${c.left < 0 ? "var(--berry)" : "inherit"}">${money(c.left)}</b><small>${t.anyAct ? "using actuals where filled" : `planned: ${money(leftPlan)}`}</small></div></div>
     ${t.outPlan ? `<div class="bar" style="margin-top:14px;height:12px"><i style="width:${pct(t.outAct, t.outPlan)}%"></i></div><div class="small" style="font-weight:700;margin-top:5px">${pct(t.outAct, t.outPlan)}% of the plan spent</div>` : ""}</div>
-  <div class="row noprint" style="justify-content:space-between;margin:16px 0 10px"><div class="small muted" style="font-weight:700">Tick when it's done. Type the real amount in "actual". Tap any line to edit, move or delete it.</div><div class="row"><button class="btn ghost sm" data-act="y:copy" data-k="${k}">Copy from a month</button><button class="btn accent sm" data-act="y:new" data-k="${k}">+ Add line</button></div></div>
+  <div class="row noprint" style="justify-content:space-between;margin:16px 0 10px"><div class="small muted" style="font-weight:700">Tick when it's done, or type the real amount in "actual". Lines sent to Money update by themselves when you pay them there. Tap a line to edit it.</div><div class="row"><button class="btn ghost sm" data-act="ym:month" data-k="${k}">&#8644; Send to Money</button><button class="btn ghost sm" data-act="y:copy" data-k="${k}">Copy from a month</button><button class="btn accent sm" data-act="y:new" data-k="${k}">+ Add line</button></div></div>
   ${groups.length ? `<div class="ygroups">${groups.map(({ g, ls }) => `<div class="card ygcard"><div class="yghead" style="background:${g[2]}"><b>${g[1]}</b><span>${["act", "todo"].includes(g[0]) ? `${ls.filter(l => l.status === "done").length}/${ls.length}` : `${yMoney(sum(ls))}${sumA(ls) ? ` &middot; ${money(sumA(ls))} actual` : ""}`}</span></div>${ls.map(yLineRow).join("")}<button class="icon yadd" data-act="y:new" data-k="${k}" data-g="${g[0]}">+ Add to ${esc(g[1].toLowerCase())}</button></div>`).join("")}</div>` : `<div class="card empty"><span class="big">Nothing planned yet</span>Add lines or copy a month you've already planned.</div>`}`;
 }
 function viewYWish(){
   if(!Y.loaded.wish || Y.seeding) return yLoading();
-  const L = Y.wish.filter(x => (Y.wf === "all" ? x.status !== "dropped" : x.status === Y.wf) && (!Y.wc || x.cat === Y.wc)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.createdAt || 0) - (b.createdAt || 0));
-  const live = Y.wish.filter(x => x.status !== "dropped" && x.status !== "bought"), tot = live.reduce((s, x) => s + num(x.price), 0), unpriced = live.filter(x => !num(x.price)).length;
+  const W_ = Y.wish.map(wishSync);
+  const L = W_.filter(x => (Y.wf === "all" ? x.status !== "dropped" : x.status === Y.wf) && (!Y.wc || x.cat === Y.wc)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999) || (a.createdAt || 0) - (b.createdAt || 0));
+  const live = W_.filter(x => x.status !== "dropped" && x.status !== "bought"), tot = live.reduce((s, x) => s + num(x.price), 0), unpriced = live.filter(x => !num(x.price)).length;
   const cats = WCAT.filter(c => Y.wish.some(x => x.cat === c));
   return `<div class="head"><div><h1>Wishlist</h1><div class="sub">${live.length} things still wanted &middot; ${money(tot)}${unpriced ? ` plus ${unpriced} not priced yet` : ""}</div></div><div class="row"><button class="btn accent" data-act="y:wishnew">+ Add item</button></div></div>
   <div class="cbar noprint"><div class="chips scrollrow">${[["all", "All"], ...WSTAT.map(s => [s[0], s[1]])].map(([v, l]) => `<button class="chip ${Y.wf === v ? "on" : ""}" data-act="y:wf" data-v="${v}">${l} (${v === "all" ? Y.wish.filter(x => x.status !== "dropped").length : Y.wish.filter(x => x.status === v).length})</button>`).join("")}</div>
@@ -3157,6 +3223,7 @@ function viewYWish(){
     return `<div class="ywcard ${x.status}"><div class="row" style="justify-content:space-between;gap:6px"><span class="pill own">${esc(x.cat || "Other")}</span>${x.pri === "high" ? `<span class="pill high">High</span>` : x.pri === "low" ? `<span class="pill low">Low</span>` : ""}</div>
       <div class="ttl" data-act="y:wishedit" data-id="${esc(x.id)}">${esc(x.name)}</div><div class="ywp">${num(x.price) ? money(x.price) : `<span class="muted">Price to confirm</span>`}${x.when && YMONTHS.includes(x.when) ? `<span class="small muted" style="font-weight:700"> &middot; ${ymShort(x.when)}</span>` : ""}</div>
       ${x.note ? `<div class="ynote">${esc(x.note)}</div>` : ""}
+      ${x.synced ? `<div class="ymlink"><span>&#8644; In Money: ${x.synced.label}${x.synced.done ? ` &middot; bought for ${money(x.synced.actual)}` : ""}</span></div>` : x.status !== "bought" && x.status !== "dropped" ? `<button class="ytomoney" style="align-self:flex-start" data-act="ym:wish" data-id="${esc(x.id)}">&#8644; Plan it in Money</button>` : ""}
       <div class="ywst">${WSTAT.map(s => `<button class="${x.status === s[0] ? "on" : ""}" style="--sb:${s[2]}" data-act="y:wst" data-id="${esc(x.id)}" data-v="${s[0]}">${s[1]}</button>`).join("")}</div></div>`; }).join("")}</div>` : `<div class="card empty">Nothing here.</div>`}`;
 }
 
@@ -3167,7 +3234,7 @@ function yLineForm(l = null, k = "", g = ""){
     ${sel("month", "Month", YMONTHS.map(m => [m, ymLabel(m)]), v.month)}${sel("group", "Section", YG.map(x => [x[0], x[1]]), v.group)}
     ${field("planned", "Planned amount (₦)", v.planned || "", "number", 'min="0" step="any" inputmode="decimal"')}${field("actual", "Actual amount (₦)", hasAct(v) ? v.actual : "", "number", 'min="0" step="any" inputmode="decimal" placeholder="Leave empty until it happens"')}
     ${sel("status", "Status", YSTAT, v.status)}${field("date", "Date (optional)", v.date || "", "date")}
-    ${area("note", "Notes", v.note)}</div>${l ? `<div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="y:del" data-id="${esc(l.id)}">Delete this line</button><button type="button" class="icon" data-act="y:dup" data-id="${esc(l.id)}">Use this amount for every later month</button></div>` : ""}`, l ? "Save" : "Add", async d => {
+    ${area("note", "Notes", v.note)}</div>${l ? `<div class="row" style="justify-content:space-between;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="y:del" data-id="${esc(l.id)}">Delete this line</button><button type="button" class="icon" data-act="y:dup" data-id="${esc(l.id)}">Use this amount for every later month</button>${l.money ? `<button type="button" class="icon" data-act="ym:unlink" data-id="${esc(l.id)}">Take out of Money</button>` : `<button type="button" class="icon" data-act="ym:link" data-id="${esc(l.id)}">&#8644; Add to Money</button>`}</div>` : ""}`, l ? "Save" : "Add", async d => {
     const data = { name:d.name.trim(), month:d.month, group:d.group, planned:num(d.planned), actual:d.actual === "" ? null : num(d.actual), status:d.status, date:d.date || "", note:d.note.trim() };
     if(!data.name) throw new Error("Give it a name");
     if(l) await updateDoc(dref("plan", l.id), { ...data, updatedAt:Date.now() });
@@ -3671,6 +3738,172 @@ document.addEventListener("click", async e => {
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
 document.addEventListener("input", e => { if(e.target.id === "snq"){ SK.nf = e.target.value; const p = e.target.selectionStart; render(); const n = $("#snq"); if(n){ n.focus(); n.setSelectionRange(p, p); } } });
+
+/* ---------------- Connections: Content + Skills in Work, 2027 plan in Money ---------------- */
+const LKF = { src:(() => { try { return localStorage.getItem("zdm_lksrc") || "all"; } catch(e){ return "all"; } })() };
+function linkedItems(){
+  const out = [];
+  CT.items.forEach(x => out.push({ lk:"content", id:x.id, title:cTitle(x), clientId:x.clientId, due:x.date, done:x.status === "posted", sub:[x.format, x.platform].filter(Boolean).join(" · "), color:clientColor(x.clientId), label:clientName(x.clientId) || "Content" }));
+  SK.lessons.forEach(l => { if(!l.date) return; const s = skOf(l.skillId); out.push({ lk:"lesson", id:l.id, title:l.title, clientId:"", due:l.date, done:!!l.done, sub:[(LKIND.find(k => k[0] === l.kind) || LKIND[0])[1], mins(l) ? minTxt(mins(l)) : ""].filter(Boolean).join(" · "), color:s.color, label:s.name, kind:l.kind, yt:!!ytId(l.url) }); });
+  return out;
+}
+const lkOpen = (filterFn = () => true) => linkedItems().filter(x => !x.done && filterFn(x));
+function lkRow(x){
+  const t = { due:x.due, status:x.done ? "done" : "todo" };
+  return `<div class="task lk ${x.done ? "done" : ""}" style="--lc:${x.color}">
+    <button class="chk ${x.done ? "on" : ""}" data-act="lk:tick" data-lk="${x.lk}" data-id="${esc(x.id)}" aria-label="${x.lk === "content" ? (x.done ? "Mark not posted" : "Mark posted") : (x.done ? "Mark not done" : "Mark done")}">${x.done ? "&#10003;" : ""}</button>
+    <div class="body" data-act="lk:open" data-lk="${x.lk}" data-id="${esc(x.id)}"><div class="ttl">${x.yt ? `<span class="lplay">&#9654;</span>` : ""}${esc(clip(x.title, 110))}</div>
+      <div class="meta"><span class="pill lksrc ${x.lk}">${x.lk === "content" ? "Post" : x.kind === "exam" ? "Exam" : "Lesson"}</span><span class="lkl"><i style="background:${x.color}"></i>${esc(x.label)}</span>${dueLabel(t)}${x.sub ? `<span>${esc(clip(x.sub, 50))}</span>` : ""}</div></div></div>`;
+}
+// grouped content rows so 10 posts for one client don't swamp the Today list
+function lkBlock(items, title){
+  if(!items.length) return "";
+  const posts = items.filter(x => x.lk === "content"), lessons = items.filter(x => x.lk === "lesson");
+  const byC = {}; posts.forEach(x => (byC[x.clientId] ||= []).push(x));
+  return `<div class="grp">${title}</div>${lessons.map(lkRow).join("")}${Object.entries(byC).map(([cid, xs]) => xs.length > 3 && !LKF.open?.[title + cid] ? `${xs.slice(0, 2).map(lkRow).join("")}<button class="icon lkmore" data-act="lk:more" data-k="${esc(title + cid)}">+ ${xs.length - 2} more ${esc(clientName(cid) || "")} post${xs.length - 2 === 1 ? "" : "s"}</button>` : xs.map(lkRow).join("")).join("")}`;
+}
+async function lkTick(lk, id){
+  if(lk === "content"){ const x = CT.items.find(i => i.id === id); if(!x) return; const posted = x.status !== "posted"; const upd = { status:posted ? "posted" : "ready", postedAt:posted ? Date.now() : null, updatedAt:Date.now() }; Object.assign(x, upd); render(); await updateDoc(dref("content", id), upd); toast(posted ? "Posted. Updated in Content too" : "Marked not posted"); }
+  else { const l = SK.lessons.find(i => i.id === id); if(!l) return; const done = !l.done; Object.assign(l, { done, doneAt:done ? Date.now() : null }); render(); await updateDoc(dref("lessons", id), { done, doneAt:done ? Date.now() : null, updatedAt:Date.now() }); toast(done ? "Done. Updated in Skills too" : "Marked not done"); }
+}
+function lkWeek(ws){
+  const we = addDays(ws, 6), posts = CT.items.filter(x => x.date >= ws && x.date <= we), lessons = SK.lessons.filter(l => l.date >= ws && l.date <= we);
+  return { posts, posted:posts.filter(x => x.status === "posted"), lessons, lessonsDone:lessons.filter(l => l.done) };
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("lk:")) return;
+  try {
+    if(act === "lk:tick") await lkTick(el.dataset.lk, el.dataset.id);
+    if(act === "lk:open"){ if(el.dataset.lk === "content"){ const x = CT.items.find(i => i.id === el.dataset.id); if(x) cOpen(x); } else lessonModal(SK.lessons.find(l => l.id === el.dataset.id)); }
+    if(act === "lk:more"){ (LKF.open ||= {})[el.dataset.k] = true; render(); }
+    if(act === "lk:src"){ LKF.src = el.dataset.v; try { localStorage.setItem("zdm_lksrc", LKF.src); } catch(e){} drawTaskList(); document.querySelectorAll("[data-act='lk:src']").forEach(b => b.classList.toggle("on", b.dataset.v === LKF.src)); }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+
+/* ---------- 2027 plan lines and wishlist items linked to Money ---------- */
+const MLT = { buy:"Planned buy", bill:"Monthly bill", goal:"Savings goal", rule:"Everyday cost" };
+function moneyOf(link, k){
+  if(!link || !link.t) return null;
+  if(link.t === "buy"){ const b = buysOf(link.k).find(x => x.id === link.id); if(!b) return { gone:true }; const s = buySpent(b); return { obj:b, actual:s || null, done:s > 0, label:`Planned buy &middot; ${mShort(link.k)}${b.date ? ` &middot; ${fmt(b.date)}` : ""}`, tick:{ act:"m:buylog", id:b.id, k:link.k } }; }
+  if(link.t === "bill"){ const b = MC().recurring.find(x => x.id === link.id); if(!b) return { gone:true }; const p = billPaid(b, k); return { obj:b, actual:p ? num(p.amount) : null, done:!!p, label:`Bill &middot; due the ${ordinal(b.day || 1)}`, tick:{ act:"m:billtoggle", id:b.id, k } }; }
+  if(link.t === "goal"){ const g = M.goals.find(x => x.id === link.id); if(!g) return { gone:true }; const s = tsum(live().filter(t => t.type === "goal" && t.goalId === g.id && t.dir === "in" && mKey(t.date) === k)); return { obj:g, actual:s || null, done:false, partial:true, label:`Goal &middot; ${esc(g.name)}`, tick:{ act:"m:goaladd", id:g.id } }; }
+  if(link.t === "rule"){ const r = routines().find(x => x.id === link.id); if(!r) return { gone:true }; const s = tsum(live().filter(t => t.ruleId === r.id && mKey(t.date) === k)); return { obj:r, actual:s || null, done:false, partial:true, label:`Everyday cost &middot; ${esc(r.name)}`, tick:{ act:"m:rulespend", id:r.id } }; }
+  return null;
+}
+function ySync(l){
+  const m = moneyOf(l.money, l.month); if(!m) return l;
+  if(m.gone) return { ...l, mgone:true };
+  const done = m.partial ? (num(l.planned) > 0 && num(m.actual) >= num(l.planned)) : m.done;
+  return { ...l, actual:m.actual, status:done ? "done" : (l.status === "done" ? "plan" : l.status), synced:m };
+}
+const yLinesRaw = k => Y.lines.filter(l => l.month === k).sort((a, b) => (a.order || 0) - (b.order || 0) || (a.createdAt || 0) - (b.createdAt || 0));
+function yGuessType(l){
+  const n = l.name.toLowerCase();
+  const b = MC().recurring.find(x => x.type !== "income" && x.name.toLowerCase() === n); if(b) return "lb:" + b.id;
+  const g = M.goals.find(x => x.name.toLowerCase() === n); if(g) return "lg:" + g.id;
+  const r = routines().find(x => x.name.toLowerCase() === n); if(r) return "lr:" + r.id;
+  const KW = [/transport|uber|bolt|bus|fuel/, /food|feed|grocer|protein|pantry/, /water/, /data|airtime/];
+  for(const re of KW){ if(re.test(n)){ const rr = routines().find(x => re.test(x.name.toLowerCase())); if(rr) return "lr:" + rr.id; } }
+  if(l.group === "food") return "buy";
+  if(["bills", "rent", "family", "debt"].includes(l.group)) return "bill";
+  if(l.group === "save") return "goal";
+  return "buy";
+}
+function yTypeOptions(sel_){
+  const o = [["buy", "New planned buy (one-off, that month)"], ["bill", "New monthly bill"], ["goal", "New savings goal"]];
+  const bl = MC().recurring.filter(x => x.type !== "income" && x.active !== false).map(x => ["lb:" + x.id, `Existing bill: ${x.name}`]);
+  const gl = M.goals.filter(g => !g.done).map(g => ["lg:" + g.id, `Existing goal: ${g.name}`]);
+  const rl = routines().map(r => ["lr:" + r.id, `Existing everyday cost: ${r.name}`]);
+  return [...o, ...bl, ...gl, ...rl].map(([v, t]) => `<option value="${esc(v)}" ${v === sel_ ? "selected" : ""}>${esc(t)}</option>`).join("");
+}
+async function yLinkSame(l, link){ // link every unlinked line with the same name
+  const n = l.name.toLowerCase(), same = Y.lines.filter(x => x.name.toLowerCase() === n && (x.id === l.id || !x.money)); const b = writeBatch(db);
+  same.forEach(x => b.update(dref("plan", x.id), { money:link, updatedAt:Date.now() })); await b.commit(); return same;
+}
+async function yToMoney(l, type, o = {}){
+  const sameMonths = Y.lines.filter(x => x.name.toLowerCase() === l.name.toLowerCase()).map(x => x.month).sort();
+  if(type === "buy"){
+    const k = o.month || l.month, id = rid(), item = { id, name:o.name || l.name, amount:num(o.amount ?? l.planned), category:o.category || guessCat(l.name) || "shopping", date:o.date || "", yLine:l.id };
+    if(!(item.amount > 0)) throw new Error(`Give "${l.name}" an amount first`);
+    await setDoc(dref("fin_budgets", k), { buys:[...buysOf(k), item] }, { merge:true });
+    await updateDoc(dref("plan", l.id), { money:{ t:"buy", k, id }, month:k, ...(o.date ? { date:o.date } : {}), updatedAt:Date.now() }); return `${item.name}: planned buy in ${mShort(k)}`;
+  }
+  if(type === "bill"){
+    const amount = num(o.amount ?? l.planned); if(!(amount > 0)) throw new Error(`Give "${l.name}" an amount first`);
+    const item = { id:rid(), type:"expense", name:o.name || l.name, amount, day:Math.min(31, Math.max(1, Number(o.day) || 1)), category:o.category || guessCat(l.name) || "bills", active:true, from:sameMonths[0] || l.month, until:sameMonths[sameMonths.length - 1] || l.month, yName:l.name };
+    await saveCfg({ recurring:[...MC().recurring, item] }); const n = await yLinkSame(l, { t:"bill", id:item.id }); return `${item.name}: monthly bill, linked in ${n.length} month${n.length === 1 ? "" : "s"}`;
+  }
+  if(type === "goal"){
+    const lines = Y.lines.filter(x => x.name.toLowerCase() === l.name.toLowerCase() && x.status !== "skip");
+    const target = num(o.target) || lines.reduce((s, x) => s + num(x.planned), 0) || num(l.planned); if(!(target > 0)) throw new Error(`Give "${l.name}" an amount first`);
+    const last = sameMonths[sameMonths.length - 1] || l.month;
+    const ref = await addDoc(col("fin_goals"), { name:o.name || l.name, target, deadline:o.deadline || `${last}-${pad(daysIn(last))}`, start:0, monthly:num(l.planned), createdAt:Date.now(), yName:l.name });
+    const n = await yLinkSame(l, { t:"goal", id:ref.id }); return `${l.name}: savings goal of ${money(target)}, linked in ${n.length} month${n.length === 1 ? "" : "s"}`;
+  }
+  const [pre, id] = type.split(":"); const t = { lb:"bill", lg:"goal", lr:"rule" }[pre]; if(!t) return "";
+  const n = await yLinkSame(l, { t, id }); return `${l.name}: linked to Money in ${n.length} month${n.length === 1 ? "" : "s"}`;
+}
+function yMoneyForm(l){
+  const g = yGuessType(l), k = l.month;
+  modal(`Add "${l.name}" to Money`, `<p class="small muted" style="font-weight:600;margin-top:0">Money will track it and remind you. When you pay it in Money, this line updates here by itself.</p>
+    <div class="fgrid"><div class="full"><label for="f_mt">Add it as</label><select id="f_mt" name="mt">${yTypeOptions(g)}</select></div>
+    <div class="ymf" data-for="buy">${sel("month", "Which month's plan", YMONTHS.map(m => [m, ymLabel(m)]), k)}</div>
+    <div class="ymf" data-for="buy">${field("date", "On which day? (optional, for a reminder)", l.date || "", "date")}</div>
+    <div class="ymf" data-for="bill"><label for="f_day">Due on day of the month</label><input id="f_day" name="day" type="number" min="1" max="31" value="${esc(l.date ? parse(l.date).getDate() : 1)}"></div>
+    <div class="ymf" data-for="goal">${field("deadline", "Reach it by", "", "date")}</div>
+    <div class="ymf" data-for="buy bill">${field("amount", `Amount (${esc(MC().currency)})`, num(l.planned) || "", "text", 'inputmode="decimal"')}</div>
+    <div class="ymf" data-for="buy bill">${catSelect(guessCat(l.name) || (["bills", "rent", "family", "debt"].includes(l.group) ? { rent:"rent", family:"family", debt:"debt" }[l.group] || "bills" : "shopping"))}</div>
+    <p class="ymf small muted full" data-for="bill goal link" style="font-weight:600;margin:0">Every month in your 2027 plan with a line called "${esc(l.name)}" gets linked too.</p></div>`, "Add to Money", async d => {
+    const msg = await yToMoney(l, d.mt, { month:d.month, date:d.date, day:d.day, amount:d.amount === "" ? undefined : amt(d.amount), category:d.category, deadline:d.deadline });
+    toast(msg || "Linked");
+  });
+  const sync = () => { const v = $("#f_mt").value, t = v.startsWith("l") ? "link" : v; document.querySelectorAll(".ymf").forEach(x => x.hidden = !x.dataset.for.split(" ").includes(t)); };
+  $("#f_mt").onchange = sync; sync();
+}
+function yMonthToMoney(k){
+  const L = yLinesRaw(k).filter(l => !l.money && ["out", "save"].includes(yg(l.group)[4]) && num(l.planned) > 0 && l.status !== "skip");
+  if(!L.length){ toast("Everything with an amount this month is already in Money"); return; }
+  modal(`Send ${ymLabel(k)} to Money`, `<p class="small muted" style="font-weight:600;margin-top:0">Tick what Money should track. Things that already exist in Money (same name) are linked, not doubled. Bills and goals link every month with the same name.</p>
+    <div class="ybulk">${L.map(l => `<div class="ybrow"><input type="checkbox" name="on_${esc(l.id)}" id="on_${esc(l.id)}" ${l.status === "maybe" ? "" : "checked"}><label for="on_${esc(l.id)}"><b>${esc(l.name)}</b><span class="small muted">${money(l.planned)}${l.status === "maybe" ? " &middot; maybe" : ""}</span></label><select name="ty_${esc(l.id)}" aria-label="Add ${esc(l.name)} as">${yTypeOptions(yGuessType(l))}</select></div>`).join("")}</div>`, "Send to Money", async d => {
+    let n = 0, done = new Set();
+    for(const l of L){
+      if(!d["on_" + l.id]) continue; const fresh = Y.lines.find(x => x.id === l.id); if(fresh && fresh.money) continue;
+      const ty = d["ty_" + l.id]; const key = l.name.toLowerCase() + "|" + ty; if(ty !== "buy" && done.has(key)) continue; done.add(key);
+      try { await yToMoney(l, ty, { day:l.date ? parse(l.date).getDate() : 1 }); n++; } catch(err){ toast(err.message); }
+    }
+    toast(`${n} item${n === 1 ? "" : "s"} sent to Money`);
+  });
+}
+async function yUnlink(l){
+  const m = l.money; if(!m) return;
+  if(m.t === "buy"){ const buys = buysOf(m.k).filter(x => x.id !== m.id); await setDoc(dref("fin_budgets", m.k), { buys }, { merge:true }); }
+  await updateDoc(dref("plan", l.id), { money:null, updatedAt:Date.now() });
+  toast(m.t === "buy" ? "Removed from Money" : "Unlinked. The bill or goal stays in Money");
+}
+function wishToMoney(x){
+  modal(`Plan "${x.name}" in Money`, `<div class="fgrid">${sel("month", "Which month's plan", YMONTHS.map(m => [m, ymLabel(m)]), YMONTHS.includes(x.when) ? x.when : curYM())}${field("date", "On which day? (optional)", "", "date")}
+    ${field("amount", `Amount (${esc(MC().currency)})`, num(x.price) || "", "text", 'inputmode="decimal" required')}${catSelect(guessCat(x.name) || "shopping")}</div>
+    <p class="small muted" style="font-weight:600">It also goes on that month's 2027 plan as a planned buy. When you log it as bought in Money, the wishlist marks it bought.</p>`, "Add to Money", async d => {
+    const a = amt(d.amount); if(!(a > 0)) throw new Error("Roughly how much?");
+    const ref = await addDoc(col("plan"), { month:d.month, group:"buy", name:x.name, planned:a, actual:null, status:"plan", note:x.note || "", date:d.date || "", order:99, createdAt:Date.now(), wishId:x.id });
+    const id = rid(); await setDoc(dref("fin_budgets", d.month), { buys:[...buysOf(d.month), { id, name:x.name, amount:a, category:d.category, date:d.date || "", yLine:ref.id }] }, { merge:true });
+    await updateDoc(dref("plan", ref.id), { money:{ t:"buy", k:d.month, id } });
+    await updateDoc(dref("wish", x.id), { money:{ t:"buy", k:d.month, id }, when:d.month, status:x.status === "want" ? "saving" : x.status, price:a, updatedAt:Date.now() });
+    toast(`${x.name} planned for ${ymLabel(d.month)} in Money and 2027`);
+  });
+}
+const wishSync = x => { const m = moneyOf(x.money, x.when); return m && !m.gone && m.done ? { ...x, status:"bought", synced:m } : m && !m.gone ? { ...x, synced:m } : x; };
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("ym:")) return;
+  const l = Y.lines.find(x => x.id === el.dataset.id);
+  if(el.closest("#modal")) closeModal();
+  try {
+    if(act === "ym:link") yMoneyForm(l);
+    if(act === "ym:unlink") confirmDel("Take this out of Money?", l.money?.t === "buy" ? "The planned buy is removed from Money. Anything already logged stays." : "The line stops following Money. The bill or goal itself stays in Money.", () => yUnlink(l));
+    if(act === "ym:month") yMonthToMoney(el.dataset.k);
+    if(act === "ym:wish") wishToMoney(Y.wish.find(x => x.id === el.dataset.id));
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
 
 /* ---------------- Modal ---------------- */
 let onSubmitFn = null;
