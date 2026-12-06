@@ -3446,7 +3446,8 @@ function ySeed(){
     { id:"travel", title:"Travel: Nigeria and West Africa", items:["Apply for the international passport", "Confirm passport validity rules for each country", "Research Benin and Togo entry requirements", "Check travel insurance", "Research cross-border transport and tour operators", "Book Lagos and Ibadan", "Plan the Benin and Togo leg", "Go!"] }
   ];
   const vision = [["Financially stable", "Rent already funded for the next cycle, fewer money emergencies."], ["Health taken seriously", "Dental care, proper glasses, gym four times a week."], ["Higher earning power", "A stronger career position and ideally consistent dollar income."], ["Debt free(ish)", "Fidelity and OPay gone by April, a clear plan for NIRSAL."], ["A life outside work", "Solo dates, friends, a better wardrobe, beauty maintenance, travel and memories."], ["Options for 2028", "A growing relocation fund and a passport that's been stamped."]];
-  const cfg = { rules, funds, months, lists:lists.map(l => ({ ...l, items:l.items.map(t => ({ t, done:false })) })), vision, motto:"Secure your foundation, increase your earning power, fund your freedom, and enjoy your life.", exp:[["Outing transport", 10000], ["Activity / venue", 25000], ["Outfits for outings", 15000], ["Hair", 20000], ["BIAB nails", 12000], ["Brows", 3000], ["Flexible joy", 15000]], debts:[["Fidelity Bank (loan ending 91200)", 94484.75], ["Fidelity Bank (loan ending 6646)", 11588.90], ["OPay", 97487], ["NIRSAL MFB COVID-19 TCF (ending 6123)", 561938.49]] };
+  const pairs = a => a.map(([k, v]) => ({ k, v }));
+  const cfg = { rules, funds, months, lists:lists.map(l => ({ ...l, items:l.items.map(t => ({ t, done:false })) })), vision:pairs(vision), motto:"Secure your foundation, increase your earning power, fund your freedom, and enjoy your life.", exp:pairs([["Outing transport", 10000], ["Activity / venue", 25000], ["Outfits for outings", 15000], ["Hair", 20000], ["BIAB nails", 12000], ["Brows", 3000], ["Flexible joy", 15000]]), debts:pairs([["Fidelity Bank (loan ending 91200)", 94484.75], ["Fidelity Bank (loan ending 6646)", 11588.90], ["OPay", 97487], ["NIRSAL MFB COVID-19 TCF (ending 6123)", 561938.49]]) };
   return { L, W, rules, cfg };
 }
 async function ySeedRun(force = false){
@@ -3464,13 +3465,14 @@ async function ySeedRun(force = false){
     for(let i = 0; i < ops.length; i += 400){ const b = writeBatch(db); ops.slice(i, i + 400).forEach(f => f(b)); await b.commit(); }
     if(force) toast("Your full 2027 plan is loaded");
   } catch(err){ toast(err.message || "Couldn't load the plan"); }
-  Y.seeding = false;
+  Y.seeding = false; render();
 }
 function yMaybeSeed(){
   if(!Y.loaded.cfg || !Y.loaded.lines || !Y.loaded.wish || Y.cfg.seeded || Y.seeding) return;
   if(Y.lines.length || Y.wish.length){ setDoc(dref("settings", "plan"), { seeded:true }, { merge:true }); return; }
   ySeedRun();
 }
+const kv = x => Array.isArray(x) ? x : [x.k, x.v];
 const yNeedsUpgrade = () => Y.loaded.cfg && Y.cfg.seeded && (Y.cfg.seedV || 1) < SEEDV;
 const yUpgradeBanner = () => yNeedsUpgrade() ? `<div class="yupg"><div><b>Your full 2027 plan is ready to load</b><span>Built from your whole ChatGPT conversation: the ₦800k structure, January rent completion, debts, Ajo and the laptop, gym, experience fund, wardrobe phases, travel, NIRSAL and the to-dos for every month. Lines you added yourself stay, and anything already sent to Money stays linked.</span></div><button class="btn accent" data-act="y:upgrade">Load the full plan</button></div>` : "";
 
@@ -3495,10 +3497,10 @@ function viewYVision(){
   const inc = feb.filter(l => l.group === "in" && counts(l)).reduce((s, l) => s + num(l.planned), 0), tot = base.reduce((s, x) => s + x[1], 0);
   const qs = [["Jan to Mar", "Health and reset", ["2027-01", "2027-02", "2027-03"], "#D9F5E6"], ["Apr to Jun", "Career investment", ["2027-04", "2027-05", "2027-06"], "#CFE8FF"], ["Jul to Sep", "Financial acceleration", ["2027-07", "2027-08", "2027-09"], "#FFF5CC"], ["Oct to Dec", "Consolidation", ["2027-10", "2027-11", "2027-12"], "#E7D4FF"]];
   const acts = Y.lines.filter(l => l.group === "act" && !/^Gym/.test(l.name)).sort((a, b) => a.month.localeCompare(b.month));
-  const expTot = (C.exp || []).reduce((s, x) => s + x[1], 0) || 1, debtTot = (C.debts || []).reduce((s, x) => s + num(x[1]), 0);
+  const expTot = (C.exp || []).map(kv).reduce((s, x) => s + x[1], 0) || 1, debtTot = (C.debts || []).map(kv).reduce((s, x) => s + num(x[1]), 0);
   return `${yUpgradeBanner()}
   <div class="vhero"><span class="stick">2027 &middot; the year my goals have a plan</span><h1>${esc(C.motto || "")}</h1>
-    <div class="vcards">${(C.vision || []).map(([t, d], i) => `<div class="vcard v${i % 6}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div></div>
+    <div class="vcards">${(C.vision || []).map(kv).map(([t, d], i) => `<div class="vcard v${i % 6}"><b>${esc(t)}</b><span>${esc(d)}</span></div>`).join("")}</div></div>
   ${bStrip(p => p.board === "vision" || p.board === (bBoards()[0] || {}).id, "My 2027 board")}
   <h2 class="ysec">How every ₦800k gets a job</h2>
   <div class="card"><div class="row" style="justify-content:space-between"><b>A normal month from February</b><span class="small" style="font-weight:800">${money(inc)} in &middot; ${money(tot)} planned</span></div>
@@ -3515,10 +3517,10 @@ function viewYVision(){
   <h2 class="ysec">The year in four seasons</h2>
   <div class="vqs">${qs.map(([lbl, name, ks, col]) => `<div class="vq ${ks.includes(ck) ? "now" : ""}" style="--qc:${col}"><span class="small" style="font-weight:800">${lbl}</span><h3>${name}</h3>${ks.map(k => { const t = yTotals(k); return `<button class="vqm" data-act="y:month" data-k="${k}"><b>${ymLabel(k, { month:"long" })}</b><span>${esc((C.months || {})[k] || "")}</span><div class="bar"><i style="width:${pct(t.done, t.total)}%"></i></div></button>`; }).join("")}</div>`).join("")}</div>
   <div class="grid2" style="margin-top:18px">
-    <div class="card"><h2>The ₦100k experience fund</h2><div class="vstack">${(C.exp || []).map(([n, a], i) => `<i style="flex:${a};background:${["#FBE3F6", "#FFE1EC", "#E7D4FF", "#FFF5CC", "#D9F5E6", "#CFE8FF", "#FFE6CC"][i % 7]}" title="${esc(n)}"></i>`).join("")}</div>
-      <div class="vleg">${(C.exp || []).map(([n, a], i) => `<span><i style="background:${["#FBE3F6", "#FFE1EC", "#E7D4FF", "#FFF5CC", "#D9F5E6", "#CFE8FF", "#FFE6CC"][i % 7]}"></i>${esc(n)} <b>${money(a)}</b></span>`).join("")}</div>
+    <div class="card"><h2>The ₦100k experience fund</h2><div class="vstack">${(C.exp || []).map(kv).map(([n, a], i) => `<i style="flex:${a};background:${["#FBE3F6", "#FFE1EC", "#E7D4FF", "#FFF5CC", "#D9F5E6", "#CFE8FF", "#FFE6CC"][i % 7]}" title="${esc(n)}"></i>`).join("")}</div>
+      <div class="vleg">${(C.exp || []).map(kv).map(([n, a], i) => `<span><i style="background:${["#FBE3F6", "#FFE1EC", "#E7D4FF", "#FFF5CC", "#D9F5E6", "#CFE8FF", "#FFE6CC"][i % 7]}"></i>${esc(n)} <b>${money(a)}</b></span>`).join("")}</div>
       <p class="small muted" style="font-weight:700;margin:10px 0 0">${pct(expTot, 100000)}% of ₦100k allocated. No guilt, no borrowing from it.</p></div>
-    <div class="card"><h2>Debts</h2>${(C.debts || []).map(([n, a]) => `<div class="ykv" style="font-size:14px;padding:5px 0"><span>${esc(n)}</span><b>${money(a)}</b></div>`).join("")}<div class="ykv" style="font-size:15px;padding:8px 0;border-top:2px dashed var(--line);margin-top:6px"><span><b style="color:var(--plum)">Total reported</b></span><b>${money(debtTot)}</b></div>
+    <div class="card"><h2>Debts</h2>${(C.debts || []).map(kv).map(([n, a]) => `<div class="ykv" style="font-size:14px;padding:5px 0"><span>${esc(n)}</span><b>${money(a)}</b></div>`).join("")}<div class="ykv" style="font-size:15px;padding:8px 0;border-top:2px dashed var(--line);margin-top:6px"><span><b style="color:var(--plum)">Total reported</b></span><b>${money(debtTot)}</b></div>
       <p class="small muted" style="font-weight:600;margin:6px 0 0">Fidelity and OPay go first (Feb and Mar). NIRSAL gets the commission reserve while you get the documents. Never give your BVN, OTP or PIN to a "recovery agent". NIRSAL: 0901 002 6900 &middot; info@nmfb.com.ng</p></div>
   </div>
   <h2 class="ysec">Solo dates and outfits</h2>
@@ -3818,7 +3820,7 @@ function tColHTML(c){
   return `<section class="tcol" data-col="${esc(c.id)}"><header><div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap"><div style="min-width:0"><b>${esc(c.title)}</b><div class="small muted" style="font-weight:700">${esc(TKIND.find(k => k[0] === c.type)?.[1].split(" (")[0] || "")}${c.type === "news" && c.region ? ` &middot; ${esc(c.region)}` : ""}${f && f.at ? ` &middot; ${ago(new Date(f.at).toISOString())}` : ""}${newN ? ` &middot; <b style="color:var(--berry)">${newN} new</b>` : ""}</div></div>
     <div class="row" style="gap:4px;flex-wrap:nowrap"><button class="icon" data-act="t:refresh" data-col="${esc(c.id)}" title="Refresh" aria-label="Refresh ${esc(c.title)}">${busy ? "&#8230;" : "&#8635;"}</button><button class="icon" data-act="t:colmenu" data-col="${esc(c.id)}" title="Column settings" aria-label="Settings for ${esc(c.title)}">&#8943;</button></div></div>
     ${c.client ? `<div style="margin-top:6px">${tTag(c.client)}</div>` : ""}
-    ${c.links && c.links.length ? `<div class="tlinks">${c.links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &#8599;</a>`).join("")}</div>` : ""}</header>
+    ${c.links && c.links.length ? `<div class="tlinks">${c.links.map(x => Array.isArray(x) ? x : [x.l, x.u]).map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} &#8599;</a>`).join("")}</div>` : ""}</header>
     <div class="tbody">${f && f.sample ? `<div class="tnote">Sample items. Live feeds load on your hosted version.</div>` : ""}${f && f.err && !items.length ? `<div class="tnote">${esc(f.err)}. <button class="icon" data-act="t:refresh" data-col="${esc(c.id)}">Try again</button></div>` : ""}
     ${!f && !busy ? `<div class="tnote">Waiting to load...</div>` : ""}${busy && !items.length ? `<div class="tsk"></div><div class="tsk"></div><div class="tsk"></div>` : ""}
     ${items.map((it, i) => tItemHTML(c, it, i, seenAt)).join("") || (f && !f.err && !busy ? `<div class="tnote">Nothing here right now.</div>` : "")}</div></section>`;
@@ -3858,7 +3860,7 @@ function viewTSources(){
   <h2 class="ysec">Quick add</h2><div class="tpre">${TPRESETS.filter(p => !have.has(p.id)).map(p => `<button class="chip" data-act="t:preset" data-id="${esc(p.id)}">+ ${esc(p.title)}${p.client ? ` <span class="muted">(${esc(p.client)})</span>` : ""}</button>`).join("") || `<span class="small muted">Every preset is already in your deck.</span>`}</div>
   <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="icon" data-act="t:reset">Reset columns to the defaults</button></div>`;
 }
-async function tSaveCols(cols){ TR.cfg.cols = cols; render(); await setDoc(dref("settings", "trends"), { cols }, { merge:true }); }
+async function tSaveCols(cols){ cols = cols.map(c => ({ ...c, links:(c.links || []).map(x => Array.isArray(x) ? { l:x[0], u:x[1] } : x) })); TR.cfg.cols = cols; render(); await setDoc(dref("settings", "trends"), { cols }, { merge:true }); }
 function tColForm(c = null){
   const v = c || { type:"news", title:"", q:"", region:"NG", days:7, url:"", geo:"NG", client:"" };
   modal(c ? "Edit column" : "Add a column", `<div class="fgrid">${field("title", "Column name", v.title, "text", 'required placeholder="e.g. Competitor watch"', true)}
