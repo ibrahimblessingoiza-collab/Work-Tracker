@@ -688,6 +688,10 @@ body:not(.sp-year) .only-year{display:none!important}
 .nweek .ncol.over{border-color:var(--plum)}
 .nweek .ncolh{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:13px;padding:2px 4px}
 .nweek .ccard2 .ttl{font-size:13px}
+.nweek .ccard2{padding:10px;border-radius:14px;min-width:0}
+.nweek .ccard2 .meta{gap:4px}
+.nweek .ccard2 .meta>*{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nweek .ccard2 .cclient{max-width:100%}
 .npanel{margin-top:16px}
 .nlegend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;font-weight:800;margin-top:10px}
 .nlegend i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--plum);margin-right:5px;vertical-align:-1px}
@@ -1032,16 +1036,66 @@ body:not(.sp-skills) .only-skills{display:none!important}
 
 /* ---------- notes ---------- */
 .ncomp{background:var(--nc);border:2px solid var(--plum);border-radius:22px;padding:12px;box-shadow:3px 3px 0 var(--plum);margin-bottom:18px;display:grid;gap:10px}
-.ncomp textarea{background:transparent!important;border:0!important;box-shadow:none!important;font-size:16px;font-weight:600;resize:vertical;min-height:70px;padding:4px!important}
+.ncomp textarea{background:transparent!important;border:0!important;box-shadow:none!important;font-size:16px;font-weight:600;resize:vertical;min-height:54px;padding:4px!important}
 .ncomp textarea:focus{outline:none}
 .ncols{display:flex;gap:6px;flex-wrap:wrap}
-.ncol{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.ncol.on{border-color:var(--plum);box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--plum)}
-.ngrid{columns:250px;column-gap:14px}
+.nswc{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}.nswc.on{border-color:var(--plum);box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--plum)}
+.ngrid{columns:260px;column-gap:14px}
 .nnote{break-inside:avoid;margin:0 0 14px;background:var(--nc);border:2px solid var(--plum);border-radius:18px;padding:14px;cursor:pointer;position:relative;box-shadow:2px 2px 0 var(--plum);transition:transform .12s}
 .nnote:hover{transform:translate(-1px,-1px) rotate(-.4deg)}
-.nnote p{margin:0;white-space:pre-wrap;font-weight:600;font-size:14.5px;line-height:1.45;word-break:break-word}
+.nnote .ntl{display:block;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.15;margin-bottom:6px;word-break:break-word}
 .nnote small{display:block;margin-top:10px;font-size:11.5px;font-weight:800;color:var(--muted)}
+.nprev{max-height:230px;overflow:hidden;font-size:14px;position:relative;-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent);pointer-events:none}
+.nprev.ntext h1{font-size:18px}.nprev.ntext h2{font-size:16px}.nprev.ntext h3{font-size:14px}.nprev>*:first-child{margin-top:0}
+.nnote .ntl{font-size:22px}
 .npin{position:absolute;top:-10px;right:10px;font-size:18px}
+/* rich text shared by preview + editor */
+.ntext{line-height:1.55;word-break:break-word;color:var(--plum)}
+.ntext p,.ntext div{margin:0 0 .35em}
+.ntext h1,.ntext h2,.ntext h3{font-family:var(--display);font-weight:400;line-height:1.15;margin:.7em 0 .3em}
+.ntext h1{font-size:30px}.ntext h2{font-size:23px}.ntext h3{font-size:18px;font-family:inherit;font-weight:900;letter-spacing:.01em}
+.ntext ul,.ntext ol{margin:.2em 0 .5em;padding-left:1.5em}.ntext li{margin:.12em 0}
+.ntext ul.ncl{list-style:none;padding-left:2px}
+.ntext ul.ncl>li{position:relative;padding-left:30px;min-height:1.55em}
+.ntext ul.ncl>li::before{content:"";position:absolute;left:2px;top:.22em;width:17px;height:17px;border:2px solid var(--plum);border-radius:6px;background:var(--white);cursor:pointer;box-sizing:border-box}
+.ntext ul.ncl>li[data-done]{color:var(--muted);text-decoration:line-through}
+.ntext ul.ncl>li[data-done]::before{background:var(--plum) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
+.ntext blockquote{margin:.5em 0;padding:.3em 0 .3em 14px;border-left:4px solid var(--pink);font-style:italic;color:#5b3d6b}
+.ntext pre{background:rgba(42,20,56,.08);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;margin:.5em 0}
+.ntext hr{border:0;border-top:2px dashed rgba(42,20,56,.35);margin:1em 0}
+.ntext a{color:#7B3FE4;text-decoration:underline;font-weight:700}
+.ntext mark{background:#FFE066;padding:0 2px;border-radius:3px}
+/* editor */
+.nlay{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+.nside{display:none}
+@media(min-width:1100px){.nlay{grid-template-columns:260px minmax(0,1fr)}.nside{display:grid;gap:8px;position:sticky;top:14px;max-height:calc(100vh - 28px);grid-template-rows:auto auto 1fr;min-height:0}}
+.nsl{overflow:auto;display:grid;gap:6px;align-content:start;padding:2px 4px 8px 2px}
+.nsi{font:inherit;text-align:left;background:var(--white);border:2px solid var(--line);border-left:8px solid var(--nc);border-radius:14px;padding:8px 10px;cursor:pointer;display:grid;gap:2px;color:var(--plum)}
+.nsi b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nsi span{font-size:12px;color:var(--muted);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.nsi small{font-size:11px;font-weight:800;color:var(--muted)}
+.nsi.on{border-color:var(--plum);box-shadow:2px 2px 0 var(--plum)}
+.nedwrap{display:grid;gap:10px;min-width:0}
+.nedtop{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nedacts{margin-left:auto;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.nstat{font-size:12px;font-weight:800;color:var(--muted)}
+.ntool{position:sticky;top:8px;z-index:30;display:flex;gap:6px;overflow-x:auto;padding:6px;background:var(--white);border:2px solid var(--plum);border-radius:16px;box-shadow:3px 3px 0 var(--plum);scrollbar-width:none}
+.ntool::-webkit-scrollbar{display:none}
+.ntg{display:flex;gap:2px;padding-right:6px;border-right:2px solid var(--line);flex:none}.ntg:last-of-type{border-right:0}
+.ntb{font:inherit;font-weight:800;font-size:14px;min-width:34px;height:34px;padding:0 7px;border:0;border-radius:10px;background:transparent;color:var(--plum);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.ntb:hover{background:var(--cream)}.ntb.on{background:var(--plum);color:var(--white)}
+.nhl{background:#FFE066;padding:0 4px;border-radius:4px;color:var(--plum)}.nfc2{color:#D6336C;text-decoration:underline 3px #D6336C}
+.npop{position:absolute;left:8px;right:8px;top:calc(100% + 6px);display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--white);border:2px solid var(--plum);border-radius:14px;padding:8px 10px;box-shadow:3px 3px 0 var(--plum)}
+.npop[hidden]{display:none}.npop span{font-size:12px;font-weight:800;color:var(--muted)}.npop input{flex:1;min-width:160px}
+.nsw{width:28px;height:28px;border-radius:50%;border:2px solid var(--plum);cursor:pointer;padding:0;font-weight:900;color:var(--plum)}.nsw.none{background:var(--white)}
+.ntool{position:sticky}
+.npaper{background:var(--nc);border:2px solid var(--plum);border-radius:22px;padding:22px clamp(16px,4vw,44px) 40px;box-shadow:3px 3px 0 var(--plum);min-height:60vh}
+.ntitle{width:100%;background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;font-family:var(--display)!important;font-size:clamp(30px,5vw,42px)!important;line-height:1.1;color:var(--plum)}
+.ntitle:focus{outline:none}.ntitle::placeholder{color:rgba(42,20,56,.3)}
+.nmeta{font-size:12px;font-weight:800;color:var(--muted);margin:6px 0 14px}
+.ned{outline:none;font-size:16px;min-height:50vh;caret-color:var(--pink)}
+.ned:empty::before,.ned>p:only-child:has(br:only-child)::before{content:attr(data-ph);color:rgba(42,20,56,.35);pointer-events:none;position:absolute}
+.ned>p:only-child:has(br:only-child)::before{content:"Start writing. Try # heading, - list, [] checklist, > quote"}
+.ned>*:first-child{margin-top:0}
+@media(max-width:700px){.npaper{padding-bottom:110px!important}.ntool{top:calc(env(safe-area-inset-top) + 58px)}.nedacts .ncols{display:none}.npaper{padding:16px 14px 30px}}
 /* ---------- quick add ---------- */
 body.qmode aside,body.qmode .mtop,body.qmode .mnav,body.qmode #fab,body.qmode .aifab{display:none!important}
 body.qmode #app{grid-template-columns:1fr!important}
@@ -1280,7 +1334,7 @@ $("#fab").onclick = () => { const v = S.view;
   if(v.startsWith("t-")){ if(v === "t-sources") tColForm(); else tSpotForm(); return; }
   if(v.startsWith("s-")){ if(v === "s-skills" || v === "s-notes") lessonForm(); else lessonForm(null, { d:today() }); return; }
   if(v === "habits"){ hForm(); return; }
-  if(v === "notes"){ $("#ntext")?.focus(); return; }
+  if(v === "notes"){ nNew(); return; }
   if(v === "y-boards"){ bPinForm(null, BD.board); return; }
   if(v.startsWith("y-")){ if(v === "y-wish") yWishForm(); else yLineForm(null, v === "y-month" ? Y.month : curYM()); return; }
   if(v.startsWith("c-")){ cAdd(); return; }
@@ -1308,7 +1362,10 @@ function draw(){
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
     "c-today":viewCToday, "habits":viewHabits, "notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
+  if(lastView === "notes" && S.view !== "notes" && NT.open){ nSave(); NT.open = null; }
+  if(S.view === "notes" && lastView === "notes" && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   $("#main").innerHTML = `<div class="${S.view !== lastView ? "view" : ""}">${v()}</div>`; lastView = S.view;
+  if(S.view === "notes" && NT.open) nMount();
   if(S.view === "tasks") drawTaskList();
 }
 
@@ -2981,10 +3038,10 @@ function cFilterBar(withRange = true){
 const cEmpty = () => `<div class="card empty"><span class="big">No content yet</span>Import a client's Excel calendar and every post lands here, ready to track.<br><button class="btn accent" data-act="c:import" style="margin-top:14px">Import a calendar</button></div>`;
 
 /* ---------- card ---------- */
-function cCard(x, showClient = true){
+function cCard(x, showClient = true, noDate = false){
   const late = x.status !== "posted" && x.date < today();
   return `<div class="ccard2 ${late ? "late" : ""}" draggable="true" data-act="c:open" data-id="${esc(x.id)}">
-    <div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap">${showClient ? `<span class="cclient"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId) || "Client")}</span>` : "<span></span>"}<span class="small ${late ? "" : "muted"}" style="font-weight:800;white-space:nowrap;${late ? "color:var(--berry)" : ""}">${x.date === today() ? "Today" : parse(x.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span></div>
+    <div class="row" style="justify-content:space-between;gap:6px;flex-wrap:nowrap">${showClient ? `<span class="cclient"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId) || "Client")}</span>` : "<span></span>"}${noDate ? (late ? `<span class="small" style="font-weight:800;color:var(--berry)">Late</span>` : "") : `<span class="small ${late ? "" : "muted"}" style="font-weight:800;white-space:nowrap;${late ? "color:var(--berry)" : ""}">${x.date === today() ? "Today" : parse(x.date).toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span>`}</div>
     <div class="ttl">${esc(clip(cTitle(x), 110))}</div>
     <div class="meta">${x.format ? `<span class="pill">${esc(clip(x.format, 26))}</span>` : ""}${x.pillar ? `<span class="pill own">${esc(clip(x.pillar, 22))}</span>` : ""}${/high|urgent/i.test(x.priority || "") ? `<span class="pill high">High</span>` : ""}${x.platform ? `<span>${esc(clip(x.platform, 30))}</span>` : ""}</div></div>`;
 }
@@ -3066,7 +3123,7 @@ function viewCCal(){
     const ws = weekStart(CT.calSel || td), days = Array.from({ length:7 }, (_, i) => addDays(ws, i));
     count = days.reduce((s, d) => s + (byDay[d] || []).length, 0);
     title = `${fmt(ws)} to ${fmtY(addDays(ws, 6))}`;
-    body = `<div class="nweek">${days.map(d => `<div class="ncol ${d === td ? "now" : ""}" data-date="${d}"><div class="ncolh"><span>${parse(d).toLocaleDateString("en-GB", { weekday:"short", day:"numeric" })}</span><button class="nadd" style="opacity:1" data-act="c:newon" data-v="${d}" aria-label="Add post">+</button></div>${(byDay[d] || []).map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Nothing yet</div>`}</div>`).join("")}</div>`;
+    body = `<div class="nweek">${days.map(d => `<div class="ncol ${d === td ? "now" : ""}" data-date="${d}"><div class="ncolh"><span>${parse(d).toLocaleDateString("en-GB", { weekday:"short", day:"numeric" })}</span><button class="nadd" style="opacity:1" data-act="c:newon" data-v="${d}" aria-label="Add post">+</button></div>${(byDay[d] || []).map(x => cCard(x, !CT.client, true)).join("") || `<div class="cdrop">Nothing yet</div>`}</div>`).join("")}</div>`;
   } else {
     const first = `${k}-01`, start = weekStart(first), days = new Date(y, m, 0).getDate(), weeks = Math.ceil((daysBetween(start, first) + days) / 7);
     count = Object.keys(byDay).filter(d => d.startsWith(k)).reduce((s, d) => s + byDay[d].length, 0);
@@ -4844,45 +4901,314 @@ document.addEventListener("click", async e => {
 document.addEventListener("change", e => { const v = e.target.dataset && e.target.dataset.ai; if(!v) return; const [mi, i] = v.split(":").map(Number); const x = AI.log[mi]?.acts?.[i]; if(x) x.on = e.target.checked; });
 
 /* ---------------- Notes ---------------- */
-const NT = { list:[], loaded:false, q:"", color:"#FFF5CC" };
+const NT = { list:[], loaded:false, q:"", color:"#FFF5CC", open:null, dirty:false, t:null, range:null, cache:{}, pop:"" };
 const NCOLORS = ["#FFF5CC", "#FFE1EC", "#E7D4FF", "#D9F5E6", "#CFE8FF", "#FFE6CC", "#FFFFFF"];
+const NHL = [["#FFE066", "Yellow"], ["#FFB3D1", "Pink"], ["#B8F2C9", "Green"], ["#B9DCFF", "Blue"], ["#E2CCFF", "Lilac"]];
+const NFC = [["#2A1438", "Default"], ["#D6336C", "Berry"], ["#7B3FE4", "Purple"], ["#1F7A4D", "Green"], ["#1D5FBF", "Blue"], ["#C2410C", "Orange"]];
 const nSorted = () => NT.list.slice().sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
 const nWhen = ms => { const d = new Date(ms || Date.now()), dd = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); return dd === today() ? d.toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" }) : dd === addDays(today(), -1) ? "Yesterday" : fmt(dd); };
-async function nAdd(text, color = NT.color){ text = String(text || "").trim(); if(!text) throw new Error("Write something first"); await addDoc(col("notes"), { text, color, pinned:false, createdAt:Date.now(), updatedAt:Date.now() }); }
+
+/* --- safe HTML: only formatting survives, nothing that can run --- */
+const NKEEP = new Set(["H1","H2","H3","P","DIV","BR","B","STRONG","I","EM","U","S","STRIKE","DEL","MARK","SPAN","FONT","UL","OL","LI","BLOCKQUOTE","HR","A","CODE","PRE"]);
+const NDROP = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","SVG","MATH","TEMPLATE","NOSCRIPT","LINK","META","TITLE","HEAD","IMG","VIDEO","AUDIO","CANVAS","FORM","INPUT","BUTTON","SELECT","TEXTAREA"]);
+const NCOL = /^(#[0-9a-f]{3,8}|rgba?\(\s*[\d.]+\s*,\s*[\d.]+\s*,\s*[\d.]+\s*(,\s*[\d.]+\s*)?\))$/i;
+function nClean(html){
+  const doc = new DOMParser().parseFromString(`<div id="r">${html || ""}</div>`, "text/html"), root = doc.getElementById("r");
+  const walk = el => [...el.childNodes].forEach(c => {
+    if(c.nodeType === 3) return;
+    if(c.nodeType !== 1 || NDROP.has(c.tagName)){ c.remove(); return; }
+    walk(c);
+    if(!NKEEP.has(c.tagName)){ c.replaceWith(...c.childNodes); return; }
+    const keep = {};
+    if(c.tagName === "A"){ const h = c.getAttribute("href") || ""; if(/^(https?:|mailto:|tel:)/i.test(h.trim())){ keep.href = h.trim(); keep.target = "_blank"; keep.rel = "noopener"; } }
+    if(c.tagName === "UL" && c.classList.contains("ncl")) keep.class = "ncl";
+    if(c.tagName === "LI" && c.getAttribute("data-done") === "1") keep["data-done"] = "1";
+    if(c.tagName === "FONT"){ const v = c.getAttribute("color") || ""; if(NCOL.test(v)) keep.style = `color:${v}`; }
+    if(c.tagName === "SPAN" || c.tagName === "MARK" || c.tagName === "FONT"){
+      const st = []; const fg = (c.style && c.style.color) || "", bg = (c.style && c.style.backgroundColor) || "";
+      if(fg && NCOL.test(fg)) st.push(`color:${fg}`); if(bg && NCOL.test(bg) && !/,\s*0\s*\)$/.test(bg)) st.push(`background-color:${bg}`);
+      if(c.style && /bold|[6-9]00/.test(c.style.fontWeight || "")) st.push("font-weight:800");
+      if(c.style && c.style.fontStyle === "italic") st.push("font-style:italic");
+      if(st.length) keep.style = (keep.style ? keep.style + ";" : "") + st.join(";");
+    }
+    [...c.attributes].forEach(a => c.removeAttribute(a.name));
+    Object.entries(keep).forEach(([k, v]) => c.setAttribute(k, v));
+    if((c.tagName === "SPAN" || c.tagName === "FONT") && !c.attributes.length) c.replaceWith(...c.childNodes);
+  });
+  walk(root);
+  return root.innerHTML.replace(/(<p><br><\/p>\s*)+$/i, "").trim();
+}
+function nText(html){
+  const doc = new DOMParser().parseFromString(`<div id="r">${html || ""}</div>`, "text/html"), root = doc.getElementById("r");
+  let out = "";
+  const BLK = /^(H1|H2|H3|P|DIV|LI|BLOCKQUOTE|PRE|UL|OL)$/;
+  const walk = (el, depth) => el.childNodes.forEach(c => {
+    if(c.nodeType === 3){ out += c.textContent; return; }
+    if(c.nodeType !== 1) return;
+    if(c.tagName === "BR"){ out += "\n"; return; }
+    if(c.tagName === "HR"){ out += "\n———\n"; return; }
+    const blk = BLK.test(c.tagName);
+    if(blk && out && !out.endsWith("\n")) out += "\n";
+    if(c.tagName === "LI"){ const p = c.parentElement; out += "  ".repeat(Math.max(0, depth - 1)) + (p.classList.contains("ncl") ? (c.getAttribute("data-done") ? "[x] " : "[ ] ") : p.tagName === "OL" ? ([...p.children].indexOf(c) + 1) + ". " : "• "); }
+    if(c.tagName === "BLOCKQUOTE") out += "> ";
+    walk(c, depth + (c.tagName === "UL" || c.tagName === "OL" ? 1 : 0));
+    if(blk && !out.endsWith("\n")) out += "\n";
+  });
+  walk(root, 0);
+  return out.replace(/\n{3,}/g, "\n\n").trim();
+}
+const nFromText = t => String(t || "").split("\n").map(l => {
+  const m = l.match(/^\s*(\[( |x)\]|[-•*]|\d+\.)\s+(.*)$/i);
+  return m ? { k:m[1].startsWith("[") ? "c" : /\d/.test(m[1]) ? "o" : "u", done:m[2] === "x" || m[2] === "X", t:m[3] } : { k:"p", t:l };
+}).reduce((acc, x) => { const last = acc[acc.length - 1]; if(x.k !== "p" && last && last.k === x.k) last.items.push(x); else acc.push(x.k === "p" ? x : { k:x.k, items:[x] }); return acc; }, [])
+  .map(b => b.k === "p" ? `<p>${b.t ? esc(b.t) : "<br>"}</p>` : `<${b.k === "o" ? "ol" : "ul"}${b.k === "c" ? ` class="ncl"` : ""}>${b.items.map(i => `<li${i.done ? ` data-done="1"` : ""}>${esc(i.t)}</li>`).join("")}</${b.k === "o" ? "ol" : "ul"}>`).join("");
+const nHTML = n => { const key = (n.updatedAt || 0) + "|" + (n.html ? n.html.length : 0) + "|" + (n.text || "").length, c = NT.cache[n.id]; if(c && c.k === key) return c.h; const h = n.html ? nClean(n.html) : nFromText(n.text || ""); NT.cache[n.id] = { k:key, h }; return h; };
+const nTitle = n => (n.title || "").trim() || (n.text || "").split("\n").map(s => s.trim()).find(Boolean)?.replace(/^(\[( |x)\]|[-•*>]|\d+\.)\s*/i, "").slice(0, 80) || "Untitled";
+const nChecks = n => { const h = nHTML(n), all = (h.match(/<ul class="ncl">[\s\S]*?<\/ul>/g) || []).join(""), t = (all.match(/<li/g) || []).length, d = (all.match(/data-done="1"/g) || []).length; return t ? { t, d } : null; };
+
+async function nAdd(text, color = NT.color){ text = String(text || "").trim(); if(!text) throw new Error("Write something first"); await addDoc(col("notes"), { title:"", html:nFromText(text), text, color, pinned:false, createdAt:Date.now(), updatedAt:Date.now() }); }
+async function nNew(){ const r = await addDoc(col("notes"), { title:"", html:"", text:"", color:NT.color, pinned:false, createdAt:Date.now(), updatedAt:Date.now() }); NT.focusTitle = true; nOpen(r.id); }
+async function nOpen(id){ if(NT.open && NT.open !== id) await nClose(true); NT.open = id; NT.dirty = false; NT.pop = ""; if(S.view !== "notes"){ S.view = "notes"; history.replaceState(null, "", "#notes"); } try { history.pushState({ note:id }, "", "#notes"); } catch(e){} render(); window.scrollTo(0, 0); }
+async function nClose(keepView){
+  const id = NT.open; if(!id) return;
+  await nSave();
+  const n = NT.list.find(x => x.id === id);
+  if(n && !(n.title || "").trim() && !(n.text || "").trim()){ try { await deleteDoc(dref("notes", id)); } catch(e){} }
+  NT.open = null; NT.pop = "";
+  if(!keepView) render();
+}
+
+/* --- list view --- */
+function nCard(n){
+  const ck = nChecks(n);
+  return `<div class="nnote ${n.pinned ? "pin" : ""}" style="--nc:${n.color || "#FFF5CC"}" data-act="n:open" data-id="${esc(n.id)}">${n.pinned ? `<span class="npin">&#128204;</span>` : ""}
+    <b class="ntl">${esc(nTitle(n))}</b><div class="nprev ntext">${nHTML(n)}</div>
+    <small>${nWhen(n.updatedAt || n.createdAt)}${ck ? ` · ${ck.d}/${ck.t} ticked` : ""}</small></div>`;
+}
+function nSideHTML(){
+  const q = NT.q.toLowerCase(), L = nSorted().filter(n => !q || (nTitle(n) + " " + (n.text || "")).toLowerCase().includes(q));
+  return `<input id="nq" type="search" placeholder="Search notes" value="${esc(NT.q)}"><button class="btn accent sm" data-act="n:new" style="width:100%;justify-content:center">+ New note</button>
+    <div class="nsl">${L.map(n => `<button class="nsi ${n.id === NT.open ? "on" : ""}" style="--nc:${n.color || "#FFF5CC"}" data-act="n:open" data-id="${esc(n.id)}"><b>${n.pinned ? "&#128204; " : ""}${esc(nTitle(n))}</b><span>${esc(clip((n.text || "").replace(/\s+/g, " "), 70))}</span><small>${nWhen(n.updatedAt || n.createdAt)}</small></button>`).join("") || `<p class="muted" style="padding:8px">Nothing matches.</p>`}</div>`;
+}
+function nSide(){ const s = $("#nside"); if(!s) return; const a = document.activeElement, isQ = a && a.id === "nq", p = isQ ? a.selectionStart : 0; s.innerHTML = nSideHTML(); if(isQ){ const n = $("#nq"); n.focus(); n.setSelectionRange(p, p); } }
 function viewNotes(){
   if(!NT.loaded) return `<div class="card empty">Loading notes...</div>`;
-  const q = NT.q.toLowerCase(), L = nSorted().filter(n => !q || n.text.toLowerCase().includes(q));
-  return `<div class="head"><div><h1>Notes</h1><div class="sub">Thoughts, ideas, numbers, things to remember. No pressure, no structure.</div></div><div class="row"><input id="nq" type="search" placeholder="Search notes" value="${esc(NT.q)}" style="max-width:240px"></div></div>
-  <form class="ncomp" id="ncomp" style="--nc:${NT.color}"><textarea id="ntext" placeholder="Jot it down..." rows="3"></textarea>
-    <div class="row" style="justify-content:space-between"><div class="ncols">${NCOLORS.map(c => `<button type="button" class="ncol ${c === NT.color ? "on" : ""}" style="background:${c}" data-act="n:color" data-v="${c}" aria-label="Colour"></button>`).join("")}</div><button class="btn accent sm" type="submit">Save note</button></div></form>
-  ${L.length ? `<div class="ngrid">${L.map(n => `<div class="nnote ${n.pinned ? "pin" : ""}" style="--nc:${n.color || "#FFF5CC"}" data-act="n:open" data-id="${esc(n.id)}">${n.pinned ? `<span class="npin">&#128204;</span>` : ""}<p>${esc(n.text.length > 600 ? n.text.slice(0, 600) + "…" : n.text)}</p><small>${nWhen(n.updatedAt || n.createdAt)}</small></div>`).join("")}</div>`
-    : `<div class="card empty"><span class="big">${q ? "No notes match" : "No notes yet"}</span>${q ? "" : "Type anything above. It saves instantly."}</div>`}`;
+  if(NT.open){ const n = NT.list.find(x => x.id === NT.open); if(n) return nEditorHTML(n); NT.open = null; }
+  const q = NT.q.toLowerCase(), L = nSorted().filter(n => !q || (nTitle(n) + " " + (n.text || "")).toLowerCase().includes(q));
+  return `<div class="head"><div><h1>Notes</h1><div class="sub">Headings, lists, checklists, highlights. Or just jot something below.</div></div><div class="row"><input id="nq" type="search" placeholder="Search notes" value="${esc(NT.q)}" style="max-width:220px"><button class="btn accent" data-act="n:new">+ New note</button></div></div>
+  <form class="ncomp" id="ncomp" style="--nc:${NT.color}"><textarea id="ntext" placeholder="Quick jot... (lines starting with - or [] become lists)" rows="2"></textarea>
+    <div class="row" style="justify-content:space-between"><div class="ncols">${NCOLORS.map(c => `<button type="button" class="nswc ${c === NT.color ? "on" : ""}" style="background:${c}" data-act="n:color" data-v="${c}" aria-label="Colour"></button>`).join("")}</div><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-act="n:expand">Open full editor</button><button class="btn accent sm" type="submit">Save</button></div></div></form>
+  ${L.length ? `<div class="ngrid">${L.map(nCard).join("")}</div>`
+    : `<div class="card empty"><span class="big">${q ? "No notes match" : "No notes yet"}</span>${q ? "" : `Tap <b>+</b> for the full editor, or jot something above.`}</div>`}`;
 }
-function nForm(n){
-  let color = n.color || "#FFF5CC";
-  modal("Note", `<div class="fgrid">${area("text", "Note", n.text)}</div><div class="ncols" style="margin-top:10px">${NCOLORS.map(c => `<button type="button" class="ncol nfc ${c === color ? "on" : ""}" style="background:${c}" data-v="${c}" aria-label="Colour"></button>`).join("")}</div>
-    <div class="row" style="justify-content:space-between;margin-top:12px;flex-wrap:wrap;gap:6px"><button type="button" class="icon" style="color:var(--berry)" data-act="n:del" data-id="${esc(n.id)}">Delete</button><div class="row" style="gap:6px"><button type="button" class="icon" data-act="n:pin" data-id="${esc(n.id)}">${n.pinned ? "Unpin" : "Pin to top"}</button><button type="button" class="icon" data-act="n:task" data-id="${esc(n.id)}">Make it a task</button><button type="button" class="icon" data-act="n:copy" data-id="${esc(n.id)}">Copy</button></div></div>`, "Save", async d => {
-    if(!d.text.trim()) throw new Error("The note is empty. Delete it instead?");
-    await updateDoc(dref("notes", n.id), { text:d.text.trim(), color, updatedAt:Date.now() }); toast("Saved");
+
+/* --- editor --- */
+const NTB = [
+  ["g", [["block", "P", "Text", "Body text"], ["block", "H1", "H1", "Heading 1"], ["block", "H2", "H2", "Heading 2"], ["block", "H3", "H3", "Heading 3"]]],
+  ["g", [["bold", "", "<b>B</b>", "Bold (Ctrl+B)"], ["italic", "", "<i>I</i>", "Italic (Ctrl+I)"], ["underline", "", "<u>U</u>", "Underline (Ctrl+U)"], ["strikeThrough", "", "<s>S</s>", "Strikethrough"], ["pop", "hl", `<span class="nhl">A</span>`, "Highlight"], ["pop", "fc", `<span class="nfc2">A</span>`, "Text colour"]]],
+  ["g", [["insertUnorderedList", "", "&#8226;&#8202;&#8212;", "Bullet list"], ["insertOrderedList", "", "1.&#8202;&#8212;", "Numbered list"], ["check", "", "&#9745;", "Checklist"], ["outdent", "", "&#8676;", "Move left"], ["indent", "", "&#8677;", "Move right"]]],
+  ["g", [["block", "BLOCKQUOTE", "&#10077;", "Quote"], ["block", "PRE", "&lt;/&gt;", "Code block"], ["insertHorizontalRule", "", "&#8213;", "Divider"], ["link", "", "&#128279;", "Link"], ["date", "", "&#128197;", "Insert today's date"]]],
+  ["g", [["removeFormat", "", "T&#824;", "Clear formatting"], ["undo", "", "&#8630;", "Undo"], ["redo", "", "&#8631;", "Redo"]]]
+];
+function nEditorHTML(n){
+  const c = n.color || "#FFF5CC";
+  return `<div class="nlay"><aside class="nside" id="nside">${nSideHTML()}</aside>
+  <div class="nedwrap" id="nedwrap" style="--nc:${c}">
+    <div class="nedtop"><button class="btn ghost sm" data-act="n:back">&larr; All notes</button><span class="nstat" id="nstat">Saved</span>
+      <div class="row nedacts"><div class="ncols">${NCOLORS.map(x => `<button type="button" class="nswc ${x === c ? "on" : ""}" style="background:${x}" data-act="n:paint" data-v="${x}" aria-label="Note colour"></button>`).join("")}</div>
+      <button class="icon" data-act="n:pin" data-id="${esc(n.id)}">${n.pinned ? "Unpin" : "Pin"}</button><button class="icon" data-act="n:task" data-id="${esc(n.id)}">Make task</button><button class="icon" data-act="n:copy" data-id="${esc(n.id)}">Copy</button><button class="icon" style="color:var(--berry)" data-act="n:del" data-id="${esc(n.id)}">Delete</button></div></div>
+    <div class="ntool" id="ntool" role="toolbar" aria-label="Formatting">${NTB.map(([, g]) => `<div class="ntg">${g.map(([c2, v, l, t]) => `<button type="button" class="ntb" data-cmd="${c2}" data-v="${v}" title="${t}" aria-label="${t}">${l}</button>`).join("")}</div>`).join("")}
+      <div class="npop" id="npop" hidden></div></div>
+    <div class="npaper"><input id="ntitle" class="ntitle" placeholder="Title" value="${esc(n.title || "")}" maxlength="140" autocomplete="off">
+      <div class="nmeta">${nWhen(n.createdAt)} · <span id="nwc"></span></div>
+      <div id="ned" class="ned ntext" contenteditable="true" spellcheck="true" data-id="${esc(n.id)}" data-ph="Start writing. Shortcuts: # heading, - bullet, 1. numbered, [] checklist, > quote, --- divider">${nHTML(n)}</div></div>
+  </div></div>`;
+}
+function nMount(){
+  const ed = $("#ned"); if(!ed || ed.dataset.mounted) return; ed.dataset.mounted = "1";
+  try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch(e){}
+  if(!ed.innerHTML.trim()) ed.innerHTML = "<p><br></p>";
+  nFix(); nWC();
+  if(NT.focusTitle){ NT.focusTitle = false; $("#ntitle")?.focus(); }
+}
+const nSel = () => { const s = getSelection(); return s && s.rangeCount && $("#ned")?.contains(s.anchorNode) ? s : null; };
+function nUp(tag){ const s = nSel(); if(!s) return null; let n = s.anchorNode; const ed = $("#ned"); while(n && n !== ed){ if(n.nodeType === 1 && (Array.isArray(tag) ? tag.includes(n.tagName) : n.tagName === tag)) return n; n = n.parentNode; } return null; }
+function nBlock(){ const s = nSel(); if(!s) return null; let n = s.anchorNode; const ed = $("#ned"); while(n && n.parentNode !== ed){ if(n.nodeType === 1 && /^(H1|H2|H3|P|DIV|LI|BLOCKQUOTE|PRE)$/.test(n.tagName)) return n; n = n.parentNode; } return n && n !== ed ? n : null; }
+function nRestore(){ const ed = $("#ned"); if(!ed) return; if(nSel()) return; ed.focus(); if(NT.range){ const s = getSelection(); s.removeAllRanges(); s.addRange(NT.range); } }
+function nCaret(el, end){ const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+function nWC(){ const ed = $("#ned"), w = $("#nwc"); if(!ed || !w) return; const t = (ed.textContent || "").trim(), n = t ? t.split(/\s+/).length : 0; w.textContent = `${n} word${n === 1 ? "" : "s"}`; }
+function nDirty(){ NT.dirty = true; const s = $("#nstat"); if(s) s.textContent = "Editing..."; clearTimeout(NT.t); NT.t = setTimeout(nSave, 700); nWC(); }
+async function nSave(){
+  clearTimeout(NT.t); if(!NT.dirty || !NT.open) return;
+  const ed = $("#ned"), ti = $("#ntitle"); if(!ed || ed.dataset.id !== NT.open) return;
+  NT.dirty = false; const st = $("#nstat"); if(st) st.textContent = "Saving...";
+  const html = nClean(ed.innerHTML), text = nText(html), title = (ti ? ti.value : "").trim();
+  const n = NT.list.find(x => x.id === NT.open); if(n) Object.assign(n, { html, text, title });
+  try { await updateDoc(dref("notes", NT.open), { html, text, title, updatedAt:Date.now() }); if(st && !NT.dirty) st.textContent = "Saved"; }
+  catch(err){ NT.dirty = true; if(st) st.textContent = "Not saved"; toast(err.message || "Couldn't save"); }
+}
+function nToolState(){
+  const tb = $("#ntool"); if(!tb || !nSel()) return;
+  const blk = nUp(["H1","H2","H3","BLOCKQUOTE","PRE"]), li = nUp("LI"), list = li && li.parentElement;
+  tb.querySelectorAll(".ntb").forEach(b => {
+    const c = b.dataset.cmd, v = b.dataset.v; let on = false;
+    if(c === "block") on = v === "P" ? !blk && !li : blk && blk.tagName === v;
+    else if(["bold","italic","underline","strikeThrough"].includes(c)) { try { on = document.queryCommandState(c); } catch(e){} }
+    else if(c === "insertUnorderedList") on = !!list && list.tagName === "UL" && !list.classList.contains("ncl");
+    else if(c === "insertOrderedList") on = !!list && list.tagName === "OL";
+    else if(c === "check") on = !!list && list.classList.contains("ncl");
+    b.classList.toggle("on", !!on);
   });
-  setTimeout(() => { const t = $("#f_text"); if(t){ t.style.minHeight = "220px"; t.style.background = color; } document.querySelectorAll(".nfc").forEach(b => b.onclick = () => { color = b.dataset.v; document.querySelectorAll(".nfc").forEach(x => x.classList.toggle("on", x === b)); if(t) t.style.background = color; }); }, 10);
 }
+function nPop(kind){
+  const p = $("#npop"); if(!p) return;
+  if(NT.pop === kind || !kind){ NT.pop = ""; p.hidden = true; return; }
+  NT.pop = kind; p.hidden = false;
+  if(kind === "hl") p.innerHTML = `<span>Highlight</span>${NHL.map(([c, l]) => `<button type="button" class="nsw" data-cmd="hl" data-v="${c}" style="background:${c}" title="${l}" aria-label="${l}"></button>`).join("")}<button type="button" class="nsw none" data-cmd="hl" data-v="" title="No highlight" aria-label="No highlight">&#10005;</button>`;
+  if(kind === "fc") p.innerHTML = `<span>Text colour</span>${NFC.map(([c, l]) => `<button type="button" class="nsw" data-cmd="fc" data-v="${c}" style="background:${c}" title="${l}" aria-label="${l}"></button>`).join("")}`;
+  if(kind === "link"){ const s = getSelection(); p.innerHTML = `<input id="nlink" type="url" placeholder="Paste a link (https://...)" value=""><button type="button" class="btn accent sm" data-cmd="dolink">Add</button>`; setTimeout(() => $("#nlink")?.focus(), 10); }
+}
+function nCmd(c, v){
+  const ed = $("#ned"); if(!ed) return;
+  if(c === "pop"){ nPop(v); return; }
+  if(c === "link"){ NT.linkRange = NT.range ? NT.range.cloneRange() : null; nPop("link"); return; }
+  if(c === "dolink"){ const u0 = ($("#nlink")?.value || "").trim(); nPop(""); if(!u0) return; const u = /^(https?:|mailto:|tel:)/i.test(u0) ? u0 : "https://" + u0; ed.focus(); if(NT.linkRange){ const s = getSelection(); s.removeAllRanges(); s.addRange(NT.linkRange); }
+    if(getSelection().isCollapsed) document.execCommand("insertHTML", false, `<a href="${esc(u)}">${esc(u0)}</a>&nbsp;`); else document.execCommand("createLink", false, u); nDirty(); return; }
+  nRestore();
+  if(c === "block"){ const blk = nUp(["H1","H2","H3","BLOCKQUOTE","PRE"]); const li = nUp("LI");
+    if(li && v !== "P"){ const list = li.parentElement; document.execCommand(list.tagName === "OL" ? "insertOrderedList" : "insertUnorderedList"); }
+    document.execCommand("formatBlock", false, blk && blk.tagName === v ? "P" : v); }
+  else if(c === "hl"){ document.execCommand("styleWithCSS", false, true); document.execCommand("hiliteColor", false, v || "transparent"); document.execCommand("styleWithCSS", false, false); nPop(""); }
+  else if(c === "fc"){ document.execCommand("styleWithCSS", false, true); document.execCommand("foreColor", false, v); document.execCommand("styleWithCSS", false, false); nPop(""); }
+  else if(c === "check") nMakeList("chk");
+  else if(c === "insertUnorderedList") nMakeList("ul");
+  else if(c === "insertOrderedList") nMakeList("ol");
+  else if(c === "date") document.execCommand("insertText", false, new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short", year:"numeric" }) + " ");
+  else if(c === "insertHorizontalRule") nRule();
+  else document.execCommand(c, false, null);
+  nFix(); nDirty(); nToolState();
+}
+/* keep structure flat: lists, quotes, headings never sit inside a paragraph */
+const NBLK = /^(UL|OL|BLOCKQUOTE|PRE|HR|H1|H2|H3|P|DIV)$/;
+function nFix(){
+  const ed = $("#ned"); if(!ed) return;
+  const bad = [...ed.querySelectorAll("p,h1,h2,h3")].filter(el => [...el.children].some(c => NBLK.test(c.tagName)));
+  const loose = [...ed.childNodes].some(c => (c.nodeType === 3 && c.textContent.trim()) || (c.nodeType === 1 && !NBLK.test(c.tagName) && c.tagName !== "BR"));
+  if(!bad.length && !loose) return;
+  const s = getSelection(); let mk = null;
+  if(s.rangeCount && ed.contains(s.anchorNode)){ mk = document.createElement("span"); mk.id = "ncaret"; const r = s.getRangeAt(0).cloneRange(); r.collapse(true); r.insertNode(mk); }
+  const split = (el, wrapTag) => { const out = []; let run = null;
+    [...el.childNodes].forEach(c => {
+      if(c.nodeType === 1 && NBLK.test(c.tagName)){ run = null; out.push(c); }
+      else if(c.nodeType === 3 && !c.textContent.trim() && !run){ c.remove(); }
+      else { if(!run){ run = document.createElement(wrapTag); out.push(run); } run.appendChild(c); }
+    });
+    return out.filter(x => !(x.tagName === wrapTag.toUpperCase() && x !== el && !x.textContent.trim() && !x.querySelector("br,#ncaret"))); };
+  bad.reverse().forEach(el => { if(!el.isConnected) return; const k = split(el, el.tagName); el.replaceWith(...(k.length ? k : [Object.assign(document.createElement("p"), { innerHTML:"<br>" })])); });
+  if(loose){ const k = split(ed, "p"); ed.replaceChildren(...k); }
+  const m = $("#ncaret");
+  if(m){ const r = document.createRange(); r.setStartBefore(m); r.collapse(true); const par = m.parentNode; m.remove(); if(par && par !== ed && !par.textContent && !par.querySelector("br")) par.appendChild(document.createElement("br")); s.removeAllRanges(); s.addRange(r); }
+}
+function nMakeList(kind){
+  const ed = $("#ned"), tag = kind === "ol" ? "OL" : "UL", li = nUp("LI");
+  if(li){ const list = li.parentElement, same = list.tagName === tag && list.classList.contains("ncl") === (kind === "chk");
+    if(same){ document.execCommand(tag === "OL" ? "insertOrderedList" : "insertUnorderedList"); return; }
+    let nl = list; if(list.tagName !== tag){ nl = document.createElement(tag); while(list.firstChild) nl.appendChild(list.firstChild); list.replaceWith(nl); }
+    if(kind === "chk") nl.className = "ncl"; else nl.removeAttribute("class"); nCaret(li, true); return; }
+  const s = getSelection();
+  if(s.rangeCount && !s.isCollapsed){ const r = s.getRangeAt(0); const a = r.startContainer, b = r.endContainer; const blkOf = n => { while(n && n.parentNode !== ed) n = n.parentNode; return n; }; if(blkOf(a) !== blkOf(b)){ document.execCommand(tag === "OL" ? "insertOrderedList" : "insertUnorderedList"); const l2 = nUp("LI"); if(l2 && kind === "chk") l2.parentElement.classList.add("ncl"); return; } }
+  const blk = nBlock(), L = document.createElement(tag), it = document.createElement("li"); if(kind === "chk") L.className = "ncl"; L.appendChild(it);
+  if(blk && blk.nodeType === 1 && blk !== ed){ while(blk.firstChild) it.appendChild(blk.firstChild); blk.replaceWith(L); }
+  else if(blk && blk.nodeType === 3){ blk.before(L); it.appendChild(blk); }
+  else ed.appendChild(L);
+  if(!it.textContent) it.innerHTML = "<br>";
+  nCaret(it, true);
+}
+function nRule(){
+  const ed = $("#ned"), blk = nBlock(), hr = document.createElement("hr"), p = document.createElement("p"); p.innerHTML = "<br>";
+  if(blk && blk.nodeType === 1 && blk !== ed && !nUp("LI")){ if(!(blk.textContent || "").trim()) blk.replaceWith(hr); else blk.after(hr); }
+  else if(blk){ let top = blk; while(top.parentNode !== ed) top = top.parentNode; top.after(hr); }
+  else ed.appendChild(hr);
+  if(hr.nextElementSibling && !hr.nextElementSibling.textContent && hr.nextElementSibling.tagName === "P") nCaret(hr.nextElementSibling); else { hr.after(p); nCaret(p); }
+}
+const NMD = { "#":["block","H1"], "##":["block","H2"], "###":["block","H3"], ">":["block","BLOCKQUOTE"], "-":["insertUnorderedList"], "*":["insertUnorderedList"], "•":["insertUnorderedList"], "1.":["insertOrderedList"], "[]":["check"], "[ ]":["check"], "```":["block","PRE"] };
+function nKey(e){
+  const ed = $("#ned"); if(!ed || !ed.contains(e.target)) return;
+  const mod = e.ctrlKey || e.metaKey;
+  if(mod && e.altKey && /^[0-3]$/.test(e.key)){ e.preventDefault(); nCmd("block", ["P","H1","H2","H3"][+e.key]); return; }
+  if(mod && e.shiftKey && (e.key === "7" || e.key === "&")){ e.preventDefault(); nCmd("insertOrderedList"); return; }
+  if(mod && e.shiftKey && (e.key === "8" || e.key === "*")){ e.preventDefault(); nCmd("insertUnorderedList"); return; }
+  if(mod && e.shiftKey && (e.key === "9" || e.key === "(")){ e.preventDefault(); nCmd("check"); return; }
+  if(mod && e.key.toLowerCase() === "k"){ e.preventDefault(); nCmd("link"); return; }
+  if(mod && e.key.toLowerCase() === "s"){ e.preventDefault(); nSave(); return; }
+  if(e.key === "Tab" && nUp("LI")){ e.preventDefault(); nCmd(e.shiftKey ? "outdent" : "indent"); return; }
+  const blk = nBlock();
+  if(e.key === " " && blk && !nUp("LI")){
+    const s = getSelection(), txt = (blk.textContent || "").replace(/ /g, " ");
+    const r = s.getRangeAt(0).cloneRange(); r.setStart(blk, 0); const before = r.toString().replace(/ /g, " ");
+    if(NMD[before] && before === txt){ e.preventDefault(); blk.innerHTML = "<br>"; nCaret(blk); const [c, v] = NMD[before]; nCmd(c, v); return; }
+  }
+  if(e.key === "Enter" && !e.shiftKey && blk){
+    if((blk.textContent || "").trim() === "---" && !nUp("LI")){ e.preventDefault(); blk.innerHTML = "<br>"; nCaret(blk); nRule(); nDirty(); return; }
+    const li = nUp("LI");
+    if(li && li.parentElement.classList.contains("ncl")) setTimeout(() => { const n2 = nUp("LI"); if(n2 && n2 !== li) n2.removeAttribute("data-done"); }, 0);
+    if(blk.tagName === "BLOCKQUOTE" && !(blk.textContent || "").trim()){ e.preventDefault(); document.execCommand("formatBlock", false, "P"); nDirty(); return; }
+    if(/^H[1-3]$/.test(blk.tagName)){ const s = getSelection(), r = s.getRangeAt(0).cloneRange(); r.setEndAfter(blk); if(!r.toString()){ e.preventDefault(); const p = document.createElement("p"); p.innerHTML = "<br>"; blk.after(p); nCaret(p); nDirty(); return; } }
+  }
+}
+document.addEventListener("keydown", e => {
+  if(e.target.id === "ntitle" && e.key === "Enter"){ e.preventDefault(); const ed = $("#ned"); if(ed){ ed.focus(); nCaret(ed.firstElementChild || ed); } return; }
+  if(e.target.id === "nlink" && e.key === "Enter"){ e.preventDefault(); nCmd("dolink"); return; }
+  if(e.target.id === "nlink" && e.key === "Escape"){ nPop(""); return; }
+  if(e.target.closest && e.target.closest("#ned")) nKey(e);
+});
+document.addEventListener("input", e => {
+  if(e.target.id === "ntitle") nDirty();
+  else if(e.target.closest && e.target.closest("#ned")){ const ed = $("#ned"); if(!ed.firstElementChild && ed.textContent.trim()) document.execCommand("formatBlock", false, "P"); if(!ed.innerHTML.trim() || ed.innerHTML === "<br>") ed.innerHTML = "<p><br></p>"; nFix(); nDirty(); }
+});
+document.addEventListener("selectionchange", () => { const s = nSel(); if(s){ NT.range = s.getRangeAt(0).cloneRange(); nToolState(); } });
+document.addEventListener("mousedown", e => { const b = e.target.closest && e.target.closest("#ntool [data-cmd]"); if(b && b.dataset.cmd !== "dolink") e.preventDefault(); });
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest("#ntool [data-cmd]"); if(b){ e.preventDefault(); nCmd(b.dataset.cmd, b.dataset.v); return; }
+  const li = e.target.closest && e.target.closest("#ned ul.ncl > li, .nprev ul.ncl > li");
+  if(li && e.clientX - li.getBoundingClientRect().left < 28){
+    if(li.closest("#ned")){ e.preventDefault(); if(li.getAttribute("data-done")) li.removeAttribute("data-done"); else li.setAttribute("data-done", "1"); nDirty(); return; }
+  }
+  if(NT.pop && !(e.target.closest && e.target.closest("#npop"))) nPop("");
+});
+document.addEventListener("paste", e => {
+  const ed = $("#ned"); if(!ed || !ed.contains(e.target)) return;
+  const cd = e.clipboardData; if(!cd) return; e.preventDefault();
+  const h = cd.getData("text/html"), t = cd.getData("text/plain");
+  if(h) document.execCommand("insertHTML", false, nClean(h)); else if(t) document.execCommand("insertHTML", false, /\n/.test(t) ? nFromText(t) : esc(t));
+  nDirty();
+});
+window.addEventListener("popstate", () => { if(S.view === "notes" && NT.open) nClose(); });
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") nSave(); });
+window.addEventListener("pagehide", () => nSave());
+
 document.addEventListener("submit", async e => {
   if(e.target.id === "ncomp"){ e.preventDefault(); const t = $("#ntext"); try { await nAdd(t.value); t.value = ""; toast("Noted"); } catch(err){ toast(err.message); } }
 });
 document.addEventListener("keydown", e => { if(e.target.id === "ntext" && e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("#ncomp").requestSubmit(); } });
-document.addEventListener("input", e => { if(e.target.id === "nq"){ NT.q = e.target.value; const p = e.target.selectionStart; render(); setTimeout(() => { const n = $("#nq"); if(n){ n.focus(); n.setSelectionRange(p, p); } }, 20); } });
+document.addEventListener("input", e => { if(e.target.id === "nq"){ NT.q = e.target.value; if(NT.open){ nSide(); return; } const p = e.target.selectionStart; render(); setTimeout(() => { const n = $("#nq"); if(n){ n.focus(); n.setSelectionRange(p, p); } }, 20); } });
 document.addEventListener("click", async e => {
   const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("n:")) return;
   const n = NT.list.find(x => x.id === el.dataset.id);
   if(el.closest("#modal") && act !== "n:copy") closeModal();
   try {
     if(act === "n:color"){ NT.color = el.dataset.v; const keep = $("#ntext")?.value || ""; render(); setTimeout(() => { const t = $("#ntext"); if(t){ t.value = keep; t.focus(); } }, 30); }
-    if(act === "n:open") nForm(n);
-    if(act === "n:del") confirmDel("Delete this note?", esc(clip(n.text, 80)), () => deleteDoc(dref("notes", n.id)));
-    if(act === "n:pin"){ await updateDoc(dref("notes", n.id), { pinned:!n.pinned }); toast(n.pinned ? "Unpinned" : "Pinned"); }
-    if(act === "n:task"){ taskForm({ title:n.text.split("\n")[0].slice(0, 120), notes:n.text }); }
-    if(act === "n:copy"){ await navigator.clipboard.writeText(n.text); toast("Copied"); }
+    if(act === "n:new") await nNew();
+    if(act === "n:expand"){ const t = ($("#ntext")?.value || "").trim(); const r = await addDoc(col("notes"), { title:"", html:t ? nFromText(t) : "", text:t, color:NT.color, pinned:false, createdAt:Date.now(), updatedAt:Date.now() }); NT.focusTitle = !t; nOpen(r.id); }
+    if(act === "n:open"){ if(n && n.id !== NT.open) await nOpen(n.id); }
+    if(act === "n:back"){ if(history.state && history.state.note) history.back(); else nClose(); }
+    if(act === "n:paint"){ const c = el.dataset.v; $("#nedwrap")?.style.setProperty("--nc", c); document.querySelectorAll('[data-act="n:paint"]').forEach(x => x.classList.toggle("on", x === el)); NT.color = c; await updateDoc(dref("notes", NT.open), { color:c, updatedAt:Date.now() }); }
+    if(act === "n:del") confirmDel("Delete this note?", esc(clip(n.title || n.text || "This note", 80)), async () => { clearTimeout(NT.t); NT.dirty = false; if(NT.open === n.id){ NT.open = null; } await deleteDoc(dref("notes", n.id)); render(); });
+    if(act === "n:pin"){ await nSave(); await updateDoc(dref("notes", n.id), { pinned:!n.pinned }); el.textContent = n.pinned ? "Pin" : "Unpin"; toast(n.pinned ? "Unpinned" : "Pinned"); }
+    if(act === "n:task"){ await nSave(); const f = NT.list.find(x => x.id === n.id) || n; taskForm({ title:nTitle(f).slice(0, 120), notes:f.text || "" }); }
+    if(act === "n:copy"){ await nSave(); const f = NT.list.find(x => x.id === n.id) || n; const txt = ((f.title ? f.title + "\n\n" : "") + (f.text || "")).trim();
+      try { const html = (f.title ? `<h1>${esc(f.title)}</h1>` : "") + nHTML(f); await navigator.clipboard.write([new ClipboardItem({ "text/plain":new Blob([txt], { type:"text/plain" }), "text/html":new Blob([html], { type:"text/html" }) })]); }
+      catch(err){ await navigator.clipboard.writeText(txt); } toast("Copied"); }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
 
