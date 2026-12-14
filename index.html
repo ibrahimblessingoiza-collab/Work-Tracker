@@ -2005,6 +2005,52 @@ button.d5kpi:hover{filter:brightness(.98);background-blend-mode:multiply}
 .ntool .nthist .ntb{width:40px;min-width:40px;height:38px;border-radius:12px;background:var(--acc-tint);color:var(--acc-text);display:grid;place-items:center}
 .ntool .nthist .ntb.off{opacity:.38}
 .ntool .nthist .ntb:active{transform:scale(.94)}
+
+/* AI notes sheet */
+.mtsheet{position:fixed;inset:0;z-index:85;background:rgba(var(--plumrgb),.28);display:flex;align-items:flex-end;justify-content:center;padding:0}
+.mtsheet[hidden]{display:none}
+body.mtopen{overflow:hidden}
+.mtin{width:min(720px,100%);max-height:100%;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;position:relative}
+.mtin::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:var(--butter);right:-70px;top:-110px;z-index:0;pointer-events:none}
+.mtin>*{position:relative;z-index:1}
+@media (min-width:760px){.mtsheet{align-items:center;padding:24px}.mtin{border-radius:28px;max-height:calc(100vh - 48px)}}
+.mthead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.mthead h2{margin:0;font-size:24px!important;font-weight:800!important;letter-spacing:-.035em}
+.mthead p{margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:500}
+.mtx{font-size:18px;width:40px;height:40px;border-radius:50%;background:var(--white)!important;border:1px solid var(--line)!important}
+.mtkinds{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.mtkinds::-webkit-scrollbar{display:none}
+.mtkinds .chip{flex:none;white-space:nowrap}
+.mtmeta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mtmeta input:first-child{grid-column:1/-1}
+.mtmeta input,.mtmeta select{min-width:0}
+.mtrec{display:flex;align-items:center;gap:16px;background:var(--white);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.mtbig{flex:none;width:68px;height:68px;border-radius:50%;border:0;background:var(--plum);color:var(--bg);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 4px var(--butter)}
+.mtrec.on .mtbig{background:var(--acc);color:var(--acc-ink)}
+@media (prefers-reduced-motion:no-preference){.mtrec.on .mtbig{animation:mtpulse 1.6s ease-in-out infinite}}
+@keyframes mtpulse{0%,100%{box-shadow:0 0 0 4px var(--butter)}50%{box-shadow:0 0 0 12px rgba(255,194,61,.25)}}
+.mtbig:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.mtrecinfo{display:flex;flex-direction:column;gap:2px;min-width:0}
+.mtrecinfo b{font-size:28px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.mtrecinfo span{font-size:13px;color:var(--muted);font-weight:500}
+.mttx{position:relative}
+.mttx textarea{width:100%;min-height:180px;max-height:38vh;resize:vertical;border-radius:18px;padding:14px;font-size:15px;line-height:1.55}
+.mtint{font-size:13.5px;color:var(--acc-text);font-weight:500;padding:4px 4px 0;min-height:1.2em}
+.mtint:empty{display:none}
+.mtrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mtfile{cursor:pointer}
+.mtwc{margin-left:auto}
+.mttip{margin:-4px 0 0}
+.mtfoot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;position:sticky;bottom:-18px;background:var(--bg);padding:8px 0 0}
+.mtfoot .btn{flex:1 1 auto;justify-content:center;min-height:46px}
+.mtfoot .btn[disabled]{opacity:.45;pointer-events:none}
+.mtsum{background:linear-gradient(145deg,var(--white),var(--lilacs))!important}
+.mtsum b{display:block;font-size:17px;font-weight:700;letter-spacing:-.02em}
+.mtsum p{margin:6px 0 0;font-size:14.5px;line-height:1.55}
+.mtact{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.mtact:last-of-type{border-bottom:0}
+.mtact input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc)}
+.mtact span{display:flex;flex-direction:column}.mtact b{font-weight:600;font-size:14.5px}.mtact em{font-style:normal;font-size:12.5px;color:var(--muted)}
+@media (max-width:520px){.mtmeta{grid-template-columns:1fr}.mtbig{width:60px;height:60px}.mtrecinfo b{font-size:24px}}
 </style>
 </head>
 <body>
@@ -2371,7 +2417,7 @@ function viewDashboard(){
   const sub = (() => { const n = dueToday.length + lkToday.filter(x => !x.done).length; return n ? `${n} thing${n === 1 ? "" : "s"} on today${lateN ? `, ${lateN} running late` : ""}.` : lateN ? `${lateN} thing${lateN === 1 ? "" : "s"} running late. Clear those first.` : "Nothing due today. A good day to get ahead."; })();
   return `<div class="d5head d5hero">
     <div><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p></div>
-    <div class="row d5acts"><button class="btn ghost aibtn" data-act="ai:work">&#10022; Work update</button><button class="btn ghost" data-act="goto" data-view="report">Weekly report</button><button class="btn accent" data-act="newtask">New task</button></div></div>
+    <div class="row d5acts"><button class="btn ghost" data-act="mt:open" data-v="meeting">&#127897;&#65039; Meeting notes</button><button class="btn ghost aibtn" data-act="ai:work">&#10022; Work update</button><button class="btn ghost" data-act="goto" data-view="report">Weekly report</button><button class="btn accent" data-act="newtask">New task</button></div></div>
   ${[5, 6, 0].includes(new Date().getDay()) ? `<div class="banner"><div><b>Your weekly report is ready.</b><div class="small">${doneWeek.length} tasks done since Monday. Review the week and set next week's focus.</div></div><button class="btn accent" data-act="goto" data-view="report">Open report</button></div>` : ""}
   <div class="d5kpis">
     <button class="d5kpi" data-act="goto" data-view="tasks"><b>${dueToday.length}</b><span>Due today</span></button>
@@ -2604,6 +2650,213 @@ modal = function(title, body, label, fn, danger){
 };
 document.addEventListener("click", e => { if(e.target.id === "mcancel") ffStop(); });
 $("#mform").addEventListener("submit", () => ffStop(), true);
+
+/* ================= v29: AI notes (meetings, calls, classes) ================= */
+const MTK = [
+  ["meeting", "Meeting", "&#129309;"],
+  ["call", "Client call", "&#128222;"],
+  ["class", "Class or lecture", "&#128218;"],
+  ["brainstorm", "Brainstorm", "&#128161;"],
+  ["interview", "Interview or podcast", "&#127897;&#65039;"]
+];
+const MT = { on:false, sr:null, base:"", sess:"", interim:"", elapsed:0, t0:0, tick:0, kind:"meeting", title:"", client:"", who:"", busy:false, out:null, saved:null, wake:null };
+function mtDraftSave(){ try { localStorage.setItem("zdm_mt_draft", JSON.stringify({ text:mtText(), kind:MT.kind, title:MT.title, client:MT.client, who:MT.who, elapsed:mtElapsed(), at:Date.now() })); } catch(e){} }
+function mtDraftLoad(){ try { const d = JSON.parse(localStorage.getItem("zdm_mt_draft") || "null"); if(d && d.text && Date.now() - d.at < 7 * 864e5){ MT.base = d.text; MT.kind = d.kind || "meeting"; MT.title = d.title || ""; MT.client = d.client || ""; MT.who = d.who || ""; MT.elapsed = d.elapsed || 0; return true; } } catch(e){} return false; }
+function mtDraftClear(){ try { localStorage.removeItem("zdm_mt_draft"); } catch(e){} }
+const mtText = () => [MT.base, MT.sess].filter(Boolean).join(" ").replace(/\s{2,}/g, " ").trim();
+const mtElapsed = () => MT.elapsed + (MT.on && MT.t0 ? Date.now() - MT.t0 : 0);
+const mtClock = ms => { const s = Math.floor(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return (h ? h + ":" + pad(m) : m) + ":" + pad(s % 60); };
+
+function mtOpen(kind){
+  if(MT.busy) return;
+  let el = $("#mtsheet");
+  if(!el){ el = document.createElement("div"); el.id = "mtsheet"; el.className = "mtsheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "AI notes"); document.body.appendChild(el); }
+  const had = !MT.on && !mtText() && mtDraftLoad();
+  if(kind) MT.kind = kind;
+  if(!MT.client && S.mode === "work") MT.client = "";
+  MT.out = null; MT.saved = null;
+  el.hidden = false; document.body.classList.add("mtopen");
+  mtPaint(); if(had) toast("Picked up your unsaved transcript");
+}
+function mtClose(){
+  if(MT.on) mtStop();
+  if(mtText() && !MT.saved){ mtDraftSave(); toast("Transcript kept. Open AI notes to carry on."); }
+  const el = $("#mtsheet"); if(el) el.hidden = true; document.body.classList.remove("mtopen");
+}
+function mtPaint(){
+  const el = $("#mtsheet"); if(!el) return;
+  const txt = mtText(), work = S.mode === "work" || MT.kind === "call";
+  if(MT.saved){ el.innerHTML = mtDoneHTML(); return; }
+  el.innerHTML = `<div class="mtin">
+    <div class="mthead"><div><h2>&#127897;&#65039; AI notes</h2><p>Let it listen, then it writes clean notes with action items.</p></div><button class="icon mtx" data-act="mt:close" aria-label="Close">&#10005;</button></div>
+    <div class="mtkinds" role="group" aria-label="What is this?">${MTK.map(([k, l, i]) => `<button type="button" class="chip ${MT.kind === k ? "on" : ""}" data-act="mt:kind" data-v="${k}">${i} ${l}</button>`).join("")}</div>
+    <div class="mtmeta"><input id="mttitle" placeholder="What's it about? (optional)" value="${esc(MT.title)}" autocomplete="off">
+      ${work ? `<select id="mtclient" aria-label="Client"><option value="">No client</option>${S.clients.map(c => `<option value="${esc(c.id)}" ${MT.client === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select>` : ""}
+      <input id="mtwho" placeholder="${MT.kind === "class" ? "Lecturer or course (optional)" : "Who's there? (optional)"}" value="${esc(MT.who)}" autocomplete="off"></div>
+    <div class="mtrec ${MT.on ? "on" : ""}">
+      <button type="button" class="mtbig" data-act="mt:rec" aria-label="${MT.on ? "Pause listening" : "Start listening"}">${MT.on ? `<svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>` : `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`}</button>
+      <div class="mtrecinfo"><b id="mtclock">${mtClock(mtElapsed())}</b><span id="mtstat">${MT.on ? "Listening. Keep the phone close to whoever is talking." : txt ? "Paused. Tap to keep listening, or write up your notes." : "Tap to start listening. Your phone turns speech into text as people talk."}</span></div>
+    </div>
+    <div class="mttx"><textarea id="mttext" ${MT.on ? "readonly" : ""} placeholder="The transcript shows here as people talk. You can also paste a transcript, or type your rough notes.">${esc(txt)}</textarea><div class="mtint" id="mtint">${esc(MT.interim)}</div></div>
+    <div class="mtrow"><label class="btn ghost sm mtfile"><input type="file" id="mtfile" accept=".txt,.vtt,.srt,.md,text/plain,audio/*" hidden>Upload transcript or audio</label>
+      ${txt && !MT.on ? `<button type="button" class="icon" data-act="mt:clear">Clear</button>` : ""}<span class="small muted mtwc">${txt ? `${txt.split(/\s+/).length} words` : ""}</span></div>
+    <p class="small muted mttip">On a video call, use your speaker (not earphones) so it hears everyone. For Google Meet or Zoom, you can upload their transcript file instead.</p>
+    <div class="mtfoot"><button type="button" class="btn ghost" data-act="mt:raw" ${txt ? "" : "disabled"}>Save transcript only</button><button type="button" class="btn accent" data-act="mt:write" ${txt || MT.busy ? "" : "disabled"}>${MT.busy ? "Writing your notes..." : "&#10022; Write up my notes"}</button></div>
+  </div>`;
+}
+function mtDoneHTML(){
+  const o = MT.out || {}, acts = (o.actions || []);
+  return `<div class="mtin">
+    <div class="mthead"><div><h2>&#9989; Notes saved</h2><p>${esc(MT.saved.where)}</p></div><button class="icon mtx" data-act="mt:close" aria-label="Close">&#10005;</button></div>
+    <div class="card mtsum"><b>${esc(o.title || MT.saved.title)}</b>${o.summary ? `<p>${esc(o.summary)}</p>` : ""}</div>
+    ${acts.length ? `<div class="card"><div class="d5ch"><h2>&#9745;&#65039; Action items</h2><span class="small muted">Tick yours to add as tasks</span></div>
+      ${acts.map((a, i) => `<label class="mtact"><input type="checkbox" data-i="${i}" ${a.mine ? "checked" : ""}><span><b>${esc(a.task)}</b><em>${[a.owner, a.due ? "by " + parse(a.due).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }) : ""].filter(Boolean).map(esc).join(", ")}</em></span></label>`).join("")}
+      <button type="button" class="btn accent" data-act="mt:tasks" style="margin-top:10px">Add ticked as tasks</button></div>` : ""}
+    <div class="mtfoot"><button type="button" class="btn ghost" data-act="mt:new">New recording</button><button type="button" class="btn accent" data-act="mt:opennote">Open the note</button></div>
+  </div>`;
+}
+/* listening */
+async function mtRec(){
+  if(MT.on){ mtStop(); mtPaint(); mtDraftSave(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ toast("Live listening isn't available in this browser. Try Chrome, or upload a recording."); return; }
+  const ta = $("#mttext"); if(ta) MT.base = ta.value.trim(); MT.sess = ""; MT.interim = "";
+  MT.on = true; MT.t0 = Date.now();
+  try { if(navigator.wakeLock) MT.wake = await navigator.wakeLock.request("screen"); } catch(e){}
+  mtStart(SR); mtPaint();
+  clearInterval(MT.tick); MT.tick = setInterval(() => { const c = $("#mtclock"); if(c) c.textContent = mtClock(mtElapsed()); if(Math.floor(mtElapsed() / 1000) % 10 === 0) mtDraftSave(); }, 1000);
+}
+function mtStart(SR){
+  const sr = new SR(); sr.lang = "en-NG"; sr.continuous = true; sr.interimResults = true; MT.sr = sr;
+  sr.onresult = e => {
+    const fin = []; let intr = "";
+    for(let i = 0; i < e.results.length; i++){
+      const t = (e.results[i][0].transcript || "").trim(); if(!t) continue;
+      if(e.results[i].isFinal){ if(fin.length && t.startsWith(fin[fin.length - 1])) fin[fin.length - 1] = t; else fin.push(t); }
+      else intr = t;
+    }
+    MT.sess = fin.join(". ").replace(/\.\s*\./g, "."); MT.interim = intr;
+    const ta = $("#mttext"); if(ta){ ta.value = mtText(); ta.scrollTop = ta.scrollHeight; }
+    const it = $("#mtint"); if(it) it.textContent = intr;
+    const wc = document.querySelector(".mtwc"); if(wc){ const n = mtText().split(/\s+/).filter(Boolean).length; wc.textContent = n ? `${n} words` : ""; }
+    if(mtText()) document.querySelectorAll('[data-act="mt:write"],[data-act="mt:raw"]').forEach(b => b.disabled = false);
+  };
+  sr.onerror = ev => { if(ev.error === "not-allowed" || ev.error === "service-not-allowed"){ toast("Allow the microphone so it can listen"); mtStop(); mtPaint(); } };
+  sr.onend = () => { if(MT.sr !== sr) return; MT.base = mtText(); MT.sess = ""; if(MT.on){ try { mtStart(window.SpeechRecognition || window.webkitSpeechRecognition); } catch(e){ mtStop(); mtPaint(); } } };
+  try { sr.start(); } catch(e){}
+}
+function mtStop(){
+  if(!MT.on) return; MT.on = false; MT.elapsed += Date.now() - MT.t0; MT.t0 = 0;
+  const sr = MT.sr; MT.sr = null; MT.base = mtText(); MT.sess = ""; MT.interim = "";
+  try { sr && sr.stop(); } catch(e){}
+  clearInterval(MT.tick); try { MT.wake && MT.wake.release(); } catch(e){} MT.wake = null;
+}
+function mtGrab(){ const t = $("#mttitle"), c = $("#mtclient"), w = $("#mtwho"), ta = $("#mttext"); if(t) MT.title = t.value.trim(); if(c) MT.client = c.value; if(w) MT.who = w.value.trim(); if(ta && !MT.on) MT.base = ta.value.trim(); }
+/* upload */
+async function mtFile(f){
+  if(!f) return;
+  if(/^audio\//.test(f.type) || /\.(m4a|mp3|wav|ogg|aac|flac|opus|webm)$/i.test(f.name)){
+    if(!aiKey()){ toast("Audio files need a Gemini key (Settings, Voice assistant). Text transcripts work with any brain."); return; }
+    if(f.size > 14 * 1024 * 1024){ toast("That recording is too big (over 14 MB). Trim it, or use live listening."); return; }
+    MT.busy = true; mtPaint(); toast("Sending the recording to Gemini...");
+    try {
+      const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.onerror = rej; r.readAsDataURL(f); });
+      const ext = (f.name.split(".").pop() || "").toLowerCase();
+      const mime = f.type && f.type !== "audio/x-m4a" ? f.type : ({ m4a:"audio/mp4", mp3:"audio/mp3", wav:"audio/wav", ogg:"audio/ogg", aac:"audio/aac", flac:"audio/flac" })[ext] || "audio/mp4";
+      const r = await aiGemini({ kind:"write", json:false, system:"Transcribe this recording word for word in English (keep Nigerian Pidgin as spoken). Mark speaker changes with a new line starting 'Speaker 1:', 'Speaker 2:' and so on. Reply with the transcript only.", contents:[{ role:"user", parts:[{ inlineData:{ mimeType:mime, data:b64 } }, { text:"Transcribe." }] }] });
+      MT.base = [MT.base, (r.text || "").trim()].filter(Boolean).join("\n\n"); mtDraftSave(); toast("Transcript ready");
+    } catch(err){ toast(err.message || "Couldn't read that recording"); }
+    MT.busy = false; mtPaint(); return;
+  }
+  let t = await f.text();
+  if(/\.(vtt|srt)$/i.test(f.name) || /^WEBVTT/.test(t)) t = t.replace(/^WEBVTT.*$/m, "").replace(/^\d+\s*$/gm, "").replace(/^[\d:.,]+\s*-->\s*[\d:.,]+.*$/gm, "").replace(/<[^>]+>/g, "").replace(/\n{2,}/g, "\n").trim();
+  MT.base = [MT.base, t.trim()].filter(Boolean).join("\n\n"); mtDraftSave(); mtPaint(); toast("Transcript added");
+}
+/* write up */
+const MT_GUIDE = {
+  meeting:"a work meeting: what was discussed, what was decided, who is doing what by when",
+  call:"a call with a client: what the client wants, feedback, approvals, budget or deadline changes, and what Oiza promised to deliver",
+  class:"a class or lecture: the topics taught, clear explanations in simple words, key terms with meanings, examples, and questions to revise with",
+  brainstorm:"a brainstorm: every idea grouped by theme, the strongest ideas, and what to try first",
+  interview:"an interview or podcast: who said what, the best quotes, insights, and content ideas Oiza could make from it"
+};
+async function mtWrite(){
+  mtGrab(); const txt = mtText(); if(!txt || MT.busy) return;
+  if(!aiReady()){ toast("Add an AI key first (Settings, Voice assistant). Saving the transcript for now."); return mtSave(null); }
+  if(MT.on) mtStop(); MT.busy = true; mtPaint(); mtDraftSave();
+  const cl = MT.client ? clientName(MT.client) : "";
+  try {
+    const r = await aiGen({ kind:"write", json:true, temperature:.2,
+      system:`You turn a rough, auto-transcribed recording into clear, well organised notes for Oiza, a Nigerian social media marketer and media buyer. This recording is ${MT_GUIDE[MT.kind]}.
+The transcript comes from phone speech-to-text, so fix obvious mishearings from context, ignore filler and small talk, and never invent facts, names, numbers or dates that are not there. Write in plain, warm British English. Never use em dashes.
+Today is ${today()} (${new Date().toLocaleDateString("en-GB", { weekday:"long" })}). Turn relative dates like "next Friday" into YYYY-MM-DD.
+Return JSON only:
+{"title":"short title","summary":"2 to 4 sentences","attendees":["names mentioned as present"],"sections":[{"heading":"topic","points":["clear point"]}],"decisions":["..."],"actions":[{"task":"start with a verb","owner":"name or 'Oiza' or ''","due":"YYYY-MM-DD or ''","mine":true}],"terms":[{"term":"...","meaning":"..."}],"questions":["open questions or, for classes, revision questions"],"quotes":["only for interviews"],"next":"one line on what happens next"}
+Set "mine" true when the action is for Oiza (she may be called Oiza, Max, I, me, or "you" when someone talks to her). Leave arrays empty when they don't apply.`,
+      contents:[{ role:"user", parts:[{ text:`${MT.title ? `About: ${MT.title}\n` : ""}${cl ? `Client: ${cl}\n` : ""}${MT.who ? `People: ${MT.who}\n` : ""}Length: about ${Math.max(1, Math.round(mtElapsed() / 60000))} minutes\n\nTranscript:\n${txt.slice(0, 120000)}` }] }] });
+    const o = aiJSON(r.text); if(!o || (!o.summary && !(o.sections || []).length)) throw new Error("The AI reply came back empty. Try again.");
+    o.actions = (o.actions || []).filter(a => a && a.task).map(a => ({ task:String(a.task).replace(/\s*—\s*/g, ", "), owner:a.owner || "", due:/^\d{4}-\d{2}-\d{2}$/.test(a.due || "") ? a.due : "", mine:!!a.mine }));
+    MT.out = o; await mtSave(o);
+  } catch(err){ MT.busy = false; mtPaint(); toast(err.message || "Couldn't write the notes. Your transcript is safe."); }
+}
+function mtHTML(o, txt){
+  const L = a => (a || []).filter(Boolean), li = a => `<ul>${L(a).map(x => `<li>${esc(String(x))}</li>`).join("")}</ul>`;
+  const cl = MT.client ? clientName(MT.client) : "", kindL = (MTK.find(k => k[0] === MT.kind) || [0, "Notes"])[1];
+  const meta = [new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short", year:"numeric" }), kindL, mtElapsed() > 60000 ? `${Math.round(mtElapsed() / 60000)} min` : "", cl, (o && L(o.attendees).length ? L(o.attendees).join(", ") : MT.who)].filter(Boolean);
+  let h = `<div class="ncallout"><p>${meta.map(esc).join(" · ")}</p></div>`;
+  if(o){
+    if(o.summary) h += `<h2>Summary</h2><p>${esc(o.summary)}</p>`;
+    L(o.sections).forEach(s => { if(s && L(s.points).length) h += `<h2>${esc(s.heading || "Notes")}</h2>${li(s.points)}`; });
+    if(L(o.decisions).length) h += `<h2>Decisions</h2>${li(o.decisions)}`;
+    if(L(o.actions).length) h += `<h2>Action items</h2><ul class="ncl">${o.actions.map(a => `<li>${esc(a.task)}${a.owner || a.due ? ` <i>(${[a.owner, a.due ? "by " + parse(a.due).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }) : ""].filter(Boolean).map(esc).join(", ")})</i>` : ""}</li>`).join("")}</ul>`;
+    if(L(o.terms).length) h += `<h2>Key terms</h2>${o.terms.filter(t => t && t.term).map(t => `<div class="ntog" data-open="1"><p class="ntog-h">${esc(t.term)}</p><div class="ntog-b"><p>${esc(t.meaning || "")}</p></div></div>`).join("")}`;
+    if(L(o.quotes).length) h += `<h2>Best quotes</h2>${L(o.quotes).map(q => `<blockquote>${esc(q)}</blockquote>`).join("")}`;
+    if(L(o.questions).length) h += `<h2>${MT.kind === "class" ? "Revise with these" : "Open questions"}</h2>${li(o.questions)}`;
+    if(o.next) h += `<h2>Next</h2><p>${esc(o.next)}</p>`;
+  }
+  const paras = txt.split(/\n+/).map(x => x.trim()).filter(Boolean);
+  h += `<div class="ntog"><p class="ntog-h">Full transcript</p><div class="ntog-b">${paras.map(p => `<p>${esc(p)}</p>`).join("")}</div></div>`;
+  return h;
+}
+async function mtSave(o){
+  mtGrab(); const txt = mtText(); if(!txt) return;
+  const area = S.mode === "work" ? "work" : "personal";
+  const book = MT.kind === "class" ? "Class notes" : MT.kind === "brainstorm" ? "Ideas" : "Meetings";
+  if(!(NT.books || []).includes(book)){ NT.books = [...(NT.books || []), book]; setDoc(dref("settings", "notes"), { books:NT.books }, { merge:true }).catch(() => {}); }
+  const kindL = (MTK.find(k => k[0] === MT.kind) || [0, "Notes"])[1];
+  const title = clip((o && o.title) || MT.title || `${kindL}, ${new Date().toLocaleDateString("en-GB", { day:"numeric", month:"short" })}`, 120);
+  const clean = nClean(mtHTML(o, txt));
+  try {
+    const r = await addDoc(col("notes"), { title, html:clean, text:nText(clean), color:MT.kind === "class" ? "#CFE8FF" : MT.kind === "call" ? "#D9F5E6" : "#E7D4FF", book, area, clientId:MT.client || "", kind:"ai-" + MT.kind, pinned:false, createdAt:Date.now(), updatedAt:Date.now() });
+    MT.saved = { id:r.id, title, area, where:`In ${area === "work" ? "Work notes" : "Notes"}, under ${book}.` };
+    mtDraftClear(); MT.busy = false; mtPaint(); toast("Notes saved");
+  } catch(err){ MT.busy = false; mtPaint(); toast(err.message || "Couldn't save. Your transcript is kept."); }
+}
+async function mtTasks(){
+  const o = MT.out || {}, picks = [...document.querySelectorAll("#mtsheet .mtact input:checked")].map(x => o.actions[Number(x.dataset.i)]).filter(Boolean);
+  if(!picks.length){ toast("Tick at least one"); return; }
+  for(const a of picks) await addDoc(col("tasks"), { title:clip(a.task, 140), clientId:MT.client || "", priority:"med", due:a.due || "", dueTime:"", status:"todo", est:0, repeat:"", notes:`From ${MT.saved ? MT.saved.title : "AI notes"}${a.owner && !/^(oiza|max|me)$/i.test(a.owner) ? `. Owner: ${a.owner}` : ""}`, createdAt:Date.now(), completedAt:null });
+  toast(`${picks.length} task${picks.length === 1 ? "" : "s"} added`);
+  document.querySelectorAll("#mtsheet .mtact input:checked").forEach(x => { x.checked = false; x.disabled = true; });
+}
+function mtReset(){ if(MT.on) mtStop(); MT.base = ""; MT.sess = ""; MT.interim = ""; MT.elapsed = 0; MT.title = ""; MT.who = ""; MT.out = null; MT.saved = null; mtDraftClear(); }
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("mt:")) return;
+  e.preventDefault();
+  if(a === "mt:open") return mtOpen(el.dataset.v);
+  if(a === "mt:close") return mtClose();
+  if(a === "mt:kind"){ mtGrab(); MT.kind = el.dataset.v; return mtPaint(); }
+  if(a === "mt:rec"){ mtGrab(); return mtRec(); }
+  if(a === "mt:clear"){ if(!confirm("Clear this transcript?")) return; mtReset(); return mtPaint(); }
+  if(a === "mt:write") return mtWrite();
+  if(a === "mt:raw"){ if(MT.on) mtStop(); MT.out = null; return mtSave(null); }
+  if(a === "mt:tasks") return mtTasks();
+  if(a === "mt:new"){ mtReset(); return mtPaint(); }
+  if(a === "mt:opennote"){ const s = MT.saved; mtReset(); mtClose(); if(s){ go(s.area === "work" ? "w-notes" : "notes"); setTimeout(() => nOpen(s.id), 250); } }
+});
+document.addEventListener("change", e => { if(e.target.id === "mtfile"){ mtGrab(); mtFile(e.target.files[0]); e.target.value = ""; } });
+document.addEventListener("input", e => { if(e.target.id === "mttext" && !MT.on){ MT.base = e.target.value; document.querySelectorAll('[data-act="mt:write"],[data-act="mt:raw"]').forEach(b => b.disabled = !e.target.value.trim()); clearTimeout(MT.dt); MT.dt = setTimeout(mtDraftSave, 800); } });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && document.body.classList.contains("mtopen") && !MT.busy) mtClose(); });
 
 /* ---------------- Navigation ---------------- */
 const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home"];
@@ -7355,7 +7608,7 @@ function viewNotes(){
   const q = NT.q.toLowerCase(), L = nSorted().filter(n => (!NT.book || n.book === NT.book) && (!q || (nTitle(n) + " " + (n.text || "") + " " + (n.book || "")).toLowerCase().includes(q)));
   const books = nBooks().filter(b => NT.list.some(n => nInArea(n) && n.book === b) || (NT.books || []).includes(b));
   const chips = `<div class="nbooks scrollrow"><button class="chip ${!NT.book ? "on" : ""}" data-act="n:book" data-v="">All notes <small>${NT.list.filter(nInArea).length}</small></button>${books.map(b => `<button class="chip ${NT.book === b ? "on" : ""}" data-act="n:book" data-v="${esc(b)}">&#128210; ${esc(b)} <small>${NT.list.filter(n => nInArea(n) && n.book === b).length}</small></button>`).join("")}<button class="chip ghostchip" data-act="n:booknew">+ Notebook</button></div>`;
-  return `<div class="head"><div><h1>${NT.book ? esc(NT.book) : nArea() === "work" ? "Work notes" : "Notes"}</h1><div class="sub">Type <b>/</b> in a note for photos, tables, toggles, callouts and a calculator.</div></div><div class="row"><input id="nq" type="search" placeholder="Search notes" value="${esc(NT.q)}" style="max-width:220px"><button class="btn accent" data-act="n:new">+ New note</button></div></div>
+  return `<div class="head"><div><h1>${NT.book ? esc(NT.book) : nArea() === "work" ? "Work notes" : "Notes"}</h1><div class="sub">Type <b>/</b> in a note for photos, tables, toggles, callouts and a calculator.</div></div><div class="row"><input id="nq" type="search" placeholder="Search notes" value="${esc(NT.q)}" style="max-width:220px"><button class="btn ghost mtbtn" data-act="mt:open" data-v="${nArea() === "work" ? "meeting" : "class"}">&#127897;&#65039; AI notes</button><button class="btn accent" data-act="n:new">+ New note</button></div></div>
   ${chips}<form class="ncomp" id="ncomp" style="--nc:${NT.color}"><textarea id="ntext" placeholder="Quick jot... (lines starting with - or [] become lists)" rows="2"></textarea>
     <div class="row" style="justify-content:space-between"><div class="ncols">${NCOLORS.map(c => `<button type="button" class="nswc ${c === NT.color ? "on" : ""}" style="background:${c}" data-act="n:color" data-v="${c}" aria-label="Colour"></button>`).join("")}</div><div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-act="n:expand">Open full editor</button><button class="btn accent sm" type="submit">Save</button></div></div></form>
   ${L.length ? `<div class="ngrid">${L.map(nCard).join("")}</div>`
@@ -7923,7 +8176,7 @@ function viewQuick(){
   if(tab === "habit") body = `<div class="qform">${hToday(td).map(h => hRow(h, td, true)).join("") || `<div class="empty small">No habits today.</div>`}</div>`;
   return `<div class="qwrap"><div class="qtop"><div><span class="stick">Quick add</span><h1>${new Date().getHours() < 12 ? "Morning" : new Date().getHours() < 17 ? "Afternoon" : "Evening"}, ${esc(S.name || "Oiza")}</h1></div><button class="icon" data-act="q:close">Open the app &rarr;</button></div>
     <div class="qglance"><div><b>${dueT}</b><span>task${dueT === 1 ? "" : "s"} due</span></div><div><b>${money(spent)}</b><span>spent today</span></div><div><b>${sc ? sc.p + "%" : "–"}</b><span>habits</span></div></div>
-    <div class="qtiles">${tile("task", "&#10003;", "Task", "#FFE1EC")}${tile("spend", "&#8358;", "Spend", "#FFF5CC")}${tile("note", "&#9998;", "Note", "#E7D4FF")}${tile("habit", "&#9711;", "Habits", "#D9F5E6")}</div>
+    <div class="qtiles">${tile("task", "&#10003;", "Task", "#FFE1EC")}${tile("spend", "&#8358;", "Spend", "#FFF5CC")}${tile("note", "&#9998;", "Note", "#E7D4FF")}${tile("habit", "&#9711;", "Habits", "#D9F5E6")}</div><button class="btn ghost qmt" data-act="mt:open" style="width:100%;justify-content:center;margin:-4px 0 14px">&#127897;&#65039; Record a meeting or class, AI writes the notes</button>
     ${body}
     <button class="qmic" data-act="q:voice">&#127908; Say it instead</button></div>`;
 }
