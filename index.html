@@ -1999,6 +1999,12 @@ button.d5kpi:hover{filter:brightness(.98);background-blend-mode:multiply}
 .mmode{box-shadow:inset 0 0 0 2px var(--sun)}
 @media (max-width:900px){:is(.hero,.d5hero,.yhero){border-radius:24px!important;padding:20px 18px!important}:is(.hero,.d5hero)::after{width:180px;height:180px;right:-60px;top:-90px}}
 @media (max-width:900px){.d5acts{flex-wrap:wrap;gap:6px!important;margin-top:14px}.d5acts .btn{flex:1 1 auto!important;min-height:38px!important;padding:7px 10px!important;font-size:13px!important;white-space:nowrap}}
+
+/* notes: undo / redo always in reach */
+.ntool .nthist{position:sticky;left:0;z-index:2;background:var(--white);padding-right:6px;margin-right:2px;box-shadow:6px 0 8px -6px rgba(var(--plumrgb),.25)}
+.ntool .nthist .ntb{width:40px;min-width:40px;height:38px;border-radius:12px;background:var(--acc-tint);color:var(--acc-text);display:grid;place-items:center}
+.ntool .nthist .ntb.off{opacity:.38}
+.ntool .nthist .ntb:active{transform:scale(.94)}
 </style>
 </head>
 <body>
@@ -7358,12 +7364,13 @@ function viewNotes(){
 
 /* --- editor --- */
 const NTB = [
+  ["h", [["undo", "", `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>`, "Undo (Ctrl+Z)"], ["redo", "", `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg>`, "Redo (Ctrl+Y)"]]],
   ["g", [["insert", "", "<b>+</b>&nbsp;Insert", "Insert a block (or type / in the note)"], ["img", "", "&#128444;", "Add a photo"], ["table", "", "&#9638;", "Add a table"]]],
   ["g", [["block", "P", "Text", "Body text"], ["block", "H1", "H1", "Heading 1"], ["block", "H2", "H2", "Heading 2"], ["block", "H3", "H3", "Heading 3"]]],
   ["g", [["bold", "", "<b>B</b>", "Bold (Ctrl+B)"], ["italic", "", "<i>I</i>", "Italic (Ctrl+I)"], ["underline", "", "<u>U</u>", "Underline (Ctrl+U)"], ["strikeThrough", "", "<s>S</s>", "Strikethrough"], ["pop", "hl", `<span class="nhl">A</span>`, "Highlight"], ["pop", "fc", `<span class="nfc2">A</span>`, "Text colour"]]],
   ["g", [["insertUnorderedList", "", "&#8226;&#8202;&#8212;", "Bullet list"], ["insertOrderedList", "", "1.&#8202;&#8212;", "Numbered list"], ["check", "", "&#9745;", "Checklist"], ["outdent", "", "&#8676;", "Move left"], ["indent", "", "&#8677;", "Move right"]]],
   ["g", [["block", "BLOCKQUOTE", "&#10077;", "Quote"], ["block", "PRE", "&lt;/&gt;", "Code block"], ["insertHorizontalRule", "", "&#8213;", "Divider"], ["link", "", "&#128279;", "Link"], ["date", "", "&#128197;", "Insert today's date"]]],
-  ["g", [["removeFormat", "", "T&#824;", "Clear formatting (Ctrl+\\)"], ["undo", "", "&#8630;", "Undo (Ctrl+Z)"], ["redo", "", "&#8631;", "Redo (Ctrl+Y)"], ["pop", "keys", "&#9000;", "Keyboard shortcuts"]]]
+  ["g", [["removeFormat", "", "T&#824;", "Clear formatting (Ctrl+\\)"], ["pop", "keys", "&#9000;", "Keyboard shortcuts"]]]
 ];
 function nEditorHTML(n){
   const c = n.color || "#FFF5CC";
@@ -7372,18 +7379,49 @@ function nEditorHTML(n){
     <div class="nedtop"><button class="btn ghost sm" data-act="n:back">&larr; All notes</button><select id="nbook" class="nbooksel" aria-label="Notebook">${nBookOpts(n.book || "")}</select><span class="nstat" id="nstat">Saved</span>
       <div class="row nedacts"><div class="ncols">${NCOLORS.map(x => `<button type="button" class="nswc ${x === c ? "on" : ""}" style="background:${x}" data-act="n:paint" data-v="${x}" aria-label="Note colour"></button>`).join("")}</div>
       <button class="btn ghost sm aibtn" data-act="ai:note">&#10022; AI</button><button class="icon" data-act="n:pin" data-id="${esc(n.id)}">${n.pinned ? "Unpin" : "Pin"}</button><button class="icon" data-act="n:task" data-id="${esc(n.id)}">Make task</button><button class="icon" data-act="n:copy" data-id="${esc(n.id)}">Copy</button><button class="icon" style="color:var(--berry)" data-act="n:del" data-id="${esc(n.id)}">Delete</button></div></div>
-    <div class="ntool" id="ntool" role="toolbar" aria-label="Formatting">${NTB.map(([, g]) => `<div class="ntg">${g.map(([c2, v, l, t]) => `<button type="button" class="ntb" data-cmd="${c2}" data-v="${v}" title="${t}" aria-label="${t}">${l}</button>`).join("")}</div>`).join("")}
+    <div class="ntool" id="ntool" role="toolbar" aria-label="Formatting">${NTB.map(([k, g]) => `<div class="ntg ${k === "h" ? "nthist" : ""}">${g.map(([c2, v, l, t]) => `<button type="button" class="ntb" data-cmd="${c2}" data-v="${v}" title="${t}" aria-label="${t}">${l}</button>`).join("")}</div>`).join("")}
       <div class="npop" id="npop" hidden></div></div>
     <div class="npaper"><input id="ntitle" class="ntitle" placeholder="Title" value="${esc(n.title || "")}" maxlength="140" autocomplete="off">
       <div class="nmeta">${nWhen(n.createdAt)} · <span id="nwc"></span></div>
       <div id="ned" class="ned ntext" contenteditable="true" spellcheck="true" data-id="${esc(n.id)}" data-ph="Start writing. Shortcuts: # heading, - bullet, 1. numbered, [] checklist, > quote, --- divider">${nHTML(n)}</div></div>
   </div></div>`;
 }
+/* --- undo / redo: our own history, so it works on phones and for tables, images and blocks too --- */
+const NH = { s:[], i:-1, t:0, lock:false };
+function nHOff(ed){ const s = getSelection(); if(!s || !s.rangeCount || !ed.contains(s.anchorNode)) return null; try { const r = document.createRange(); r.selectNodeContents(ed); r.setEnd(s.anchorNode, s.anchorOffset); return r.toString().length; } catch(e){ return null; } }
+function nHSnap(){
+  const ed = $("#ned"); clearTimeout(NH.t); NH.t = 0; if(!ed) return;
+  const html = nClean(ed.innerHTML), off = nHOff(ed), cur = NH.s[NH.i];
+  if(cur && cur.html === html){ if(off !== null) cur.off = off; return; }
+  NH.s = NH.s.slice(0, NH.i + 1); NH.s.push({ html, off }); if(NH.s.length > 200) NH.s.shift(); NH.i = NH.s.length - 1; nHBtns();
+}
+function nHReset(){ NH.s = []; NH.i = -1; clearTimeout(NH.t); NH.t = 0; nHSnap(); nHBtns(); }
+function nHQueue(){ if(NH.lock) return; clearTimeout(NH.t); NH.t = setTimeout(nHSnap, 400); }
+function nHFlush(){ if(NH.t) nHSnap(); }
+function nHBtns(){ const u = $('#ntool [data-cmd="undo"]'), r = $('#ntool [data-cmd="redo"]'); if(u) u.classList.toggle("off", NH.i <= 0); if(r) r.classList.toggle("off", NH.i >= NH.s.length - 1); }
+function nHGo(d){
+  const ed = $("#ned"); if(!ed) return; nHFlush();
+  const j = NH.i + d; if(j < 0 || j >= NH.s.length){ toast(d < 0 ? "Nothing more to undo" : "Nothing to redo"); return; }
+  NH.i = j; const st = NH.s[j]; NH.lock = true;
+  ed.innerHTML = st.html || "<p><br></p>"; nHydrate(ed, true);
+  try {
+    let left = st.off === null || st.off === undefined ? Infinity : st.off, node = null, pos = 0;
+    const w = document.createTreeWalker(ed, NodeFilter.SHOW_TEXT);
+    while(w.nextNode()){ const t = w.currentNode, L = t.textContent.length; if(left <= L){ node = t; pos = left; break; } left -= L; node = t; pos = L; }
+    ed.focus({ preventScroll:true }); const r = document.createRange();
+    if(node){ r.setStart(node, pos); } else { r.selectNodeContents(ed); r.collapse(false); }
+    r.collapse(true); const s = getSelection(); s.removeAllRanges(); s.addRange(r); NT.range = r.cloneRange();
+    const el = node ? node.parentElement : ed.lastElementChild; el && el.scrollIntoView && el.scrollIntoView({ block:"nearest" });
+  } catch(e){}
+  nDirty(); NH.lock = false; nHBtns(); nWC();
+}
+/* phone keyboards and browser menus send history events: route them to our history */
+document.addEventListener("beforeinput", e => { if(!e.target.closest || !e.target.closest("#ned")) return; if(e.inputType === "historyUndo" || e.inputType === "historyRedo"){ e.preventDefault(); nHGo(e.inputType === "historyUndo" ? -1 : 1); } });
 function nMount(){
   const ed = $("#ned"); if(!ed || ed.dataset.mounted) return; ed.dataset.mounted = "1";
   try { document.execCommand("defaultParagraphSeparator", false, "p"); } catch(e){}
   if(!ed.innerHTML.trim()) ed.innerHTML = "<p><br></p>";
-  nFix(); nHydrate(ed, true); nWC();
+  nFix(); nHydrate(ed, true); nWC(); nHReset();
   if(NT.focusTitle){ NT.focusTitle = false; $("#ntitle")?.focus(); }
 }
 const nSel = () => { const s = getSelection(); return s && s.rangeCount && $("#ned")?.contains(s.anchorNode) ? s : null; };
@@ -7392,7 +7430,7 @@ function nBlock(){ const s = nSel(); if(!s) return null; let n = s.anchorNode; c
 function nRestore(){ const ed = $("#ned"); if(!ed) return; if(nSel()) return; ed.focus(); if(NT.range){ const s = getSelection(); s.removeAllRanges(); s.addRange(NT.range); } }
 function nCaret(el, end){ const r = document.createRange(); r.selectNodeContents(el); r.collapse(!end); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
 function nWC(){ const ed = $("#ned"), w = $("#nwc"); if(!ed || !w) return; const t = (ed.textContent || "").trim(), n = t ? t.split(/\s+/).length : 0; w.textContent = `${n} word${n === 1 ? "" : "s"}`; }
-function nDirty(){ NT.dirty = true; const s = $("#nstat"); if(s) s.textContent = "Editing..."; clearTimeout(NT.t); NT.t = setTimeout(nSave, 700); nWC(); }
+function nDirty(){ nHQueue(); NT.dirty = true; const s = $("#nstat"); if(s) s.textContent = "Editing..."; clearTimeout(NT.t); NT.t = setTimeout(nSave, 700); nWC(); }
 async function nSave(){
   clearTimeout(NT.t); if(!NT.dirty || !NT.open) return;
   const ed = $("#ned"), ti = $("#ntitle"); if(!ed || ed.dataset.id !== NT.open) return;
@@ -7426,7 +7464,9 @@ function nPop(kind){
 }
 function nCmd(c, v){
   const ed = $("#ned"); if(!ed) return;
+  if(c === "undo" || c === "redo"){ nPop(""); nHGo(c === "undo" ? -1 : 1); return; }
   if(c === "pop"){ nPop(v); return; }
+  nHFlush();
   if(c === "insert"){ if(NT.slash && NT.slash.btn){ nSlashClose(); return; } NT.slash = null; nPop(""); const b = $('#ntool [data-cmd="insert"]'); nSlashOpen(b ? b.getBoundingClientRect() : null, true); return; }
   if(c === "img"){ nImgPick(); return; }
   if(c === "table"){ const t = nMakeTable(3, 3); nInsert(t, t.rows[0].cells[0]); return; }
@@ -7494,12 +7534,13 @@ const NMD = { "#":["block","H1"], "##":["block","H2"], "###":["block","H3"], ">"
 function nKey(e){
   const ed = $("#ned"); if(!ed || !ed.contains(e.target)) return;
   const mod = e.ctrlKey || e.metaKey, kl = (e.key || "").toLowerCase();
-  if(mod && !e.altKey && !e.shiftKey && ["b", "i", "u"].includes(kl)){ e.preventDefault(); nRestore(); document.execCommand({ b:"bold", i:"italic", u:"underline" }[kl]); nDirty(); nToolState(); return; }
+  if(mod && !e.altKey && !e.shiftKey && ["b", "i", "u"].includes(kl)){ e.preventDefault(); nHFlush(); nRestore(); document.execCommand({ b:"bold", i:"italic", u:"underline" }[kl]); nDirty(); nToolState(); return; }
   if(mod && e.shiftKey && kl === "x"){ e.preventDefault(); nCmd("strikeThrough"); return; }
   if(mod && e.shiftKey && kl === "h"){ e.preventDefault(); nCmd("hl", "#FFE066"); return; }
   if(mod && (e.key === "\\" || e.code === "Backslash")){ e.preventDefault(); nCmd("removeFormat"); return; }
-  if(mod && !e.shiftKey && kl === "y"){ e.preventDefault(); document.execCommand("redo"); nDirty(); return; }
-  if(mod && e.shiftKey && kl === "z"){ e.preventDefault(); document.execCommand("redo"); nDirty(); return; }
+  if(mod && !e.shiftKey && kl === "y"){ e.preventDefault(); nHGo(1); return; }
+  if(mod && e.shiftKey && kl === "z"){ e.preventDefault(); nHGo(1); return; }
+  if(mod && !e.shiftKey && !e.altKey && kl === "z"){ e.preventDefault(); nHGo(-1); return; }
   if(mod && !e.shiftKey && kl === "a"){ const ed = $("#ned"), cell = nCell(); e.preventDefault(); const r = document.createRange(); r.selectNodeContents(cell && !(getSelection().toString().trim() === cell.textContent.trim() && cell.textContent.trim()) ? cell : ed); const s = getSelection(); s.removeAllRanges(); s.addRange(r); return; }
   const cellK = nCell();
   if(cellK && e.key === "Tab"){ e.preventDefault(); const cells = [...cellK.closest("table").querySelectorAll("tbody td, tbody th")], i = cells.indexOf(cellK); let nx = cells[i + (e.shiftKey ? -1 : 1)]; if(!nx && !e.shiftKey){ nCaret(cellK); nTblAct("row+"); return; } if(nx){ const r = document.createRange(); r.selectNodeContents(nx); const s = getSelection(); s.removeAllRanges(); s.addRange(r); } return; }
@@ -7551,7 +7592,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("paste", e => {
   const ed = $("#ned"); if(!ed || !ed.contains(e.target)) return;
-  const cd = e.clipboardData; if(!cd) return; e.preventDefault();
+  const cd = e.clipboardData; if(!cd) return; e.preventDefault(); nHFlush(); setTimeout(nHSnap, 0);
   const h = cd.getData("text/html"), t = cd.getData("text/plain");
   if(h) document.execCommand("insertHTML", false, nClean(h)); else if(t) document.execCommand("insertHTML", false, /\n/.test(t) ? nFromText(t) : esc(t));
   nDirty();
