@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>ZDoesMarketing Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#FBF8FA">
@@ -2106,6 +2106,122 @@ body.mtopen{overflow:hidden}
 #toast{z-index:120!important;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:4px}
 #toast.show{pointer-events:auto}
 @media (max-width:900px){#toast{bottom:calc(86px + env(safe-area-inset-bottom))!important}}
+
+/* notes: formatting bar stays pinned under the header; header tucks away while typing */
+@media (max-width:900px){
+  .ntool{top:calc(var(--mtoph,108px) + 6px)!important;transition:top .2s}
+  .mtop{transition:transform .2s}
+  body.nedfocus .mtop{transform:translateY(-110%)}
+  body.nedfocus .ntool{top:calc(env(safe-area-inset-top) + 6px)!important}
+  body.nedfocus .mnav,body.nedfocus .fab,body.nedfocus .aifab{display:none!important}
+  body.nedfocus .npaper{padding-bottom:40vh!important}
+}
+@media (min-width:901px){.ntool{top:10px!important}}
+.ntool{box-shadow:0 6px 18px -12px rgba(var(--plumrgb),.35)!important}
+/* notification preview */
+.pinprev{margin-top:12px;background:var(--paper2);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:13.5px;max-width:420px}
+.pinprev b{font-weight:700}.pinprev span{color:var(--muted);line-height:1.5}
+.pinprev em{font-style:normal;display:flex;gap:14px;margin-top:4px}.pinprev em i{font-style:normal;font-weight:700;color:var(--acc-text);font-size:13px}
+
+/* ================= v32: quarters ================= */
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:8px}
+.qgrid.mini{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 18px}
+.qcard{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:260px;padding:18px;border:0;border-radius:28px;background:var(--qh);color:var(--plum);text-align:left;cursor:pointer;font:inherit;overflow:hidden;isolation:isolate;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.qgrid.mini .qcard{min-height:170px;padding:14px;border-radius:22px}
+.qcard::before{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(var(--wrgb),.5);right:-60px;top:-70px;z-index:-1}
+.qcard.img{background:#2B1E2F;color:#fff}
+.qcard.img::before{inset:0;width:auto;height:auto;border-radius:0;right:0;top:0;background:linear-gradient(180deg,rgba(20,12,24,.15) 20%,rgba(20,12,24,.78)),var(--qimg) center/cover no-repeat;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.qcard:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 18px 34px -22px rgba(var(--plumrgb),.55)}
+.qcard.img:hover::before{transform:scale(1.04)}
+.qcard.now{box-shadow:0 0 0 3px var(--sun)}
+.qcard:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.qtop{display:flex;justify-content:space-between;align-items:center}
+.qn{font-weight:800;font-size:13px;letter-spacing:.02em;background:rgba(var(--wrgb),.75);color:var(--plum);padding:5px 11px;border-radius:999px}
+.qcard.img .qn{background:rgba(255,255,255,.9);color:#2B1E2F}
+.qring{position:relative;display:grid;place-items:center}.qring i{position:absolute;font-style:normal;font-size:10px;font-weight:700}
+.qcard.img .qring{--ringbg:rgba(255,255,255,.3);--ringfg:#FFC23D;color:#fff}
+.qmid{display:flex;flex-direction:column;gap:2px}
+.qem{font-size:34px;line-height:1;margin-bottom:6px;display:inline-block}
+@media (prefers-reduced-motion:no-preference){.qem{animation:bob 3.2s ease-in-out infinite}}
+.qword{font-size:clamp(28px,3.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1}
+.qgrid.mini .qword{font-size:22px}
+.qsub{font-size:13.5px;font-weight:500;opacity:.85}
+.qfoot{display:flex;justify-content:space-between;gap:8px;font-size:12px;font-weight:600;opacity:.85;flex-wrap:wrap}
+.qgrid.mini .qfoot span:last-child{display:none}
+.qhero{position:relative;min-height:340px;border-radius:32px;background:var(--qh);overflow:hidden;isolation:isolate;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;margin:12px 0 16px;color:var(--plum)}
+.qhero::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(var(--wrgb),.5);right:-90px;top:-120px;z-index:-1}
+@media (prefers-reduced-motion:no-preference){.qhero::after,.hero::after,.d5hero::after{animation:float 9s ease-in-out infinite}}
+.qhero.img{color:#fff;min-height:420px}
+.qhero.img::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,12,24,.05) 10%,rgba(20,12,24,.82)),var(--qimg) center/cover no-repeat}
+.qhero.img::after{display:none}
+.qhnav{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qhero .stick{transform:rotate(-2deg)!important}
+.qhero.img .roundbtn{background:rgba(255,255,255,.9);color:#2B1E2F}
+.qhbody{max-width:640px}
+.qkicker{font-size:13px;font-weight:600;opacity:.8}
+.qbig{font-size:clamp(46px,9vw,92px)!important;font-weight:800!important;letter-spacing:-.06em!important;line-height:.95!important;margin:6px 0 8px!important}
+.qtitle{font-size:17px;font-weight:600;margin:0 0 6px}
+.qintent{font-size:14.5px;opacity:.85;margin:0 0 14px;line-height:1.55}
+.qhacts{gap:8px;flex-wrap:wrap}
+.qhero.img .btn.ghost{background:rgba(255,255,255,.92);color:#2B1E2F;border-color:transparent}
+.qhero.img .icon{color:#fff}
+.qup{cursor:pointer}
+.qkpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.qgoals{margin-bottom:16px}
+.qmonths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+.qmonth.now{box-shadow:0 0 0 2px var(--sun)!important}
+.qfoc{margin:-4px 0 10px;font-weight:600;font-size:14px;background:var(--butter);padding:8px 12px;border-radius:12px}
+.qmm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.qmm div{background:var(--paper2);border-radius:12px;padding:8px 10px}
+.qmm span{display:block;font-size:11.5px;font-weight:600;color:var(--muted)}.qmm b{font-size:14px;font-weight:700}.qmm b.neg{color:var(--berry)}
+.qli{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:6px;align-items:baseline;padding:5px 0;font-size:13.5px;border-bottom:1px dashed var(--line)}
+.qli:last-of-type{border-bottom:0}
+.qli i{font-style:normal;color:var(--acc-text);font-size:12px}.qli em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap}
+.qli.done span{text-decoration:line-through;color:var(--muted)}
+.qli span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qmp .rg5{display:block}
+.qchip{border:0;background:var(--white);border-radius:999px;padding:3px 10px;font:700 12px var(--body);color:var(--acc-text);cursor:pointer;margin-left:6px}
+.nudge{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;font-weight:600;background:rgba(var(--wrgb),.7);padding:6px 12px;border-radius:999px}
+@media (prefers-reduced-motion:no-preference){.nudge>span:first-child{display:inline-block;animation:twinkle 2.4s ease-in-out infinite}}
+@media (max-width:1100px){.qgrid.mini{grid-template-columns:repeat(2,minmax(0,1fr))}.qmonths{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.qgrid{grid-template-columns:1fr}.qgrid.mini{grid-template-columns:1fr 1fr}.qcard{min-height:200px}.qmonths{grid-template-columns:1fr}.qkpis{grid-template-columns:1fr 1fr!important}.qhero{min-height:300px;border-radius:26px;padding:16px}.qhero.img{min-height:380px}}
+/* ================= v32: whimsy ================= */
+.fx{position:fixed;width:0;height:0;z-index:200;pointer-events:none}
+.fx i{position:absolute;left:-4px;top:-3px;width:9px;height:6px;border-radius:2px;animation:fxb .85s cubic-bezier(.15,.8,.3,1) forwards}
+.fx i.dot{width:7px;height:7px;border-radius:50%}
+.fx i.star{width:auto;height:auto;font-style:normal;font-size:15px;left:-6px;top:-10px}
+@keyframes fxb{0%{transform:translate(0,0) rotate(0) scale(.4);opacity:1}70%{opacity:1}100%{transform:translate(var(--x),calc(var(--y) + 26px)) rotate(var(--r)) scale(1);opacity:0}}
+.fxrain{position:fixed;inset:0;z-index:200;pointer-events:none;overflow:hidden}
+.fxrain i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fxr linear forwards}
+@keyframes fxr{to{transform:translateY(110vh) rotate(var(--r))}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,10px) scale(1.06)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.25) rotate(18deg);opacity:.7}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
+@keyframes tickpop{0%{transform:scale(.6)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes tabhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:no-preference){
+  #main.fxpop{animation:pop .45s ease}
+  .chk.on,.hdot.on,.paidbtn.on{animation:tickpop .35s cubic-bezier(.2,.8,.2,1)}
+  .btn,.chip,.rsopt,.d5kpi,.d5area,.mpcard,.wposter,.tab .ico,.fab,.aifab{transition:transform .18s cubic-bezier(.2,.8,.2,1),background-color .2s,box-shadow .2s,filter .2s}
+  .btn:active,.chip:active,.rsopt:active,.paidbtn:active,.mpcard:active{transform:scale(.96)}
+  .d5kpi:hover,.d5area:hover{transform:translateY(-2px)}
+  .fab:hover,.aifab:hover{transform:scale(1.06) rotate(4deg)}
+  .tab.on .ico{animation:tabhop .45s ease}
+  .hero .stick,.d5hero .stick{transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .hero:hover .stick,.d5hero:hover .stick{transform:rotate(2deg) translateY(-1px)!important}
+  .wave{animation:wave 2.4s ease-in-out 1}
+  .d5hero:hover .wave,.hero:hover .wave{animation:wave 1.6s ease-in-out 1}
+  .wposter:hover .wem,.mpcard:hover .mpico{animation:bob 1.2s ease-in-out infinite}
+  .d5day.now .d5rg{animation:bob 3s ease-in-out infinite}
+  .empty .big{display:inline-block;animation:bob 3.6s ease-in-out infinite}
+}
+.qhero .stick{position:static!important;display:inline-block!important;background:var(--white)!important;border:1px solid var(--edge)!important;border-radius:999px!important;padding:6px 13px!important;font-weight:600!important;font-size:13px!important;color:var(--plum)!important;margin:0!important;box-shadow:0 2px 0 var(--edge)!important;white-space:nowrap;max-width:calc(100% - 100px);overflow:hidden;text-overflow:ellipsis}
+.qhero .roundbtn[disabled]{opacity:.35}
+/* money rows: the reschedule button gets its own column so "Paid" stays on the same line */
+.brow:has(> .rsbtn){grid-template-columns:30px minmax(0,1fr) auto auto}
+.brow .rsbtn{margin-right:0!important;height:38px;min-width:38px}
+@media (max-width:520px){.brow:has(> .rsbtn){grid-template-columns:30px minmax(0,1fr) auto;row-gap:8px}.brow:has(> .rsbtn) .rsbtn{grid-column:3;grid-row:1}.brow:has(> .rsbtn) .paidbtn{grid-column:2/4;grid-row:2;justify-self:end}}
 </style>
 </head>
 <body>
@@ -2150,6 +2266,7 @@ body.mtopen{overflow:hidden}
     <button class="nav only-content" data-view="c-cal"><span>Calendar</span><span class="dot"></span></button>
     <button class="nav only-content" data-view="c-clients"><span>Clients</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-home"><span>Overview</span><span class="dot"></span></button>
+    <button class="nav only-year" data-view="y-quarters"><span>Quarters</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-vision"><span>Vision</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-boards"><span>Boards</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-month"><span>Months</span><span class="dot"></span></button>
@@ -2177,7 +2294,7 @@ body.mtopen{overflow:hidden}
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="thm" data-act="theme" type="button"><span class="tk"></span><span id="thmlbl">Theme</span></button><button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
   <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-boards" aria-label="Boards"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="6" rx="2"/><rect x="3" y="15" width="7" height="6" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/></svg></span>Boards</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button></nav>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button></nav>
   <button class="aifab" data-act="ai:open" aria-label="Voice assistant" title="Assistant">&#10022;</button>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
@@ -2473,7 +2590,7 @@ function viewDashboard(){
   const lateN = overdue.length + latePosts.length;
   const sub = (() => { const n = dueToday.length + lkToday.filter(x => !x.done).length; return n ? `${n} thing${n === 1 ? "" : "s"} on today${lateN ? `, ${lateN} running late` : ""}.` : lateN ? `${lateN} thing${lateN === 1 ? "" : "s"} running late. Clear those first.` : "Nothing due today. A good day to get ahead."; })();
   return `<div class="d5head d5hero">
-    <div><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p></div>
+    <div><span class="stick">Week ${weekNo(td)} &middot; ${new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p><p class="nudge"><span>&#10024;</span> ${esc(nudge())}</p></div>
     <div class="row d5acts"><button class="btn ghost" data-act="mt:open" data-v="meeting">&#127897;&#65039; Meeting notes</button><button class="btn ghost aibtn" data-act="ai:work">&#10022; Work update</button><button class="btn ghost" data-act="goto" data-view="report">Weekly report</button><button class="btn accent" data-act="newtask">New task</button></div></div>
   ${[5, 6, 0].includes(new Date().getDay()) ? `<div class="banner"><div><b>Your weekly report is ready.</b><div class="small">${doneWeek.length} tasks done since Monday. Review the week and set next week's focus.</div></div><button class="btn accent" data-act="goto" data-view="report">Open report</button></div>` : ""}
   <div class="d5kpis">
@@ -2560,7 +2677,8 @@ function viewPHome(){
   const hdone = sc ? sc.p : 0;
   const sub = !hLoaded ? "Loading your day." : sc ? (sc.all ? "Every habit done today. Lovely." : `${hs.filter(h => !hDone(h, td)).length} habit${hs.filter(h => !hDone(h, td)).length === 1 ? "" : "s"} left today${mon && mon.spent ? `, ${money(mon.spent)} spent so far` : ""}.`) : "No habits planned for today.";
   const phLabel = cyc && cyc.ph && cyc.ph.ph ? PHASES[cyc.ph.ph][0] : "";
-  return `<div class="d5head d5hero ph"><div><span class="stick">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p></div>
+  return `<div class="d5head d5hero ph"><div><span class="stick">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p>
+    <p class="nudge"><span>&#10024;</span> ${esc(nudge())}${(() => { const q = qOf(td.slice(0, 7)); const w = q && qCfg(q.id).word; return w ? ` <button class="qchip" data-act="q:open" data-v="${q.id}">${q.n} · ${esc(w)}</button>` : ""; })()}</p></div>
     <div class="row d5acts"><button class="btn ghost" data-act="goto" data-view="quick">Quick add</button><button class="btn accent" data-act="m:add" data-k="spend">+ Spent</button></div></div>
   <section class="card d5week"><div class="d5ch"><h2>&#10024; Habits this week</h2><button class="icon" data-act="goto" data-view="habits">Open habits</button></div>
     <div class="d5days">${week.map(x => `<button class="d5day ${x.d === td ? "now" : ""} ${x.d < td ? "past" : ""}" data-act="ph:day" data-d="${x.d}"><span class="d5dn">${dShort(x.d)}</span><span class="d5rg">${ring(x.s ? x.s.p : 0, 40, 3.5)}<i>${parse(x.d).getDate()}</i></span><span class="d5dl"><em>${x.s ? (x.d > td ? `${x.s.t} planned` : `${x.s.p}%`) : "Rest"}</em></span></button>`).join("")}</div></section>
@@ -3073,8 +3191,204 @@ document.addEventListener("click", async e => {
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
 
+/* ================= v31: your day pinned in the notification bar ================= */
+const PIN = { t:0, last:"" };
+const pinOn = () => { try { return localStorage.getItem("zdm_pin_notif") === "1"; } catch(e){ return false; } };
+function pinSummary(){
+  const td = today(), open = S.tasks.filter(t => t.status !== "done");
+  const due = open.filter(t => t.due && t.due <= td), late = due.filter(t => t.due < td).length;
+  const posts = (CT.items || []).filter(x => x.date === td && x.status !== "posted").length;
+  let hl = 0, ht = 0; try { if(HB.loaded){ const hs = hToday(td); ht = hs.length; hl = hs.filter(h => !hDone(h, td)).length; } } catch(e){}
+  let spent = 0, bills = 0; try { spent = periodStats(td, td).spent; const k = mKey(td); bills = bills_(k); } catch(e){}
+  const lines = [], bits = [];
+  if(due.length){ lines.push(`✅ ${due.length} task${due.length === 1 ? "" : "s"} today${late ? ` (${late} overdue)` : ""}`); bits.push(`${due.length} task${due.length === 1 ? "" : "s"}`); }
+  if(posts){ lines.push(`🎬 ${posts} post${posts === 1 ? "" : "s"} to go out`); bits.push(`${posts} post${posts === 1 ? "" : "s"}`); }
+  if(ht){ lines.push(hl ? `🌿 ${hl} of ${ht} habits left` : "🌿 All habits done"); if(hl) bits.push(`${hl} habit${hl === 1 ? "" : "s"}`); }
+  if(bills) lines.push(`🧾 ${bills} bill${bills === 1 ? "" : "s"} due`);
+  lines.push(`💸 ${money(spent)} spent today`);
+  const day = new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" });
+  return { title:bits.length ? `${day} · ${bits.join(", ")}` : `${day} · You're clear`, body:lines.join("\n") };
+}
+function bills_(k){ try { const td = today(); return bills(k).filter(b => !billPaid(b, k) && billDue(b, k) <= td).length; } catch(e){ return 0; } }
+async function pinShow(force){
+  if(!pinOn() || perm() !== "granted" || !S.uid) return;
+  const { title, body } = pinSummary(), key = title + "|" + body;
+  try {
+    const reg = swReg || (navigator.serviceWorker && await navigator.serviceWorker.getRegistration()); if(!reg) return;
+    const cur = await reg.getNotifications({ tag:"zdm-pin" });
+    if(!force && cur.length && key === PIN.last) return;
+    PIN.last = key;
+    await reg.showNotification(title, { tag:"zdm-pin", body, icon:"icon-192.png", badge:"badge-96.png", silent:true, renotify:false, requireInteraction:true,
+      actions:[{ action:"spend", title:"+ Spent" }, { action:"task", title:"+ Task" }], data:{ pin:true, at:today() } });
+  } catch(e){}
+}
+function pinQueue(){ if(!pinOn()) return; clearTimeout(PIN.t); PIN.t = setTimeout(() => pinShow(false), 1500); }
+document.addEventListener("visibilitychange", () => { if(document.visibilityState === "hidden") pinShow(true); });
+async function pinToggle(){
+  if(pinOn()){
+    try { localStorage.removeItem("zdm_pin_notif"); } catch(e){}
+    try { const reg = swReg || await navigator.serviceWorker.getRegistration(); (await reg.getNotifications({ tag:"zdm-pin" })).forEach(n => n.close()); } catch(e){}
+    toast("Removed from your notifications"); render(); return;
+  }
+  if(!canNotify()){ toast("This browser can't show notifications"); return; }
+  let p = Notification.permission; if(p === "default") p = await Notification.requestPermission();
+  if(p !== "granted"){ toast("Notifications are blocked. Allow them for this site in your phone's settings, then try again."); render(); return; }
+  try { localStorage.setItem("zdm_pin_notif", "1"); } catch(e){}
+  try { const reg = swReg || await navigator.serviceWorker.getRegistration(); if(reg && reg.periodicSync){ const st = await navigator.permissions.query({ name:"periodic-background-sync" }).catch(() => null); if(!st || st.state === "granted") await reg.periodicSync.register("zdm-pin-day", { minInterval:12 * 3600e3 }).catch(() => {}); } } catch(e){}
+  PIN.last = ""; await pinShow(true);
+  toast(window.ZDM_PREVIEW ? "Turned on. It shows on your real app, not this preview." : "Pull down your notifications to see it"); render();
+}
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest('[data-act="pin:toggle"]'); if(el){ e.preventDefault(); pinToggle(); } });
+/* notes: keep the formatting bar in reach */
+(function(){
+  const setH = () => { const m = document.querySelector(".mtop"); if(m) document.documentElement.style.setProperty("--mtoph", Math.round(m.getBoundingClientRect().height) + "px"); };
+  const go = () => { const m = document.querySelector(".mtop"); if(!m) return setTimeout(go, 300); setH(); if(window.ResizeObserver) new ResizeObserver(setH).observe(m); };
+  go(); addEventListener("resize", setH);
+  document.addEventListener("focusin", e => { if(e.target.closest && e.target.closest("#ned")) document.body.classList.add("nedfocus"); });
+  document.addEventListener("focusout", e => { if(e.target.closest && e.target.closest("#ned")) setTimeout(() => { if(!document.activeElement || !document.activeElement.closest || !document.activeElement.closest("#ned,#ntool,.npop")) document.body.classList.remove("nedfocus"); }, 150); });
+})();
+
+/* ================= v32: 2027 quarters + a little whimsy ================= */
+const QS = [
+  { id:"q1", n:"Q1", months:["2027-01", "2027-02", "2027-03"], label:"January to March", season:"New year, fresh start", hue:"var(--butter)", em:"&#127793;" },
+  { id:"q2", n:"Q2", months:["2027-04", "2027-05", "2027-06"], label:"April to June", season:"Build and bloom", hue:"var(--mints)", em:"&#127800;" },
+  { id:"q3", n:"Q3", months:["2027-07", "2027-08", "2027-09"], label:"July to September", season:"Peak season", hue:"var(--peach)", em:"&#9728;&#65039;" },
+  { id:"q4", n:"Q4", months:["2027-10", "2027-11", "2027-12"], label:"October to December", season:"Harvest and celebrate", hue:"var(--lilacs)", em:"&#10024;" }
+];
+const QHUES = [["butter", "Butter", "var(--butter)"], ["blush", "Blush", "var(--blushs)"], ["lilac", "Lilac", "var(--lilacs)"], ["mint", "Mint", "var(--mints)"], ["peach", "Peach", "var(--peach)"]];
+const QIMG = {};
+const qCfg = id => ((Y.cfg.quarters || {})[id]) || {};
+const qOf = k => QS.find(q => q.months.includes(k));
+const qNow = () => qOf(curYM()) || QS[0];
+const qHue = q => { const c = qCfg(q.id).hue; const h = QHUES.find(x => x[0] === c); return h ? h[2] : q.hue; };
+function qLoadImgs(){
+  if(QIMG._on || !S.uid) return; QIMG._on = true;
+  unsubs.push(onSnapshot(col("qcovers"), snap => { snap.docs.forEach(d => { QIMG[d.id] = d.data().img || ""; }); if(S.view.startsWith("y-")) render(); }));
+}
+function qStats(q){
+  let C = null; try { C = yCarry(); } catch(e){}
+  const ms = q.months.map(k => { const t = C && C[k] ? C[k].t : { inPlan:0, outPlan:0, done:0, total:0, L:[] }; return { k, t, left:C && C[k] ? C[k].left : 0 }; });
+  const wish = (Y.wish || []).filter(x => q.months.includes(x.when) && x.status !== "dropped");
+  const exps = (typeof LF !== "undefined" ? LF.exps || [] : []).filter(x => q.months.includes(x.month || String(x.date || "").slice(0, 7)));
+  const goals = qCfg(q.id).goals || [];
+  return { ms, wish, exps, goals,
+    inPlan:ms.reduce((s, m) => s + m.t.inPlan, 0), outPlan:ms.reduce((s, m) => s + m.t.outPlan, 0),
+    done:ms.reduce((s, m) => s + m.t.done, 0) + goals.filter(g => g.done).length, total:ms.reduce((s, m) => s + m.t.total, 0) + goals.length,
+    wishTot:wish.filter(x => x.status !== "bought").reduce((s, x) => s + num(x.price), 0) };
+}
+function qCover(q, big){
+  const c = qCfg(q.id), img = QIMG[q.id], st = qStats(q), p = pct(st.done, st.total), now = qNow().id === q.id;
+  return `<button type="button" class="qcard ${big ? "big" : ""} ${img ? "img" : ""} ${now ? "now" : ""}" data-act="q:open" data-v="${q.id}" style="--qh:${qHue(q)}${img ? `;--qimg:url('${img}')` : ""}">
+    <span class="qtop"><span class="qn">${q.n}${now ? " · now" : ""}</span><span class="qring">${ring(p, 38, 3.5)}<i>${p}%</i></span></span>
+    <span class="qmid">${!img ? `<span class="qem">${c.emoji ? esc(c.emoji) : q.em}</span>` : ""}<b class="qword">${esc(c.word || "Add a word")}</b><span class="qsub">${esc(c.title || q.label)}</span></span>
+    <span class="qfoot"><span>${q.months.map(k => ymLabel(k, { month:"short" })).join(" · ")}</span><span>${st.goals.length ? `${st.goals.filter(g => g.done).length}/${st.goals.length} goals` : "No goals yet"}</span></span></button>`;
+}
+function viewYQuarters(){
+  if(!Y.loaded.lines || !Y.loaded.cfg) return yLoading(); qLoadImgs();
+  return `<div class="head"><div><h1>2027 by quarter</h1><div class="sub">Four seasons, four words. Tap one to see its months, goals, money and wishes.</div></div></div>
+  <div class="qgrid">${QS.map(q => qCover(q, false)).join("")}</div>`;
+}
+function viewYQuarter(){
+  if(!Y.loaded.lines || !Y.loaded.cfg) return yLoading(); qLoadImgs();
+  const q = QS.find(x => x.id === Y.q) || qNow(); Y.q = q.id;
+  const c = qCfg(q.id), img = QIMG[q.id], st = qStats(q), i = QS.indexOf(q);
+  return `<div class="ymonths scrollrow noprint">${QS.map(x => `<button class="chip ${x.id === q.id ? "on" : ""}" data-act="q:open" data-v="${x.id}">${x.n}${qCfg(x.id).word ? ` · ${esc(qCfg(x.id).word)}` : ""}</button>`).join("")}<button class="chip" data-act="goto" data-view="y-quarters">All quarters</button></div>
+  <div class="qhero ${img ? "img" : ""}" style="--qh:${qHue(q)}${img ? `;--qimg:url('${img}')` : ""}">
+    <div class="qhnav"><button class="roundbtn" data-act="q:open" data-v="${(QS[i - 1] || q).id}" ${i ? "" : "disabled"} aria-label="Previous quarter">&larr;</button><span class="stick">${q.n} 2027 · ${q.label}</span><button class="roundbtn" data-act="q:open" data-v="${(QS[i + 1] || q).id}" ${i < 3 ? "" : "disabled"} aria-label="Next quarter">&rarr;</button></div>
+    <div class="qhbody"><span class="qkicker">The word for this quarter</span><h1 class="qbig">${esc(c.word || "Pick a word")}</h1>${c.title ? `<p class="qtitle">${esc(c.title)}</p>` : `<p class="qtitle">${q.season}</p>`}${c.intent ? `<p class="qintent">${esc(c.intent)}</p>` : ""}
+      <div class="row qhacts"><button class="btn accent" data-act="q:edit" data-v="${q.id}">${c.word ? "Edit theme" : "Set the theme"}</button><label class="btn ghost qup">${img ? "Change cover" : "Upload cover"}<input type="file" accept="image/*" data-q="${q.id}" class="qfile" hidden></label>${img ? `<button class="icon" data-act="q:rmimg" data-v="${q.id}">Remove cover</button>` : ""}</div></div>
+  </div>
+  <div class="d5kpis qkpis"><div class="d5kpi"><b>${pct(st.done, st.total)}%</b><span>Done so far</span></div><div class="d5kpi"><b>${yBig(st.inPlan)}</b><span>Money in, planned</span></div><div class="d5kpi"><b>${yBig(st.outPlan)}</b><span>Going out, planned</span></div><div class="d5kpi"><b>${st.wish.length}</b><span>Wishes${st.wishTot ? `, ${yBig(st.wishTot)}` : ""}</span></div></div>
+  <section class="card qgoals"><div class="d5ch"><h2>&#127919; Quarter goals</h2><button class="icon" data-act="q:goal" data-v="${q.id}">+ Add goal</button></div>
+    ${st.goals.length ? st.goals.map((g, gi) => `<div class="t5 ${g.done ? "done" : ""}"><button class="chk ${g.done ? "on" : ""}" data-act="q:tick" data-v="${q.id}" data-i="${gi}" aria-label="${g.done ? "Not done" : "Done"}">${g.done ? "&#10003;" : ""}</button><button class="t5b" data-act="q:goal" data-v="${q.id}" data-i="${gi}"><span>${esc(g.t)}</span>${g.note ? `<em>${esc(g.note)}</em>` : ""}</button></div>`).join("") : `<p class="small muted">Three goals is plenty. What would make this quarter feel like ${esc(c.word || "a win")}?</p>`}</section>
+  <div class="qmonths">${st.ms.map(m => { const t = m.t, foc = (Y.cfg.months || {})[m.k], pl = t.L.filter(l => l.status !== "skip" && l.group !== "in").sort((a, b) => (["act", "todo"].includes(b.group) - ["act", "todo"].includes(a.group)) || num(b.planned) - num(a.planned)), top = pl.slice(0, 7), wl = st.wish.filter(x => x.when === m.k), ex = st.exps.filter(x => (x.month || String(x.date || "").slice(0, 7)) === m.k);
+    return `<section class="card qmonth ${m.k === curYM() ? "now" : ""}"><div class="d5ch"><h2>${ymLabel(m.k, { month:"long" })}</h2><span class="qmp">${ring(pct(t.done, t.total), 32, 3)}</span></div>
+      ${foc ? `<p class="qfoc">${esc(foc)}</p>` : ""}
+      <div class="qmm"><div><span>In</span><b>${yMoney(t.inPlan)}</b></div><div><span>Out</span><b>${yMoney(t.outPlan)}</b></div><div><span>Rolls over</span><b class="${m.left < 0 ? "neg" : ""}">${money(m.left)}</b></div></div>
+      ${top.length ? `<div class="grp">Plan</div>${top.map(l => `<div class="qli ${l.status === "done" ? "done" : ""}"><i>${l.status === "done" ? "&#10003;" : "&#8226;"}</i><span>${esc(clip(l.name, 46))}</span>${num(l.planned) ? `<em>${yMoney(l.planned)}</em>` : ""}</div>`).join("")}${pl.length > 7 ? `<p class="small muted">and ${pl.length - 7} more in the month</p>` : ""}` : `<p class="small muted">Nothing planned yet.</p>`}
+      ${ex.length ? `<div class="grp">Experiences</div>${ex.map(x => `<div class="qli"><i>&#127881;</i><span>${esc(clip(x.name, 46))}</span>${x.date ? `<em>${fmt(x.date)}</em>` : ""}</div>`).join("")}` : ""}
+      ${wl.length ? `<div class="grp">Wishes</div>${wl.map(x => `<div class="qli ${x.status === "bought" ? "done" : ""}"><i>&#127873;</i><span>${esc(clip(x.name, 46))}</span>${num(x.price) ? `<em>${yMoney(x.price)}</em>` : ""}</div>`).join("")}` : ""}
+      <button class="btn ghost sm" data-act="y:month" data-k="${m.k}" style="margin-top:12px;width:100%;justify-content:center">Open ${ymLabel(m.k, { month:"long" })}</button></section>`; }).join("")}</div>`;
+}
+async function qSave(id, patch){ const all = { ...(Y.cfg.quarters || {}) }; all[id] = { ...(all[id] || {}), ...patch }; Y.cfg.quarters = all; render(); await setDoc(dref("settings", "plan"), { quarters:all }, { merge:true }); }
+function qEdit(id){
+  const q = QS.find(x => x.id === id), c = qCfg(id);
+  modal(`${q.n} theme`, `<div class="fgrid">
+    ${field("word", "Keyword for the quarter", c.word || "", "text", 'required maxlength="24" placeholder="e.g. Rooted, Expand, Soft life"', true)}
+    ${field("title", "One-line theme", c.title || "", "text", `placeholder="${q.season}"`, true)}
+    ${field("intent", "What this quarter is about", c.intent || "", "text", 'placeholder="e.g. Settle my money, start the gym, finish the course"', true)}
+    ${field("emoji", "Emoji (shows when there's no cover)", c.emoji || "", "text", 'maxlength="4" placeholder="&#127793;"')}
+    <div><label for="f_hue">Colour</label><select id="f_hue" name="hue">${QHUES.map(([k, l]) => `<option value="${k}" ${c.hue === k ? "selected" : ""}>${l}</option>`).join("")}</select></div>
+    ${q.months.map(k => field("m_" + k, `${ymLabel(k, { month:"long" })} focus`, (Y.cfg.months || {})[k] || "", "text", 'placeholder="One line for the month"', true)).join("")}
+  </div>`, "Save", async d => {
+    const months = { ...(Y.cfg.months || {}) }; q.months.forEach(k => { const v = (d["m_" + k] || "").trim(); if(v) months[k] = v; else delete months[k]; });
+    Y.cfg.months = months; await setDoc(dref("settings", "plan"), { months }, { merge:true });
+    await qSave(id, { word:(d.word || "").trim(), title:(d.title || "").trim(), intent:(d.intent || "").trim(), emoji:(d.emoji || "").trim(), hue:d.hue || "" });
+    toast(`${q.n} is ${(d.word || "").trim() || "set"} ✨`); whoosh();
+  });
+}
+function qGoalForm(id, gi){
+  const goals = [...(qCfg(id).goals || [])], g = gi !== undefined ? goals[gi] : null;
+  modal(g ? "Edit goal" : `New ${QS.find(x => x.id === id).n} goal`, `<div class="fgrid">${field("t", "Goal", g ? g.t : "", "text", 'required placeholder="e.g. Pass the Pinterest certification"', true)}${field("note", "How I'll know (optional)", g ? g.note || "" : "", "text", 'placeholder="e.g. certificate in hand by 31 March"', true)}</div>
+    ${g ? `<button type="button" class="icon" data-act="q:goaldel" data-v="${id}" data-i="${gi}" style="color:var(--berry);margin-top:8px">Delete goal</button>` : ""}`, g ? "Save" : "Add", async d => {
+    const item = { t:(d.t || "").trim(), note:(d.note || "").trim(), done:g ? !!g.done : false }; if(!item.t) throw new Error("Write the goal");
+    if(g) goals[gi] = item; else goals.push(item); await qSave(id, { goals });
+  });
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("q:")) return;
+  e.preventDefault(); const id = el.dataset.v, gi = el.dataset.i !== undefined ? Number(el.dataset.i) : undefined;
+  if(a === "q:open"){ Y.q = id; go("y-quarter"); }
+  else if(a === "q:edit") qEdit(id);
+  else if(a === "q:goal") qGoalForm(id, gi);
+  else if(a === "q:tick"){ const goals = [...(qCfg(id).goals || [])]; if(!goals[gi]) return; goals[gi] = { ...goals[gi], done:!goals[gi].done }; if(goals[gi].done) burst(el, true); await qSave(id, { goals }); if(goals.length && goals.every(x => x.done)) setTimeout(() => { toast(`Every ${QS.find(x => x.id === id).n} goal done. Look at you! 🎉`); rain(); }, 300); }
+  else if(a === "q:goaldel"){ const goals = [...(qCfg(id).goals || [])]; goals.splice(gi, 1); closeModal(); await qSave(id, { goals }); toast("Goal deleted"); }
+  else if(a === "q:rmimg"){ if(!confirm("Remove this cover?")) return; await deleteDoc(dref("qcovers", id)); QIMG[id] = ""; render(); }
+});
+document.addEventListener("change", async e => {
+  if(!e.target.classList || !e.target.classList.contains("qfile")) return; const f = e.target.files[0], id = e.target.dataset.q; if(!f) return;
+  toast("Adding your cover...");
+  try { const img = await bShrink(f, 1400, .82); await setDoc(dref("qcovers", id), { img, at:Date.now() }); QIMG[id] = img; render(); toast("Cover added 🌸"); whoosh(); }
+  catch(err){ toast(err.message || "Couldn't add that image"); }
+});
+
+/* ---------- whimsy: bursts, rain, little moments ---------- */
+const calm = () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const BURST = ["#FFC23D", "#FF9440", "#B98AE0", "#8FD3B0", "#F7B6CF", "#74308A"];
+function burst(el, big){
+  if(calm() || !el || !el.getBoundingClientRect) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, n = big ? 22 : 14;
+  const box = document.createElement("div"); box.className = "fx"; box.style.left = cx + "px"; box.style.top = cy + "px";
+  for(let i = 0; i < n; i++){
+    const s = document.createElement("i"), ang = (Math.PI * 2 * i / n) + Math.random() * .5, dist = (big ? 70 : 46) + Math.random() * 34;
+    s.style.setProperty("--x", Math.cos(ang) * dist + "px"); s.style.setProperty("--y", Math.sin(ang) * dist - 10 + "px"); s.style.setProperty("--r", (Math.random() * 360 | 0) + "deg");
+    s.style.background = BURST[i % BURST.length]; if(i % 3 === 0) s.className = "dot"; if(i % 5 === 0){ s.className = "star"; s.textContent = "✦"; s.style.color = BURST[i % BURST.length]; s.style.background = "none"; }
+    s.style.animationDelay = (Math.random() * 60 | 0) + "ms"; box.appendChild(s);
+  }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1100);
+}
+function rain(){
+  if(calm()) return; const box = document.createElement("div"); box.className = "fxrain";
+  for(let i = 0; i < 46; i++){ const s = document.createElement("i"); s.style.left = Math.random() * 100 + "vw"; s.style.background = BURST[i % BURST.length]; s.style.animationDelay = Math.random() * .7 + "s"; s.style.animationDuration = 1.6 + Math.random() * 1.2 + "s"; s.style.setProperty("--r", (Math.random() * 720 - 360 | 0) + "deg"); box.appendChild(s); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3600);
+}
+function whoosh(){ if(calm()) return; const m = $("#main"); if(!m) return; m.classList.remove("fxpop"); void m.offsetWidth; m.classList.add("fxpop"); }
+/* celebrate the good taps (runs before the app's own handlers, so we can see the "before" state) */
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act;
+  if(a === "toggle" && !el.classList.contains("on")){ const t = S.tasks.find(x => x.id === el.dataset.id); if(t && t.status !== "done") burst(el); }
+  else if(a === "c:posted" || (a === "lk:tick" && !el.classList.contains("on"))) burst(el);
+  else if(a === "y:tick" && !el.classList.contains("on")) burst(el);
+  else if(a === "h:set" && !el.classList.contains("on")){ const row = el.closest(".hdots"); if(row && row.querySelectorAll(".hdot:not(.on)").length === 1) burst(el, true); }
+  else if(a === "m:billtoggle" && !el.classList.contains("on")) burst(el);
+  else if(a === "w:tonight") burst(el, true);
+}, true);
+/* a kind word for the day */
+const NUDGES = ["Soft life, sharp plans.", "Small steps still count.", "Drink water, then conquer.", "You're doing better than you think.", "Done is better than perfect.", "Protect your peace today.", "Romanticise the to-do list.", "One thing at a time, babe.", "Money moves, gently.", "Main character energy only.", "Rest is part of the plan.", "Today is a good day to start."];
+const nudge = () => NUDGES[Math.floor(Date.now() / 864e5) % NUDGES.length];
+
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -3113,18 +3427,18 @@ function draw(){
   const space = S.view === "settings" || S.view.startsWith("quick") ? (S.space || "work") : spaceOf(S.view);
   document.body.classList.toggle("qmode", S.view.startsWith("quick"));
   S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists");
-  mdApply(space);
+  mdApply(space); pinQueue();
   if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
-  document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients")));
+  document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
   $("#mset").classList.toggle("on", S.view === "settings");
   $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view);
   const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -3645,6 +3959,9 @@ function viewSettings(){
     <details class="small" style="font-weight:600;margin-top:10px"><summary style="cursor:pointer;font-weight:800">How to put them on your home screen</summary>
       <p><b>Android phone or tablet:</b> long-press the ZDM app icon and you'll see Add task, Log spending, Quick note and Tick habits. Drag any of them onto your home screen. (If they don't show yet, Android can take up to a day to pick up the update, or remove and re-install the app.) You can also share text from any app to ZDM Tracker and it lands in a note.</p>
       <p><b>iPhone or iPad:</b> open the Shortcuts app, tap +, add the action <i>Open URLs</i>, paste one of the links above, then tap the share icon and <i>Add to Home Screen</i>. Add the Shortcuts widget to your home screen to see them all in one tile. These open in Safari, so sign in there once.</p></details></div>
+  <div class="card pinset"><div class="row" style="justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="margin:0">&#128204; Your day in the notification bar</h2><div class="small muted" style="margin-top:4px">${pinOn() && perm() === "granted" ? "On. Pull down your notifications to see today's tasks, posts, habits and spending, with + Spent and + Task buttons. It refreshes every time you use the app." : "Puts a small card in your phone's notification bar: tasks, posts, habits and spending for today, with + Spent and + Task buttons."}</div></div><button class="btn ${pinOn() ? "ghost" : "accent"}" data-act="pin:toggle">${pinOn() ? "Turn off" : "Turn on"}</button></div>
+    ${pinOn() ? `<div class="pinprev"><b>${esc(pinSummary().title)}</b><span>${esc(pinSummary().body).replace(/\n/g, "<br>")}</span><em><i>+ Spent</i><i>+ Task</i></em></div>` : ""}
+    <details class="small" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Good to know</summary><p>If you swipe it away, it comes back the next time you open the app. Tapping it opens Quick add. If nothing shows, check that notifications are allowed for this site (or the installed app) in your phone's Settings, under Apps, then Notifications.</p></details></div>
   <div class="card aiset"><div class="row" style="justify-content:space-between;gap:10px"><div><h2 style="margin:0">&#10022; Voice assistant</h2><div class="small muted" style="font-weight:600;margin-top:4px">${aiReady() ? `Connected to ${esc((aiPKey() ? AIP[aiProv()] : AIP.gemini).name.split(" (")[0])}. Every form also has a Fill for me bar: talk or type and it fills the fields.` : "Talk or type, and it fills in tasks, reminders, money, habits, posts, goals and plans. Works with Gemini, Groq, Claude or OpenAI."}</div></div><button class="btn ${aiReady() ? "ghost" : "accent"}" data-act="ai:setup">${aiReady() ? "Change brain" : "Set up"}</button></div></div>
   <div class="set">
     <div class="card"><h2>Reminders</h2>
@@ -3978,7 +4295,7 @@ function viewMToday(){
   <div class="hero mhero"><div class="row" style="justify-content:space-between;align-items:flex-start"><span class="stick">Money &middot; ${new Date().toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})}</span>${helpBtn("home")}</div>
     <div class="head" style="margin:0"><div>
       <div class="sub" style="margin:0 0 2px">In my wallet now</div><div class="bigmoney ${w.now < 0 ? "neg" : ""}">${w.now === null ? "&ndash;" : money(w.now)}</div>
-      <div class="sub">${w.opening === null ? "Set your 1st-of-the-month balance to start." : `Started ${mShort(k)} with ${money(w.opening)}${free !== null && pl.total ? ` &middot; <b>${money(free)}</b> free after your plans` : ""}`}</div>
+      <div class="sub">${w.opening === null ? "Set your 1st-of-the-month balance to start." : `Started ${mShort(k)} with ${money(w.opening)}${free !== null && pl.total ? ` &middot; <b style="white-space:nowrap${free < 0 ? ";color:var(--berry)" : ""}">${money(Math.abs(free))}</b> ${free < 0 ? "short of your plans" : "free after your plans"}` : ""}`}</div>
       <div class="sub" style="margin-top:6px">Today: <b>${money(P.spent)}</b> spent${P.outside ? ` &middot; <b style="color:var(--berry)">${money(P.outside)} unplanned</b>` : ""}</div></div>
     <div class="row"><button class="btn ghost" data-act="m:add" data-k="income">+ Received</button><button class="btn accent" data-act="m:add" data-k="spend">+ Spent</button></div></div></div>
   ${qaRow()}
@@ -5390,7 +5707,7 @@ function yChart(C){
 /* ---------- views ---------- */
 function yLoading(){ return `<div class="card empty"><span class="big">Setting up your 2027 plan...</span>Pulling in everything from your chats.</div>`; }
 function viewYHome(){
-  if(!Y.loaded.lines || !Y.loaded.cfg || (!Y.lines.length && !Y.cfg.seeded) || Y.seeding) return yLoading();
+  if(!Y.loaded.lines || !Y.loaded.cfg || (!Y.lines.length && !Y.cfg.seeded) || Y.seeding) return yLoading(); qLoadImgs();
   const C = yCarry(), all = YMONTHS.map(k => C[k].t);
   const acts = Y.lines.filter(l => l.group === "act" && !/^Wardrobe|^Birthday/.test(l.name)).sort((a, b) => a.month.localeCompare(b.month));
   const went = acts.filter(l => l.status === "done").length;
@@ -5403,6 +5720,8 @@ function viewYHome(){
     <div class="head" style="margin:0"><div><h1>The 2027 plan</h1><div class="sub">My goals have a plan. Every month, what goes where, what rolls over, and what actually happened.</div></div>
     <div class="row"><button class="btn ghost" data-act="y:wishnew">+ Wishlist item</button><button class="btn accent" data-act="y:month" data-k="${ck}">Open ${ymLabel(ck, { month:"long" })}</button></div></div>
     <div class="ytiles"><div><span>Money in, planned</span><b>${yBig(all.reduce((s, t) => s + t.inPlan, 0))}</b><small>Dec to Dec</small></div><div><span>Going out, planned</span><b>${yBig(all.reduce((s, t) => s + t.outPlan, 0))}</b><small>incl. savings</small></div><div><span>Saved so far</span><b>${yBig(all.reduce((s, t) => s + t.saved, 0))}</b><small>ticked as saved</small></div><div><span>Solo dates</span><b>${went} of ${acts.length}</b><small>went</small></div><div><span>Wishlist</span><b>${wb} of ${wl}</b><small>bought</small></div></div></div>
+  <div class="row" style="justify-content:space-between;align-items:baseline"><h2 class="ysec">The four quarters</h2><button class="icon" data-act="goto" data-view="y-quarters">All quarters</button></div>
+  <div class="qgrid mini">${QS.map(q => qCover(q, false)).join("")}</div>
   <h2 class="ysec">Month by month</h2>
   <div class="ystrip">${YMONTHS.map(k => { const c = C[k], t = c.t, act = t.L.find(l => l.group === "act");
     return `<button class="ymcard ${k === ck ? "now" : ""} ${k < ck ? "past" : ""}" data-act="y:month" data-k="${k}"><div class="row" style="justify-content:space-between"><b class="ymn">${ymLabel(k, { month:"short" })}</b><span class="small" style="font-weight:800">${k.slice(0, 4)}</span></div>

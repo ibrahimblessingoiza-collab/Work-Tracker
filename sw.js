@@ -1,6 +1,6 @@
 /* ZDM Tracker service worker: offline app shell + notification clicks.
    Bump CACHE when you upload a new index.html so phones pick up the update. */
-const CACHE = "zdm-tracker-v30";
+const CACHE = "zdm-tracker-v32";
 const SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./badge-96.png", "./sc-task.png", "./sc-spend.png", "./sc-note.png", "./sc-habit.png"];
 
 self.addEventListener("install", e => {
@@ -41,11 +41,34 @@ self.addEventListener("fetch", e => {
 
 // Tapping a reminder opens (or focuses) the tracker.
 self.addEventListener("notificationclick", e => {
-  e.notification.close();
-  const tag = e.notification.tag || "";
+  const n = e.notification;
+  n.close();
+  const tag = n.tag || "";
+  if (tag === "zdm-pin") {
+    // The day card stays pinned: show it again, then open the right quick-add screen.
+    const target = e.action === "spend" ? "./#quick-spend" : e.action === "task" ? "./#quick-task" : "./#quick";
+    const again = self.registration.showNotification(n.title, { tag: "zdm-pin", body: n.body, icon: n.icon, badge: n.badge, silent: true, renotify: false, requireInteraction: true, actions: n.actions, data: n.data });
+    e.waitUntil(Promise.all([again.catch(() => {}), self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(wins => {
+      for (const w of wins) { if ("focus" in w) { w.navigate && w.navigate(target).catch(() => {}); return w.focus(); } }
+      return self.clients.openWindow(target);
+    })]));
+    return;
+  }
   const target = tag === "zdm-weekly" ? "./#report" : tag === "zdm-mweekly" || tag === "zdm-month" ? "./#m-report" : tag === "zdm-money" ? "./#m-today" : tag === "zdm-content" ? "./#c-today" : tag === "zdm-habit" ? "./#habits" : tag === "zdm-skills" ? "./#s-plan" : tag === "zdm-mplan" ? "./#m-plan" : "./#dashboard";
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(wins => {
     for (const w of wins) { if ("focus" in w) { w.navigate && w.navigate(target).catch(() => {}); return w.focus(); } }
     return self.clients.openWindow(target);
+  }));
+});
+
+// A new day: if the pinned day card is from yesterday, freshen it so it never shows old numbers.
+self.addEventListener("periodicsync", e => {
+  if (e.tag !== "zdm-pin-day") return;
+  e.waitUntil(self.registration.getNotifications({ tag: "zdm-pin" }).then(list => {
+    const n = list[0]; if (!n) return;
+    const d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    if (n.data && n.data.at === today) return;
+    const day = d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+    return self.registration.showNotification(day + " · New day", { tag: "zdm-pin", body: "Tap to see what's on today.", icon: n.icon, badge: n.badge, silent: true, requireInteraction: true, actions: n.actions, data: { pin: true, at: today } });
   }));
 });
