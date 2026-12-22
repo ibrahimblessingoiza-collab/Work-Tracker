@@ -2255,6 +2255,350 @@ body.mtopen{overflow:hidden}
 .y27card{background:linear-gradient(135deg,var(--butter),var(--blushs))!important}
 @media (max-width:900px){.pglance{grid-template-columns:1fr 1fr}.pglance .pg:first-child{grid-column:1/-1}}
 @media (max-width:520px){.pkfrow{grid-template-columns:auto minmax(0,1fr);}.pkfrow input[inputmode]{grid-column:2}}
+/* ================= v34: Control Center ================= */
+body.ccview #app{display:block}
+body.ccview #app > aside,body.ccview .mtop,body.ccview .mnav,body.ccview #fab{display:none!important}
+body.ccview main{padding:0!important;max-width:none!important}
+.mpgrid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mpico.c{background:#2B1E2F;color:#FFE06F}
+.modesw.three{grid-template-columns:1fr 1fr 1fr}
+.modesw.three button{font-size:12.5px;padding:8px 2px}
+
+.cc{--ccside:#2B1E2F;--ccink:#F3ECF4;--ccsoft:rgba(243,236,244,.62);display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh;background:var(--bg)}
+html.dark .cc{--ccside:#120F14}
+.ccside{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--ccside);color:var(--ccink);padding:20px 12px 16px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin}
+.ccbrand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.ccbrand b{display:block;font-size:15px;line-height:1.2}
+.ccbrand small{color:var(--ccsoft);font-size:12px;font-weight:600}
+.ccbadge{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#FFE06F;color:#2B1E2F;font-weight:900;font-size:19px;flex:none}
+.ccacct{display:block;padding:0 4px}
+.ccacct span{display:block;font-size:11.5px;font-weight:700;color:var(--ccsoft);margin:0 0 4px 2px}
+.ccacct select{background:rgba(255,255,255,.08);color:var(--ccink);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:9px 10px;font:600 14px var(--body)}
+.ccacct select option{color:#2B1E2F}
+.ccgroups{display:flex;flex-direction:column;gap:12px}
+.ccgr p{margin:0 0 3px 10px;font-size:11.5px;font-weight:700;color:var(--ccsoft)}
+.ccnav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:var(--ccink);font:600 14px var(--body);padding:8px 10px;border-radius:11px;cursor:pointer;text-align:left}
+.ccnav svg{flex:none;opacity:.85}
+.ccnav:hover{background:rgba(255,255,255,.08)}
+.ccnav.on{background:#FFE06F;color:#2B1E2F}
+.ccnav.on svg{opacity:1}
+.ccsfoot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr auto;gap:6px}
+.ccsfoot button{border:1px solid rgba(255,255,255,.16);background:none;color:var(--ccink);border-radius:10px;padding:7px 8px;font:600 12.5px var(--body);cursor:pointer}
+.ccsfoot button:hover{background:rgba(255,255,255,.08)}
+
+.ccmain{padding:26px clamp(18px,2.6vw,40px) 64px;min-width:0;max-width:1500px}
+.cchead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:20px;flex-wrap:wrap}
+.cchead h1{font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:2px 0 0}
+.ccacc{margin:0;font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.ccsub{margin:6px 0 0;color:var(--muted);font-size:14px;font-weight:500}
+.cchr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ccrun{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--acc-text);background:var(--acc-tint);border-radius:999px;padding:6px 12px}
+.ccrun i{width:9px;height:9px;border-radius:50%;background:var(--acc);animation:ccpulse 1s ease-in-out infinite}
+@keyframes ccpulse{50%{transform:scale(.55);opacity:.5}}
+@media (prefers-reduced-motion:reduce){.ccrun i{animation:none}}
+
+.cccard{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0}
+.cccard h2{font-size:17px;margin:0 0 10px}
+.ccch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.ccch h2{margin:0}
+.ccgrid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-bottom:16px;align-items:start}
+.ccgrid2.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ccgrid2.tr{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+.ccstack{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ccmain > .cccard{margin-bottom:16px}
+.cckpis,.ccfol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.ccfol{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cckpi{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:14px 16px;min-width:0}
+.cckpi span{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.cckpi b{display:block;font-size:28px;font-weight:800;line-height:1.15;margin:4px 0 2px;color:var(--ink)}
+.cckpi em{font-style:normal;font-size:12.5px;color:var(--muted);font-weight:500}
+.cckpi.warn b{color:var(--berry)}
+.ccpd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;vertical-align:middle}
+.ccred{color:var(--berry)!important}
+
+.ccweekcard{margin-bottom:16px}
+.ccweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.ccday{background:var(--paper2);border-radius:14px;padding:10px 8px;min-height:150px;display:flex;flex-direction:column;gap:6px}
+.ccday.td{background:var(--acc-tint);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ccday > b{font-size:12.5px;display:flex;justify-content:space-between;color:var(--ink)}
+.ccday > b small{font-size:12.5px;color:var(--muted)}
+.ccpost{border:0;text-align:left;background:var(--white);border-left:4px solid var(--cl);border-radius:9px;padding:7px 8px;cursor:pointer;font:inherit;color:var(--ink)}
+.ccpost span{display:block;font-size:12px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;text-transform:none}
+.ccmore{border:0;background:none;font:700 12px var(--body);color:var(--acc-text);cursor:pointer;text-align:left;padding:2px 4px}
+.ccpost em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+.ccnone{font-size:11.5px;color:var(--muted)}
+.ccneed{display:flex;gap:10px;align-items:flex-start;width:100%;border:0;background:none;text-align:left;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:var(--ink)}
+.ccneed:last-child{border-bottom:0}
+.ccneed i{width:9px;height:9px;border-radius:50%;background:var(--line);margin-top:6px;flex:none}
+.ccneed i.bad{background:var(--berry)}.ccneed i.mid{background:#E0A800}
+.ccneed b{display:block;font-size:14px}
+.ccneed em{display:block;font-style:normal;font-size:12.5px;color:var(--muted)}
+.ccchips{display:flex;flex-wrap:wrap;gap:6px}
+.ccacctgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ccacard{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 14px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.ccacard:hover{border-color:var(--acc)}
+.ccam{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin:8px 0 6px;font-size:13px;font-weight:700}
+.ccam span{margin-right:6px}
+.ccam2{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--muted)}
+.ccam2 b{color:var(--ink)}
+.cchl{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.cchl.ok{background:#DDF3E6;color:#1F6B44}.cchl.mid{background:#FFF1C2;color:#7A5A00}.cchl.bad{background:#F6E1EC;color:#7A2A63}
+html.dark .cchl.ok{background:#14301F;color:#7ED9A6}html.dark .cchl.mid{background:#3A300D;color:#FFE06F}html.dark .cchl.bad{background:#3A1A2E;color:#E8B8D8}
+
+.ccscroll{overflow-x:auto}
+.cctable{width:100%;border-collapse:collapse;font-size:14px}
+.cctable th{text-align:left;font-size:12.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cctable td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cctable tbody tr{cursor:pointer}
+.cctable tbody tr:hover td{background:var(--paper2)}
+.cctable .num{text-align:right;font-variant-numeric:tabular-nums}
+
+.ccsvg{width:100%;height:auto;display:block}
+.ccbarsvg{max-height:210px}
+.ccax{font-size:11px;fill:var(--muted);font-family:var(--body)}
+.ccgauge{display:flex;gap:16px;align-items:center}
+.ccgauge > div:first-child{position:relative;flex:none}
+.ccgauge > div:first-child b{position:absolute;inset:0;display:grid;place-items:center;font-size:19px;font-weight:800}
+.ccgauge h2{margin:0 0 4px}
+.ccgauge p{margin:0 0 4px}
+.ccseg{display:inline-flex;background:var(--paper2);border-radius:999px;padding:3px;gap:2px}
+.ccseg button{border:0;background:none;border-radius:999px;padding:6px 12px;font:600 12.5px var(--body);color:var(--muted);cursor:pointer;white-space:nowrap}
+.ccseg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ccstat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ccstat span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;color:#2B1E2F;border:1px solid var(--line);background:var(--hb)}
+.ccrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer;font:inherit;color:var(--ink)}
+.ccrow.static{cursor:default;grid-template-columns:auto minmax(0,1fr) auto}
+.ccrow:last-child{border-bottom:0}
+.ccrow span{font-size:12.5px;font-weight:700;color:var(--muted)}
+.ccrow b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ccrow em{font-style:normal;font-size:12.5px;color:var(--muted)}
+.ccnotes textarea{min-height:120px;resize:vertical}
+.ccwarn{background:#FFF1C2;color:#5C4400;border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:13.5px}
+.ccwarn p{margin:2px 0}
+html.dark .ccwarn{background:#3A300D;color:#FFE9A8}
+.ccsetup ol{margin:8px 0 14px;padding-left:20px}
+.ccsetup li{margin:4px 0}
+.ccsetup li.done{color:var(--muted);text-decoration:line-through}
+.ccempty{background:var(--white);border:1px dashed var(--edge);border-radius:18px;padding:28px;text-align:center}
+.ccempty b{font-size:17px}
+.ccempty p{color:var(--muted);margin:6px 0 12px}
+
+.ccpr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ccpr:last-child{border-bottom:0}
+.ccth{width:56px;height:56px;border-radius:11px;overflow:hidden;background:var(--paper2);display:grid;place-items:center}
+.ccth img{width:100%;height:100%;object-fit:cover}
+.ccpt p{margin:0 0 4px;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.ccpm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+.ccpm b{color:var(--ink)}
+.ccpa{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.cctabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.cctabs button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;font:600 14px var(--body);color:var(--ink);cursor:pointer}
+.cctabs button.on{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.cctabs button.on .ccpd{box-shadow:0 0 0 1.5px var(--white)}
+.ccacct2{display:none}
+.cctabs.sm button{padding:6px 12px;font-size:13px}
+.ccwork p{margin:8px 0;padding-left:14px;border-left:3px solid #2E9B67}
+.ccwork.bad p{border-left-color:var(--berry)}
+.cctop{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.cctile{display:block;border:1px solid var(--line);border-radius:14px;padding:10px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.cctile .ccth{width:100%;height:140px;margin-bottom:8px}
+.cctile p{font-size:13px;margin:0 0 6px;line-height:1.35}
+.cctool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.cctool input[type=search]{flex:1 1 220px;width:auto}
+.cctool select{width:auto;flex:0 0 auto}
+.ccq{margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--acc);background:var(--paper2);border-radius:0 10px 10px 0;font-size:14px}
+.ccaud{display:grid;grid-template-columns:90px minmax(0,1fr) 56px 90px;gap:10px;align-items:center;margin:8px 0;font-size:13.5px}
+.ccaudb{position:relative;height:10px;background:var(--paper2);border-radius:999px;overflow:visible}
+.ccaudb i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.ccaudb em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.35}
+.ccaud small{color:var(--muted);font-weight:600}
+
+.cctag{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.cctag.off{opacity:.55}
+.cctag span{display:flex;gap:4px}
+.cctag span button,.ccplats button{border:1px solid var(--line);background:none;border-radius:999px;padding:3px 9px;font:600 12px var(--body);color:var(--muted);cursor:pointer}
+.cctag span button.on,.ccplats button.on{background:var(--acc-tint);color:var(--acc-text);border-color:var(--acc)}
+.ccaddtag{display:flex;gap:8px;margin:12px 0 10px}
+.cctagcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+
+.ccquick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) auto auto auto;gap:8px;align-items:center;margin-bottom:14px}
+.ccquick input,.ccquick select{width:100%}
+.ccideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.ccidea{display:flex;flex-direction:column;gap:6px;text-align:left;border:1px solid var(--line);background:var(--white);border-radius:16px;padding:14px;cursor:pointer;font:inherit;color:var(--ink)}
+.ccidea:hover{border-color:var(--acc)}
+.ccidea b{font-size:15px;line-height:1.3}
+.ccidea p{margin:0;font-size:13px;color:var(--muted)}
+.ccstg{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:var(--paper2);color:var(--ink)}
+.ccstg.s-research{background:#E7EEFF;color:#23408F}.ccstg.s-script{background:#EFE6FF;color:#55309A}.ccstg.s-film{background:#FFF1C2;color:#6B4E00}.ccstg.s-edit{background:#FFE7D6;color:#8A3D0C}.ccstg.s-ready{background:#DDF3E6;color:#1F6B44}.ccstg.s-sent{background:#2B1E2F;color:#FFE06F}
+html.dark .ccstg:not(.s-sent){filter:brightness(.82) saturate(1.1)}
+.ccboard{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:12px;overflow-x:auto;padding-bottom:8px}
+.ccbcol{background:var(--paper2);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:200px}
+.ccbcol > p{margin:0 4px;font-size:13px;font-weight:700;display:flex;justify-content:space-between}
+.ccbcol > p span{color:var(--muted)}
+
+.ccstudio{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+.cclist{display:flex;flex-direction:column;gap:4px;position:sticky;top:16px;max-height:calc(100vh - 140px);overflow:auto}
+.cclist button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border:1px solid transparent;background:none;text-align:left;padding:9px 10px;border-radius:12px;cursor:pointer;font:inherit;color:var(--ink)}
+.cclist button:hover{background:var(--white)}
+.cclist button.on{background:var(--white);border-color:var(--acc)}
+.cclist b{font-size:13.5px}
+.cctitle{font-size:22px;font-weight:800;border:0;padding:4px 0;background:none;border-radius:0;border-bottom:1px solid var(--line)}
+.cctitle:focus{box-shadow:none;border-color:var(--acc)}
+.ccedit select{width:auto}
+.ccplats{display:inline-flex;flex-wrap:wrap;gap:4px}
+.ccpane label{margin-top:12px}
+.ccpane textarea{resize:vertical}
+.ccfilm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ccshots{margin-top:10px;display:flex;flex-direction:column;gap:4px}
+.ccshots .chkrow{font-size:14px}
+.ccref{white-space:pre-wrap;background:var(--paper2);border-radius:12px;padding:12px;font-size:13.5px;max-height:340px;overflow:auto}
+
+.cccal{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:10px;margin-bottom:12px}
+.ccdow,.ccmonth{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.ccdow span{font-size:12px;font-weight:700;color:var(--muted);padding:4px 6px}
+.ccc{min-height:112px;background:var(--bg);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.ccc.out{opacity:.45}
+.ccc.td{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.ccc > b{font-size:12px;color:var(--muted)}
+.cccp{background:var(--hb)}
+.cccp,.ccfilmtag{border:1px solid var(--line);text-align:left;border-radius:8px;padding:4px 6px;cursor:pointer;font:inherit;color:#2B1E2F;min-width:0}
+.cccp span{display:block;font-size:11.5px;font-weight:600;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+.cccp em{display:block;font-style:normal;font-size:10.5px;opacity:.7}
+.ccfilmtag{background:#2B1E2F;color:#FFE06F;font-size:11px;font-weight:700;border-color:#2B1E2F}
+
+.ccz{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:16px;align-items:start}
+.ccz > .cccard{position:sticky;top:16px}
+.ccz label{margin-top:12px}
+.ccz .btn.accent{margin-top:12px;width:100%}
+.cczmodes{display:flex;flex-direction:column;gap:6px}
+.cczmodes button{border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:9px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.cczmodes button b{display:block;font-size:14px}
+.cczmodes button span{display:block;font-size:12px;color:var(--muted)}
+.cczmodes button.on{border-color:var(--acc);background:var(--acc-tint)}
+.ccmd{font-size:15px;line-height:1.6}
+.ccmd h2{font-size:19px;margin:18px 0 6px}.ccmd h3{font-size:16px;margin:14px 0 4px}
+.ccmd ul,.ccmd ol{padding-left:20px}
+.ccmd blockquote{border-left:3px solid var(--acc);margin:8px 0;padding:4px 12px;color:var(--muted)}
+.ccplan{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.ccplan input{width:18px;height:18px;margin-top:3px}
+.ccplan details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc-text);margin-top:4px}
+.ccplan .ctext{white-space:pre-wrap;font-size:13.5px;background:var(--paper2);padding:10px;border-radius:10px;margin:6px 0}
+.ccintro{background:linear-gradient(135deg,#2B1E2F,#4A2D52);color:#F3ECF4;border:0}
+.ccintro p{color:rgba(243,236,244,.85)}
+.ccintro .muted{color:rgba(243,236,244,.62)!important}
+.ccthink{padding:26px}
+.ccdet{border-top:1px solid var(--line);padding:8px 0}
+.ccdet summary{cursor:pointer;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.ccdet code{font-size:12px;color:var(--muted)}
+.ccset .fgrid{margin-top:4px}
+
+/* tablet: icon sidebar */
+@media (max-width:1100px){
+  .cc{grid-template-columns:72px minmax(0,1fr)}
+  .ccbrand div,.ccacct span,.ccgr p,.ccnav span,.ccsfoot button:not(:last-child){display:none}
+  .ccbrand{justify-content:center;padding:0}
+  .ccacct select{padding:8px 4px;font-size:11px}
+  .ccnav{justify-content:center;padding:10px 0}
+  .ccsfoot{grid-template-columns:1fr}
+  .ccgrid2,.ccgrid2.even,.ccgrid2.tr{grid-template-columns:minmax(0,1fr)}
+  .ccz{grid-template-columns:minmax(0,1fr)}
+  .ccz > .cccard{position:static}
+}
+@media (max-width:1100px){.ccacct{display:none}.ccacct2{display:block;width:min(320px,100%);font-weight:700;margin-bottom:10px}}
+/* phone: decent, not the priority */
+@media (max-width:700px){
+  .cc{display:block}
+  .ccside{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:8px}
+  .ccgroups{flex-direction:row;gap:4px}
+  .ccgr{display:flex;gap:2px}
+  .ccnav{width:auto;padding:8px 10px}
+  .ccsfoot{margin:0;grid-template-columns:auto}
+  .ccacct select{width:130px;font-size:13px}
+  .ccmain{padding:16px 14px 90px}
+  .cckpis{grid-template-columns:1fr 1fr}
+  .ccweek{grid-template-columns:1fr}.ccday{min-height:0}
+  .ccstudio,.ccfilm{grid-template-columns:minmax(0,1fr)}
+  .cclist{position:static;flex-direction:row;overflow-x:auto;max-height:none}
+  .cclist button{flex:none;width:200px}
+  .ccquick{grid-template-columns:1fr 1fr}
+  .ccquick input{grid-column:1/-1}
+  .ccc{min-height:70px}.cccp em{display:none}
+  .mpgrid.three{grid-template-columns:1fr}
+}
+
+/* ================= v35: dark mode, done properly ================= */
+/* one set of night tokens: four surface steps so cards lift off the page */
+html.dark body{
+  --bg:#0F0D11;--paper2:#151218;--white:#1B171F;--soft2:#231E28;--line:#2C2533;--edge:#3B3243;
+  --ink:#F3ECF4;--plum:#F3ECF4;--muted:#ADA2B4;--inkrgb:243,236,244;--plumrgb:243,236,244;--wrgb:27,23,31;
+  --acc:#CFA3E6;--acc-ink:#24112C;--acc-tint:#2A2032;--acc-text:#E5CCF3;--berry:#E7B8D6;--alertbg:#5A2950;
+  --butter:#2A2416;--blushs:#2A1B25;--lilacs:#221C31;--mints:#14241C;--peach:#2B1F18;--sun:#FFD25A;--tang:#F0A05A;
+  --side:#141117;--ringbg:#2F2735;--ringfg:#CFA3E6;
+  --pop:0 1px 0 rgba(255,255,255,.035) inset,0 12px 30px -18px rgba(0,0,0,.9);--soft:0 1px 0 rgba(255,255,255,.035) inset,0 16px 40px -24px rgba(0,0,0,.95);
+  background:radial-gradient(1100px 520px at 0% -12%,rgba(207,163,230,.07),transparent 60%),#0F0D11;background-attachment:fixed;
+}
+html.dark ::selection{background:#6F4C8C;color:#fff}
+html.dark :focus-visible{outline:2px solid #CFA3E6;outline-offset:2px}
+
+/* cards: a hairline top highlight reads as "raised" without glare */
+html.dark :is(.card,.cccard,.cckpi,.lscard,.d5card,.mcard){box-shadow:var(--pop)}
+
+/* the Work / Personal / Command switch: dark track, butter for the side you're on */
+.modesw.three button{font-size:12px;padding:8px 2px;letter-spacing:-.01em;white-space:nowrap}
+html.dark .modesw{background:rgba(255,255,255,.05)!important;box-shadow:inset 0 0 0 1px var(--line)}
+html.dark .modesw button{color:var(--muted)!important}
+html.dark .modesw button.on{background:#FFE06F!important;color:#2B1E2F!important;box-shadow:none!important}
+
+/* today's tile in the week strips: tinted, not a white slab */
+html.dark .d5day.now{background:var(--acc-tint)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--acc)!important;--ringbg:rgba(255,255,255,.12)!important;--ringfg:var(--acc)!important}
+
+/* heroes: night gradient and a soft sun glow instead of a brown disc */
+html.dark :is(.hero,.d5hero){background:linear-gradient(150deg,#1B171F 25%,#251A2C)!important;border-color:var(--line)!important}
+html.dark .d5hero.ph{background:linear-gradient(150deg,#1B171F 25%,#1E1A2E)!important}
+html.dark .mhero{background:linear-gradient(150deg,#14211A,#1B171F 70%)!important}
+html.dark .yhero{background:linear-gradient(135deg,#241F14,#251A2C 60%,#1E1A2E)!important}
+html.dark :is(.hero,.d5hero)::after{background:radial-gradient(circle at 40% 60%,rgba(255,210,90,.26),rgba(255,210,90,.06) 55%,transparent 72%)!important}
+html.dark :is(.hero,.d5hero,.yhero) .stick{background:var(--soft2)!important;border-color:var(--edge)!important;color:var(--ink)!important}
+
+/* coloured headers and chips keep their hue as a tint, not a glare */
+.ccolh{background:var(--hb,transparent)}
+html.dark .ccolh{background:color-mix(in srgb,var(--hb) 20%,#1B171F)!important;color:var(--ink)!important;border-top:3px solid color-mix(in srgb,var(--hb) 70%,#fff)!important}
+html.dark .ccolh span{background:rgba(255,255,255,.08)!important;color:var(--ink)!important}
+html.dark .cccp{background:color-mix(in srgb,var(--hb) 16%,#1B171F)!important;color:var(--ink)!important;border-color:transparent!important;box-shadow:inset 3px 0 0 color-mix(in srgb,var(--hb) 80%,#fff)}
+html.dark .ccstat span{background:color-mix(in srgb,var(--hb) 18%,#1B171F)!important;color:var(--ink)!important;border-color:color-mix(in srgb,var(--hb) 35%,#1B171F)!important}
+html.dark .ccpd[style*="#16181C"]{background:#E7E9EA!important}
+
+/* Command Center in the dark */
+html.dark .cc{--ccside:#0B0A0D}
+html.dark .ccside{border-right:1px solid var(--line)}
+html.dark .ccday{background:var(--paper2)}
+html.dark .ccpost{background:var(--soft2)}
+html.dark .ccacard,html.dark .cctile,html.dark .cczmodes button{background:var(--paper2)}
+html.dark .cctabs button.on{background:#FFE06F;color:#2B1E2F;border-color:#FFE06F}
+html.dark .ccseg{background:rgba(255,255,255,.05)}
+html.dark .ccseg button.on{background:var(--soft2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--edge)}
+html.dark .ccintro{background:linear-gradient(135deg,#231A2C,#2E2038);box-shadow:inset 0 0 0 1px var(--edge)}
+html.dark .ccstg.s-sent{background:#FFE06F;color:#2B1E2F}
+html.dark .ccfilmtag{background:#FFE06F;color:#2B1E2F;border-color:#FFE06F}
+html.dark .ccempty{background:var(--paper2)}
+
+/* forms in the dark: inputs sit below the card, not level with it */
+html.dark :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]){background:#121015;border-color:var(--edge);color:var(--ink)}
+html.dark :is(input,select,textarea):focus{border-color:var(--acc)}
+
+/* empty states: title on its own line */
+.empty .big{display:block!important}
+
+html.dark .sheet{box-shadow:0 24px 60px -20px rgba(0,0,0,.85),0 0 0 1px var(--edge)!important;border-color:var(--edge)!important}
+/* the assistant panel at night */
+html.dark #aibox{background:#17141B;border-color:var(--edge)}
+html.dark .aimsg.me{background:#FFE06F!important;color:#2B1E2F!important;border-color:#FFE06F!important}
+html.dark .aimsg.me small{color:#6B4E00}
+html.dark .aimsg.ai{background:var(--soft2);border-color:var(--edge)}
+html.dark .aimsg.err{background:#2B1220}
+
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -2281,7 +2625,7 @@ body.mtopen{overflow:hidden}
 <div id="app" hidden>
   <aside>
     <div class="brand">Z Does Marketing<small id="brandsub">Oiza's space</small></div>
-    <div class="modesw" role="group" aria-label="Switch side"><button data-act="mode" data-v="work" type="button">Work</button><button data-act="mode" data-v="personal" type="button">Personal</button></div>
+    <div class="modesw three" role="group" aria-label="Switch side"><button data-act="mode" data-v="work" type="button">Work</button><button data-act="mode" data-v="personal" type="button">Personal</button><button data-act="mode" data-v="control" type="button">Command</button></div>
     <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button></div>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
@@ -2450,7 +2794,7 @@ onAuthStateChanged(auth, user => {
   listen("goals", (a,b) => (a.createdAt||0) - (b.createdAt||0));
   unsubs.push(onSnapshot(col("settings"), snap => { const d = snap.docs.find(x => x.id === "profile"); S.settings = (d && d.data()) || {}; const nbk = snap.docs.find(x => x.id === "notes"); NT.books = (nbk && nbk.data().books) || []; const mc = snap.docs.find(x => x.id === "money"); S.mcfg = (mc && mc.data()) || {}; S.mcfgLoaded = true; MSPLIT = {}; runAutoRules(); migrateMoney(); pocketsInit(); if((S.view.startsWith("m-") && S.view !== "m-setup") || S.view.startsWith("y-")) render(); S.name = S.settings.name || "Oiza"; $("#whoname").textContent = S.name; if(S.view !== "settings") render(); checkReminders(); }));
   unsubs.push(onSnapshot(col("fin_tx"), snap => { M.tx = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.tx.sort((a,b) => (b.date||"").localeCompare(a.date||"") || (b.createdAt||0) - (a.createdAt||0)); M.loaded.tx = true; MSPLIT = {}; runAutoRules(); if(S.view.startsWith("m-") || S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
-  unsubs.push(onSnapshot(col("content"), snap => { CT.items = snap.docs.map(d => ({ id:d.id, ...d.data() })).filter(x => x.date); CT.loaded = true; if((S.view.startsWith("c-") || S.view === "dashboard" || S.view === "report") && !CT.dragging) render(); if(S.view === "tasks") drawTaskList(); }, err => toast("Database error: " + err.code)));
+  unsubs.push(onSnapshot(col("content"), snap => { CT.items = snap.docs.map(d => ({ id:d.id, ...d.data() })).filter(x => x.date); CT.loaded = true; if((S.view.startsWith("c-") || S.view.startsWith("cc-") || S.view === "dashboard" || S.view === "report") && !CT.dragging && !document.activeElement?.closest?.(".ccstudio,.ccnotes,.ccset,.ccz textarea")) render(); if(S.view === "tasks") drawTaskList(); }, err => toast("Database error: " + err.code)));
   unsubs.push(onSnapshot(col("content_refs"), snap => { CT.refs = snap.docs.map(d => ({ id:d.id, ...d.data() })); if(S.view.startsWith("c-")) render(); }));
   unsubs.push(onSnapshot(col("fin_goals"), snap => { M.goals = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a,b) => (a.createdAt||0) - (b.createdAt||0)); M.loaded.goals = true; if(S.view.startsWith("m-") || S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("fin_debts"), snap => { M.debts = snap.docs.map(d => ({ id:d.id, ...d.data() })); M.loaded.debts = true; if(S.view.startsWith("m-")) render(); }));
@@ -2478,6 +2822,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("wish"), snap => { Y.wish = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.wish = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "plan"), snap => { Y.cfg = snap.exists() ? snap.data() : {}; Y.loaded.cfg = true; yMaybeSeed(); bMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("reports"), snap => { S.reports = {}; snap.docs.forEach(d => S.reports[d.id] = d.data()); if(S.view === "report") render(); }));
+  ccListen();
   const h = location.hash.slice(1); let saved = ""; try { saved = localStorage.getItem("zdm_view") || ""; } catch(e){}
   if(VIEWS.includes(h)) S.view = h; else if(OLDVIEWS[h]) S.view = OLDVIEWS[h]; else if(!h && VIEWS.includes(saved)) { S.view = saved; history.replaceState(null, "", "#" + saved); }
   render();
@@ -2486,11 +2831,11 @@ onAuthStateChanged(auth, user => {
 
 /* ================= v25: Work / Personal modes ================= */
 const WORK_SPACES = ["work", "content", "trends"];
-const modeOfSpace = sp => WORK_SPACES.includes(sp) ? "work" : "personal";
+const modeOfSpace = sp => sp === "cc" ? "control" : WORK_SPACES.includes(sp) ? "work" : "personal";
 const MD = { picked:false };
 try { MD.picked = sessionStorage.getItem("zdm_picked") === "1"; } catch(e){}
-function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : "p-home"); }
-function spaceOf(v){ return v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
+function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : m === "control" ? "cc-home" : "p-home"); }
+function spaceOf(v){ return v.startsWith("cc-") ? "cc" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
 function mdSwitch(m){
   MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e){}
   const box = $("#modepick"); if(box) box.hidden = true; document.body.classList.remove("picking");
@@ -2510,11 +2855,13 @@ function mdFill(){
   const html = `<div class="mpin">
     <p class="mpdate">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}</p>
     <h1>${hello}, ${esc(S.name || "Oiza")} <span class="wave">${greetEmoji()}</span><br>Where are we starting?</h1>
-    <div class="mpgrid">
+    <div class="mpgrid three">
       <button class="mpcard" data-act="mode" data-v="work" type="button"><span class="mpico w"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
         <b>Work</b><span>Clients, content, trends and work notes</span><em>${due ? plural(due, "task") + " due" : "Nothing overdue"}${posts ? ` and ${plural(posts, "post")} left this week` : ""}</em></button>
       <button class="mpcard" data-act="mode" data-v="personal" type="button"><span class="mpico p"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>
         <b>Personal</b><span>Money, 2027, habits, skills and lists</span><em>${HB.loaded ? (hl ? `${plural(hl, "habit")} left today` : "Habits all done today") : "Your day, your money, your plans"}</em></button>
+      <button class="mpcard" data-act="mode" data-v="control" type="button"><span class="mpico c"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+        <b>Command</b><span>Analytics, trends, planner and Ask Z for every client</span><em>${(() => { try { const n = ccAccts().length; return `${n} account${n === 1 ? "" : "s"} to steer`; } catch(e){ return "Your control center"; } })()}</em></button>
     </div>
     <p class="mphint">You can switch any time from the menu.</p></div>`;
   if(box.dataset.h !== html){ box.dataset.h = html; box.innerHTML = html; }
@@ -2527,10 +2874,10 @@ document.addEventListener("click", e => {
 function mdApply(space){
   const md = (S.view === "settings" || S.view.startsWith("quick")) ? (S.mode || modeOfSpace(space)) : modeOfSpace(space);
   S.mode = md;
-  document.body.classList.toggle("md-work", md === "work"); document.body.classList.toggle("md-personal", md !== "work");
+  document.body.classList.toggle("md-work", md === "work"); document.body.classList.toggle("md-personal", md === "personal"); document.body.classList.toggle("md-control", md === "control");
   if(S.view !== "settings" && !S.view.startsWith("quick")) try { localStorage.setItem("zdm_last_" + md, S.view === "client" ? "clients" : S.view); } catch(e){}
   document.querySelectorAll('[data-act="mode"]').forEach(b => { if(!b.closest("#modepick")) b.classList.toggle("on", b.dataset.v === md); });
-  const ml = $("#mmodel"); if(ml) ml.textContent = md === "work" ? "Work" : "Personal";
+  const ml = $("#mmodel"); if(ml) ml.textContent = md === "work" ? "Work" : md === "control" ? "Command" : "Personal";
   mdFill();
 }
 
@@ -2882,7 +3229,7 @@ function mtOpen(kind){
   if(!el){ el = document.createElement("div"); el.id = "mtsheet"; el.className = "mtsheet"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "AI notes"); document.body.appendChild(el); }
   const had = !MT.on && !mtText() && mtDraftLoad();
   if(kind) MT.kind = kind;
-  if(!MT.client && S.mode === "work") MT.client = "";
+  if(!MT.client && S.mode !== "personal") MT.client = "";
   MT.out = null; MT.saved = null;
   el.hidden = false; document.body.classList.add("mtopen");
   mtPaint(); if(had) toast("Picked up your unsaved transcript");
@@ -2894,7 +3241,7 @@ function mtClose(){
 }
 function mtPaint(){
   const el = $("#mtsheet"); if(!el) return;
-  const txt = mtText(), work = S.mode === "work" || MT.kind === "call";
+  const txt = mtText(), work = S.mode !== "personal" || MT.kind === "call";
   if(MT.saved){ el.innerHTML = mtDoneHTML(); return; }
   el.innerHTML = `<div class="mtin">
     <div class="mthead"><div><h2>&#127897;&#65039; AI notes</h2><p>Let it listen, then it writes clean notes with action items.</p></div><button class="icon mtx" data-act="mt:close" aria-label="Close">&#10005;</button></div>
@@ -3029,7 +3376,7 @@ function mtHTML(o, txt){
 }
 async function mtSave(o){
   mtGrab(); const txt = mtText(); if(!txt) return;
-  const area = S.mode === "work" ? "work" : "personal";
+  const area = S.mode !== "personal" ? "work" : "personal";
   const book = MT.kind === "class" ? "Class notes" : MT.kind === "brainstorm" ? "Ideas" : "Meetings";
   if(!(NT.books || []).includes(book)){ NT.books = [...(NT.books || []), book]; setDoc(dref("settings", "notes"), { books:NT.books }, { merge:true }).catch(() => {}); }
   const kindL = (MTK.find(k => k[0] === MT.kind) || [0, "Notes"])[1];
@@ -3603,8 +3950,970 @@ document.addEventListener("click", e => {
 /* the first time this version opens, everything from now on uses pockets; older entries stay as they were */
 function pocketsInit(){ try { if(S.mcfgLoaded && !MC().pocketsFrom) saveCfg({ pocketsFrom:Date.now() }); } catch(e){} }
 
+/* ================= v34: Control Center ================= */
+const CC = { cfg:{}, stats:{}, trends:{}, ideas:[], zh:[], loaded:{ cfg:false, stats:false, ideas:false, trends:false },
+  acct:"own", plat:"all", q:"", sort:"date", metric:"auto", tdays:30, tplat:"all", tq:"", idea:"", itab:"research", ivw:"grid",
+  ifl:{ plat:"", pri:"", stage:"" }, zmode:"brief", zOut:null, zBusy:false, zExtra:"", zIdea:"", run:{}, ptab:"", calM:today().slice(0, 7), autoTried:{}, sacct:"" };
+try { const a = localStorage.getItem("zdm_cc_acct"); if(a) CC.acct = a; } catch(e){}
+
+const CCP = [["x", "X", "#16181C"], ["li", "LinkedIn", "#0A66C2"], ["ig", "Instagram", "#8A3AB9"], ["tt", "TikTok", "#00A3A3"], ["yt", "YouTube", "#E62117"]];
+const ccPName = p => (CCP.find(x => x[0] === p) || [p, p])[1];
+const ccPCol = p => (CCP.find(x => x[0] === p) || [0, 0, "#999"])[2];
+const CC_STAGES = [["idea", "Idea"], ["research", "Research"], ["script", "Scripting"], ["film", "Need to film"], ["edit", "Editing"], ["ready", "Ready"], ["sent", "On the calendar"]];
+const ccStage = s => (CC_STAGES.find(x => x[0] === s) || CC_STAGES[0])[1];
+const CC_PRI = [["high", "High"], ["med", "Medium"], ["low", "Low"]];
+
+/* scraper defaults. {{handle}}, {{url}}, {{limit}} and {{tag}} are filled in at run time; every one can be changed in settings */
+const CC_DEF = {
+  x:{ actor:"apidojo/tweet-scraper", input:'{"twitterHandles":["{{handle}}"],"maxItems":{{limit}},"sort":"Latest"}', min:50, note:"Needs a paid Apify plan to run from the app, and returns at least 50 posts per run." },
+  li:{ actor:"harvestapi/linkedin-profile-posts", input:'{"targetUrls":["{{url}}"],"maxPosts":{{limit}},"includeReposts":false,"includeQuotePosts":true}', note:"No LinkedIn login needed. Follower counts are not included, so type yours in." },
+  ig:{ actor:"apify/instagram-scraper", input:'{"directUrls":["{{url}}"],"resultsType":"posts","resultsLimit":{{limit}}}', fol:'{"directUrls":["{{url}}"],"resultsType":"details","resultsLimit":1}', note:"Runs twice: once for posts, once for the follower count." },
+  tt:{ actor:"clockworks/tiktok-scraper", input:'{"profiles":["{{handle}}"],"profileScrapeSections":["videos"],"profileSorting":"latest","resultsPerPage":{{limit}},"excludePinnedPosts":true}', note:"" },
+  yt:{ actor:"streamers/youtube-scraper", input:'{"startUrls":[{"url":"{{url}}"}],"maxResults":{{limit}}}', note:"Check the first run; change the input if the scraper asks for different fields." }
+};
+const CC_TDEF = {
+  tt:{ actor:"clockworks/tiktok-hashtag-scraper", input:'{"hashtags":["{{tag}}"],"resultsPerPage":{{limit}}}' },
+  ig:{ actor:"apify/instagram-hashtag-scraper", input:'{"hashtags":["{{tag}}"],"resultsLimit":{{limit}}}' },
+  x:{ actor:"apidojo/tweet-scraper", input:'{"searchTerms":["#{{tag}}"],"maxItems":50,"sort":"Top"}' }
+};
+
+/* ---------- accounts ---------- */
+const ccA = id => (CC.cfg.accts || {})[id] || {};
+const ccApify = () => CC.cfg.apify || {};
+const ccOwnGuess = () => (S.clients.find(c => /z\s*does|zdoes|\bzdm\b|z\.?\s*marketing/i.test(c.name || "")) || {}).id || "";
+function ccClientId(id){ if(id !== "own") return id; const c = ccA("own").clientId; return c && S.clients.some(x => x.id === c) ? c : ccOwnGuess(); }
+function ccAccts(){
+  const own = { id:"own", name:"Z Does Marketing", own:true };
+  const ownC = ccClientId("own");
+  return [own, ...S.clients.filter(c => c.id !== ownC && c.status !== "past").map(c => ({ id:c.id, name:c.name || "Client", client:c }))];
+}
+function ccAcct(){ const L = ccAccts(); return L.find(a => a.id === CC.acct) || L[0]; }
+const ccH = id => ccA(id).h || {};
+const ccClean = (p, v) => { v = String(v || "").trim(); if(!v) return ""; if(p === "li" || (p === "yt" && /^https?:/i.test(v))) return v; return v.replace(/^https?:\/\/(www\.)?(x|twitter|instagram|tiktok|youtube)\.com\/@?/i, "").replace(/^@/, "").replace(/\/.*$/, ""); };
+function ccUrl(p, h){
+  h = ccClean(p, h); if(!h) return "";
+  if(p === "x") return `https://x.com/${h}`;
+  if(p === "li") return /^https?:/i.test(h) ? h : `https://www.linkedin.com/in/${h}/`;
+  if(p === "ig") return `https://www.instagram.com/${h}/`;
+  if(p === "tt") return `https://www.tiktok.com/@${h}`;
+  if(p === "yt") return /^https?:/i.test(h) ? h : `https://www.youtube.com/@${h}/videos`;
+  return h;
+}
+const ccKey = (a, p) => `${a}__${p}`;
+const ccStat = (a, p) => CC.stats[ccKey(a, p)] || null;
+const ccPlatsOn = a => CCP.filter(([p]) => ccClean(p, ccH(a)[p]));
+
+/* ---------- numbers ---------- */
+const ccEng = x => num(x.likes) + num(x.comments) + num(x.shares) + num(x.saves);
+function ccPosts(a, plat = "all"){
+  const out = [];
+  CCP.forEach(([p]) => { if(plat !== "all" && plat !== p) return; const s = ccStat(a, p); (s && s.posts || []).forEach(x => out.push({ ...x, p })); });
+  return out;
+}
+const ccMetricOf = list => CC.metric !== "auto" ? CC.metric : (list.some(x => num(x.views) > 0) && list.filter(x => num(x.views) > 0).length >= list.length * .6 ? "views" : "eng");
+const ccVal = (x, m) => m === "views" ? num(x.views) : ccEng(x);
+const ccAvg = (list, f) => list.length ? list.reduce((s, x) => s + f(x), 0) / list.length : 0;
+const ccAge = at => { if(!at) return "never"; const d = Math.floor((Date.now() - at) / 864e5); return d <= 0 ? "today" : d === 1 ? "yesterday" : `${d} days ago`; };
+function ccFollowChange(s){
+  const h = (s && s.hist) || []; if(h.length < 2) return null;
+  const last = h[h.length - 1], target = addDays(last.d, -7);
+  const prev = [...h].reverse().find(x => x.d <= target) || h[0];
+  return prev && prev !== last ? num(last.f) - num(prev.f) : null;
+}
+
+/* what's working: compare groups of posts against the account average */
+function ccInsights(list, m){
+  if(list.length < 6) return { good:[], bad:[] };
+  const avg = ccAvg(list, x => ccVal(x, m)) || 1;
+  const feats = [
+    ["day", x => parse(x.date).toLocaleDateString("en-GB", { weekday:"long" }), v => `Posts on ${v}`],
+    ["type", x => x.type || "", v => `${v} posts`],
+    ["len", x => { const n = (x.text || "").length; return n < 120 ? "short" : n < 400 ? "medium" : "long"; }, v => `${cap(v)} captions`],
+    ["q", x => /\?/.test(x.text || "") ? "yes" : "no", v => v === "yes" ? "Posts that ask a question" : "Posts with no question"],
+    ["num", x => /\d/.test((x.text || "").split("\n")[0]) ? "yes" : "no", v => v === "yes" ? "Hooks with a number" : "Hooks without a number"],
+    ["tags", x => { const n = ((x.text || "").match(/#\w+/g) || []).length; return n === 0 ? "none" : n <= 3 ? "few" : "many"; }, v => v === "none" ? "Posts with no hashtags" : v === "few" ? "Posts with 1 to 3 hashtags" : "Posts with 4+ hashtags"]
+  ];
+  const rows = [];
+  feats.forEach(([k, f, lab]) => {
+    const g = {}; list.forEach(x => { const v = f(x); if(v === "") return; (g[v] ||= []).push(x); });
+    if(Object.keys(g).length < 2) return;
+    Object.entries(g).forEach(([v, xs]) => { if(xs.length < 3) return; const r = ccAvg(xs, x => ccVal(x, m)) / avg; rows.push({ k, label:lab(v), n:xs.length, r }); });
+  });
+  const seen = new Set(), pick = arr => arr.filter(x => { const id = x.k + (x.r > 1); if(seen.has(id)) return false; seen.add(id); return true; }).slice(0, 3);
+  return { good:pick(rows.filter(x => x.r >= 1.15).sort((a, b) => b.r - a.r)), bad:pick(rows.filter(x => x.r <= .85).sort((a, b) => a.r - b.r)) };
+}
+
+/* ---------- small drawings ---------- */
+function ccLine(pts, w = 620, h = 190){
+  const max = Math.max(1, ...pts.map(p => p.v)), pad = 26, iw = w - pad * 2, ih = h - 44;
+  const X = i => pad + (pts.length < 2 ? iw / 2 : i * iw / (pts.length - 1)), Y = v => 14 + ih - v / max * ih;
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join(" ");
+  const area = `${d} L${X(pts.length - 1).toFixed(1)},${14 + ih} L${X(0).toFixed(1)},${14 + ih} Z`;
+  return `<svg class="ccsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Line chart">
+    <line x1="${pad}" x2="${w - pad}" y1="${14 + ih}" y2="${14 + ih}" stroke="var(--line)"/>
+    <path d="${area}" fill="var(--acc-tint)"/><path d="${d}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+    ${pts.map((p, i) => `<circle cx="${X(i).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.2" fill="var(--white)" stroke="var(--acc)" stroke-width="2"><title>${esc(p.l)}: ${k1(p.v)}</title></circle>`).join("")}
+    ${pts.map((p, i) => i % Math.ceil(pts.length / 6) === 0 || i === pts.length - 1 ? `<text x="${X(i).toFixed(1)}" y="${h - 8}" text-anchor="middle" class="ccax">${esc(p.l)}</text>` : "").join("")}
+    <text x="${pad}" y="10" class="ccax">${k1(max)}</text></svg>`;
+}
+function ccBars(items, w = 300, h = 150){
+  const max = Math.max(1, ...items.map(x => x.v)), bw = (w - 20) / items.length;
+  return `<svg class="ccsvg ccbarsvg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Bar chart">${items.map((x, i) => { const bh = Math.max(x.v ? 3 : 0, x.v / max * (h - 40)); return `<rect x="${(10 + i * bw + bw * .18).toFixed(1)}" y="${(h - 22 - bh).toFixed(1)}" width="${(bw * .64).toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${x.hi ? "var(--acc)" : "var(--acc-tint)"}"><title>${esc(x.l)}: ${k1(x.v)}</title></rect><text x="${(10 + i * bw + bw / 2).toFixed(1)}" y="${h - 6}" text-anchor="middle" class="ccax">${esc(x.l)}</text>`; }).join("")}</svg>`;
+}
+const ccDot = p => `<i class="ccpd" style="background:${ccPCol(p)}" title="${esc(ccPName(p))}"></i>`;
+const ccImg = u => u ? `<img src="${esc(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : "";
+const ccEmpty = (t, s, btn = "") => `<div class="ccempty"><b>${t}</b><p>${s}</p>${btn}</div>`;
+
+/* ---------- Apify ---------- */
+function ccTpl(tpl, vars){
+  let s = String(tpl || "");
+  Object.entries(vars).forEach(([k, v]) => { s = s.split(`{{${k}}}`).join(k === "limit" ? String(v) : JSON.stringify(String(v)).slice(1, -1)); });
+  try { return JSON.parse(s); } catch(e){ throw new Error("The scraper input in settings isn't valid JSON"); }
+}
+async function ccApifyRun(actor, input, limit = 100){
+  const tok = (ccApify().token || "").trim();
+  if(!tok) throw new Error("Add your Apify token in Control Center settings first");
+  const id = String(actor || "").trim().replace("/", "~");
+  if(!id) throw new Error("No scraper set for this platform");
+  let r;
+  try { r = await fetch(`https://api.apify.com/v2/acts/${encodeURIComponent(id)}/run-sync-get-dataset-items?token=${encodeURIComponent(tok)}&timeout=280&clean=true&limit=${limit}`, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(input) }); }
+  catch(e){ throw new Error("Couldn't reach Apify. Check your connection."); }
+  if(r.status === 408) throw new Error("The scraper took longer than 5 minutes. Try fewer posts.");
+  let j; try { j = await r.json(); } catch(e){ throw new Error(`Apify answered ${r.status} with no data`); }
+  if(!r.ok){
+    const m = (j && j.error && (j.error.message || j.error.type)) || `Apify error ${r.status}`;
+    if(r.status === 401) throw new Error("Apify says the token is wrong. Copy it again from Apify > Settings > API & Integrations.");
+    if(r.status === 402 || /plan|credit|usage|subscri/i.test(m)) throw new Error(`Apify: ${m}`);
+    throw new Error(`Apify: ${m}`);
+  }
+  return Array.isArray(j) ? j : [];
+}
+const ccPick = (o, paths) => { for(const p of paths){ const v = p.split(".").reduce((a, k) => a == null ? a : a[k], o); if(v !== undefined && v !== null && v !== "") return v; } return undefined; };
+const ccN = (o, paths) => { const v = ccPick(o, paths); return typeof v === "number" ? v : (typeof v === "string" && /^[\d.,]+$/.test(v) ? num(v.replace(/,/g, "")) : 0); };
+function ccDate(v){
+  if(v && typeof v === "object") v = v.timestamp || v.date || "";
+  if(v === undefined || v === null || v === "") return "";
+  let d = typeof v === "number" ? new Date(v < 1e12 ? v * 1000 : v) : new Date(v);
+  if(isNaN(d)) return "";
+  return ymd(d);
+}
+function ccNorm(it, p){
+  if(!it || it.error || it.errorDescription || it.noResults || it.isRetweet || it.isRepost) return null;
+  const text = String(ccPick(it, ["text", "full_text", "caption", "content", "title", "description", "commentary"]) || "");
+  const date = ccDate(ccPick(it, ["createTimeISO", "createTime", "timestamp", "createdAt", "created_at", "postedAt", "date", "publishedAt", "uploadDate", "time"]));
+  if(!date && !text) return null;
+  const x = {
+    date, text:clip(text, 600),
+    views:ccN(it, ["playCount", "videoPlayCount", "videoViewCount", "viewCount", "views", "impressions", "view_count", "engagement.impressions"]),
+    likes:ccN(it, ["diggCount", "likesCount", "likeCount", "likes", "favorite_count", "engagement.likes", "numLikes", "reactionsCount"]),
+    comments:ccN(it, ["commentCount", "commentsCount", "replyCount", "engagement.comments", "numComments", "comments"]),
+    shares:ccN(it, ["shareCount", "retweetCount", "engagement.shares", "sharesCount", "reposts", "numShares"]) + ccN(it, ["quoteCount"]),
+    saves:ccN(it, ["collectCount", "bookmarkCount", "savesCount", "saveCount"]),
+    url:String(ccPick(it, ["webVideoUrl", "url", "linkedinUrl", "postUrl", "twitterUrl", "link", "shareUrl"]) || ""),
+    img:String(ccPick(it, ["videoMeta.coverUrl", "displayUrl", "thumbnailUrl", "thumbnail", "images.0", "media.0.media_url_https", "image", "covers.0"]) || ""),
+    type:String(ccPick(it, ["productType", "type", "mediaType"]) || ""),
+    creator:String(ccPick(it, ["authorMeta.name", "ownerUsername", "author.userName", "author.username", "author.publicIdentifier", "channelName", "author.name", "user.screen_name"]) || "")
+  };
+  if(x.type && /^(Sidecar)$/i.test(x.type)) x.type = "Carousel"; else if(/^Image$/i.test(x.type)) x.type = "Photo"; else if(/^(Video|clips)$/i.test(x.type)) x.type = "Reel";
+  if(p === "tt" || p === "yt") x.type = x.type || "Video";
+  if(p === "li" || p === "x") x.type = it.images && it.images.length ? "With image" : it.document ? "Document" : (it.video || (it.media && String(it.media[0] && it.media[0].type).includes("video"))) ? "Video" : "Text";
+  x.id = (x.url || `${p}-${date}-${text.slice(0, 20)}`).slice(0, 300);
+  return x;
+}
+const ccFollowers = (items, p) => { for(const it of items){ const f = ccN(it, ["authorMeta.fans", "author.followers", "author.followersCount", "followersCount", "numberOfSubscribers", "channelTotalSubscribers", "subscriberCount", "user.followers_count", "followers"]); if(f) return f; } return 0; };
+
+async function ccRefreshOne(a, p){
+  const h = ccClean(p, ccH(a)[p]); if(!h) return null;
+  const def = CC_DEF[p], conf = (ccApify().actors || {})[p] || {};
+  const limit = Math.max(num(ccApify().limit) || 30, def.min || 0);
+  const vars = { handle:h, url:ccUrl(p, h), limit };
+  const items = await ccApifyRun(conf.actor || def.actor, ccTpl(conf.input || def.input, vars), limit + 10);
+  let posts = items.map(it => ccNorm(it, p)).filter(Boolean);
+  const seen = new Set(); posts = posts.filter(x => !seen.has(x.id) && seen.add(x.id)).sort((x, y) => (y.date || "").localeCompare(x.date || "")).slice(0, 60);
+  let followers = ccFollowers(items, p);
+  if(p === "ig" && !followers){ try { const d = await ccApifyRun(conf.actor || def.actor, ccTpl(conf.fol || def.fol, vars), 2); followers = ccFollowers(d, p); } catch(e){} }
+  const old = ccStat(a, p) || {};
+  if(!followers) followers = num(ccA(a).fol && ccA(a).fol[p]) || num(old.followers);
+  const td = today(), hist = [...(old.hist || []).filter(x => x.d !== td), { d:td, f:followers, n:posts.length }].slice(-80);
+  await setDoc(dref("cc_stats", ccKey(a, p)), { acct:a, plat:p, handle:h, followers, posts, hist, at:Date.now(), err:"" });
+  if(!items.length) throw new Error("the scraper finished but found no posts. Check the handle.");
+  return posts.length;
+}
+async function ccRefresh(a, quiet = false){
+  const plats = ccPlatsOn(a).map(x => x[0]);
+  if(!plats.length){ if(!quiet) toast("Add this account's handles in Control Center settings first"); return; }
+  if(!(ccApify().token || "").trim()){ if(!quiet) toast("Add your Apify token in Control Center settings first"); return; }
+  if(CC.run[a]) return;
+  const ok = [], bad = [];
+  for(const p of plats){
+    CC.run[a] = `Getting ${ccPName(p)} posts`; render();
+    try { const n = await ccRefreshOne(a, p); ok.push(`${ccPName(p)} (${n})`); }
+    catch(err){ bad.push(`${ccPName(p)}: ${err.message}`); try { await setDoc(dref("cc_stats", ccKey(a, p)), { acct:a, plat:p, err:err.message, errAt:Date.now() }, { merge:true }); } catch(e){} }
+  }
+  delete CC.run[a]; render();
+  const name = (ccAccts().find(x => x.id === a) || {}).name || "";
+  if(!quiet || ok.length) toast(`${name}: ${ok.length ? "updated " + ok.join(", ") : "nothing updated"}${bad.length ? `. ${bad[0]}` : ""}`);
+}
+async function ccRefreshTags(a){
+  const tags = (ccA(a).tags || []).filter(t => t.on !== false);
+  if(!tags.length){ toast("Add a hashtag to track first"); return; }
+  if(CC.run["t" + a]) return;
+  let ok = 0, err = "";
+  for(const t of tags){
+    for(const p of (t.plats || ["tt"])){
+      CC.run["t" + a] = `#${t.t} on ${ccPName(p)}`; render();
+      const def = CC_TDEF[p]; if(!def) continue;
+      const conf = (ccApify().tagActors || {})[p] || {};
+      try {
+        const items = await ccApifyRun(conf.actor || def.actor, ccTpl(conf.input || def.input, { tag:t.t, limit:30 }), 60);
+        const posts = items.map(it => ccNorm(it, p)).filter(Boolean).sort((x, y) => ccVal(y, "views") - ccVal(x, "views") || ccEng(y) - ccEng(x)).slice(0, 40);
+        await setDoc(dref("cc_trends", `${a}__${p}__${t.t.toLowerCase()}`.slice(0, 200)), { acct:a, plat:p, tag:t.t, posts, at:Date.now() }); ok++;
+      } catch(e2){ err = e2.message; }
+    }
+  }
+  delete CC.run["t" + a]; render();
+  toast(ok ? `Updated ${ok} hashtag search${ok === 1 ? "" : "es"}${err ? `. One failed: ${err}` : ""}` : (err || "Nothing updated"));
+}
+function ccAuto(){
+  const ap = ccApify(); if(!CC.loaded.cfg || !CC.loaded.stats || ap.auto === false || !(ap.token || "").trim()) return;
+  const days = Math.max(1, num(ap.days) || 7), a = ccAcct().id;
+  if(CC.autoTried[a] || CC.run[a]) return;
+  const plats = ccPlatsOn(a).map(x => x[0]); if(!plats.length) return;
+  const oldest = Math.min(...plats.map(p => (ccStat(a, p) || {}).at || 0));
+  CC.autoTried[a] = true;
+  if(Date.now() - oldest > days * 864e5) ccRefresh(a, true);
+}
+async function ccSaveCfg(patch){ await setDoc(dref("settings", "cc"), patch, { merge:true }); }
+async function ccSaveAcct(id, patch){ await ccSaveCfg({ accts:{ [id]:patch } }); }
+
+/* ---------- live data ---------- */
+function ccListen(){
+  const rr = () => { if(S.view.startsWith("cc-") && !document.activeElement?.closest?.(".ccstudio,.ccnotes,.ccz textarea,.ccset")) render(); };
+  unsubs.push(onSnapshot(dref("settings", "cc"), snap => { CC.cfg = snap.exists() ? snap.data() : {}; CC.loaded.cfg = true; rr(); }));
+  unsubs.push(onSnapshot(col("cc_stats"), snap => { CC.stats = {}; snap.docs.forEach(d => CC.stats[d.id] = d.data()); CC.loaded.stats = true; rr(); }));
+  unsubs.push(onSnapshot(col("cc_trends"), snap => { CC.trends = {}; snap.docs.forEach(d => CC.trends[d.id] = d.data()); CC.loaded.trends = true; rr(); }));
+  unsubs.push(onSnapshot(col("cc_ideas"), snap => { CC.ideas = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)); CC.loaded.ideas = true; rr(); }));
+  unsubs.push(onSnapshot(col("cc_z"), snap => { CC.zh = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => (b.at || 0) - (a.at || 0)); if(S.view === "cc-z" && !CC.zBusy) rr(); }));
+}
+
+/* ---------- the shell: its own sidebar, made for a laptop or tablet ---------- */
+const CC_NAV = [
+  ["Command", [["cc-home", "Home"], ["cc-clients", "Clients"]]],
+  ["Analytics", [["cc-overview", "Overview"], ["cc-platforms", "Platforms"], ["cc-posts", "Posts"]]],
+  ["Listen", [["cc-trends", "Trending topics"]]],
+  ["Planner", [["cc-ideas", "Ideas"], ["cc-studio", "Studio"], ["cc-cal", "Calendar"]]],
+  ["Z is the greatest", [["cc-z", "Ask Z"]]]
+];
+const CC_ICO = {
+  "cc-home":'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', "cc-clients":'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
+  "cc-overview":'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', "cc-platforms":'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 4v5"/>', "cc-posts":'<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/>',
+  "cc-trends":'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', "cc-ideas":'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+  "cc-studio":'<path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/>', "cc-cal":'<rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/>',
+  "cc-z":'<path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/>', "cc-settings":'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'
+};
+const ccIco = v => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CC_ICO[v] || ""}</svg>`;
+function ccShell(title, sub, body, right = ""){
+  setTimeout(ccAuto, 50);
+  const a = ccAcct(), run = CC.run[a.id];
+  return `<div class="cc">
+  <nav class="ccside" aria-label="Control Center">
+    <div class="ccbrand"><span class="ccbadge">Z</span><div><b>Command Center</b><small>Z Does Marketing</small></div></div>
+    <label class="ccacct"><span>Account</span><select data-ccacct>${ccAccts().map(x => `<option value="${esc(x.id)}" ${x.id === a.id ? "selected" : ""}>${esc(x.name)}${x.own ? " (you)" : ""}</option>`).join("")}</select></label>
+    <div class="ccgroups">${CC_NAV.map(([g, items]) => `<div class="ccgr"><p>${esc(g)}</p>${items.map(([v, l]) => `<button type="button" class="ccnav ${S.view === v ? "on" : ""}" data-act="goto" data-view="${v}">${ccIco(v)}<span>${l}</span></button>`).join("")}</div>`).join("")}
+      <div class="ccgr"><button type="button" class="ccnav ${S.view === "cc-settings" ? "on" : ""}" data-act="goto" data-view="cc-settings">${ccIco("cc-settings")}<span>Settings</span></button></div></div>
+    <div class="ccsfoot"><button type="button" data-act="mode" data-v="work">Work</button><button type="button" data-act="mode" data-v="personal">Personal</button><button type="button" data-act="theme" aria-label="Light or dark">&#9790;</button></div>
+  </nav>
+  <section class="ccmain">
+    <header class="cchead"><div class="cchl"><select class="ccacct2" data-ccacct aria-label="Account">${ccAccts().map(x => `<option value="${esc(x.id)}" ${x.id === a.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select><p class="ccacc">${esc(a.name)}${ccPlatsOn(a.id).map(([p]) => ccDot(p)).join("")}</p><h1>${title}</h1>${sub ? `<p class="ccsub">${sub}</p>` : ""}</div><div class="cchr">${run ? `<span class="ccrun"><i></i>${esc(run)}</span>` : ""}${right}</div></header>
+    ${body}
+  </section></div>`;
+}
+const ccRefreshBtn = a => `<button type="button" class="btn ghost sm" data-act="cc:refresh" data-id="${esc(a)}" ${CC.run[a] ? "disabled" : ""}>&#8635; Refresh stats</button>`;
+
+/* ---------- Home ---------- */
+function ccAcctHealth(a){
+  const cid = ccClientId(a.id), td = today(), ws = weekStart(td), we = addDays(ws, 6);
+  const posts = (CT.items || []).filter(x => cid && x.clientId === cid);
+  const wk = posts.filter(x => x.date >= ws && x.date <= we), late = posts.filter(x => x.date < td && x.status !== "posted" && x.date >= addDays(td, -14));
+  const tasks = S.tasks.filter(t => t.status !== "done" && (a.own ? (!t.clientId || t.clientId === cid) : t.clientId === a.id));
+  const od = tasks.filter(t => t.due && t.due < td);
+  const plats = ccPlatsOn(a.id).map(x => x[0]), ats = plats.map(p => (ccStat(a.id, p) || {}).at || 0);
+  const fresh = plats.length ? Math.min(...ats) : 0, stale = plats.length && Date.now() - fresh > Math.max(1, num(ccApify().days) || 7) * 864e5;
+  const fol = plats.reduce((s, p) => s + num((ccStat(a.id, p) || {}).followers), 0);
+  const score = (late.length ? 2 : 0) + (od.length ? 2 : 0) + (stale ? 1 : 0) + (!wk.length && cid ? 1 : 0);
+  return { cid, wk, wkPosted:wk.filter(x => x.status === "posted").length, late, tasks, od, plats, fresh, stale, fol, health:score >= 3 ? ["Behind", "bad"] : score >= 1 ? ["Watch", "mid"] : ["On track", "ok"] };
+}
+function viewCCHome(){
+  const td = today(), A = ccAccts(), H = A.map(a => ({ a, h:ccAcctHealth(a) }));
+  const ws = weekStart(td), days = Array.from({ length:7 }, (_, i) => addDays(td, i));
+  const cids = new Set(H.map(x => x.h.cid).filter(Boolean));
+  const up = (CT.items || []).filter(x => cids.has(x.clientId) && x.date >= td && x.date <= days[6] && x.status !== "posted");
+  const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < td);
+  const late = H.flatMap(x => x.h.late);
+  const needs = [
+    ...od.slice(0, 5).map(t => `<button class="ccneed" data-act="taskmenu" data-id="${esc(t.id)}"><i class="bad"></i><span><b>${esc(clip(t.title, 60))}</b><em>Task overdue since ${fmt(t.due)}${t.clientId ? `, ${esc(clientName(t.clientId))}` : ""}</em></span></button>`),
+    ...late.slice(0, 4).map(x => `<button class="ccneed" data-act="c:open" data-id="${esc(x.id)}"><i class="mid"></i><span><b>${esc(clip(cTitle(x), 60))}</b><em>${fmt(x.date)} passed, not marked posted. ${esc(clientName(x.clientId))}</em></span></button>`),
+    ...H.filter(x => x.h.stale).map(x => `<button class="ccneed" data-act="cc:refresh" data-id="${esc(x.a.id)}"><i class="mid"></i><span><b>${esc(x.a.name)}: stats are ${ccAge(x.h.fresh)}</b><em>Tap to refresh from Apify</em></span></button>`),
+    ...H.filter(x => !x.h.plats.length).slice(0, 3).map(x => `<button class="ccneed" data-act="cc:setacct" data-id="${esc(x.a.id)}"><i></i><span><b>${esc(x.a.name)} has no handles yet</b><em>Add them to see analytics</em></span></button>`)
+  ];
+  let best = null; H.forEach(({ a }) => ccPosts(a.id).filter(x => x.date >= addDays(td, -7)).forEach(x => { if(!best || ccEng(x) > ccEng(best.x)) best = { a, x }; }));
+  const body = `
+  <div class="cckpis">
+    <div class="cckpi"><span>Active accounts</span><b>${A.length}</b><em>${S.clients.filter(c => c.status === "active").length} active clients plus you</em></div>
+    <div class="cckpi"><span>Posts in the next 7 days</span><b>${up.length}</b><em>${H.reduce((s, x) => s + x.h.wkPosted, 0)} posted so far this week</em></div>
+    <div class="cckpi ${od.length ? "warn" : ""}"><span>Overdue tasks</span><b>${od.length}</b><em>${S.tasks.filter(t => t.status !== "done" && t.due === td).length} due today</em></div>
+    <div class="cckpi ${late.length ? "warn" : ""}"><span>Posts behind</span><b>${late.length}</b><em>Last 14 days, not marked posted</em></div>
+  </div>
+  <div class="cccard ccweekcard"><div class="ccch"><h2>The next 7 days</h2><button class="icon" data-act="goto" data-view="cc-cal">Calendar</button></div>
+      <div class="ccweek">${days.map(d => { const xs = up.filter(x => x.date === d); return `<div class="ccday ${d === td ? "td" : ""}"><b>${parse(d).toLocaleDateString("en-GB", { weekday:"short" })}<small>${parse(d).getDate()}</small></b>${xs.slice(0, 4).map(x => `<button class="ccpost" data-act="c:open" data-id="${esc(x.id)}" style="--cl:${clientColor(x.clientId)}"><span>${esc(clip(cTitle(x), 40))}</span><em>${esc(clientName(x.clientId))}</em></button>`).join("") || `<span class="ccnone">Nothing planned</span>`}${xs.length > 4 ? `<button class="ccmore" data-act="cc:calday" data-v="${d}">+${xs.length - 4} more</button>` : ""}</div>`; }).join("")}</div></div>
+  <div class="ccgrid2">
+      <div class="cccard"><div class="ccch"><h2>Needs you</h2><span class="pill ${needs.length ? "over" : ""}">${needs.length}</span></div>${needs.join("") || `<p class="muted small">All clear. Nothing late, nothing stale.</p>`}</div>
+      <div class="cccard ccask"><h2>Ask Z</h2><p class="small muted">Your strategist, with every account's numbers and calendar already loaded.</p>
+        <div class="ccchips">${[["brief", "Weekly brief"], ["calendar", "Plan posts"], ["audit", "What's working"], ["strategy", "30-day strategy"]].map(([m, l]) => `<button class="chip" data-act="cc:zgo" data-v="${m}">${l}</button>`).join("")}</div></div>
+  </div>
+  <div class="cccard"><div class="ccch"><h2>Accounts at a glance</h2><button class="icon" data-act="goto" data-view="cc-clients">All clients</button></div>
+    <div class="ccacctgrid">${H.map(({ a, h }) => `<button class="ccacard" data-act="cc:open" data-id="${esc(a.id)}"><div class="row" style="justify-content:space-between;gap:8px"><b>${esc(a.name)}</b><span class="cchl ${h.health[1]}">${h.health[0]}</span></div>
+      <div class="ccam">${h.plats.map(p => `${ccDot(p)}<span>${k1((ccStat(a.id, p) || {}).followers || 0)}</span>`).join("") || `<span class="muted">No handles yet</span>`}</div>
+      <div class="ccam2"><span><b>${h.wkPosted}/${h.wk.length}</b> posted this week</span><span><b>${h.tasks.length}</b> open tasks${h.od.length ? `, ${h.od.length} late` : ""}</span></div></button>`).join("")}</div></div>
+  ${best ? `<div class="cccard"><div class="ccch"><h2>Best post of the last 7 days</h2><span class="small muted">${esc(best.a.name)}</span></div>${ccPostRow(best.x, best.a.id)}</div>` : ""}`;
+  return ccShell(`${greet()}, ${esc(S.name || "Oiza")}`, new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" }), body);
+}
+
+/* ---------- Clients ---------- */
+function viewCCClients(){
+  const A = ccAccts();
+  const rows = A.map(a => { const h = ccAcctHealth(a), c = a.client || S.clients.find(x => x.id === h.cid) || {};
+    return `<tr data-act="cc:open" data-id="${esc(a.id)}"><td><b>${esc(a.name)}</b><div class="small muted">${esc(c.service || (a.own ? "Your own brand" : ""))}</div></td>
+      <td>${esc(c.retainer || "")}</td><td><span class="cchl ${h.health[1]}">${h.health[0]}</span></td>
+      <td>${h.plats.map(p => ccDot(p)).join("") || `<span class="muted small">None</span>`}</td><td class="num">${h.fol ? k1(h.fol) : ""}</td>
+      <td class="num">${h.wkPosted}/${h.wk.length}</td><td class="num">${h.tasks.length}${h.od.length ? ` <span class="ccred">(${h.od.length} late)</span>` : ""}</td><td class="small muted">${h.plats.length ? ccAge(h.fresh) : ""}</td></tr>`; }).join("");
+  const body = `<div class="cccard"><div class="ccch"><h2>${A.length} accounts</h2><div class="row" style="gap:8px"><button class="btn ghost sm" data-act="cc:refreshall">&#8635; Refresh all stats</button><button class="btn accent sm" data-act="cc:addclient">Add client</button></div></div>
+    <div class="ccscroll"><table class="cctable"><thead><tr><th>Account</th><th>Fee</th><th>Health</th><th>Platforms</th><th class="num">Followers</th><th class="num">This week</th><th class="num">Open tasks</th><th>Stats</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="small muted" style="margin:12px 0 0">Health checks four things: posts that slipped, overdue tasks, stats older than your refresh window, and an empty week on the calendar. Clients, fees, tasks and posts all come from the Work side of the app, so there's nothing to type twice.</p></div>`;
+  return ccShell("Clients", "Every account, one screen. Click a row to open its analytics.", body);
+}
+
+/* ---------- Overview ---------- */
+function ccSetupCard(a){
+  const hasTok = !!(ccApify().token || "").trim(), plats = ccPlatsOn(a.id);
+  return `<div class="cccard ccsetup"><h2>Let's get ${esc(a.name)}'s numbers in</h2><ol>
+    <li class="${hasTok ? "done" : ""}">Add your Apify token ${hasTok ? "(done)" : ""}</li>
+    <li class="${plats.length ? "done" : ""}">Add the handles to track ${plats.length ? `(${plats.map(([, n]) => n).join(", ")})` : ""}</li>
+    <li>Press Refresh. After that the app refreshes by itself when the numbers get old.</li></ol>
+    <div class="row" style="gap:8px"><button class="btn accent" data-act="cc:setacct" data-id="${esc(a.id)}">Open settings</button>${hasTok && plats.length ? ccRefreshBtn(a.id) : ""}</div></div>`;
+}
+function viewCCOverview(){
+  const a = ccAcct(), all = ccPosts(a.id), plats = ccPlatsOn(a.id), td = today();
+  const right = plats.length ? ccRefreshBtn(a.id) : "";
+  if(!all.length) return ccShell("Overview", "Followers, reach, best day to post and your top posts.", `${ccStatusErrs(a.id)}${ccSetupCard(a)}${ccPlanCard(a)}`, right);
+  const m = ccMetricOf(all), ml = m === "views" ? "Views" : "Engagement";
+  const ws0 = weekStart(td), wk = Array.from({ length:12 }, (_, i) => { const s = addDays(ws0, -7 * (11 - i)), e = addDays(s, 6); return { l:parse(s).toLocaleDateString("en-GB", { day:"numeric", month:"short" }), v:all.filter(x => x.date >= s && x.date <= e).reduce((t, x) => t + ccVal(x, m), 0) }; });
+  const dn = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], byDay = dn.map((l, i) => { const xs = all.filter(x => x.date && (parse(x.date).getDay() + 6) % 7 === i); return { l, v:ccAvg(xs, x => ccVal(x, m)), n:xs.length }; });
+  const bestD = byDay.reduce((b, x) => x.n >= 2 && x.v > (b ? b.v : -1) ? x : b, null); if(bestD) bestD.hi = true;
+  const goal = num(ccA(a.id).goal) || (a.own ? 6 : 4), last4 = all.filter(x => x.date > addDays(td, -28)).length / 4;
+  const top = [...all].sort((x, y) => ccVal(y, m) - ccVal(x, m)).slice(0, 5);
+  const body = `${ccStatusErrs(a.id)}
+  <div class="ccfol">${plats.map(([p, n]) => { const s = ccStat(a.id, p) || {}, ch = ccFollowChange(s); return `<div class="cckpi"><span>${ccDot(p)}${n}</span><b>${s.followers ? k1(s.followers) : "&mdash;"}</b><em>${ch === null ? (s.at ? `${(s.posts || []).length} posts, ${ccAge(s.at)}` : "Not refreshed yet") : `${ch >= 0 ? "+" : ""}${k1(ch)} this week`}</em></div>`; }).join("")}</div>
+  <div class="ccgrid2">
+    <div class="cccard"><div class="ccch"><h2>${ml} by week</h2><div class="ccseg">${[["auto", "Auto"], ["views", "Views"], ["eng", "Engagement"]].map(([k, l]) => `<button class="${CC.metric === k ? "on" : ""}" data-act="cc:metric" data-v="${k}">${l}</button>`).join("")}</div></div>${ccLine(wk)}
+      <p class="small muted">${m === "eng" ? "Engagement is likes, comments, shares and saves. LinkedIn and some X posts don't show views publicly, so engagement is the fair comparison." : "Views on the posts published that week."}</p></div>
+    <div class="ccstack">
+      <div class="cccard ccgauge"><div>${ring(Math.min(100, last4 / goal * 100), 86, 9)}<b>${last4.toFixed(1)}</b></div><div><h2>Posting rhythm</h2><p class="small">${last4.toFixed(1)} posts a week over the last 4 weeks, against a goal of ${goal}.</p><button class="icon" data-act="cc:setacct" data-id="${esc(a.id)}">Change goal</button></div></div>
+      <div class="cccard"><div class="ccch"><h2>Best day to post</h2>${bestD ? `<span class="pill own">${bestD.l}</span>` : ""}</div>${ccBars(byDay)}<p class="small muted">Average ${ml.toLowerCase()} per post by the day it went out.</p></div>
+    </div>
+  </div>
+  <div class="ccgrid2">
+    <div class="cccard"><div class="ccch"><h2>Top 5 posts</h2><button class="icon" data-act="goto" data-view="cc-posts">All posts</button></div>${top.map(x => ccPostRow(x, a.id, m)).join("")}</div>
+    <div class="ccstack">${ccPlanCard(a)}
+      <div class="cccard ccnotes"><h2>Notes</h2><textarea data-ccnote="${esc(a.id)}" placeholder="What you noticed this week, what the client said, what to try next.">${esc(ccA(a.id).notes || "")}</textarea><p class="small muted">Saves when you click away.</p></div></div>
+  </div>`;
+  return ccShell("Overview", `Last ${all.length} posts across ${plats.length} platform${plats.length === 1 ? "" : "s"}.`, body, right);
+}
+function ccStatusErrs(a){
+  const errs = CCP.map(([p]) => ccStat(a, p)).filter(s => s && s.err && (s.errAt || 0) > (s.at || 0) - 1);
+  return errs.length ? `<div class="ccwarn">${errs.map(s => `<p><b>${ccPName(s.plat)}:</b> ${esc(s.err)}</p>`).join("")}</div>` : "";
+}
+function ccPlanCard(a){
+  const h = ccAcctHealth(a);
+  if(!h.cid) return `<div class="cccard"><h2>This week on the calendar</h2><p class="small muted">${a.own ? "Link your own brand to a client in the Work side so its posts show here." : ""}</p>${a.own ? `<button class="btn ghost sm" data-act="cc:setacct" data-id="own">Link it</button>` : ""}</div>`;
+  const by = CSTAT.map(([s, l, bg]) => ({ l, bg, n:h.wk.filter(x => (x.status || "planned") === s).length })).filter(x => x.n);
+  return `<div class="cccard"><div class="ccch"><h2>This week on the calendar</h2><button class="icon" data-act="goto" data-view="cc-cal">Open</button></div>
+    ${h.wk.length ? `<div class="ccstat">${by.map(x => `<span style="--hb:${x.bg}">${x.n} ${x.l.toLowerCase()}</span>`).join("")}</div>${h.wk.slice(0, 6).map(x => `<button class="ccrow" data-act="c:open" data-id="${esc(x.id)}"><span>${dShort(x.date)}</span><b>${esc(clip(cTitle(x), 50))}</b><em>${esc(statusLabel(x.status))}</em></button>`).join("")}` : `<p class="small muted">Nothing on the calendar this week.</p>`}
+    ${h.late.length ? `<p class="small ccred" style="margin:8px 0 0">${h.late.length} post${h.late.length === 1 ? "" : "s"} from the last two weeks not marked posted.</p>` : ""}</div>`;
+}
+function ccPostRow(x, a, m){
+  m = m || ccMetricOf([x]);
+  return `<div class="ccpr">${x.img ? `<div class="ccth">${ccImg(x.img)}</div>` : `<div class="ccth none">${ccDot(x.p)}</div>`}<div class="ccpt"><p>${esc(clip(x.text || "(no caption)", 140))}</p><div class="ccpm">${ccDot(x.p)}<span>${x.date ? fmt(x.date) : ""}</span>${num(x.views) ? `<span><b>${k1(x.views)}</b> views</span>` : ""}<span><b>${k1(x.likes)}</b> likes</span><span><b>${k1(x.comments)}</b> comments</span>${num(x.shares) ? `<span><b>${k1(x.shares)}</b> shares</span>` : ""}${num(x.saves) ? `<span><b>${k1(x.saves)}</b> saves</span>` : ""}</div></div>
+    <div class="ccpa"><button class="icon" data-act="cc:audit" data-a="${esc(a)}" data-p="${esc(x.p)}" data-id="${esc(x.id)}">Audit</button>${x.url ? `<a class="icon" href="${esc(x.url)}" target="_blank" rel="noopener">Open &#8599;</a>` : ""}</div></div>`;
+}
+
+/* ---------- Platforms ---------- */
+function viewCCPlatforms(){
+  const a = ccAcct(), plats = ccPlatsOn(a.id).filter(([p]) => (ccStat(a.id, p) || {}).posts?.length);
+  if(!plats.length) return ccShell("Platforms", "Top posts and what's working on each platform.", ccSetupCard(a), ccPlatsOn(a.id).length ? ccRefreshBtn(a.id) : "");
+  const p = plats.some(x => x[0] === CC.ptab) ? CC.ptab : plats[0][0], s = ccStat(a.id, p), list = ccPosts(a.id, p), m = ccMetricOf(list);
+  const ins = ccInsights(list, m), top = [...list].sort((x, y) => ccVal(y, m) - ccVal(x, m)).slice(0, 6);
+  const er = list.some(x => num(x.views)) ? ccAvg(list.filter(x => num(x.views)), x => ccEng(x) / num(x.views)) * 100 : null;
+  const body = `<div class="cctabs">${plats.map(([q, n]) => `<button class="${q === p ? "on" : ""}" data-act="cc:ptab" data-v="${q}">${ccDot(q)}${n}</button>`).join("")}</div>
+  <div class="cckpis">
+    <div class="cckpi"><span>Followers</span><b>${s.followers ? k1(s.followers) : "&mdash;"}</b><em>@${esc(s.handle || "")}, ${ccAge(s.at)}</em></div>
+    <div class="cckpi"><span>Posts analysed</span><b>${list.length}</b><em>${list.length ? `${fmt(list[list.length - 1].date)} to ${fmt(list[0].date)}` : ""}</em></div>
+    <div class="cckpi"><span>Average ${m === "views" ? "views" : "engagement"}</span><b>${k1(ccAvg(list, x => ccVal(x, m)))}</b><em>per post</em></div>
+    <div class="cckpi"><span>Engagement rate</span><b>${er === null ? "&mdash;" : er.toFixed(1) + "%"}</b><em>${er === null ? "Needs view counts" : "of views"}</em></div>
+  </div>
+  <div class="ccgrid2 even">
+    <div class="cccard ccwork"><h2>What's working</h2>${ins.good.map(x => `<p><b>${esc(x.label)}</b> get ${x.r.toFixed(1)}x your average (${x.n} posts).</p>`).join("") || `<p class="small muted">Nothing stands out yet. Patterns show once there are a few more posts.</p>`}</div>
+    <div class="cccard ccwork bad"><h2>What's not</h2>${ins.bad.map(x => `<p><b>${esc(x.label)}</b> get ${x.r.toFixed(1)}x your average (${x.n} posts).</p>`).join("") || `<p class="small muted">No group of posts is clearly dragging.</p>`}</div>
+  </div>
+  <div class="cccard"><div class="ccch"><h2>Top posts on ${ccPName(p)}</h2><button class="btn ghost sm aibtn" data-act="cc:zgo" data-v="audit">&#10022; Ask Z why</button></div><div class="cctop">${top.map(x => `<a class="cctile" ${x.url ? `href="${esc(x.url)}" target="_blank" rel="noopener"` : ""}>${x.img ? `<div class="ccth">${ccImg(x.img)}</div>` : ""}<p>${esc(clip(x.text || "(no caption)", 110))}</p><div class="ccpm"><span>${fmt(x.date)}</span><span><b>${k1(ccVal(x, m))}</b> ${m === "views" ? "views" : "eng."}</span></div></a>`).join("")}</div></div>
+  <p class="small muted">These patterns are worked out from the numbers, by comparing groups of posts with your average. They show what tends to go with good posts, not what causes them.</p>`;
+  return ccShell("Platforms", "What's working and what's not, platform by platform.", body, ccRefreshBtn(a.id));
+}
+
+/* ---------- Posts ---------- */
+function viewCCPosts(){
+  const a = ccAcct(); let list = ccPosts(a.id, CC.plat);
+  if(!ccPosts(a.id).length) return ccShell("Posts", "Every post, searchable, with an audit for each.", ccSetupCard(a));
+  const q = CC.q.toLowerCase(); if(q) list = list.filter(x => (x.text || "").toLowerCase().includes(q));
+  const m = ccMetricOf(list);
+  list.sort((x, y) => CC.sort === "date" ? (y.date || "").localeCompare(x.date || "") : CC.sort === "views" ? num(y.views) - num(x.views) : ccEng(y) - ccEng(x));
+  const body = `<div class="cctool"><input type="search" data-ccq placeholder="Search captions" value="${esc(CC.q)}"><select data-ccplat><option value="all">All platforms</option>${ccPlatsOn(a.id).map(([p, n]) => `<option value="${p}" ${CC.plat === p ? "selected" : ""}>${n}</option>`).join("")}</select><select data-ccsort>${[["date", "Newest first"], ["views", "Most views"], ["eng", "Most engagement"]].map(([k, l]) => `<option value="${k}" ${CC.sort === k ? "selected" : ""}>${l}</option>`).join("")}</select><span class="small muted">${list.length} posts</span></div>
+  <div class="cccard">${list.map(x => ccPostRow(x, a.id, m)).join("") || `<p class="muted small">No posts match.</p>`}</div>`;
+  return ccShell("Posts", "Search, filter and audit every post.", body, ccRefreshBtn(a.id));
+}
+function ccAudit(a, p, id){
+  const list = ccPosts(a, p), x = list.find(y => y.id === id); if(!x) return;
+  const F = [["views", "Views"], ["likes", "Likes"], ["comments", "Comments"], ["shares", "Shares"], ["saves", "Saves"]].filter(([k]) => list.some(y => num(y[k])));
+  const rows = F.map(([k, l]) => { const av = ccAvg(list, y => num(y[k])), v = num(x[k]), r = av ? v / av : 0; return `<div class="ccaud"><span>${l}</span><div class="ccaudb"><i style="width:${Math.min(100, r * 50)}%"></i><em style="left:50%"></em></div><b>${k1(v)}</b><small>${av ? (r >= 1 ? `${r.toFixed(1)}x avg` : `${Math.round(r * 100)}% of avg`) : ""}</small></div>`; }).join("");
+  const tot = ccEng(x) / (ccAvg(list, ccEng) || 1);
+  const verdict = tot >= 1.5 ? "A standout. Work out what it did differently and do it again." : tot >= 1 ? "Above your average." : tot >= .6 ? "A little below your average." : "Well below your average. Look at the hook and the timing.";
+  modal("Post audit", `<p class="small" style="margin:-4px 0 10px;font-weight:600">${ccDot(p)} ${ccPName(p)}, ${x.date ? fmtY(x.date) : ""}. Compared with your other ${list.length - 1} ${ccPName(p)} posts.</p><blockquote class="ccq">${esc(clip(x.text || "(no caption)", 400))}</blockquote>${rows}<p style="margin:14px 0 0"><b>${verdict}</b></p>
+    <div class="row" style="justify-content:space-between;margin-top:14px">${x.url ? `<a class="icon" href="${esc(x.url)}" target="_blank" rel="noopener">Open post &#8599;</a>` : "<span></span>"}<button class="btn accent" type="button" data-act="cc:zpost" data-a="${esc(a)}" data-p="${esc(p)}" data-id="${esc(id)}">&#10022; Ask Z why</button></div>`, null, null);
+  $("#mform").classList.add("wide");
+}
+
+/* ---------- Trending topics ---------- */
+function viewCCTrends(){
+  const a = ccAcct(), tags = ccA(a.id).tags || [], since = addDays(today(), -CC.tdays);
+  const T = Object.values(CC.trends).filter(t => t.acct === a.id && tags.some(x => x.t.toLowerCase() === (t.tag || "").toLowerCase() && x.on !== false));
+  const vis = T.filter(t => CC.tplat === "all" || t.plat === CC.tplat);
+  let posts = vis.flatMap(t => (t.posts || []).map(x => ({ ...x, p:t.plat, tag:t.tag }))).filter(x => !x.date || x.date >= since);
+  const q = CC.tq.toLowerCase(); if(q) posts = posts.filter(x => (x.text + " " + x.creator).toLowerCase().includes(q));
+  posts.sort((x, y) => num(y.views) - num(x.views) || ccEng(y) - ccEng(x));
+  const cr = {}; posts.forEach(x => { if(!x.creator) return; const c = (cr[x.creator + x.p] ||= { n:x.creator, p:x.p, v:0, k:0 }); c.v += num(x.views) || ccEng(x); c.k++; });
+  const creators = Object.values(cr).sort((x, y) => y.v - x.v).slice(0, 8);
+  const last = Math.max(0, ...T.map(t => t.at || 0));
+  const body = `<div class="ccgrid2 tr">
+    <div class="cccard ccset"><h2>Tracked hashtags</h2><p class="small muted">5 to 10 per account. Mix a few big tags with the specific ones your audience uses, and skip #fyp.</p>
+      ${tags.map((t, i) => `<div class="cctag ${t.on === false ? "off" : ""}"><b>#${esc(t.t)}</b><span>${["tt", "ig", "x"].map(p => `<button class="${(t.plats || ["tt"]).includes(p) ? "on" : ""}" data-act="cc:tagplat" data-i="${i}" data-v="${p}">${ccPName(p)}</button>`).join("")}</span><button class="icon" data-act="cc:tagon" data-i="${i}">${t.on === false ? "Resume" : "Pause"}</button><button class="icon ccred" data-act="cc:tagdel" data-i="${i}">Remove</button></div>`).join("") || `<p class="small muted">No hashtags yet.</p>`}
+      <form class="ccaddtag" data-ccform="tag"><input name="t" placeholder="Add a hashtag, e.g. mediabuying" autocomplete="off"><button class="btn accent sm">Add</button></form>
+      <button class="btn ghost sm" data-act="cc:refreshtags" ${CC.run["t" + a.id] ? "disabled" : ""}>&#8635; ${CC.run["t" + a.id] ? esc(CC.run["t" + a.id]) : "Refresh hashtags"}</button>
+      <p class="small muted" style="margin:8px 0 0">Last refreshed ${ccAge(last)}. New tags show up at the next refresh.</p></div>
+    <div class="ccstack">
+      <div class="cctool"><input type="search" data-cctq placeholder="Search posts and creators" value="${esc(CC.tq)}"><div class="ccseg">${[["all", "All"], ["tt", "TikTok"], ["ig", "Instagram"], ["x", "X"]].map(([k, l]) => `<button class="${CC.tplat === k ? "on" : ""}" data-act="cc:tplat" data-v="${k}">${l}</button>`).join("")}</div><div class="ccseg">${[7, 30, 90].map(d => `<button class="${CC.tdays === d ? "on" : ""}" data-act="cc:tdays" data-v="${d}">${d} days</button>`).join("")}</div></div>
+      <div class="cctagcards">${vis.map(t => { const ps = (t.posts || []).filter(x => !x.date || x.date >= since); return `<div class="cckpi"><span>${ccDot(t.plat)}#${esc(t.tag)}</span><b>${k1(ps.reduce((s, x) => s + (num(x.views) || ccEng(x)), 0))}</b><em>${ps.length} top posts, ${num(ps[0] && ps[0].views) ? "views" : "engagement"}</em></div>`; }).join("") || ""}</div>
+    </div></div>
+  ${posts.length ? `<div class="ccgrid2"><div class="cccard"><h2>Top posts</h2>${posts.slice(0, 25).map(x => `<div class="ccpr">${x.img ? `<div class="ccth">${ccImg(x.img)}</div>` : `<div class="ccth none">${ccDot(x.p)}</div>`}<div class="ccpt"><p>${esc(clip(x.text || "", 150))}</p><div class="ccpm">${ccDot(x.p)}<span>#${esc(x.tag)}</span>${x.creator ? `<span>@${esc(x.creator)}</span>` : ""}<span>${x.date ? fmt(x.date) : ""}</span>${num(x.views) ? `<span><b>${k1(x.views)}</b> views</span>` : ""}<span><b>${k1(x.likes)}</b> likes</span></div></div><div class="ccpa">${x.url ? `<a class="icon" href="${esc(x.url)}" target="_blank" rel="noopener">Open &#8599;</a>` : ""}<button class="icon" data-act="cc:tidea" data-t="${esc(clip(x.text || "", 200))}" data-u="${esc(x.url || "")}">Save as idea</button></div></div>`).join("")}</div>
+    <div class="cccard"><h2>Top creators</h2>${creators.map(c => `<div class="ccrow static">${ccDot(c.p)}<b>@${esc(c.n)}</b><em>${c.k} post${c.k === 1 ? "" : "s"}, ${k1(c.v)}</em></div>`).join("") || `<p class="small muted">No creators in this window.</p>`}</div></div>`
+  : ccEmpty("No trending posts yet", tags.length ? "Press Refresh hashtags to pull the top recent posts." : "Add a few hashtags your audience follows, then refresh.")}`;
+  return ccShell("Trending topics", "What's taking off in this account's hashtags.", body);
+}
+
+/* ---------- Planner: ideas, studio, calendar ---------- */
+const ccIdeas = a => CC.ideas.filter(x => x.acct === a);
+function viewCCIdeas(){
+  const a = ccAcct(), F = CC.ifl; let L = ccIdeas(a.id);
+  if(F.plat) L = L.filter(x => (x.plats || []).includes(F.plat)); if(F.pri) L = L.filter(x => x.pri === F.pri); if(F.stage) L = L.filter(x => (x.stage || "idea") === F.stage);
+  const q = CC.q.toLowerCase(); if(q) L = L.filter(x => ((x.title || "") + " " + (x.hook || "") + " " + (x.tags || []).join(" ")).toLowerCase().includes(q));
+  L = [...L].sort((x, y) => (PRI[x.pri] ?? 1) - (PRI[y.pri] ?? 1) || (y.updatedAt || 0) - (x.updatedAt || 0));
+  const card = x => `<button class="ccidea" data-act="cc:idea" data-id="${esc(x.id)}"><div class="row" style="gap:6px;justify-content:space-between"><span class="ccstg s-${esc(x.stage || "idea")}">${ccStage(x.stage)}</span>${x.pri === "high" ? `<span class="pill high">High</span>` : ""}</div><b>${esc(x.title || "Untitled")}</b>${x.hook ? `<p>${esc(clip(x.hook, 120))}</p>` : ""}<div class="ccpm">${(x.plats || []).map(ccDot).join("")}${(x.tags || []).map(t => `<span>${esc(t)}</span>`).join("")}</div></button>`;
+  const body = `<form class="cccard ccquick" data-ccform="idea"><input name="title" placeholder="A new idea, in one line" autocomplete="off" required><input name="hook" placeholder="Hook (optional)" autocomplete="off"><select name="plat"><option value="">Platform</option>${CCP.map(([p, n]) => `<option value="${p}">${n}</option>`).join("")}</select><select name="pri">${CC_PRI.map(([k, l]) => `<option value="${k}" ${k === "med" ? "selected" : ""}>${l}</option>`).join("")}</select><button class="btn accent">Add idea</button></form>
+  <div class="cctool"><input type="search" data-ccq placeholder="Search ideas" value="${esc(CC.q)}"><select data-ccifl="plat"><option value="">All platforms</option>${CCP.map(([p, n]) => `<option value="${p}" ${F.plat === p ? "selected" : ""}>${n}</option>`).join("")}</select><select data-ccifl="pri"><option value="">Any priority</option>${CC_PRI.map(([k, l]) => `<option value="${k}" ${F.pri === k ? "selected" : ""}>${l}</option>`).join("")}</select><select data-ccifl="stage"><option value="">Any stage</option>${CC_STAGES.map(([k, l]) => `<option value="${k}" ${F.stage === k ? "selected" : ""}>${l}</option>`).join("")}</select><div class="ccseg"><button class="${CC.ivw === "grid" ? "on" : ""}" data-act="cc:ivw" data-v="grid">Grid</button><button class="${CC.ivw === "board" ? "on" : ""}" data-act="cc:ivw" data-v="board">Board</button></div></div>
+  ${!L.length ? ccEmpty("No ideas here yet", "Add one above, save one from Trending topics, or ask Z for a batch.", `<button class="btn ghost sm aibtn" data-act="cc:zgo" data-v="ideas">&#10022; Ask Z for 10 ideas</button>`)
+    : CC.ivw === "board" ? `<div class="ccboard">${CC_STAGES.map(([s, l]) => { const xs = L.filter(x => (x.stage || "idea") === s); return `<div class="ccbcol"><p>${l} <span>${xs.length}</span></p>${xs.map(card).join("")}</div>`; }).join("")}</div>`
+    : `<div class="ccideas">${L.map(card).join("")}</div>`}`;
+  return ccShell("Ideas", "Capture it in one line. Develop it in the Studio.", body, `<button class="btn ghost sm aibtn" data-act="cc:zgo" data-v="ideas">&#10022; Ideas from Z</button>`);
+}
+function viewCCStudio(){
+  const a = ccAcct(), L = ccIdeas(a.id), x = L.find(i => i.id === CC.idea) || L[0];
+  if(!x) return ccShell("Studio", "Research, script and film plan for one idea.", ccEmpty("No ideas yet", "Add an idea first, then develop it here.", `<button class="btn accent sm" data-act="goto" data-view="cc-ideas">Go to Ideas</button>`));
+  CC.idea = x.id;
+  const r = x.research || {}, sc = x.script || {}, f = (k, v, ph, rows = 3) => `<label>${ph[0]}</label><textarea data-ccf="${k}" rows="${rows}" placeholder="${esc(ph[1] || "")}">${esc(v || "")}</textarea>`;
+  const tab = CC.itab;
+  const pane = tab === "research" ? `${f("research.links", r.links, ["Inspiration links", "One link per line"], 3)}${f("research.comp", r.comp, ["Competitor posts and what they did", ""], 3)}${f("research.qs", r.qs, ["Questions your audience asks", ""], 3)}${f("research.kw", r.kw, ["Keywords to use in the caption and on screen", ""], 2)}${f("research.hooks", r.hooks, ["Hook ideas", "One per line"], 3)}`
+    : tab === "script" ? `<div class="row" style="justify-content:flex-end;gap:6px;margin-bottom:6px">${[["hooks", "3 hooks"], ["script", "Write the script"], ["caption", "Caption"]].map(([k, l]) => `<button class="btn ghost sm aibtn" data-act="cc:zfill" data-v="${k}" ${CC.zBusy ? "disabled" : ""}>&#10022; ${l}</button>`).join("")}</div>${f("script.hook", sc.hook, ["Hook (first line or first 3 seconds)", ""], 2)}${f("script.main", sc.main, ["Main part", ""], 7)}${f("script.cta", sc.cta, ["Call to action", ""], 2)}${f("caption", x.caption, ["Caption", ""], 5)}`
+    : `<div class="row" style="justify-content:flex-end;margin-bottom:6px"><button class="btn ghost sm aibtn" data-act="cc:zfill" data-v="shots" ${CC.zBusy ? "disabled" : ""}>&#10022; Shot list</button></div><div class="ccfilm"><div>${f("shots", x.shots, ["Shot list", "One shot per line"], 9)}${(x.shots || "").trim() ? `<div class="ccshots">${String(x.shots).split("\n").filter(s => s.trim()).map((s, i) => `<label class="chkrow"><input type="checkbox" data-ccshot="${i}" ${(x.shotDone || []).includes(i) ? "checked" : ""}><span>${esc(s)}</span></label>`).join("")}</div>` : ""}</div><div><label>Script, for reference</label><div class="ccref">${esc([sc.hook, sc.main, sc.cta].filter(Boolean).join("\n\n")) || "Write the script first."}</div><label style="margin-top:12px">Filming day</label><input type="date" data-ccf="filmDate" value="${esc(x.filmDate || "")}"></div></div>`;
+  const body = `<div class="ccstudio"><div class="cclist">${L.map(i => `<button class="${i.id === x.id ? "on" : ""}" data-act="cc:idea" data-id="${esc(i.id)}"><b>${esc(clip(i.title || "Untitled", 48))}</b><span class="ccstg s-${esc(i.stage || "idea")}">${ccStage(i.stage)}</span></button>`).join("")}</div>
+    <div class="cccard ccedit"><input class="cctitle" data-ccf="title" value="${esc(x.title || "")}" placeholder="Idea title">
+      <div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0 12px"><select data-ccf="stage">${CC_STAGES.map(([k, l]) => `<option value="${k}" ${(x.stage || "idea") === k ? "selected" : ""}>${l}</option>`).join("")}</select><select data-ccf="pri">${CC_PRI.map(([k, l]) => `<option value="${k}" ${(x.pri || "med") === k ? "selected" : ""}>${l} priority</option>`).join("")}</select>
+        <span class="ccplats">${CCP.map(([p, n]) => `<button class="${(x.plats || []).includes(p) ? "on" : ""}" data-act="cc:iplat" data-v="${p}">${n}</button>`).join("")}</span></div>
+      <div class="cctabs sm">${[["research", "Research"], ["script", "Script"], ["film", "Film"]].map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-act="cc:itab" data-v="${k}">${l}</button>`).join("")}</div>
+      <div class="ccpane">${pane}</div>
+      <div class="row" style="justify-content:space-between;margin-top:14px;gap:8px"><button class="icon ccred" data-act="cc:idel" data-id="${esc(x.id)}">Delete idea</button><span class="small muted">Saves as you type.</span>${x.contentId && CT.items.some(c => c.id === x.contentId) ? `<button class="btn ghost" data-act="c:open" data-id="${esc(x.contentId)}">Open on calendar</button>` : `<button class="btn accent" data-act="cc:send" data-id="${esc(x.id)}">Put it on the calendar</button>`}</div></div></div>`;
+  return ccShell("Studio", "Research, script and film plan for one idea.", body);
+}
+function viewCCCal(){
+  const a = ccAcct(), cid = ccClientId(a.id), ym = CC.calM, first = parse(ym + "-01"), start = addDays(ym + "-01", -((first.getDay() + 6) % 7));
+  const items = (CT.items || []).filter(x => cid && x.clientId === cid), films = ccIdeas(a.id).filter(x => x.filmDate);
+  const cells = Array.from({ length:42 }, (_, i) => addDays(start, i)), td = today();
+  const counts = CSTAT.map(([s, l, bg]) => ({ l, bg, n:items.filter(x => x.date.startsWith(ym) && (x.status || "planned") === s).length }));
+  const body = !cid ? ccEmpty("This account has no calendar yet", a.own ? "Link your own brand to a client in settings so its posts show here." : "", `<button class="btn accent sm" data-act="cc:setacct" data-id="${esc(a.id)}">Open settings</button>`) : `
+  <div class="cctool"><div class="ccseg"><button data-act="cc:calm" data-v="-1" aria-label="Previous month">&#8249;</button><button class="on" data-act="cc:calm" data-v="0">${first.toLocaleDateString("en-GB", { month:"long", year:"numeric" })}</button><button data-act="cc:calm" data-v="1" aria-label="Next month">&#8250;</button></div><div class="ccstat">${counts.map(x => `<span style="--hb:${x.bg}">${x.n} ${x.l.toLowerCase()}</span>`).join("")}</div><button class="icon" data-act="cc:fullcal">Open the full content calendar</button></div>
+  <div class="cccal"><div class="ccdow">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(d => `<span>${d}</span>`).join("")}</div><div class="ccmonth">${cells.map(d => { const xs = items.filter(x => x.date === d), fs = films.filter(x => x.filmDate === d); return `<div class="ccc ${d.slice(0, 7) !== ym ? "out" : ""} ${d === td ? "td" : ""}"><b>${parse(d).getDate()}</b>${fs.map(x => `<button class="ccfilmtag" data-act="cc:idea" data-id="${esc(x.id)}">Film: ${esc(clip(x.title, 26))}</button>`).join("")}${xs.map(x => `<button class="cccp" data-act="c:open" data-id="${esc(x.id)}" style="--hb:${(CSTAT.find(s => s[0] === x.status) || CSTAT[0])[2]}"><span>${esc(clip(cTitle(x), 34))}</span>${x.platform ? `<em>${esc(clip(x.platform, 16))}</em>` : ""}</button>`).join("")}</div>`; }).join("")}</div></div>
+  <p class="small muted">These are the same posts as the Content calendar on the Work side. Change one here and it changes there.</p>`;
+  return ccShell("Calendar", "Posts by day, with filming days from the Studio.", body);
+}
+
+/* ---------- Ask Z ---------- */
+const CC_ZMODES = [
+  ["brief", "Weekly brief", "What to post and film this week, based on the numbers, the calendar and the trends."],
+  ["calendar", "Plan posts", "A batch of posts you can drop straight onto the calendar."],
+  ["strategy", "30-day strategy", "Positioning, pillars, platform playbooks, goals and the 30-day plan."],
+  ["cards", "Content card", "A full brief for one idea: hooks, script, caption, visual, prompts."],
+  ["audit", "What's working", "Reads the stats and tells you what to keep, fix and test."],
+  ["ideas", "10 ideas", "Fresh post ideas, saved to Ideas."],
+  ["brand", "Brand profile", "Drafts this account's brand profile for you to check."]
+];
+const Z_SKILL = `You are "Z is the greatest", Oiza Ibrahim's master social media strategist (Z Does Marketing, Nigeria). You plan strategy, calendars and content for her own brand and her clients, the way a senior social media manager and media buyer would, using everything the app knows about the account.
+
+How you work:
+- Start from the account's brand profile, goals, real numbers and calendar given below. Use them. Name the posts and numbers you base a point on.
+- Never invent metrics, follower counts, results, testimonials, reviews or prices. If something is unknown, say it is unknown and say how to get it. Mark assumptions clearly.
+- Each platform gets native content with its own job; never paste the same caption everywhere. LinkedIn rewards dwell time and early thoughtful comments, so posts open with a hook that wins the "see more" tap and links go in the first comment. X rewards replies in the first hour, so posts are contestable and links go in the first reply. Instagram and TikTok reward the first 3 seconds, saves and shares; on-screen text must work with sound off.
+- Hashtags: 3 to 5 relevant niche tags on Instagram, LinkedIn and TikTok, 0 to 2 on X. Keywords in the caption and on screen matter more than tags.
+- Trends must fit the brand, be safe (no tragedies, no partisan politics, nothing mocking) and still be rising.
+- No more than 1 in 5 posts sells; selling posts lead with value.
+- Humanise everything: real faces, the founder or team voice, behind the scenes, customer stories, local Nigerian and African detail where it fits.
+- Writing style: flowing, connected sentences joined with conjunctions, not choppy one-clause lines. CTAs are confident and value-led, never begging. Never use em dashes anywhere. Use British spelling.
+- Visuals: every visual direction names the brand's hex colours and fonts. Image prompts for Nano Banana describe the scene in natural language with the exact short text in quotes, the aspect ratio and the colours, and never include real people or other brands' logos. Never put pink text on light backgrounds for Oiza's own brand; aubergine carries text.
+- The human approves everything before it goes out.
+
+The Content Card (use it when asked for content cards or full post briefs):
+Date and time | Platform | Pillar | Format | Goal of the post
+Hooks: 3 options, the chosen one and why
+The content: carousel slide by slide, or video beats with shots, on-screen text and spoken lines, or the full text post
+Caption, CTA, SEO keywords, hashtags
+Visual direction (colours by hex, fonts, layout), Nano Banana prompt, Canva build notes, alt text
+Human touch, repurpose ideas, the metric that judges it`;
+function ccCtx(a){
+  const A = ccA(a.id), b = A.brand || {}, td = today(), cid = ccClientId(a.id), c = a.client || S.clients.find(x => x.id === cid) || {};
+  const lines = [`Today is ${parse(td).toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long", year:"numeric" })} (${td}), timezone Africa/Lagos.`,
+    `Account: ${a.name}${a.own ? " (Oiza's own brand)" : " (a client)"}.${c.service ? ` Service: ${c.service}.` : ""}${c.notes ? ` Client notes: ${clip(c.notes, 400)}` : ""}`,
+    `Handles: ${ccPlatsOn(a.id).map(([p, n]) => `${n} ${ccClean(p, ccH(a.id)[p])}`).join(", ") || "none added"}. Posting goal: ${num(A.goal) || (a.own ? 6 : 4)} posts a week.`];
+  const bl = [["What it is", b.what], ["Audience", b.audience], ["Voice", b.voice], ["Pillars", b.pillars], ["Offer and CTA", b.offer], ["Proof", b.proof], ["Colours", b.colors], ["Fonts", b.fonts], ["Never say or do", b.never], ["Goal right now", b.goal]].filter(x => (x[1] || "").trim());
+  lines.push(bl.length ? "Brand profile:\n" + bl.map(([k, v]) => `- ${k}: ${clip(v, 500)}`).join("\n") : "Brand profile: not filled in yet. Ask for the missing pieces in one short list at the end.");
+  ccPlatsOn(a.id).forEach(([p, n]) => {
+    const s = ccStat(a.id, p); if(!s || !(s.posts || []).length){ lines.push(`${n}: no stats pulled yet.`); return; }
+    const L = s.posts.map(x => ({ ...x, p })), m = ccMetricOf(L), ins = ccInsights(L, m), top = [...L].sort((x, y) => ccVal(y, m) - ccVal(x, m));
+    lines.push(`${n} (@${s.handle}): ${s.followers ? s.followers + " followers" : "followers unknown"}, ${L.length} recent posts, data from ${ccAge(s.at)}. Average per post: ${Math.round(ccAvg(L, x => num(x.views)))} views, ${Math.round(ccAvg(L, ccEng))} engagements.`);
+    lines.push(`Top posts:\n${top.slice(0, 4).map(x => `- ${x.date}: "${clip((x.text || "").replace(/\s+/g, " "), 140)}" views ${num(x.views)}, likes ${num(x.likes)}, comments ${num(x.comments)}, shares ${num(x.shares)}`).join("\n")}`);
+    lines.push(`Weakest posts:\n${top.slice(-2).map(x => `- ${x.date}: "${clip((x.text || "").replace(/\s+/g, " "), 100)}" views ${num(x.views)}, likes ${num(x.likes)}, comments ${num(x.comments)}`).join("\n")}`);
+    if(ins.good.length || ins.bad.length) lines.push(`Patterns: ${[...ins.good.map(x => `${x.label} ${x.r.toFixed(1)}x average`), ...ins.bad.map(x => `${x.label} ${x.r.toFixed(1)}x average`)].join("; ")}.`);
+  });
+  const up = (CT.items || []).filter(x => cid && x.clientId === cid && x.date >= addDays(td, -14) && x.date <= addDays(td, 35)).sort((x, y) => x.date.localeCompare(y.date));
+  lines.push(up.length ? `Calendar (last 2 weeks and next 5):\n${up.slice(0, 40).map(x => `- ${x.date} [${statusLabel(x.status)}] ${x.platform || ""} ${x.format || ""}: ${clip(cTitle(x), 90)}`).join("\n")}` : "Calendar: nothing planned in the next 5 weeks.");
+  const tr = Object.values(CC.trends).filter(t => t.acct === a.id);
+  if(tr.length) lines.push(`Trending in tracked hashtags:\n${tr.slice(0, 6).map(t => `- #${t.tag} on ${ccPName(t.plat)}: ${(t.posts || []).slice(0, 3).map(x => `"${clip((x.text || "").replace(/\s+/g, " "), 80)}" (${num(x.views) || ccEng(x)})`).join("; ")}`).join("\n")}`);
+  const ideas = ccIdeas(a.id).filter(x => x.stage !== "sent").slice(0, 12);
+  if(ideas.length) lines.push(`Ideas in the bank:\n${ideas.map(x => `- ${x.title}${x.hook ? `: ${clip(x.hook, 80)}` : ""}`).join("\n")}`);
+  if((A.notes || "").trim()) lines.push(`Oiza's notes on this account: ${clip(A.notes, 600)}`);
+  return lines.join("\n\n");
+}
+function ccZAsk(mode, a, extra){
+  const ask = {
+    brief:`Write this week's brief for ${a.name}. Sections: What the numbers say (3 bullets naming posts), What to post this week (a day-by-day list matched to the calendar, filling gaps), What to film or design (a short shot or asset list), One trend worth riding (or say none fits), and What to measure. Keep it scannable.`,
+    strategy:`Write a 30-day social strategy for ${a.name}. Sections: Summary (one page Oiza can send), Positioning and wedge, 3 to 5 content pillars with example angles, a playbook per active platform (role, formats and mix, cadence and times, hook style, caption style, hashtags, visual direction with hex colours, growth levers), the 30-day plan week by week, goals and KPIs with action thresholds, and the gaps to fill. Base it on the numbers and calendar given.`,
+    cards:`Write a full Content Card for this post idea, following the Content Card template exactly.`,
+    audit:`Audit ${a.name}'s recent posts. Sections: What's working (name the posts and numbers), What's not, What to stop, What to test next week (3 concrete tests with how to judge them), and Profile fixes if any. Be honest and specific.`
+  }[mode] || "";
+  return `${ask}${extra ? `\n\nOiza adds: ${extra}` : ""}`;
+}
+async function ccZRun(){
+  const a = ccAcct(), mode = CC.zmode, extra = CC.zExtra.trim();
+  if(CC.zBusy) return; CC.zBusy = true; CC.zOut = null; render();
+  const sys = Z_SKILL + "\n\nWhat the app knows right now:\n" + ccCtx(a);
+  try {
+    let out;
+    if(mode === "calendar"){
+      const n = Math.min(30, Math.max(3, num(CC.zN) || 7));
+      const r = await aiGen({ system:sys, json:true, kind:"write", temperature:.6, contents:[{ role:"user", parts:[{ text:`Plan ${n} posts for ${a.name}, starting from ${addDays(today(), 1)}, spaced to match the posting goal and filling gaps in the calendar (don't double-book days that already have posts on the same platform). ${extra ? "Oiza adds: " + extra : ""}
+Reply with JSON: {"summary":"two sentences on the thinking","posts":[{"date":"YYYY-MM-DD","platform":"LinkedIn|X|Instagram|TikTok|YouTube","pillar":"","format":"","title":"short working title","hook":"the chosen hook","caption":"the full caption or post text, ready to post","cta":"","visual":"visual direction with hex colours, plus a Nano Banana prompt if it needs a graphic","hashtags":"#a #b #c","notes":"human touch and the metric to watch"}]}` }] }] });
+      const j = ccJSON(r.text); out = { mode, text:j.summary || "", posts:(j.posts || []).filter(p => p && p.date), model:r.model };
+    } else if(mode === "ideas"){
+      const r = await aiGen({ system:sys, json:true, kind:"write", temperature:.8, contents:[{ role:"user", parts:[{ text:`Give 10 fresh post ideas for ${a.name} that fit the pillars, build on what's working in the numbers and avoid repeating what's already on the calendar or in the ideas bank. ${extra ? "Oiza adds: " + extra : ""}
+Reply with JSON: {"ideas":[{"title":"","hook":"","platform":"x|li|ig|tt|yt","pillar":"","why":"one sentence"}]}` }] }] });
+      const j = ccJSON(r.text); out = { mode, ideas:(j.ideas || []).filter(x => x && x.title), text:"", model:r.model };
+    } else if(mode === "brand"){
+      const r = await aiGen({ system:sys, json:true, kind:"write", temperature:.4, contents:[{ role:"user", parts:[{ text:`Draft ${a.name}'s brand profile from everything known (client notes, posts, calendar, handles). Where you can't know something, write "Unknown: ask the client" rather than guessing. ${extra ? "Oiza adds: " + extra : ""}
+Reply with JSON: {"what":"one plain sentence","audience":"","voice":"concrete: how sentences sound, words it uses, words it never uses","pillars":"3 to 5, comma separated","offer":"","proof":"only real, given results","colors":"hex codes if known","fonts":"","never":"","goal":""}` }] }] });
+      out = { mode, brand:ccJSON(r.text), text:"", model:r.model };
+    } else {
+      let ask = ccZAsk(mode, a, extra);
+      if(mode === "cards"){ const i = CC.ideas.find(x => x.id === CC.zIdea) || ccIdeas(a.id)[0]; ask += i ? `\n\nThe idea: ${i.title}\nHook so far: ${i.hook || (i.script || {}).hook || ""}\nPlatforms: ${(i.plats || []).map(ccPName).join(", ") || "choose the best fit"}\nNotes: ${clip([(i.research || {}).comp, (i.research || {}).qs, (i.script || {}).main].filter(Boolean).join(" | "), 800)}` : "\n\nNo idea selected: pick the strongest idea from the ideas bank or the numbers."; }
+      if(CC.zPost) ask += `\n\nFocus on this post: ${CC.zPost}`;
+      const r = await aiGen({ system:sys, json:false, kind:"write", temperature:.6, contents:[{ role:"user", parts:[{ text:ask }] }] });
+      out = { mode, text:(r.text || "").replace(/\u2014/g, ", "), model:r.model };
+    }
+    CC.zOut = out; CC.zPost = "";
+    try { await addDoc(col("cc_z"), { acct:a.id, mode, extra:clip(extra, 500), text:clip(out.text || "", 30000), n:(out.posts || out.ideas || []).length, at:Date.now() }); } catch(e){}
+  } catch(err){ toast(err.message || "Z couldn't answer"); }
+  CC.zBusy = false; render();
+}
+const ccJSON = t => { try { return JSON.parse(String(t || "").replace(/^```(json)?|```$/g, "").trim()); } catch(e){ const m = String(t || "").match(/\{[\s\S]*\}/); try { return m ? JSON.parse(m[0]) : {}; } catch(e2){ return {}; } } };
+function viewCCZ(){
+  const a = ccAcct(), o = CC.zOut, mode = CC.zmode, M = CC_ZMODES.find(x => x[0] === mode) || CC_ZMODES[0];
+  const hasAI = typeof aiKey === "function" && (aiKey() || (typeof aiPKey === "function" && aiPKey()));
+  let res = "";
+  if(CC.zBusy) res = `<div class="cccard ccthink"><span class="ccrun"><i></i>Z is reading ${esc(a.name)}'s numbers and calendar&hellip;</span></div>`;
+  else if(o && o.posts) res = `<div class="cccard"><div class="ccch"><h2>${o.posts.length} posts planned</h2><div class="row" style="gap:6px"><button class="btn ghost sm" data-act="cc:zall">Select all</button><button class="btn accent sm" data-act="cc:zadd">Add selected to calendar</button></div></div>${o.text ? `<p>${esc(o.text)}</p>` : ""}
+    ${o.posts.map((p, i) => `<label class="ccplan"><input type="checkbox" data-zpick="${i}" ${p._pick !== false ? "checked" : ""}><div><div class="ccpm"><b>${p.date ? fmt(p.date) : ""}</b><span>${esc(p.platform || "")}</span><span>${esc(p.format || "")}</span><span>${esc(p.pillar || "")}</span></div><b>${esc(p.title || "")}</b><p class="small"><i>${esc(p.hook || "")}</i></p><details><summary>Caption and visual</summary><div class="ctext">${esc(p.caption || "")}${p.hashtags ? "\n\n" + esc(p.hashtags) : ""}</div><p class="small"><b>Visual:</b> ${esc(p.visual || "")}</p><p class="small muted">${esc(p.notes || "")}</p></details></div></label>`).join("")}</div>`;
+  else if(o && o.ideas) res = `<div class="cccard"><div class="ccch"><h2>10 ideas</h2><button class="btn accent sm" data-act="cc:zideas">Save all to Ideas</button></div>${o.ideas.map(x => `<div class="ccrow static"><div><b>${esc(x.title)}</b><p class="small" style="margin:2px 0"><i>${esc(x.hook || "")}</i></p><p class="small muted" style="margin:0">${esc(x.why || "")}</p></div></div>`).join("")}</div>`;
+  else if(o && o.brand) res = `<div class="cccard"><div class="ccch"><h2>Draft brand profile</h2><button class="btn accent sm" data-act="cc:zbrand">Save to the profile</button></div>${Object.entries(o.brand).map(([k, v]) => `<p><b>${esc(cap(k))}:</b> ${esc(v)}</p>`).join("")}<p class="small muted">Check it before saving. Anything marked unknown needs the client.</p></div>`;
+  else if(o) res = `<div class="cccard ccout"><div class="ccch"><h2>${esc(M[1])}</h2><div class="row" style="gap:6px"><button class="btn ghost sm" data-act="cc:zcopy">Copy</button><button class="btn accent sm" data-act="cc:znote">Save to notes</button></div></div><div class="ccmd">${nMd(o.text)}</div><p class="small muted">${esc(o.model || "")}</p></div>`;
+  const hist = CC.zh.filter(h => h.acct === a.id && h.text).slice(0, 6);
+  const body = `<div class="ccz">
+    <div class="cccard"><h2>What do you need?</h2><div class="cczmodes">${CC_ZMODES.map(([k, l, d]) => `<button class="${mode === k ? "on" : ""}" data-act="cc:zmode" data-v="${k}"><b>${l}</b><span>${d}</span></button>`).join("")}</div>
+      ${mode === "calendar" ? `<label>How many posts?</label><input type="number" min="3" max="30" data-zn value="${esc(CC.zN || 7)}">` : ""}
+      ${mode === "cards" ? `<label>Which idea?</label><select data-zidea>${ccIdeas(a.id).map(x => `<option value="${esc(x.id)}" ${CC.zIdea === x.id ? "selected" : ""}>${esc(clip(x.title, 60))}</option>`).join("") || `<option value="">No ideas yet: Z will pick one</option>`}</select>` : ""}
+      <label>Anything to add?</label><textarea rows="3" data-zextra placeholder="e.g. focus on LinkedIn, we have a launch on the 20th, keep it playful">${esc(CC.zExtra)}</textarea>
+      <button class="btn accent" data-act="cc:zrun" ${CC.zBusy || !hasAI ? "disabled" : ""}>&#10022; ${CC.zBusy ? "Working" : "Ask Z"}</button>
+      ${hasAI ? `<p class="small muted">Z reads this account's brand profile, stats, calendar, trends and ideas before answering. It uses the AI you picked in Settings.</p>` : `<p class="small ccred">Add an AI key in Settings (Gemini, Claude or another provider) so Z can think. <button class="icon" data-act="goto" data-view="settings">Open Settings</button></p>`}</div>
+    <div class="ccstack">${res || `<div class="cccard ccintro"><h2>Z is the greatest</h2><p>Your strategist, living inside the app. Every answer starts from ${esc(a.name)}'s real numbers, calendar and brand profile, so you never paste context again.</p><p class="small muted">Calendar plans drop straight onto the Content calendar, ideas go to Ideas, and long answers save to your notes.</p></div>`}
+      ${hist.length ? `<div class="cccard"><h2>Recent</h2>${hist.map(h => `<button class="ccrow" data-act="cc:zold" data-id="${esc(h.id)}"><span>${new Date(h.at).toLocaleDateString("en-GB", { day:"numeric", month:"short" })}</span><b>${esc((CC_ZMODES.find(x => x[0] === h.mode) || [0, h.mode])[1])}</b><em>${esc(clip(h.extra || h.text, 50))}</em></button>`).join("")}</div>` : ""}</div></div>`;
+  return ccShell("Ask Z", "Z is the greatest, with this account's data already loaded.", body);
+}
+async function ccEnsureClient(a){
+  let cid = ccClientId(a.id); if(cid) return cid;
+  const r = await addDoc(col("clients"), { name:"Z Does Marketing", service:"Own brand", status:"active", contact:"", email:"", phone:"", retainer:"", start:"", notes:"", createdAt:Date.now() });
+  await ccSaveAcct("own", { clientId:r.id }); return r.id;
+}
+const ccPlatLabel = s => { s = String(s || "").toLowerCase(); return /linked/.test(s) ? "LinkedIn" : /^x$|twitter|\bx\b/.test(s) ? "X" : /insta/.test(s) ? "Instagram" : /tik/.test(s) ? "TikTok" : /you/.test(s) ? "YouTube" : s; };
+async function ccFillIdea(kind){
+  const a = ccAcct(), x = CC.ideas.find(i => i.id === CC.idea); if(!x || CC.zBusy) return;
+  CC.zBusy = true; render();
+  const sys = Z_SKILL + "\n\nWhat the app knows right now:\n" + ccCtx(a);
+  const ctx = `Idea: ${x.title}\nPlatforms: ${(x.plats || []).map(ccPName).join(", ") || "best fit"}\nHook so far: ${(x.script || {}).hook || x.hook || ""}\nResearch: ${clip(JSON.stringify(x.research || {}), 1500)}\nScript so far: ${clip(JSON.stringify(x.script || {}), 1500)}`;
+  const ask = { hooks:'Write 3 hook options using different mechanisms, then pick one. JSON: {"hooks":["","",""],"chosen":0,"why":""}', script:'Write the script in three parts. JSON: {"hook":"","main":"beats or paragraphs, with on-screen text and shots for video","cta":""}', caption:'Write the caption, ready to post, with 3 to 5 hashtags at the end where the platform suits it. JSON: {"caption":""}', shots:'Write a shot list, one shot per line, with framing and B-roll. JSON: {"shots":"line1\\nline2"}' }[kind];
+  try {
+    const r = await aiGen({ system:sys, json:true, kind:"write", temperature:.7, contents:[{ role:"user", parts:[{ text:`${ctx}\n\n${ask}` }] }] }), j = ccJSON(r.text), up = {};
+    const dash = s => String(s || "").replace(/\u2014/g, ", ");
+    if(kind === "hooks" && j.hooks){ up["research.hooks"] = [(x.research || {}).hooks, ...j.hooks.map(dash)].filter(Boolean).join("\n"); up["script.hook"] = dash(j.hooks[j.chosen || 0] || j.hooks[0]); }
+    if(kind === "script"){ up["script.hook"] = dash(j.hook) || (x.script || {}).hook || ""; up["script.main"] = dash(j.main); up["script.cta"] = dash(j.cta); if((x.stage || "idea") === "idea" || x.stage === "research") up.stage = "script"; }
+    if(kind === "caption") up.caption = dash(j.caption);
+    if(kind === "shots") up.shots = dash(j.shots);
+    await updateDoc(dref("cc_ideas", x.id), { ...up, updatedAt:Date.now() });
+    toast("Z filled it in. Edit anything you like.");
+  } catch(err){ toast(err.message || "Z couldn't answer"); }
+  CC.zBusy = false; render();
+}
+
+/* ---------- Settings ---------- */
+function viewCCSettings(){
+  const ap = ccApify(), id = CC.sacct || ccAcct().id, a = ccAccts().find(x => x.id === id) || ccAcct(), A = ccA(a.id), b = A.brand || {}, h = A.h || {}, F = A.fol || {};
+  const inp = (k, l, v, ph = "", type = "text") => `<div><label>${l}</label><input type="${type}" data-ccs="${k}" value="${esc(v || "")}" placeholder="${esc(ph)}"></div>`;
+  const ta = (k, l, v, ph = "") => `<div class="full"><label>${l}</label><textarea rows="2" data-ccs="${k}" placeholder="${esc(ph)}">${esc(v || "")}</textarea></div>`;
+  const body = `<div class="ccset ccgrid2 even">
+  <div class="ccstack">
+    <div class="cccard"><h2>Apify</h2><p class="small muted">Apify runs the scrapers that read public posts and follower counts. Your token lives in your own database, never in the app's code or the public repo.</p>
+      <div class="fgrid">${inp("apify.token", "API token", ap.token, "apify_api_...", "password")}${inp("apify.limit", "Posts per platform each refresh", ap.limit || 30, "30", "number")}
+      <div><label>Refresh by itself</label><select data-ccs="apify.auto"><option value="on" ${ap.auto !== false ? "selected" : ""}>Yes, when I open the account and the numbers are old</option><option value="off" ${ap.auto === false ? "selected" : ""}>No, only when I press Refresh</option></select></div>${inp("apify.days", "Numbers count as old after (days)", ap.days || 7, "7", "number")}</div>
+      <div class="row" style="gap:8px;margin-top:10px"><button class="btn ghost sm" data-act="cc:test">Test the token</button><a class="icon" href="https://console.apify.com/settings/integrations" target="_blank" rel="noopener">Get my token &#8599;</a></div>
+      <p class="small muted" style="margin:10px 0 0">Each refresh spends a little Apify credit, roughly a few cents per platform. The X scraper needs a paid Apify plan to run from an app; the others work on the free plan's monthly credit.</p></div>
+    <div class="cccard"><h2>Scrapers</h2><p class="small muted">Change these only if a scraper stops working or you prefer another one from the Apify Store. Use {{handle}}, {{url}} and {{limit}}.</p>
+      ${CCP.map(([p, n]) => { const c = (ap.actors || {})[p] || {}; return `<details class="ccdet"><summary>${ccDot(p)}${n}: <code>${esc(c.actor || CC_DEF[p].actor)}</code></summary><div class="fgrid">${inp(`apify.actors.${p}.actor`, "Scraper (owner/name)", c.actor || "", CC_DEF[p].actor)}<div class="full"><label>Input</label><textarea rows="3" data-ccs="apify.actors.${p}.input" placeholder="${esc(CC_DEF[p].input)}">${esc(c.input || "")}</textarea></div></div>${CC_DEF[p].note ? `<p class="small muted">${esc(CC_DEF[p].note)}</p>` : ""}</details>`; }).join("")}
+      ${["tt", "ig", "x"].map(p => { const c = (ap.tagActors || {})[p] || {}; return `<details class="ccdet"><summary>${ccDot(p)}Hashtags on ${ccPName(p)}: <code>${esc(c.actor || CC_TDEF[p].actor)}</code></summary><div class="fgrid">${inp(`apify.tagActors.${p}.actor`, "Scraper", c.actor || "", CC_TDEF[p].actor)}<div class="full"><label>Input</label><textarea rows="2" data-ccs="apify.tagActors.${p}.input" placeholder="${esc(CC_TDEF[p].input)}">${esc(c.input || "")}</textarea></div></div></details>`; }).join("")}</div>
+  </div>
+  <div class="ccstack">
+    <div class="cccard"><div class="ccch"><h2>Account</h2><select data-ccsacct>${ccAccts().map(x => `<option value="${esc(x.id)}" ${x.id === a.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select></div>
+      ${a.own ? `<div><label>Your own brand's posts and tasks live under this client</label><select data-ccs="accts.own.clientId"><option value="">Not linked</option>${S.clients.map(c => `<option value="${esc(c.id)}" ${ccClientId("own") === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}</select></div>` : ""}
+      <div class="fgrid">${inp(`accts.${a.id}.h.x`, "X handle", h.x, "zdoesmarketing")}${inp(`accts.${a.id}.h.li`, "LinkedIn profile or page URL", h.li, "https://www.linkedin.com/in/...")}${inp(`accts.${a.id}.h.ig`, "Instagram handle", h.ig)}${inp(`accts.${a.id}.h.tt`, "TikTok handle", h.tt)}${inp(`accts.${a.id}.h.yt`, "YouTube handle or channel URL", h.yt)}${inp(`accts.${a.id}.goal`, "Posts a week goal", A.goal || (a.own ? 6 : 4), "", "number")}
+        ${inp(`accts.${a.id}.fol.li`, "LinkedIn followers (type it in)", F.li, "", "number")}${inp(`accts.${a.id}.fol.x`, "X followers if the scraper misses it", F.x, "", "number")}</div></div>
+    <div class="cccard"><div class="ccch"><h2>Brand profile</h2><button class="btn ghost sm aibtn" data-act="cc:zgo" data-v="brand">&#10022; Draft it with Z</button></div><p class="small muted">Z reads this before every answer for ${esc(a.name)}.</p>
+      <div class="fgrid">${ta(`accts.${a.id}.brand.what`, "What it is, in one sentence", b.what)}${ta(`accts.${a.id}.brand.audience`, "Audience", b.audience, "Who it's trying to reach on social")}${ta(`accts.${a.id}.brand.voice`, "Voice", b.voice, "How it sounds, words it uses, words it never uses")}${ta(`accts.${a.id}.brand.pillars`, "Content pillars", b.pillars)}${ta(`accts.${a.id}.brand.offer`, "Offer and CTAs", b.offer)}${ta(`accts.${a.id}.brand.proof`, "Proof (real results only)", b.proof)}${inp(`accts.${a.id}.brand.colors`, "Colours (hex)", b.colors, "#FFE06F, #4E1947, #FD7AC0")}${inp(`accts.${a.id}.brand.fonts`, "Fonts", b.fonts)}${ta(`accts.${a.id}.brand.never`, "Never say or do", b.never)}${ta(`accts.${a.id}.brand.goal`, "Goal right now", b.goal)}</div>
+      <p class="small muted">Saves as you leave each box.</p></div>
+  </div></div>`;
+  return ccShell("Settings", "Apify, handles and brand profiles.", body);
+}
+function ccSetPath(path, v){ const keys = path.split("."), out = {}; let o = out; keys.slice(0, -1).forEach(k => { o = o[k] = {}; }); o[keys[keys.length - 1]] = v; return out; }
+
+/* ---------- events ---------- */
+document.addEventListener("change", async e => {
+  const t = e.target;
+  try {
+    if(t.matches("[data-ccacct]")){ CC.acct = t.value; CC.sacct = ""; try { localStorage.setItem("zdm_cc_acct", t.value); } catch(e2){} render(); return; }
+    if(t.matches("[data-ccsacct]")){ CC.sacct = t.value; render(); return; }
+    if(t.matches("[data-ccplat]")){ CC.plat = t.value; render(); return; }
+    if(t.matches("[data-ccsort]")){ CC.sort = t.value; render(); return; }
+    if(t.matches("[data-ccifl]")){ CC.ifl[t.dataset.ccifl] = t.value; render(); return; }
+    if(t.matches("[data-zidea]")){ CC.zIdea = t.value; return; }
+    if(t.matches("[data-zn]")){ CC.zN = t.value; return; }
+    if(t.matches("[data-ccnote]")){ await ccSaveAcct(t.dataset.ccnote, { notes:t.value }); toast("Notes saved"); return; }
+    if(t.matches("[data-ccs]")){
+      const k = t.dataset.ccs; let v = t.value;
+      if(k === "apify.auto") v = v !== "off";
+      else if(/\.(limit|days|goal)$/.test(k) || /\.fol\./.test(k)) v = num(v);
+      else if(/\.h\.\w+$/.test(k)) v = ccClean(k.slice(-2), v);
+      else v = String(v).trim();
+      if(/\.input$/.test(k) && v){ try { JSON.parse(v.replace(/\{\{limit\}\}/g, "1").replace(/\{\{\w+\}\}/g, "x")); } catch(e3){ toast("That input isn't valid JSON, so it wasn't saved"); return; } }
+      await ccSaveCfg(ccSetPath(k, v)); toast("Saved"); return;
+    }
+    if(t.matches("[data-ccshot]")){
+      const x = CC.ideas.find(i => i.id === CC.idea); if(!x) return; const i = Number(t.dataset.ccshot);
+      const done = new Set(x.shotDone || []); t.checked ? done.add(i) : done.delete(i);
+      await updateDoc(dref("cc_ideas", x.id), { shotDone:[...done], updatedAt:Date.now() }); return;
+    }
+    if(t.matches("[data-ccf]") && t.tagName === "SELECT"){ const x = CC.ideas.find(i => i.id === CC.idea); if(x) await updateDoc(dref("cc_ideas", x.id), { [t.dataset.ccf]:t.value, updatedAt:Date.now() }); return; }
+    if(t.matches("[data-ccf][type=date]")){ const x = CC.ideas.find(i => i.id === CC.idea); if(x) await updateDoc(dref("cc_ideas", x.id), { filmDate:t.value, updatedAt:Date.now() }); return; }
+  } catch(err){ toast(err.message || "Couldn't save"); }
+});
+let ccTyping = 0;
+document.addEventListener("input", e => {
+  const t = e.target;
+  if(t.matches("[data-ccq]")){ CC.q = t.value; clearTimeout(ccTyping); ccTyping = setTimeout(() => { const p = t.selectionStart; render(); requestAnimationFrame(() => { const n = $("[data-ccq]"); if(n){ n.focus(); try { n.setSelectionRange(p, p); } catch(e2){} } }); }, 250); return; }
+  if(t.matches("[data-cctq]")){ CC.tq = t.value; clearTimeout(ccTyping); ccTyping = setTimeout(() => { const p = t.selectionStart; render(); requestAnimationFrame(() => { const n = $("[data-cctq]"); if(n){ n.focus(); try { n.setSelectionRange(p, p); } catch(e2){} } }); }, 250); return; }
+  if(t.matches("[data-zextra]")){ CC.zExtra = t.value; return; }
+  if(t.matches("[data-ccf]") && t.type !== "date" && t.tagName !== "SELECT"){
+    const x = CC.ideas.find(i => i.id === CC.idea); if(!x) return;
+    clearTimeout(t._h); t._h = setTimeout(() => updateDoc(dref("cc_ideas", x.id), { [t.dataset.ccf]:t.value, updatedAt:Date.now() }).catch(err => toast(err.message)), 600);
+  }
+});
+document.addEventListener("submit", async e => {
+  const f = e.target; if(!f.matches("[data-ccform]")) return; e.preventDefault();
+  const d = Object.fromEntries(new FormData(f)), a = ccAcct();
+  try {
+    if(f.dataset.ccform === "idea"){ if(!d.title.trim()) return; await addDoc(col("cc_ideas"), { acct:a.id, title:d.title.trim(), hook:d.hook.trim(), plats:d.plat ? [d.plat] : [], pri:d.pri || "med", stage:"idea", tags:[], research:{}, script:{}, caption:"", shots:"", shotDone:[], filmDate:"", contentId:"", createdAt:Date.now(), updatedAt:Date.now() }); f.reset(); toast("Idea saved"); }
+    if(f.dataset.ccform === "tag"){ const tg = String(d.t || "").replace(/^#/, "").replace(/\s+/g, "").trim(); if(!tg) return; const tags = ccA(a.id).tags || []; if(tags.some(x => x.t.toLowerCase() === tg.toLowerCase())){ toast("Already tracked"); return; } await ccSaveAcct(a.id, { tags:[...tags, { t:tg, plats:["tt"], on:true }] }); f.reset(); }
+  } catch(err){ toast(err.message || "Couldn't save"); }
+});
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el || !el.dataset.act.startsWith("cc:")) return;
+  const act = el.dataset.act.slice(3), a = ccAcct();
+  if(el.closest("#modal") && !["zpost"].includes(act)) closeModal();
+  try {
+    switch(act){
+      case "refresh": ccRefresh(el.dataset.id || a.id); break;
+      case "refreshall": for(const x of ccAccts()) if(ccPlatsOn(x.id).length) await ccRefresh(x.id, true); toast("All accounts refreshed"); break;
+      case "refreshtags": ccRefreshTags(a.id); break;
+      case "open": CC.acct = el.dataset.id; try { localStorage.setItem("zdm_cc_acct", CC.acct); } catch(e2){} go("cc-overview"); break;
+      case "setacct": CC.sacct = el.dataset.id || a.id; go("cc-settings"); break;
+      case "addclient": clientForm(); break;
+      case "metric": CC.metric = el.dataset.v; render(); break;
+      case "ptab": CC.ptab = el.dataset.v; render(); break;
+      case "audit": ccAudit(el.dataset.a, el.dataset.p, el.dataset.id); break;
+      case "zpost": { const x = ccPosts(el.dataset.a, el.dataset.p).find(y => y.id === el.dataset.id); closeModal(); if(x){ CC.zPost = `${ccPName(el.dataset.p)} post from ${x.date}: "${clip(x.text, 300)}" with ${num(x.views)} views, ${num(x.likes)} likes, ${num(x.comments)} comments, ${num(x.shares)} shares, ${num(x.saves)} saves.`; CC.zmode = "audit"; CC.zExtra = "Explain why this one post did what it did compared with the others, and what to repeat or avoid."; go("cc-z"); } break; }
+      case "tplat": CC.tplat = el.dataset.v; render(); break;
+      case "tdays": CC.tdays = Number(el.dataset.v); render(); break;
+      case "tagplat": case "tagon": case "tagdel": {
+        const tags = [...(ccA(a.id).tags || [])], i = Number(el.dataset.i); if(!tags[i]) break;
+        if(act === "tagdel") tags.splice(i, 1);
+        else if(act === "tagon") tags[i] = { ...tags[i], on:tags[i].on === false };
+        else { const s = new Set(tags[i].plats || ["tt"]); s.has(el.dataset.v) ? s.delete(el.dataset.v) : s.add(el.dataset.v); tags[i] = { ...tags[i], plats:[...s].length ? [...s] : ["tt"] }; }
+        await ccSaveAcct(a.id, { tags }); break; }
+      case "tidea": await addDoc(col("cc_ideas"), { acct:a.id, title:clip(el.dataset.t || "Trend idea", 90), hook:"", plats:[], pri:"med", stage:"research", tags:["trend"], research:{ links:el.dataset.u || "", comp:el.dataset.t || "" }, script:{}, caption:"", shots:"", shotDone:[], filmDate:"", contentId:"", createdAt:Date.now(), updatedAt:Date.now() }); toast("Saved to Ideas"); break;
+      case "idea": CC.idea = el.dataset.id; if(S.view !== "cc-studio") go("cc-studio"); else render(); break;
+      case "itab": CC.itab = el.dataset.v; render(); break;
+      case "ivw": CC.ivw = el.dataset.v; render(); break;
+      case "iplat": { const x = CC.ideas.find(i => i.id === CC.idea); if(!x) break; const s = new Set(x.plats || []); s.has(el.dataset.v) ? s.delete(el.dataset.v) : s.add(el.dataset.v); await updateDoc(dref("cc_ideas", x.id), { plats:[...s], updatedAt:Date.now() }); break; }
+      case "idel": { const x = CC.ideas.find(i => i.id === el.dataset.id); confirmDel("Delete this idea?", `${esc(clip(x && x.title, 80))} and its research and script.`, async () => { await deleteDoc(dref("cc_ideas", el.dataset.id)); CC.idea = ""; }); break; }
+      case "send": ccSend(CC.ideas.find(i => i.id === el.dataset.id)); break;
+      case "calday": CC.calM = el.dataset.v.slice(0, 7); go("cc-cal"); break;
+      case "calm": { const v = Number(el.dataset.v); if(!v){ CC.calM = today().slice(0, 7); } else { const d = parse(CC.calM + "-01"); d.setMonth(d.getMonth() + v); CC.calM = ymd(d).slice(0, 7); } render(); break; }
+      case "fullcal": CT.client = ccClientId(a.id) || ""; go("c-cal"); break;
+      case "zgo": CC.zmode = el.dataset.v; CC.zOut = null; go("cc-z"); break;
+      case "zmode": CC.zmode = el.dataset.v; CC.zOut = null; render(); break;
+      case "zrun": ccZRun(); break;
+      case "zfill": ccFillIdea(el.dataset.v); break;
+      case "zcopy": try { await navigator.clipboard.writeText(CC.zOut.text || ""); toast("Copied"); } catch(e2){ toast("Couldn't copy"); } break;
+      case "znote": { const o = CC.zOut; if(!o) break; const book = "Z is the greatest"; if(!(NT.books || []).includes(book)){ NT.books = [...(NT.books || []), book]; setDoc(dref("settings", "notes"), { books:NT.books }, { merge:true }).catch(() => {}); } const clean = nClean(nMd(o.text || "")); await addDoc(col("notes"), { title:clip(`${(CC_ZMODES.find(x => x[0] === o.mode) || [0, "Z"])[1]}: ${a.name}`, 120), html:clean, text:nText(clean), color:"#E7D4FF", book, area:"work", clientId:ccClientId(a.id) || "", pinned:false, createdAt:Date.now(), updatedAt:Date.now() }); toast("Saved to Work notes > Z is the greatest"); break; }
+      case "zall": { const o = CC.zOut; if(o && o.posts){ const all = o.posts.every(p => p._pick !== false); o.posts.forEach(p => p._pick = !all); render(); } break; }
+      case "zadd": {
+        const o = CC.zOut; if(!o || !o.posts) break;
+        document.querySelectorAll("[data-zpick]").forEach(c => { o.posts[Number(c.dataset.zpick)]._pick = c.checked; });
+        const pick = o.posts.filter(p => p._pick !== false); if(!pick.length){ toast("Tick at least one post"); break; }
+        const cid = await ccEnsureClient(a);
+        for(const p of pick) await addDoc(col("content"), { date:/^\d{4}-\d\d-\d\d$/.test(p.date) ? p.date : today(), clientId:cid, status:"planned", format:String(p.format || ""), pillar:String(p.pillar || ""), platform:ccPlatLabel(p.platform), title:String(p.title || ""), hook:String(p.hook || ""), direction:"", caption:[p.caption, p.hashtags].filter(Boolean).join("\n\n"), cta:String(p.cta || ""), visual:String(p.visual || ""), priority:"", notes:[String(p.notes || ""), "Planned by Z"].filter(Boolean).join("\n"), extra:[], createdAt:Date.now() });
+        toast(`${pick.length} post${pick.length === 1 ? "" : "s"} added to the calendar`); CC.zOut = null; go("cc-cal"); break; }
+      case "zideas": { const o = CC.zOut; if(!o || !o.ideas) break; const pm = { x:"x", li:"li", ig:"ig", tt:"tt", yt:"yt" }; for(const x of o.ideas) await addDoc(col("cc_ideas"), { acct:a.id, title:clip(x.title, 120), hook:String(x.hook || ""), plats:pm[x.platform] ? [x.platform] : [], pri:"med", stage:"idea", tags:x.pillar ? [String(x.pillar)] : [], research:{ comp:String(x.why || "") }, script:{}, caption:"", shots:"", shotDone:[], filmDate:"", contentId:"", createdAt:Date.now(), updatedAt:Date.now() }); toast(`${o.ideas.length} ideas saved`); CC.zOut = null; go("cc-ideas"); break; }
+      case "zbrand": { const o = CC.zOut; if(!o || !o.brand) break; const br = {}; ["what", "audience", "voice", "pillars", "offer", "proof", "colors", "fonts", "never", "goal"].forEach(k => { if(o.brand[k]) br[k] = String(o.brand[k]).replace(/\u2014/g, ", "); }); await ccSaveAcct(a.id, { brand:br }); toast("Brand profile saved"); CC.zOut = null; CC.sacct = a.id; go("cc-settings"); break; }
+      case "zold": { const h = CC.zh.find(x => x.id === el.dataset.id); if(h){ CC.zOut = { mode:h.mode, text:h.text }; render(); } break; }
+      case "test": {
+        const tok = (ccApify().token || "").trim(); if(!tok){ toast("Paste the token first"); break; }
+        try { const r = await fetch(`https://api.apify.com/v2/users/me?token=${encodeURIComponent(tok)}`), j = await r.json(); if(!r.ok) throw new Error((j.error && j.error.message) || "Token not accepted"); const d = j.data || {}; toast(`Connected as ${d.username || "your account"}${d.plan && d.plan.id ? `, ${d.plan.id} plan` : ""}`); }
+        catch(err){ toast(/fetch/i.test(err.message) ? "Couldn't reach Apify from this browser" : err.message); }
+        break; }
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+function ccSend(x){
+  if(!x) return; const a = ccAcct();
+  const plats = (x.plats || []).map(ccPName).join(", "), sc = x.script || {};
+  modal("Put it on the calendar", `<p class="small muted" style="margin:-4px 0 12px;font-weight:600">${esc(a.name)}: the hook, script, caption and shot list go with it.</p><div class="fgrid">${field("date", "Post date", x.filmDate ? addDays(x.filmDate, 2) : addDays(today(), 3), "date")}${field("platform", "Platforms", plats)}${field("format", "Format", "", "text", 'placeholder="Reel, Carousel, Text post..."')}${field("pillar", "Pillar", (x.tags || [])[0] || "")}</div>`, "Add to calendar", async d => {
+    const cid = await ccEnsureClient(a);
+    const r = await addDoc(col("content"), { date:d.date || today(), clientId:cid, status:x.stage === "ready" ? "ready" : "progress", format:d.format.trim(), pillar:d.pillar.trim(), platform:d.platform.trim(), title:x.title || "", hook:sc.hook || x.hook || "", direction:sc.main || "", caption:x.caption || "", cta:sc.cta || "", visual:"", priority:x.pri === "high" ? "High" : "", notes:[x.shots ? "Shot list:\n" + x.shots : "", "From the Control Center studio"].filter(Boolean).join("\n\n"), extra:[], createdAt:Date.now() });
+    await updateDoc(dref("cc_ideas", x.id), { contentId:r.id, stage:"sent", updatedAt:Date.now() });
+    toast("On the calendar");
+  });
+}
+
+/* ================= v35: assistant upgrade (any brain, fills every list) ================= */
+const AI_SYS2 = `
+More action types:
+{"type":"list_add","list":"list name, e.g. Market list","items":["item","item 4500"],"emoji":"one emoji, only for a new list"}   (adds lines to one of the user's checklists in Lists. Creates the list if it doesn't exist. Put the price after the item when they said one)
+{"type":"list_tick","list":"list name words","match":"item words"}   (ticks an item off a checklist)
+{"type":"watch","title":"","kind":"movie|series|anime|docu","platform":"Netflix|Prime Video|Showmax|Disney+|Apple TV+|YouTube|Cinema|Other","status":"want|watching|watched"}
+{"type":"saving_goal","name":"","target":0,"deadline":""}
+{"type":"debt","person":"","amount":0,"dir":"owe|lent","due":"","old":false}   (dir "owe" means the user owes someone, "lent" means someone owes the user; old is true when it happened before and shouldn't move the wallet)
+{"type":"lesson","title":"","url":"","date":"","skill":"skill name"}
+{"type":"idea","title":"","hook":"","account":"client name, or empty for Z Does Marketing","platform":"x|li|ig|tt|yt"}   (a content idea for the Command Center)
+{"type":"client","name":"","service":"","retainer":"","notes":""}
+{"type":"work_goal","title":"","target":0,"unit":"","deadline":""}
+Lists: when they reel off several things to buy, pack, do or remember, use ONE list_add holding every item, not several notes.
+Questions: when they ask about their own data (what's due, what's on a list, what they spent, what's planned, what's on the watchlist), answer in "reply" using the data below and return no actions. Name the actual items, dates and amounts. If the data isn't below, say so plainly.
+Style for "reply": warm, short, natural, Nigerian-friendly English. Never use em dashes.`;
+
+const AI_OPREF = {
+  groq:{ fast:[/^openai\/gpt-oss-120b$/, /^llama-3\.3-70b-versatile$/, /^moonshotai\/kimi-k2/, /^meta-llama\/llama-4-maverick/, /^openai\/gpt-oss-20b$/], write:[/^openai\/gpt-oss-120b$/, /^moonshotai\/kimi-k2/, /^llama-3\.3-70b-versatile$/] },
+  openai:{ fast:[/^gpt-5(\.\d+)?-mini$/, /^gpt-4\.1-mini$/, /^gpt-4o-mini$/], write:[/^gpt-5(\.\d+)?$/, /^gpt-4\.1$/, /^gpt-4o$/] },
+  claude:{ fast:[/^claude-haiku/, /^claude-3-5-haiku/], write:[/^claude-sonnet/, /^claude-3-7-sonnet/] }
+};
+const aiVer = id => (String(id).match(/\d+/g) || []).map(Number);
+const aiVerSort = (a, b) => { const x = aiVer(a), y = aiVer(b); for(let i = 0; i < Math.max(x.length, y.length); i++){ const d = (y[i] || 0) - (x[i] || 0); if(d) return d; } return a.length - b.length; };
+async function aiOModel(p, kind){
+  const P = AIP[p], key = aiPKey(p), def = kind === "fast" ? P.fast : P.write;
+  if(p === "openrouter") return def;
+  let m = AI._om; if(!m){ try { m = JSON.parse(localStorage.getItem("zdm_ai_omodels") || "null"); } catch(e){} }
+  if(!m || m.p !== p || m.k !== key.slice(-6) || Date.now() - (m.at || 0) > 5 * 864e5){
+    let ids = [];
+    try {
+      const r = p === "claude" ? await fetch("https://api.anthropic.com/v1/models?limit=100", { headers:{ "x-api-key":key, "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" } })
+        : await fetch(P.url.replace(/\/chat\/completions$/, "/models"), { headers:{ Authorization:"Bearer " + key } });
+      const j = await r.json(); ids = (j.data || []).map(x => x.id).filter(Boolean);
+    } catch(e){}
+    const pick = res => { for(const re of res){ const hit = ids.filter(id => re.test(id)).sort(aiVerSort)[0]; if(hit) return hit; } return ""; };
+    const pref = AI_OPREF[p] || {};
+    m = { p, k:key.slice(-6), at:Date.now(), fast:pick(pref.fast || []) || P.fast, write:pick(pref.write || []) || P.write };
+    if(ids.length){ AI._om = m; try { localStorage.setItem("zdm_ai_omodels", JSON.stringify(m)); } catch(e){} } else return def;
+  }
+  return (kind === "fast" ? m.fast : m.write) || def;
+}
+async function aiOther({ system, contents, json = true, temperature = .3, kind = "fast" }){
+  const p = aiProv(), P = AIP[p], key = aiPKey(p), nm = P.name.split(" (")[0];
+  let model = (AI.cfg.pmodel && AI.cfg.pmodel !== "auto") ? AI.cfg.pmodel : await aiOModel(p, kind);
+  const msgs = contents.map(c => ({ role:c.role === "model" ? "assistant" : "user", content:(c.parts || []).map(x => x.text || "").join("\n") }));
+  const sys = system + (json ? "\nReply with one valid JSON object only, no other text." : "");
+  AI._noFmt ||= {}; AI._noTemp ||= {};
+  for(let attempt = 0; attempt < 4; attempt++){
+    try {
+      let r, j;
+      if(p === "claude"){
+        const body = { model, max_tokens:kind === "fast" ? 2000 : 6000, system:sys, messages:msgs };
+        if(!AI._noTemp[model]) body.temperature = temperature;
+        r = await fetch("https://api.anthropic.com/v1/messages", { method:"POST", headers:{ "Content-Type":"application/json", "x-api-key":key, "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" }, body:JSON.stringify(body) });
+        try { j = await r.json(); } catch(e){ throw new Error(`${nm} answered ${r.status} with nothing readable`); }
+        if(j.error) throw new Error(j.error.message || `${nm} error`);
+        return { text:(j.content || []).filter(x => x.type === "text").map(x => x.text).join(""), model:"claude/" + model };
+      }
+      const headers = { "Content-Type":"application/json", "Authorization":"Bearer " + key };
+      if(p === "openrouter"){ headers["HTTP-Referer"] = location.origin; headers["X-Title"] = "Z Does Marketing Tracker"; }
+      const body = { model, messages:[{ role:"system", content:sys }, ...msgs] };
+      if(!AI._noTemp[model]) body.temperature = temperature;
+      if(json && p !== "openrouter" && !AI._noFmt[model]) body.response_format = { type:"json_object" };
+      r = await fetch(P.url, { method:"POST", headers, body:JSON.stringify(body) });
+      try { j = await r.json(); } catch(e){ throw new Error(`${nm} answered ${r.status} with nothing readable`); }
+      if(j.error) throw new Error(j.error.message || (typeof j.error === "string" ? j.error : `${nm} error`));
+      return { text:j.choices?.[0]?.message?.content || "", model:p + "/" + model };
+    } catch(err){
+      const msg = String(err && err.message || err);
+      if(/response_format|json_object|json mode/i.test(msg) && !AI._noFmt[model]){ AI._noFmt[model] = true; continue; }
+      if(/temperature/i.test(msg) && !AI._noTemp[model]){ AI._noTemp[model] = true; continue; }
+      if(/model|not found|does not exist|decommission|deprecat|no longer/i.test(msg)){ try { localStorage.removeItem("zdm_ai_omodels"); } catch(e){} AI._om = null; const fb = kind === "fast" ? P.fast : P.write; if(model !== fb){ model = fb; continue; } }
+      if(/rate|429|quota|overload|capacity|busy|503|502/i.test(msg) && attempt < 3){ await new Promise(res => setTimeout(res, 1200 * (attempt + 1))); continue; }
+      if(/Failed to fetch|NetworkError|Load failed/i.test(msg)) throw new Error(`${nm} couldn't be reached. Check the key and your connection.`);
+      if(/api key|authentication|unauthor|invalid x-api-key|401/i.test(msg)) throw new Error(`${nm} says the key isn't valid. Paste it again in the assistant settings.`);
+      throw new Error(msg);
+    }
+  }
+  throw new Error(`${nm} is busy right now. Try again in a minute.`);
+}
+
+function aiContext(){
+  let s = aiContext0();
+  const td = today(), ws = weekStart(td), we = addDays(ws, 6), L = [];
+  try { const lists = (JT.lists || []).slice(0, 12); if(lists.length) L.push("Checklists (Lists):\n" + lists.map(l => `- ${l.emoji || ""} ${l.title || "Untitled"}: ${jItems(l).slice(0, 15).map(i => (i.done ? "[done] " : "") + i.t + (i.cost ? ` (${money(i.cost)})` : "")).join("; ") || "empty"}`).join("\n")); } catch(e){}
+  try { const w = (WL.items || []).filter(x => ["want", "watching"].includes(x.status || "want")).slice(0, 15); if(w.length) L.push("Watchlist: " + w.map(x => `${x.title}${x.status === "watching" ? " (watching)" : ""}`).join("; ")); } catch(e){}
+  try { const w = (Y.wish || []).filter(x => !["dropped", "bought"].includes(x.status)).slice(0, 15); if(w.length) L.push("Wishlist: " + w.map(x => x.name + (x.price ? ` ${money(x.price)}` : "")).join("; ")); } catch(e){}
+  try { if((M.goals || []).length) L.push("Savings goals: " + M.goals.map(g => `${g.name} (target ${money(g.target)})`).join("; ")); } catch(e){}
+  try { if((M.debts || []).length) L.push("Debts: " + M.debts.map(d => `${d.dir === "lent" ? d.person + " owes me" : "I owe " + d.person}`).join("; ")); } catch(e){}
+  try { const d = periodStats(td, td), w = periodStats(ws, we); L.push(`Money: spent ${money(d.spent)} today and ${money(w.spent)} this week, received ${money(w.income)} this week.`); } catch(e){}
+  try { const p = (CT.items || []).filter(x => x.date >= td && x.date <= addDays(td, 7) && x.status !== "posted").sort((a, b) => a.date.localeCompare(b.date)).slice(0, 20); if(p.length) L.push("Posts in the next 7 days:\n" + p.map(x => `- ${x.date} ${clientName(x.clientId)}: ${clip(cTitle(x), 70)} [${statusLabel(x.status)}]`).join("\n")); } catch(e){}
+  try { const sk = (SK.skills || []).map(x => x.name); if(sk.length) s += `\nSkills: ${sk.join(", ")}.`; } catch(e){}
+  return s + (L.length ? "\n" + L.join("\n") : "");
+}
+
+const aiAcct = n => { if(!n || /z\s*does|zdm|^me$|mine|my own/i.test(n)) return "own"; const id = aiClient(n); return id || "own"; };
+async function aiRun(a){
+  const td = today();
+  switch(a.type){
+    case "list_add": {
+      const raw = (Array.isArray(a.items) ? a.items : String(a.items || "").split(/\n|,/)).map(x => typeof x === "string" ? x : `${x.t || x.name || x.item || ""}${x.cost || x.price ? " " + (x.cost || x.price) : ""}`);
+      const items = raw.map(jParse).filter(Boolean).map(x => ({ id:nRid(), t:x.t, cost:x.cost, note:"", done:false }));
+      if(!items.length) throw new Error("No items to add");
+      const name = String(a.list || "My list").trim();
+      const l = (JT.lists || []).find(x => (x.title || "").toLowerCase() === name.toLowerCase()) || aiFind(JT.lists || [], name, x => x.title);
+      if(l){ const before = jItems(l).slice(); await jSave(l, { items:[...before, ...items] }); if(AI.track) AI.track.push(async () => updateDoc(dref("jots", l.id), { items:before, updatedAt:Date.now() })); return `Added ${items.length} to ${l.title}`; }
+      const id = await jNew(name, a.emoji || "📝", items); if(AI.track) AI.track.push(["jots", id]); return `New list: ${name}`;
+    }
+    case "list_tick": {
+      const l = aiFind(JT.lists || [], a.list, x => x.title); if(!l) throw new Error(`No list matching "${a.list}"`);
+      const before = jItems(l).slice(), it = aiFind(before.filter(i => !i.done), a.match, i => i.t); if(!it) throw new Error(`Nothing matching "${a.match}" on ${l.title}`);
+      await jSave(l, { items:before.map(i => i === it ? { ...i, done:true } : i) }); if(AI.track) AI.track.push(async () => updateDoc(dref("jots", l.id), { items:before, updatedAt:Date.now() })); return `Ticked ${it.t}`;
+    }
+    case "watch": {
+      const kinds = WL_WTYPES.map(x => x[0]), st = ["want", "watching", "watched"].includes(a.status) ? a.status : "want";
+      await aiAdd("watch", { title:String(a.title || "").trim() || "Untitled", type:kinds.includes(a.kind) ? a.kind : "movie", platform:WL_WPLAT.includes(a.platform) ? a.platform : (a.platform ? "Other" : ""), genre:"", by:"", status:st, plan:"", season:"", ep:"", year:"", notes:"", rating:0, ...(st === "watched" ? { watchedAt:td } : {}), updatedAt:Date.now(), createdAt:Date.now() });
+      return "Added to your watchlist";
+    }
+    case "saving_goal": { const t = num(a.target); if(!(t > 0)) throw new Error("No target amount"); await aiAdd("fin_goals", { name:String(a.name || "Savings goal").trim(), target:t, deadline:/^\d{4}-\d\d-\d\d$/.test(a.deadline || "") ? a.deadline : "", start:0, monthly:0, createdAt:Date.now() }); return "Savings goal created"; }
+    case "debt": {
+      const amount = num(a.amount); if(!(amount > 0)) throw new Error("No amount"); if(!String(a.person || "").trim()) throw new Error("Who is it with?");
+      const dir = a.dir === "lent" ? "lent" : "borrowed";
+      const ref = await aiAdd("fin_debts", { person:String(a.person).trim(), dir, due:/^\d{4}-\d\d-\d\d$/.test(a.due || "") ? a.due : "", note:"", createdAt:Date.now() });
+      await aiAdd("fin_tx", { type:"debt", debtId:ref.id, date:td, note:"", createdAt:Date.now(), ...(a.old ? { noWallet:true } : {}), dir:dir === "lent" ? "out" : "in", amount });
+      return dir === "lent" ? `${a.person} owes you ${money(amount)}` : `You owe ${a.person} ${money(amount)}`;
+    }
+    case "lesson": {
+      const sk = (SK.skills || []).find(s => s.name.toLowerCase() === String(a.skill || "").toLowerCase()) || aiFind(SK.skills || [], a.skill, s => s.name) || {};
+      await aiAdd("lessons", { title:String(a.title || "Lesson").trim(), url:String(a.url || "").trim(), skillId:sk.id || "", kind:/youtu/.test(a.url || "") ? "video" : "task", date:/^\d{4}-\d\d-\d\d$/.test(a.date || "") ? a.date : td, mins:0, by:"", note:"", done:false, notes:"", order:(SK.lessons || []).length, createdAt:Date.now() });
+      return "Lesson added";
+    }
+    case "idea": {
+      const pl = ["x", "li", "ig", "tt", "yt"].includes(a.platform) ? [a.platform] : [];
+      await aiAdd("cc_ideas", { acct:aiAcct(a.account), title:String(a.title || "Idea").trim(), hook:String(a.hook || ""), plats:pl, pri:"med", stage:"idea", tags:[], research:{}, script:{}, caption:"", shots:"", shotDone:[], filmDate:"", contentId:"", createdAt:Date.now(), updatedAt:Date.now() });
+      return "Saved to Ideas";
+    }
+    case "client": { if(!String(a.name || "").trim()) throw new Error("Client needs a name"); await aiAdd("clients", { name:String(a.name).trim(), contact:"", email:"", phone:"", service:String(a.service || ""), retainer:String(a.retainer || ""), status:"active", start:td, notes:String(a.notes || ""), createdAt:Date.now() }); return "Client added"; }
+    case "work_goal": { const t = num(a.target); await aiAdd("goals", { title:String(a.title || "Goal").trim(), category:"Other", unit:String(a.unit || ""), current:0, target:t, deadline:/^\d{4}-\d\d-\d\d$/.test(a.deadline || "") ? a.deadline : "", createdAt:Date.now(), history:[{ at:Date.now(), v:0 }] }); return "Goal added"; }
+  }
+  return aiRun0(a);
+}
+function aiDesc(a){
+  const m = v => num(v) ? money(v) : "";
+  switch(a.type){
+    case "list_add": { const n = Array.isArray(a.items) ? a.items.length : 1; return [`List: ${a.list || "My list"}`, `${n} item${n === 1 ? "" : "s"}: ${clip((Array.isArray(a.items) ? a.items : []).map(x => typeof x === "string" ? x : x.t || x.name || "").join(", "), 70)}`]; }
+    case "list_tick": return [`Tick off: ${a.match}`, a.list || ""];
+    case "watch": return [`Watchlist: ${a.title}`, [a.kind, a.platform].filter(Boolean).join(" · ")];
+    case "saving_goal": return [`Savings goal: ${a.name} ${m(a.target)}`, a.deadline ? `by ${fmt(a.deadline)}` : ""];
+    case "debt": return [a.dir === "lent" ? `${a.person} owes you ${m(a.amount)}` : `You owe ${a.person} ${m(a.amount)}`, a.due ? `by ${fmt(a.due)}` : ""];
+    case "lesson": return [`Lesson: ${a.title}`, [a.skill, a.date ? fmt(a.date) : ""].filter(Boolean).join(" · ")];
+    case "idea": return [`Content idea: ${a.title}`, [a.account || "Z Does Marketing", a.hook].filter(Boolean).join(" · ")];
+    case "client": return [`New client: ${a.name}`, [a.service, a.retainer].filter(Boolean).join(" · ")];
+    case "work_goal": return [`Work goal: ${a.title}`, [a.target ? `target ${a.target} ${a.unit || ""}` : "", a.deadline ? fmt(a.deadline) : ""].filter(Boolean).join(" · ")];
+  }
+  return aiDesc0(a);
+}
+
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -3641,20 +4950,20 @@ let lastView = "";
 function draw(){
   if(!S.uid) return;
   const space = S.view === "settings" || S.view.startsWith("quick") ? (S.space || "work") : spaceOf(S.view);
-  document.body.classList.toggle("qmode", S.view.startsWith("quick"));
+  document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-"));
   S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists");
   mdApply(space); pinQueue();
-  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
   $("#mset").classList.toggle("on", S.view === "settings");
-  $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view);
+  $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view) || S.view.startsWith("cc-");
   const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -4178,7 +5487,7 @@ function viewSettings(){
   <div class="card pinset"><div class="row" style="justify-content:space-between;gap:10px;align-items:flex-start"><div><h2 style="margin:0">&#128204; Your day in the notification bar</h2><div class="small muted" style="margin-top:4px">${pinOn() && perm() === "granted" ? "On. Pull down your notifications to see today's tasks, posts, habits and spending, with + Spent and + Task buttons. It refreshes every time you use the app." : "Puts a small card in your phone's notification bar: tasks, posts, habits and spending for today, with + Spent and + Task buttons."}</div></div><button class="btn ${pinOn() ? "ghost" : "accent"}" data-act="pin:toggle">${pinOn() ? "Turn off" : "Turn on"}</button></div>
     ${pinOn() ? `<div class="pinprev"><b>${esc(pinSummary().title)}</b><span>${esc(pinSummary().body).replace(/\n/g, "<br>")}</span><em><i>+ Spent</i><i>+ Task</i></em></div>` : ""}
     <details class="small" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">Good to know</summary><p>If you swipe it away, it comes back the next time you open the app. Tapping it opens Quick add. If nothing shows, check that notifications are allowed for this site (or the installed app) in your phone's Settings, under Apps, then Notifications.</p></details></div>
-  <div class="card aiset"><div class="row" style="justify-content:space-between;gap:10px"><div><h2 style="margin:0">&#10022; Voice assistant</h2><div class="small muted" style="font-weight:600;margin-top:4px">${aiReady() ? `Connected to ${esc((aiPKey() ? AIP[aiProv()] : AIP.gemini).name.split(" (")[0])}. Every form also has a Fill for me bar: talk or type and it fills the fields.` : "Talk or type, and it fills in tasks, reminders, money, habits, posts, goals and plans. Works with Gemini, Groq, Claude or OpenAI."}</div></div><button class="btn ${aiReady() ? "ghost" : "accent"}" data-act="ai:setup">${aiReady() ? "Change brain" : "Set up"}</button></div></div>
+  <div class="card aiset"><div class="row" style="justify-content:space-between;gap:10px"><div><h2 style="margin:0">&#10022; Assistant</h2><div class="small muted" style="font-weight:600;margin-top:4px">${aiReady() ? `Connected to ${esc((aiPKey() ? AIP[aiProv()] : AIP.gemini).name.split(" (")[0])}. Every form also has a Fill for me bar: talk or type and it fills the fields.` : "Talk or type, and it fills in tasks, reminders, money, lists, watchlist, habits, posts, goals and plans, and answers questions about them. Works with Claude, Groq, OpenAI or Gemini."}</div></div><button class="btn ${aiReady() ? "ghost" : "accent"}" data-act="ai:setup">${aiReady() ? "Change brain" : "Set up"}</button></div></div>
   <div class="set">
     <div class="card"><h2>Reminders</h2>
       <div class="row" style="margin:6px 0 4px">${st}${p !== "granted" && !window.ZDM_PREVIEW ? `<button class="btn sm accent" data-act="notifon">Turn on notifications</button>` : ""}${p === "granted" ? `<button class="btn sm" data-act="notiftest">Send a test</button>` : ""}</div>
@@ -5371,7 +6680,7 @@ function viewCBoard(){
   return `<div class="head"><div><h1>${tbl ? "Table" : "Board"}</h1><div class="sub">${label}: ${L.length} post${L.length === 1 ? "" : "s"}${CT.client ? ` for ${esc(clientName(CT.client))}` : ""}. ${tbl ? "Change status right in the table, tap a title to open it." : "Drag a card to change its status, or tap it."}</div></div><div class="row"><div class="seg">${[["board", "Board"], ["table", "Table"]].map(([v, l]) => `<button class="${(CT.bmode || "board") === v ? "on" : ""}" data-act="c:bmode" data-v="${v}">${l}</button>`).join("")}</div><button class="btn accent" data-act="c:new">+ Post</button></div></div>
   ${cFilterBar(true)}
   ${tbl ? `<div class="card scroll" style="padding:0"><table class="ttable"><thead><tr><th>Date</th><th>Client</th><th>Post</th><th class="hm">Format</th><th class="hm">Platform</th><th>Status</th></tr></thead><tbody>${L.map(x => `<tr><td style="white-space:nowrap;font-weight:700;${x.status !== "posted" && x.date < today() ? "color:var(--berry)" : ""}">${parse(x.date).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}</td><td style="white-space:nowrap"><span class="dotc" style="background:${clientColor(x.clientId)}"></span>${esc(clientName(x.clientId))}</td><td class="t" data-act="c:open" data-id="${esc(x.id)}">${esc(clip(cTitle(x), 90))}</td><td class="hm">${esc(clip(x.format || "", 24))}</td><td class="hm small">${esc(clip(x.platform || "", 30))}</td><td>${cStatSel(x)}</td></tr>`).join("") || `<tr><td colspan="6" class="muted">Nothing in this range.</td></tr>`}</tbody></table></div>`
-  : `<div class="board">${CSTAT.map(([s, label, bg]) => { const cs = L.filter(x => x.status === s); return `<div class="ccol" data-status="${s}"><div class="ccolh" style="background:${bg}"><b>${label}</b><span>${cs.length}</span></div><div class="ccolb">${cs.map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Drop here</div>`}</div></div>`; }).join("")}</div>`}`;
+  : `<div class="board">${CSTAT.map(([s, label, bg]) => { const cs = L.filter(x => x.status === s); return `<div class="ccol" data-status="${s}"><div class="ccolh" style="--hb:${bg}"><b>${label}</b><span>${cs.length}</span></div><div class="ccolb">${cs.map(x => cCard(x, !CT.client)).join("") || `<div class="cdrop">Drop here</div>`}</div></div>`; }).join("")}</div>`}`;
 }
 function nChip(x){
   const st = CSTAT.find(s => s[0] === x.status) || CSTAT[0];
@@ -6876,7 +8185,7 @@ function hRow(h, d, compact = false){
   return `<div class="hrow ${done ? "done" : ""} ${compact ? "compact" : ""}" style="--hc:${h.color || "var(--pink)"}"><div class="hmain" data-act="h:edit" data-id="${esc(h.id)}"><b>${esc(h.name)}</b><span>${h.time ? `${esc(h.time)}${h.end ? `&ndash;${esc(h.end)}` : ""} &middot; ` : ""}${c}/${t}${h.note && !compact ? ` &middot; ${esc(clip(h.note, 60))}` : ""}</span></div><div class="hdots ${(h.labels || []).length && !compact ? "lab" : ""}">${dots}</div></div>`;
 }
 function hTodayCard(){
-  if(S.mode === "work") return "";
+  if(S.mode !== "personal") return "";
   const d = today(), hs = hToday(d); if(!hs.length) return "";
   const sc = hDayScore(d);
   return `<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Habits today</h2><button class="icon" data-act="goto" data-view="habits">${sc.p}% &middot; Open</button></div><div class="bar" style="margin:10px 0 4px"><i style="width:${sc.p}%"></i></div>${hs.map(h => hRow(h, d, true)).join("")}</div>`;
@@ -7678,11 +8987,11 @@ const AI = { cfg:{}, rec:null, chunks:[], stream:null, busy:false, history:[], p
 const aiKey = () => (AI.cfg.key || "").trim();
 const aiGroqKey = () => (AI.cfg.groqKey || "").trim();
 const AIP = {
-  gemini:{ name:"Gemini (Google)", keyF:"key" },
-  groq:{ name:"Groq (Llama, free and very fast)", keyF:"groqKey", url:"https://api.groq.com/openai/v1/chat/completions", fast:"llama-3.1-8b-instant", write:"llama-3.3-70b-versatile" },
-  claude:{ name:"Claude (Anthropic, paid per use)", keyF:"claudeKey", fast:"claude-haiku-5-5", write:"claude-sonnet-5-5" },
+  groq:{ name:"Groq (free and very fast)", keyF:"groqKey", url:"https://api.groq.com/openai/v1/chat/completions", fast:"llama-3.3-70b-versatile", write:"llama-3.3-70b-versatile" },
+  claude:{ name:"Claude (best answers, paid per use)", keyF:"claudeKey", fast:"claude-haiku-5-5", write:"claude-sonnet-5-5" },
   openai:{ name:"ChatGPT models (OpenAI, paid per use)", keyF:"openaiKey", url:"https://api.openai.com/v1/chat/completions", fast:"gpt-4.1-mini", write:"gpt-4.1" },
-  openrouter:{ name:"OpenRouter (many models, one key)", keyF:"orKey", url:"https://openrouter.ai/api/v1/chat/completions", fast:"openrouter/auto", write:"openrouter/auto" }
+  openrouter:{ name:"OpenRouter (many models, one key)", keyF:"orKey", url:"https://openrouter.ai/api/v1/chat/completions", fast:"openrouter/auto", write:"openrouter/auto" },
+  gemini:{ name:"Gemini (Google)", keyF:"key" }
 };
 const aiProv = () => AIP[AI.cfg.provider] ? AI.cfg.provider : "gemini";
 const aiPKey = (p = aiProv()) => (AI.cfg[AIP[p].keyF] || "").trim();
@@ -7739,7 +9048,7 @@ async function aiGemini({ system, contents, json = true, kind = "fast", temperat
   }
   throw new Error(/demand|overload/i.test(lastErr) ? "Gemini is overloaded right now. Try again in a minute." : (lastErr || "Gemini didn't answer"));
 }
-async function aiOther({ system, contents, json = true, temperature = .3, kind = "fast" }){
+async function aiOther0({ system, contents, json = true, temperature = .3, kind = "fast" }){
   const p = aiProv(), P = AIP[p], key = aiPKey(p);
   const model = (AI.cfg.pmodel && AI.cfg.pmodel !== "auto") ? AI.cfg.pmodel : (kind === "fast" ? P.fast : P.write);
   const msgs = contents.map(c => ({ role:c.role === "model" ? "assistant" : "user", content:(c.parts || []).map(x => x.text || "").join("\n") }));
@@ -7772,7 +9081,7 @@ async function aiGen(opts){
 }
 const aiJSON = txt => { try { return JSON.parse(String(txt || "").replace(/^\s*```(?:json)?/i, "").replace(/```\s*$/, "").trim()); } catch(e){ const m = String(txt || "").match(/\{[\s\S]*\}/); if(m){ try { return JSON.parse(m[0]); } catch(e2){} } return null; } };
 
-function aiContext(){
+function aiContext0(){
   const td = today(), d = parse(td);
   const cats = MC().cats.map(c => `${c.id}=${c.name}`).join(", ");
   const open = S.tasks.filter(t => t.status !== "done").slice(0, 40).map(t => `- ${t.title}${t.due ? ` (due ${t.due})` : ""}`).join("\n");
@@ -7811,7 +9120,7 @@ Action types (use only these; omit fields you don't know; dates as YYYY-MM-DD, t
 {"type":"experience_spent","match":"experience name words","amount":0,"line":"transport|activity|food|outfit|other"}
 {"type":"wish","name":"","price":0,"category":"Wardrobe|Beauty|Skincare|Home|Travel|Health|Fitness|Career|Phone and tech|Other"}
 Rules: resolve relative dates ("tomorrow", "next Friday", "end of the month") to real dates. "Remind me" means a reminder action. Spending in the past tense is an expense; future buying intent is a planned_buy. Split a message into several actions when it mentions several things. Never invent amounts. If nothing actionable, return an empty actions list and a helpful reply.`;
-function aiDesc(a){
+function aiDesc0(a){
   const m = v => num(v) ? money(v) : "";
   switch(a.type){
     case "task": return [`Task: ${a.title}`, [a.client, a.due ? fmt(a.due) : "", a.time, a.priority].filter(Boolean).join(" · ")];
@@ -7839,7 +9148,7 @@ function aiDesc(a){
 }
 const aiFind = (list, words, key) => { const w = String(words || "").toLowerCase().split(/\s+/).filter(x => x.length > 2); let best = null, sc = 0; list.forEach(x => { const t = String(key(x) || "").toLowerCase(); const s = w.filter(q => t.includes(q)).length; if(s > sc){ sc = s; best = x; } }); return best; };
 const aiClient = n => n ? (S.clients.find(c => c.name.toLowerCase() === String(n).toLowerCase()) || aiFind(S.clients, n, c => c.name) || {}).id || "" : "";
-async function aiRun(a){
+async function aiRun0(a){
   const td = today();
   switch(a.type){
     case "task": case "reminder":
@@ -7880,7 +9189,7 @@ async function aiToWav(blob){
 
 async function aiCall(parts){
   if(!aiReady()) throw new Error("Add an AI key in Settings first (Gemini, Groq, Claude or OpenAI)");
-  const out0 = await aiGen({ system:AI_SYS + "\n\n" + aiContext(), contents:[...AI.history.slice(-6), { role:"user", parts }], json:true, kind:"fast", temperature:.2 });
+  const out0 = await aiGen({ system:AI_SYS + AI_SYS2 + "\n\n" + aiContext(), contents:[...AI.history.slice(-6), { role:"user", parts }], json:true, kind:"fast", temperature:.2 });
   let out = aiJSON(out0.text) || { reply:out0.text || "I didn't catch that.", actions:[] };
   const userText = parts.find(p => p.text && !p.text.startsWith("(voice"))?.text || out.transcript || "(voice note)";
   AI.history.push({ role:"user", parts:[{ text:userText }] }, { role:"model", parts:[{ text:JSON.stringify({ reply:out.reply, actions:out.actions }) }] });
@@ -7977,7 +9286,7 @@ function aiOpen(){
 }
 function aiSetup(){
   const c = AI.cfg;
-  const pv = aiProv();
+  const pv = AIP[c.provider] ? c.provider : (c.key ? "gemini" : "groq");
   const keyRow = (p, ph, link) => `<div class="full aipk" data-pk="${p}" ${p === pv || p === "gemini" ? "" : "hidden"}><label for="f_${AIP[p].keyF}">${p === "gemini" ? "Gemini API key" + (pv === "gemini" ? "" : " (optional backup, and needed for recorded voice)") : AIP[p].name.split(" (")[0] + " API key"}</label><input id="f_${AIP[p].keyF}" name="${AIP[p].keyF}" type="password" autocomplete="off" placeholder="${ph}" value="${esc(c[AIP[p].keyF] || "")}"><p class="small muted" style="margin:4px 0 0;font-weight:600">Get one at <a href="${link}" target="_blank" rel="noopener">${link.replace("https://", "")}</a></p></div>`;
   modal("Assistant settings", `<p class="small" style="font-weight:600;margin-top:0">Pick the brain you like. Keys stay in your own account and calls go straight from your phone to that company.</p>
     <div class="fgrid">
@@ -7988,7 +9297,7 @@ function aiSetup(){
       <div class="full"><label for="f_voice">Voice</label><select id="f_voice" name="voice"><option value="device" ${c.voice !== "gemini" ? "selected" : ""}>Instant: your phone turns speech into text</option><option value="gemini" ${c.voice === "gemini" ? "selected" : ""}>Send the recording to Gemini (slower, better with heavy Pidgin)</option></select></div>
       <div class="full"><label class="chk2"><input type="checkbox" name="auto" ${c.auto !== false ? "checked" : ""}> Auto mode: do what I say straight away (there's an Undo button)</label></div>
     </div>
-    <p class="small muted" style="font-weight:600;margin-bottom:0">Free options: Gemini and Groq. Claude and OpenAI charge a little per use from credit you add on their sites. If your chosen brain fails and you have a Gemini key, Gemini steps in.</p>`, "Save", async d => {
+    <p class="small muted" style="font-weight:600;margin-bottom:0">Best pick: <b>Claude</b> if you want the smartest answers (a few naira a day from credit you add), or <b>Groq</b> if you want it free and instant. Keys stay in your own account and calls go straight from your device to that company. Gemini is only used if it is your chosen brain or you also add a Gemini key as a backup.</p>`, "Save", async d => {
     const data = { provider:AIP[d.provider] ? d.provider : "gemini", voice:d.voice || "device", auto:!!d.auto, model:(d.model || "auto").trim() || "auto", pmodel:(d.pmodel || "auto").trim() || "auto" };
     Object.values(AIP).forEach(P => { data[P.keyF] = (d[P.keyF] || "").trim(); if(data[P.keyF] && !/^[\w.-]{20,}$/.test(data[P.keyF])) throw new Error(`That ${P.name.split(" (")[0]} key doesn't look right`); });
     if(!data[AIP[data.provider].keyF]) throw new Error(`Add your ${AIP[data.provider].name.split(" (")[0]} key, or pick another brain`);
@@ -8007,7 +9316,7 @@ document.addEventListener("click", async e => {
     if(act === "ai:auto"){ AI.cfg.auto = !aiAuto(); aiPaint(); toast(aiAuto() ? "Auto mode on: I'll act straight away" : "Auto mode off: I'll ask first"); setDoc(dref("settings", "ai"), { auto:AI.cfg.auto }, { merge:true }).catch(() => {}); }
     if(act === "ai:mic"){ if(AI.busy) return; if(AI.rec || AI.sr) await aiStopRec(); else await aiStartRec(); }
     if(act === "ai:do"){ const m = AI.log[Number(el.dataset.m)]; el.disabled = true; const ok = await aiDo(m); toast(ok ? `Done: ${ok} thing${ok === 1 ? "" : "s"} updated` : "Nothing was changed"); aiPaint(); }
-    if(act === "ai:undo"){ const m = AI.log[Number(el.dataset.m)]; if(!m || !m.undo) return; for(const [c, id] of m.undo){ try { await deleteDoc(dref(c, id)); } catch(err){} } const n = m.undo.length; m.undo = []; m.acts.forEach(x => { if(x.st === "ok"){ x.st = "skip"; x.res = "undone"; } }); toast(`Undid ${n} thing${n === 1 ? "" : "s"}`); aiPaint(); }
+    if(act === "ai:undo"){ const m = AI.log[Number(el.dataset.m)]; if(!m || !m.undo) return; for(const u of m.undo){ try { typeof u === "function" ? await u() : await deleteDoc(dref(u[0], u[1])); } catch(err){} } const n = m.undo.length; m.undo = []; m.acts.forEach(x => { if(x.st === "ok"){ x.st = "skip"; x.res = "undone"; } }); toast(`Undid ${n} thing${n === 1 ? "" : "s"}`); aiPaint(); }
   } catch(err){ if(AI.stream){ AI.stream.getTracks().forEach(t => t.stop()); AI.stream = null; AI.rec = null; } toast(/denied|NotAllowed/i.test(err.message + err.name) ? "Allow microphone access to talk to the assistant" : err.message); aiPaint(); }
 });
 document.addEventListener("change", e => { const v = e.target.dataset && e.target.dataset.ai; if(!v) return; const [mi, i] = v.split(":").map(Number); const x = AI.log[mi]?.acts?.[i]; if(x) x.on = e.target.checked; });
