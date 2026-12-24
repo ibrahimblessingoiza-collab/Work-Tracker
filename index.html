@@ -4572,7 +4572,7 @@ async function ccSaveAcct(id, patch){ await ccSaveCfg({ accts:{ [id]:patch } });
 /* ---------- live data ---------- */
 function ccListen(){
   const rr = () => { if(S.view.startsWith("cc-") && !document.activeElement?.closest?.(".ccstudio,.ccnotes,.ccz textarea,.ccset,.dsbox,.agset")) render(); };
-  mbListen(); dsListen(); dsAssetsListen(); agListen();
+  mbListen(); agListen();
   unsubs.push(onSnapshot(dref("settings", "cc"), snap => { CC.cfg = snap.exists() ? snap.data() : {}; CC.loaded.cfg = true; rr(); }));
   unsubs.push(onSnapshot(col("cc_stats"), snap => { CC.stats = {}; snap.docs.forEach(d => CC.stats[d.id] = d.data()); CC.loaded.stats = true; rr(); }));
   unsubs.push(onSnapshot(col("cc_trends"), snap => { CC.trends = {}; snap.docs.forEach(d => CC.trends[d.id] = d.data()); CC.loaded.trends = true; rr(); }));
@@ -4585,11 +4585,11 @@ const CC_NAV = [
   ["Command", [["cc-home", "Home"], ["cc-clients", "Clients"]]],
   ["Analytics", [["cc-overview", "Overview"], ["cc-platforms", "Platforms"], ["cc-posts", "Posts"]]],
   ["Listen", [["cc-trends", "Trending topics"]]],
-  ["Planner", [["cc-ideas", "Ideas"], ["cc-studio", "Studio"], ["cc-design", "Design studio"], ["cc-cal", "Calendar"]]],
+  ["Planner", [["cc-ideas", "Ideas"], ["cc-studio", "Studio"], ["cc-cal", "Calendar"]]],
   ["Z is the greatest", [["cc-z", "Ask Z"], ["cc-agents", "Daily briefs"]]]
 ];
 const MB_NAV = [["Z the Buyer", [["mb-home", "Dashboard"], ["mb-vendors", "Suppliers"], ["mb-bookings", "Bookings"], ["mb-clients", "By client"]]]];
-const CC_TABS = [["cc-home", "Home"], ["cc-overview", "Stats"], ["cc-design", "Design"], ["cc-z", "Ask Z"]];
+const CC_TABS = [["cc-home", "Home"], ["cc-overview", "Stats"], ["cc-agents", "Briefs"], ["cc-z", "Ask Z"]];
 const MB_TABS = [["mb-home", "Home"], ["mb-vendors", "Suppliers"], ["mb-bookings", "Bookings"], ["mb-clients", "Clients"]];
 const CC_ICO = {
   "cc-home":'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/>', "cc-clients":'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/>',
@@ -5601,908 +5601,6 @@ document.addEventListener("change", e => {
   if(t.id === "f_cat" && t.closest("#modal")){ const s = $("#f_sub"); if(s && !s.value) s.placeholder = (MB_SUBS[t.value] || [""])[0] || "Type"; }
 });
 
-/* ================= v37: Design Studio. Carousels, Stories, Reel covers, thumbnails ================= */
-const DS = { list:[], loaded:false, open:"", sel:0, tab:"content", busy:"", warn:{}, draft:{ fmt:"carousel", mode:"idea", n:6, text:"", insp:[], recipe:"auto" }, prev:false };
-const DS_FMT = {
-  carousel:{ n:"Carousel", w:1080, h:1440, multi:true, ico:"▦", sub:"3:4, swipeable" },
-  portrait:{ n:"Single post", w:1080, h:1440, multi:false, ico:"▮", sub:"3:4, one page" },
-  story:{ n:"Story", w:1080, h:1920, multi:true, ico:"▯", sub:"9:16 frames" },
-  cover:{ n:"Reel cover", w:1080, h:1920, multi:false, ico:"▶", sub:"9:16, grid safe" },
-  thumb:{ n:"Thumbnail", w:1280, h:720, multi:false, ico:"▭", sub:"16:9 YouTube" },
-  li:{ n:"LinkedIn PDF", w:1080, h:1350, multi:true, ico:"in", sub:"4:5 document post" }
-};
-const DS_REC = {
-  soft:{ n:"Soft minimal", d:"Arch photo frames, lots of space, soft gradient" },
-  editorial:{ n:"Editorial", d:"Magazine layout, big serif headline, thin rules, numbers" },
-  bold:{ n:"Bold type", d:"Huge stacked words, outlined letters, slanted banner" },
-  scrapbook:{ n:"Scrapbook", d:"Polaroid photo, tape, lined note card, handwriting" },
-  y2k:{ n:"Y2K", d:"Chrome headline, glossy pill, retro computer window" }
-};
-const DS_FONTS = ["Bricolage Grotesque", "DM Sans", "Playfair Display", "Fraunces", "Instrument Serif", "Inter", "Poppins", "Montserrat", "Space Grotesk", "Syne", "Archivo Black", "Anton", "Bebas Neue", "Caveat", "IBM Plex Mono"];
-const DS_TEX = [["none", "None"], ["grain", "Grain"], ["paper", "Paper"], ["grid", "Grid"], ["dots", "Dots"]];
-const DS_KIT0 = { bg:"#FAF6EB", ink:"#2A2620", acc:"#74308A", acc2:"#4F6B1F", soft:"#EDE5FC", pop:"#FFE06F", hf:"Bricolage Grotesque", bf:"DM Sans", tex:"grain", handle:"@zdoesmarketing" };
-
-/* ---------- data ---------- */
-function dsListen(){
-  unsubs.push(onSnapshot(col("cc_designs"), snap => { DS.list = snap.docs.map(d => { const srv = { id:d.id, ...d.data() }, loc = DS.list.find(x => x.id === d.id); return loc && d.id === DS.open && (loc.updatedAt || 0) > (srv.updatedAt || 0) ? loc : srv; }).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)); DS.loaded = true; if(S.view === "cc-design" && !DS.open && !document.activeElement?.closest?.(".dsbox")) render(); }));
-}
-const dsFmt = d => DS_FMT[d && d.fmt === "square" ? "portrait" : d && d.fmt] || DS_FMT.carousel;
-const dsPages = d => dsFmt(d).multi ? (d.slides || []) : (d.slides || []).slice(0, 1);
-const dsCur = () => DS.list.find(x => x.id === DS.open);
-let dsSaveT = 0;
-function dsSave(d, patch, now = false){
-  Object.assign(d, patch, { updatedAt:Date.now() });
-  clearTimeout(dsSaveT);
-  const go = async () => {
-    const data = { ...d }; delete data.id;
-    try { data.thumb = await dsThumb(d); } catch(e){}
-    const size = JSON.stringify(data).length;
-    if(size > 950000){ toast("This design is too heavy to save. Use smaller or fewer photos."); return; }
-    try { await setDoc(dref("cc_designs", d.id), data); } catch(err){ toast(err.message || "Couldn't save the design"); }
-  };
-  if(now) return go(); dsSaveT = setTimeout(go, 700);
-}
-
-/* ---------- fonts ---------- */
-let dsFontsIn = false;
-function dsFontLink(){
-  if(dsFontsIn) return; dsFontsIn = true;
-  const fam = DS_FONTS.map(f => "family=" + f.replace(/ /g, "+") + (["Archivo Black", "Anton", "Bebas Neue", "Instrument Serif"].includes(f) ? "" : f === "Caveat" ? ":wght@500;700" : f === "IBM Plex Mono" ? ":wght@400;500" : ":wght@400;500;700;800")).join("&");
-  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = `https://fonts.googleapis.com/css2?${fam}&display=swap`; document.head.appendChild(l);
-}
-async function dsFontsReady(k){
-  dsFontLink();
-  const fams = [k.hf, k.bf, "Caveat", "IBM Plex Mono"];
-  try { await Promise.race([Promise.all(fams.flatMap(f => [document.fonts.load(`800 40px "${f}"`), document.fonts.load(`400 40px "${f}"`)])), new Promise(r => setTimeout(r, 2500))]); } catch(e){}
-}
-
-/* ---------- drawing helpers ---------- */
-const dsLum = hex => { const m = String(hex || "").replace("#", "").match(/.{2}/g); if(!m) return 1; const [r, g, b] = m.map(x => parseInt(x, 16) / 255).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4)); return .2126 * r + .7152 * g + .0722 * b; };
-const dsOn = (bg, ink) => Math.abs(dsLum(bg) - dsLum(ink)) > .35 ? ink : dsLum(bg) > .45 ? "#1A1720" : "#FFFFFF";
-function dsWrap(ctx, text, maxW){
-  const out = [];
-  String(text || "").split("\n").forEach(par => {
-    const words = par.split(/\s+/).filter(Boolean); let line = "";
-    if(!words.length){ out.push(""); return; }
-    words.forEach(w => { const t = line ? line + " " + w : w; if(ctx.measureText(t).width > maxW && line){ out.push(line); line = w; } else line = t; });
-    out.push(line);
-  });
-  return out;
-}
-/* shrink until it fits; report when it can't */
-function dsFit(ctx, text, { fam, wt = 700, maxW, maxH, size, min = 22, lh = 1.12, upper = false, track = 0 }){
-  text = upper ? String(text || "").toUpperCase() : String(text || "");
-  for(let s = size; s >= min; s -= Math.max(1, Math.round(s * .06))){
-    ctx.font = `${wt} ${s}px "${fam}"`; if(track) ctx.letterSpacing = track + "px";
-    const lines = dsWrap(ctx, text, maxW), h = lines.length * s * lh;
-    const wide = lines.some(l => ctx.measureText(l).width > maxW * 1.02);
-    if(h <= maxH && !wide) return { s, lines, h, over:false };
-  }
-  ctx.font = `${wt} ${min}px "${fam}"`; const lines = dsWrap(ctx, text, maxW);
-  return { s:min, lines, h:lines.length * min * lh, over:true };
-}
-function dsText(ctx, fit, x, y, { color, align = "left", lh = 1.12, fam, wt = 700, stroke = "", fill = true, track = 0 }){
-  ctx.font = `${wt} ${fit.s}px "${fam}"`; ctx.textAlign = align; ctx.textBaseline = "top"; ctx.letterSpacing = track ? track + "px" : "0px";
-  fit.lines.forEach((l, i) => { const yy = y + i * fit.s * lh; if(fill){ ctx.fillStyle = color; ctx.fillText(l, x, yy); } if(stroke){ ctx.lineWidth = Math.max(2, fit.s / 26); ctx.strokeStyle = stroke; ctx.strokeText(l, x, yy); } });
-  ctx.letterSpacing = "0px";
-  return y + fit.h;
-}
-function dsRR(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h, r) : ctx.rect(x, y, w, h); }
-const dsImgCache = new Map();
-function dsImg(src){
-  if(!src) return Promise.resolve(null);
-  if(dsImgCache.has(src)) return dsImgCache.get(src);
-  const p = new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
-  dsImgCache.set(src, p); return p;
-}
-function dsCover(ctx, img, x, y, w, h){ const r = Math.max(w / img.width, h / img.height), iw = img.width * r, ih = img.height * r; ctx.drawImage(img, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih); }
-let dsNoise = null;
-function dsTexture(ctx, W, H, tex, ink){
-  ctx.save();
-  if(tex === "grain"){
-    if(!dsNoise){ dsNoise = document.createElement("canvas"); dsNoise.width = dsNoise.height = 180; const c = dsNoise.getContext("2d"), d = c.createImageData(180, 180); for(let i = 0; i < d.data.length; i += 4){ const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 22; } c.putImageData(d, 0, 0); }
-    ctx.globalCompositeOperation = "multiply"; ctx.globalAlpha = .55; ctx.fillStyle = ctx.createPattern(dsNoise, "repeat"); ctx.fillRect(0, 0, W, H);
-  } else if(tex === "paper"){
-    ctx.globalAlpha = .06; ctx.strokeStyle = ink; for(let i = 0; i < 70; i++){ ctx.lineWidth = Math.random() * 1.4; ctx.beginPath(); const x = Math.random() * W, y = Math.random() * H; ctx.moveTo(x, y); ctx.lineTo(x + Math.random() * 140 - 70, y + Math.random() * 30 - 15); ctx.stroke(); }
-  } else if(tex === "grid"){
-    ctx.globalAlpha = .07; ctx.strokeStyle = ink; ctx.lineWidth = 1.5; const g = Math.round(W / 14); for(let x = g; x < W; x += g){ ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); } for(let y = g; y < H; y += g){ ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
-  } else if(tex === "dots"){
-    ctx.globalAlpha = .1; ctx.fillStyle = ink; const g = Math.round(W / 22); for(let x = g / 2; x < W; x += g) for(let y = g / 2; y < H; y += g){ ctx.beginPath(); ctx.arc(x, y, 2.4, 0, 7); ctx.fill(); }
-  }
-  ctx.restore();
-}
-
-/* ---------- the recipes ---------- */
-async function dsDraw(cv, d, i, opts = {}){
-  const f = dsFmt(d), W = f.w, H = f.h, k = { ...DS_KIT0, ...(d.kit || {}) }, sl = (d.slides || [])[i] || {}, n = dsPages(d).length;
-  cv.width = W; cv.height = H;
-  const ctx = cv.getContext("2d"); ctx.clearRect(0, 0, W, H);
-  const img = await dsImgK(dsSrc(sl.img)), land = W > H, tall = H / W > 1.6;
-  if(k.logo) await dsImgK(dsSrc(k.logo));
-  const rec = d.recipe || "soft", kind = sl.kind || (i === 0 ? "cover" : i === n - 1 && n > 2 ? "close" : "content");
-  const P = Math.round(W * (land ? .06 : .085));
-  const top = tall ? Math.round(H * .14) : P, bot = tall ? Math.round(H * .2) : P;
-  const area = { x:P, y:top, w:W - 2 * P, h:H - top - bot };
-  const fn = { soft:dsSoft, editorial:dsEditorial, bold:dsBold, scrapbook:dsScrap, y2k:dsY2K, ...DS_FNS }[rec] || dsSoft;
-  const st = { ctx, W, H, k, sl, i, n, img, kind, area, land, tall, P, over:false, shift:0 };
-  if(fn.center && !land){
-    const tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
-    const st0 = { ...st, ctx:tmp.getContext("2d"), shift:0 }; fn(st0);
-    if(st0.endY && fn.center === "win") st.winH = Math.min(area.h, Math.max(area.h * .55, st0.endY - area.y + W * .06));
-    else if(st0.endY) st.shift = Math.max(0, (area.y + area.h - st0.endY) / 2 * .85);
-  }
-  const over = await dsLayers(ctx, d, i, W, H, opts, async () => { fn(st); dsTexture(ctx, W, H, k.tex, k.ink); return st.over; });
-  st.over = over;
-  if(opts.guide && d.fmt === "cover"){ ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.85)"; ctx.setLineDash([18, 12]); ctx.lineWidth = 4; const gh = W * 4 / 3; ctx.strokeRect(6, (H - gh) / 2, W - 12, gh); ctx.font = `600 26px "DM Sans"`; ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fillText("Shows on your profile grid", 24, (H - gh) / 2 + 16); ctx.restore(); }
-  return st.over;
-}
-const dsHead = sl => sl.head || "";
-const dsItems = sl => (sl.items && sl.items.length ? sl.items : String(sl.body || "").split("\n").filter(Boolean));
-function dsBodyBlock(st, x, y, w, maxH, color, { center = false, list = false, num = true, size } = {}){
-  const { ctx, k, sl, kind, W } = st;
-  if(kind === "list" || list){
-    const items = dsItems(sl).slice(0, 7); if(!items.length) return y;
-    const each = Math.min(maxH / items.length, W * .12);
-    let yy = y;
-    items.forEach((t, j) => {
-      const fit = dsFit(ctx, t, { fam:k.bf, wt:500, maxW:w - W * .09, maxH:each * .92, size:Math.round(W * .038), min:Math.round(W * .022), lh:1.25 });
-      if(fit.over) st.over = true;
-      ctx.fillStyle = k.acc; dsRR(ctx, x, yy + 2, W * .058, W * .058, W * .029); ctx.fill();
-      ctx.fillStyle = dsOn(k.acc, "#FFFFFF"); ctx.font = `700 ${Math.round(W * .03)}px "${k.bf}"`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(num ? String(j + 1) : "✓", x + W * .029, yy + 2 + W * .029);
-      dsText(ctx, fit, x + W * .085, yy + 4, { color, fam:k.bf, wt:500, lh:1.25 });
-      yy += Math.max(fit.h, W * .058) + W * .028;
-    });
-    return yy;
-  }
-  if(!sl.body) return y;
-  const fit = dsFit(ctx, sl.body, { fam:k.bf, wt:400, maxW:w, maxH, size:size || Math.round(W * (st.land ? .03 : .04)), min:Math.round(W * .022), lh:1.38 });
-  if(fit.over) st.over = true;
-  return dsText(ctx, fit, center ? x + w / 2 : x, y, { color, fam:k.bf, wt:400, lh:1.38, align:center ? "center" : "left" });
-}
-function dsFoot(st, color, { center = false, swipe = true } = {}){
-  const { ctx, k, W, H, i, n, P, tall } = st, y = H - (tall ? H * .16 : P * .78);
-  ctx.font = `600 ${Math.round(W * .022)}px "${k.bf}"`; ctx.fillStyle = color; ctx.globalAlpha = .75; ctx.textBaseline = "middle";
-  ctx.textAlign = center ? "center" : "left"; ctx.fillText(k.handle || "", center ? W / 2 : P, y);
-  if(!center && n > 1){ ctx.textAlign = "right"; ctx.fillText(swipe && i < n - 1 ? (i === 0 ? "Swipe  →" : `${i + 1} / ${n}`) : `${i + 1} / ${n}`, W - P, y); }
-  ctx.globalAlpha = 1;
-}
-function dsCta(st, x, y, label, bg, fg){ const { ctx, k, W } = st; ctx.font = `700 ${Math.round(W * .032)}px "${k.bf}"`; const tw = ctx.measureText(label).width, ph = W * .075; ctx.fillStyle = bg; dsRR(ctx, x, y, tw + W * .09, ph, ph / 2); ctx.fill(); ctx.fillStyle = fg; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(label, x + W * .045, y + ph / 2); return y + ph; }
-
-function dsSoft(st){
-  const { ctx, W, H, k, sl, img, kind, area, land } = st;
-  const g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, k.soft); g.addColorStop(1, k.bg); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = k.pop; ctx.beginPath(); ctx.arc(W * .92, H * .08, W * .22, 0, 7); ctx.fill(); ctx.restore();
-  const ink = dsOn(k.bg, k.ink); let y = area.y;
-  if(land){
-    if(img){ ctx.save(); const aw = W * .38, ax = W - area.x - aw, ay = area.y; dsRR(ctx, ax, ay, aw, area.h, [aw / 2, aw / 2, 24, 24]); ctx.clip(); dsCover(ctx, img, ax, ay, aw, area.h); ctx.restore(); }
-    const fit = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:img ? W * .48 : area.w, maxH:area.h * .78, size:Math.round(W * .085), min:40, lh:1.02 }); if(fit.over) st.over = true;
-    const yy = area.y + (area.h - fit.h) / 2 - (sl.body ? W * .02 : 0); dsText(ctx, fit, area.x, yy, { color:ink, fam:k.hf, wt:800, lh:1.02 });
-    if(sl.body){ ctx.font = `500 ${Math.round(W * .028)}px "${k.bf}"`; ctx.fillStyle = k.acc; ctx.textBaseline = "top"; ctx.textAlign = "left"; ctx.fillText(sl.body.split("\n")[0], area.x, yy + fit.h + W * .02); }
-    return;
-  }
-  y += st.shift || 0;
-  if(img){ const aw = kind === "cover" ? area.w * .74 : area.w * .6, ah = kind === "cover" ? area.h * .5 : area.h * .36, ax = (W - aw) / 2; ctx.save(); dsRR(ctx, ax, y, aw, ah, [aw / 2, aw / 2, 28, 28]); ctx.clip(); dsCover(ctx, img, ax, y, aw, ah); ctx.restore(); y += ah + W * .05; }
-  if(kind !== "cover" && kind !== "close" && st.n > 1){ ctx.font = `600 ${Math.round(W * .026)}px "${k.bf}"`; ctx.fillStyle = k.acc; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(String(st.i).padStart(2, "0"), W / 2, y); y += W * .05; }
-  const hs = kind === "cover" ? .1 : .07;
-  const fit = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:area.w * .92, maxH:(area.y + area.h - y) * (sl.body || kind === "list" ? .45 : .9), size:Math.round(W * hs), min:Math.round(W * .04), lh:1.04 }); if(fit.over) st.over = true;
-  y = dsText(ctx, fit, W / 2, y, { color:ink, fam:k.hf, wt:800, align:"center", lh:1.04 }) + W * .035;
-  if(kind === "list") y = dsBodyBlock(st, area.x + area.w * .06, y, area.w * .88, area.y + area.h - y, ink);
-  else y = dsBodyBlock(st, area.x + area.w * .06, y, area.w * .88, area.y + area.h - y - (kind === "close" ? W * .12 : 0), ink, { center:true });
-  if(kind === "close"){ const lbl = sl.cta || "Save this for later"; ctx.font = `700 ${Math.round(W * .032)}px "${k.bf}"`; const tw = ctx.measureText(lbl).width + W * .09; y = dsCta(st, (W - tw) / 2, Math.min(y + W * .04, area.y + area.h - W * .08), lbl, k.acc, dsOn(k.acc, "#FFFFFF")); }
-  st.endY = y;
-  dsFoot(st, ink, { center:kind === "cover" || kind === "close" });
-}
-dsSoft.center = true;
-function dsEditorial(st){
-  const { ctx, W, H, k, sl, img, kind, area, land, i, n } = st;
-  ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(k.bg, k.ink), serif = /Playfair|Fraunces|Instrument/.test(k.hf) ? k.hf : "Playfair Display";
-  ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.globalAlpha = .7;
-  ctx.beginPath(); ctx.moveTo(area.x, area.y); ctx.lineTo(W - area.x, area.y); ctx.stroke(); ctx.beginPath(); ctx.moveTo(area.x, area.y + area.h); ctx.lineTo(W - area.x, area.y + area.h); ctx.stroke(); ctx.globalAlpha = 1;
-  ctx.font = `500 ${Math.round(W * .02)}px "IBM Plex Mono"`; ctx.fillStyle = ink; ctx.textBaseline = "bottom"; ctx.textAlign = "left"; ctx.fillText((k.handle || "").toUpperCase(), area.x, area.y - 12); ctx.textAlign = "right"; ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, W - area.x, area.y - 12);
-  let y = area.y + W * .04;
-  if(land){
-    if(img){ const iw = W * .42; ctx.save(); ctx.beginPath(); ctx.rect(W - area.x - iw, area.y + 20, iw, area.h - 40); ctx.clip(); dsCover(ctx, img, W - area.x - iw, area.y + 20, iw, area.h - 40); ctx.restore(); }
-    const fit = dsFit(ctx, dsHead(sl), { fam:serif, wt:700, maxW:img ? W * .46 : area.w, maxH:area.h * .8, size:Math.round(W * .08), min:36, lh:1 }); if(fit.over) st.over = true;
-    dsText(ctx, fit, area.x, area.y + (area.h - fit.h) / 2, { color:ink, fam:serif, wt:700, lh:1 }); return;
-  }
-  if(img && kind !== "list"){ const ih = kind === "cover" ? area.h * .46 : area.h * .34; ctx.save(); ctx.beginPath(); ctx.rect(area.x, y, area.w, ih); ctx.clip(); dsCover(ctx, img, area.x, y, area.w, ih); ctx.restore(); y += ih + W * .045; }
-  if(kind === "cover" && !img) y = area.y + area.h * .28;
-  if(kind !== "cover"){ ctx.font = `italic 600 ${Math.round(W * .03)}px "${serif}"`; ctx.fillStyle = k.acc; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(kind === "close" ? "Before you go" : `No. ${String(i).padStart(2, "0")}`, area.x, y); y += W * .055; }
-  const fit = dsFit(ctx, dsHead(sl), { fam:serif, wt:700, maxW:area.w, maxH:(area.y + area.h - y) * (sl.body || kind === "list" ? .5 : .92), size:Math.round(W * (kind === "cover" ? .1 : .072)), min:Math.round(W * .04), lh:1.02 }); if(fit.over) st.over = true;
-  y = dsText(ctx, fit, area.x, y, { color:ink, fam:serif, wt:700, lh:1.02 }) + W * .03;
-  ctx.fillStyle = k.acc; ctx.fillRect(area.x, y, W * .12, 5); y += W * .04;
-  if(kind === "close"){ y = dsBodyBlock(st, area.x, y, area.w, area.y + area.h - y - W * .12, ink); dsCta(st, area.x, Math.min(y + W * .03, area.y + area.h - W * .1), sl.cta || "Save this for later", ink, k.bg); }
-  else dsBodyBlock(st, area.x, y, area.w, area.y + area.h - y - W * .02, ink);
-}
-function dsBold(st){
-  const { ctx, W, H, k, sl, img, kind, area, land } = st;
-  const bg = kind === "cover" || kind === "close" ? k.acc : k.bg; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(bg, kind === "cover" || kind === "close" ? "#FFFFFF" : k.ink), fam = /Anton|Bebas|Archivo/.test(k.hf) ? k.hf : "Anton";
-  if(img && kind !== "list"){ ctx.save(); ctx.globalAlpha = kind === "cover" ? .28 : 1; const ih = kind === "cover" ? H : area.h * .34, iy = kind === "cover" ? 0 : area.y; if(kind === "cover") dsCover(ctx, img, 0, 0, W, H); else { ctx.beginPath(); ctx.rect(area.x, iy, area.w, ih); ctx.clip(); dsCover(ctx, img, area.x, iy, area.w, ih); } ctx.restore(); }
-  let y = img && kind !== "cover" && kind !== "list" ? area.y + area.h * .34 + W * .05 : area.y + (kind === "cover" ? area.h * .1 : 0);
-  const words = dsHead(sl).toUpperCase().split(/\s+/).filter(Boolean), half = Math.ceil(words.length / 2);
-  const l1 = words.slice(0, half).join(" "), l2 = words.slice(half).join(" ");
-  const maxH = (area.y + area.h - y) * (kind === "cover" ? .7 : sl.body || kind === "list" ? .42 : .85);
-  const f1 = dsFit(ctx, l1, { fam, wt:400, maxW:area.w, maxH:maxH / 2, size:Math.round(W * (land ? .13 : .16)), min:Math.round(W * .05), lh:.95 });
-  const f2 = dsFit(ctx, l2, { fam, wt:400, maxW:area.w, maxH:maxH / 2, size:Math.round(W * (land ? .13 : .16)), min:Math.round(W * .05), lh:.95 });
-  if(f1.over || f2.over) st.over = true;
-  y = dsText(ctx, f1, area.x, y, { color:ink, fam, wt:400, lh:.95 });
-  if(l2) y = dsText(ctx, f2, area.x, y, { color:ink, fam, wt:400, lh:.95, fill:false, stroke:ink });
-  y += W * .04;
-  if(kind === "cover" || kind === "close"){
-    ctx.save(); ctx.translate(W / 2, area.y + area.h - W * .05); ctx.rotate(-.05); ctx.fillStyle = k.pop; ctx.fillRect(-W * .62, -W * .045, W * 1.24, W * .09);
-    ctx.fillStyle = dsOn(k.pop, k.ink); ctx.font = `400 ${Math.round(W * .042)}px "${fam}"`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(`${kind === "close" ? (sl.cta || "SAVE THIS") : "SWIPE"}  ·  ${k.handle || ""}  ·  ${kind === "close" ? "FOLLOW FOR MORE" : "SWIPE"}`.toUpperCase(), 0, 0); ctx.restore();
-    if(sl.body) dsBodyBlock(st, area.x, y, area.w, area.y + area.h - y - W * .14, ink);
-  } else { dsBodyBlock(st, area.x, y, area.w, area.y + area.h - y, ink); dsFoot(st, ink); }
-}
-function dsScrap(st){
-  const { ctx, W, H, k, sl, img, kind, area, land } = st;
-  ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(k.bg, k.ink);
-  ctx.save(); ctx.globalAlpha = .5; ctx.fillStyle = k.soft; ctx.beginPath(); ctx.ellipse(W * .1, H * .9, W * .4, W * .3, .4, 0, 7); ctx.fill(); ctx.restore();
-  let y = area.y;
-  const tape = (x, yy, rot) => { ctx.save(); ctx.translate(x, yy); ctx.rotate(rot); ctx.fillStyle = "rgba(255,224,111,.75)"; ctx.fillRect(-W * .07, -W * .02, W * .14, W * .04); ctx.restore(); };
-  if(img && kind !== "list"){
-    const pw = land ? W * .34 : area.w * (kind === "cover" ? .7 : .55), ph = pw * 1.08, px = land ? W - area.x - pw : (W - pw) / 2 + W * .02;
-    ctx.save(); ctx.translate(px + pw / 2, y + ph / 2); ctx.rotate(-.035); ctx.shadowColor = "rgba(0,0,0,.18)"; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12; ctx.fillStyle = "#FFFFFF"; ctx.fillRect(-pw / 2, -ph / 2, pw, ph); ctx.shadowColor = "transparent";
-    const m = pw * .05; ctx.beginPath(); ctx.rect(-pw / 2 + m, -ph / 2 + m, pw - 2 * m, ph - m * 4.2); ctx.clip(); dsCover(ctx, img, -pw / 2 + m, -ph / 2 + m, pw - 2 * m, ph - m * 4.2); ctx.restore();
-    tape(px + pw / 2, y + 6, .08); if(!land) y += ph + W * .06;
-  } else if(kind === "cover") y = area.y + area.h * .2;
-  const fit = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:land && img ? W * .5 : area.w, maxH:(area.y + area.h - y) * (sl.body || kind === "list" ? .42 : .8), size:Math.round(W * (kind === "cover" ? .095 : .068)), min:Math.round(W * .04), lh:1.03 }); if(fit.over) st.over = true;
-  y = dsText(ctx, fit, area.x, y, { color:ink, fam:k.hf, wt:800, lh:1.03 }) + W * .025;
-  if(sl.body || kind === "list"){
-    const cw = land && img ? W * .5 : area.w, ch = Math.max(W * .18, area.y + area.h - y - W * .04);
-    ctx.save(); ctx.translate(area.x, y); ctx.rotate(.008); ctx.fillStyle = "#FFFDF7"; ctx.shadowColor = "rgba(0,0,0,.12)"; ctx.shadowBlur = 18; ctx.fillRect(0, 0, cw, ch); ctx.shadowColor = "transparent";
-    ctx.strokeStyle = "rgba(120,150,200,.35)"; ctx.lineWidth = 2; for(let ly = W * .07; ly < ch; ly += W * .052){ ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(cw, ly); ctx.stroke(); }
-    ctx.strokeStyle = "rgba(220,110,110,.45)"; ctx.beginPath(); ctx.moveTo(W * .06, 0); ctx.lineTo(W * .06, ch); ctx.stroke(); ctx.restore();
-    tape(area.x + cw - W * .06, y, -.3);
-    dsBodyBlock(st, area.x + W * .085, y + W * .035, cw - W * .12, ch - W * .06, "#2A2620");
-  }
-  ctx.font = `700 ${Math.round(W * .036)}px "Caveat"`; ctx.fillStyle = k.acc; ctx.textAlign = "right"; ctx.textBaseline = "alphabetic";
-  ctx.fillText(kind === "close" ? (sl.cta || "save this for later ♡") : kind === "cover" ? "swipe →" : "", W - area.x, H - (st.tall ? H * .15 : area.x * .7));
-  if(kind !== "cover" && kind !== "close") dsFoot(st, ink, { swipe:false });
-}
-function dsY2K(st){
-  const { ctx, W, H, k, sl, img, kind, area, land } = st;
-  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, k.soft); g.addColorStop(.55, "#F7E8FF"); g.addColorStop(1, k.pop); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.strokeStyle = "rgba(255,255,255,.7)"; ctx.lineWidth = 3; for(let r = 1; r < 5; r++){ ctx.beginPath(); ctx.arc(W * .85, H * .12, W * .07 * r, 0, 7); ctx.stroke(); } ctx.restore();
-  const wh = st.winH || area.h, wx = area.x, wy = area.y + (area.h - wh) / 2, ww = area.w, bar = W * .06;
-  ctx.save(); ctx.shadowColor = "rgba(60,20,90,.25)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18; ctx.fillStyle = "rgba(255,255,255,.88)"; dsRR(ctx, wx, wy, ww, wh, 22); ctx.fill(); ctx.restore();
-  ctx.fillStyle = k.acc; dsRR(ctx, wx, wy, ww, bar, [22, 22, 0, 0]); ctx.fill();
-  ["#FF8FB1", "#FFE06F", "#8FD3A8"].forEach((c, j) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(wx + bar * .6 + j * bar * .55, wy + bar / 2, bar * .17, 0, 7); ctx.fill(); });
-  ctx.font = `600 ${Math.round(W * .022)}px "IBM Plex Mono"`; ctx.fillStyle = dsOn(k.acc, "#FFFFFF"); ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(`${(k.handle || "").replace("@", "")}.exe`, wx + ww - bar * .4, wy + bar / 2);
-  let y = wy + bar + W * .05; const ix = wx + W * .05, iw = ww - W * .1, ink = "#251534";
-  if(img && kind !== "list"){ const ih = land ? wh - bar - W * .1 : (wh - bar) * (kind === "cover" ? .42 : .32); const iww = land ? iw * .42 : iw; ctx.save(); dsRR(ctx, land ? ix + iw - iww : ix, y, iww, ih, 16); ctx.clip(); dsCover(ctx, img, land ? ix + iw - iww : ix, y, iww, ih); ctx.restore(); if(!land) y += ih + W * .04; }
-  const hf = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:land && img ? iw * .54 : iw, maxH:(wy + wh - y) * (sl.body || kind === "list" ? .42 : .8), size:Math.round(W * (kind === "cover" ? .1 : .07)), min:Math.round(W * .04), lh:1.02 }); if(hf.over) st.over = true;
-  const cg = ctx.createLinearGradient(0, y, 0, y + hf.h); cg.addColorStop(0, "#4A2D6B"); cg.addColorStop(.5, "#9C7BC6"); cg.addColorStop(.52, "#2A1840"); cg.addColorStop(1, "#7E5AA8");
-  ctx.save(); ctx.font = `800 ${hf.s}px "${k.hf}"`; ctx.textBaseline = "top"; ctx.textAlign = "left";
-  hf.lines.forEach((l, j) => { const yy = y + j * hf.s * 1.02; ctx.lineWidth = hf.s / 9; ctx.strokeStyle = "#FFFFFF"; ctx.lineJoin = "round"; ctx.strokeText(l, ix, yy); ctx.fillStyle = cg; ctx.fillText(l, ix, yy); }); ctx.restore();
-  y += hf.h + W * .035;
-  if(kind === "close"){ y = dsBodyBlock(st, ix, y, iw, wy + wh - y - W * .14, ink); y = dsCta(st, ix, Math.min(y + W * .03, wy + wh - W * .11), sl.cta || "Save this ♡", k.acc, dsOn(k.acc, "#FFFFFF")); }
-  else y = dsBodyBlock(st, ix, y, iw, wy + wh - y - W * .04, ink);
-  st.endY = y + W * .03;
-}
-dsY2K.center = "win";
-
-/* ---------- export ---------- */
-async function dsThumb(d){ const cv = document.createElement("canvas"); await dsFontsReady({ ...DS_KIT0, ...(d.kit || {}) }); await dsDraw(cv, d, 0); const t = document.createElement("canvas"), w = 240; t.width = w; t.height = Math.round(w * cv.height / cv.width); t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); return t.toDataURL("image/jpeg", .72); }
-async function dsRenderAll(d){ await dsFontsReady({ ...DS_KIT0, ...(d.kit || {}) }); const out = []; for(let i = 0; i < dsPages(d).length; i++){ const cv = document.createElement("canvas"); await dsDraw(cv, d, i); out.push(cv); } return out; }
-const dsName = (d, i) => `${String(d.title || "design").toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40) || "design"}-${String(i + 1).padStart(2, "0")}`;
-async function dsPNGs(d){
-  const cvs = await dsRenderAll(d);
-  const files = await Promise.all(cvs.map((cv, i) => new Promise(r => cv.toBlob(b => r(new File([b], dsName(d, i) + ".png", { type:"image/png" })), "image/png"))));
-  if(navigator.canShare && navigator.canShare({ files }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){ try { await navigator.share({ files, title:d.title || "Design" }); return; } catch(e){ if(e.name === "AbortError") return; } }
-  for(const f of files){ const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 350)); }
-  toast(`${files.length} image${files.length === 1 ? "" : "s"} downloaded`);
-}
-let dsPdfLib = null;
-async function dsPDF(d){
-  if(!dsPdfLib) dsPdfLib = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; s.onload = () => res(window.jspdf.jsPDF); s.onerror = () => { dsPdfLib = null; rej(new Error("Couldn't load the PDF maker. Check your connection.")); }; document.head.appendChild(s); });
-  const PDF = await dsPdfLib, cvs = await dsRenderAll(d), f = dsFmt(d);
-  const doc = new PDF({ orientation:f.w > f.h ? "landscape" : "portrait", unit:"px", format:[f.w, f.h], hotfixes:["px_scaling"] });
-  cvs.forEach((cv, i) => { if(i) doc.addPage([f.w, f.h], f.w > f.h ? "landscape" : "portrait"); doc.addImage(cv.toDataURL("image/jpeg", .92), "JPEG", 0, 0, f.w, f.h); });
-  const blob = doc.output("blob"), file = new File([blob], dsName(d, 0).replace(/-01$/, "") + ".pdf", { type:"application/pdf" });
-  if(navigator.canShare && navigator.canShare({ files:[file] }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){ try { await navigator.share({ files:[file], title:d.title }); return; } catch(e){ if(e.name === "AbortError") return; } }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast("PDF downloaded");
-}
-function dsCanvaBrief(d){
-  const f = dsFmt(d), k = { ...DS_KIT0, ...(d.kit || {}) }, r = DS_REC[d.recipe] || {}, P = dsPages(d);
-  return `Create an editable Canva design: ${f.n} (${f.w} x ${f.h}px), ${P.length} page${P.length === 1 ? "" : "s"}.
-Look: ${r.n || "Soft minimal"}. ${r.d || ""}. Texture: ${k.tex}.
-Colours: background ${k.bg}, text ${k.ink}, main accent ${k.acc}, second accent ${k.acc2}, soft tone ${k.soft}, highlight ${k.pop}.
-Fonts: headlines in ${k.hf}, body in ${k.bf}. Handle on every page: ${k.handle}.
-Use this exact text, word for word, one page each:
-${P.map((s, i) => `Page ${i + 1} (${s.kind || "content"}): ${s.head || ""}${s.body ? "\n  " + s.body.replace(/\n/g, "\n  ") : ""}${(s.items || []).length ? "\n  " + s.items.map((t, j) => `${j + 1}. ${t}`).join("\n  ") : ""}${s.cta ? `\n  Button: ${s.cta}` : ""}${s.imgPrompt ? `\n  Image idea: ${s.imgPrompt}` : ""}`).join("\n")}
-${d.notes ? "Style notes: " + d.notes : ""}`.trim();
-}
-
-/* ---------- AI ---------- */
-function dsAIready(){ return typeof aiReady === "function" && aiReady(); }
-async function dsAsk({ system, text, images = [], kind = "write" }){
-  const p = aiProv(), key = aiPKey(p);
-  if(!images.length || (p === "gemini" && aiKey())){
-    const parts = [...images.map(im => ({ inlineData:{ mimeType:im.mime, data:im.b64 } })), { text }];
-    const r = await aiGen({ system, contents:[{ role:"user", parts }], json:true, kind, temperature:.7 });
-    return aiJSON(r.text) || {};
-  }
-  if(!key) throw new Error("Set up the assistant in Settings first, then I can read your examples.");
-  const sys = system + "\nReply with one valid JSON object only.";
-  let r, j;
-  if(p === "claude"){
-    const model = await aiOModel("claude", "write");
-    r = await fetch("https://api.anthropic.com/v1/messages", { method:"POST", headers:{ "Content-Type":"application/json", "x-api-key":key, "anthropic-version":"2023-06-01", "anthropic-dangerous-direct-browser-access":"true" }, body:JSON.stringify({ model, max_tokens:4000, system:sys, messages:[{ role:"user", content:[...images.map(im => ({ type:"image", source:{ type:"base64", media_type:im.mime, data:im.b64 } })), { type:"text", text }] }] }) });
-    j = await r.json(); if(j.error) throw new Error(j.error.message || "Claude error");
-    return aiJSON((j.content || []).filter(x => x.type === "text").map(x => x.text).join("")) || {};
-  }
-  let model = p === "openrouter" ? "openai/gpt-4o-mini" : p === "openai" ? await aiOModel("openai", "fast") : "meta-llama/llama-4-scout-17b-16e-instruct";
-  if(p === "groq"){ try { const r0 = await fetch(AIP.groq.url.replace(/\/chat\/completions$/, "/models"), { headers:{ Authorization:"Bearer " + key } }); const L = ((await r0.json()).data || []).map(x => x.id); model = L.find(id => /llama-4-maverick/.test(id)) || L.find(id => /llama-4-scout/.test(id)) || L.find(id => /vision|vl\b|-vl-/i.test(id)) || model; } catch(e){} }
-  const headers = { "Content-Type":"application/json", Authorization:"Bearer " + key };
-  r = await fetch(AIP[p].url, { method:"POST", headers, body:JSON.stringify({ model, messages:[{ role:"system", content:sys }, { role:"user", content:[...images.map(im => ({ type:"image_url", image_url:{ url:`data:${im.mime};base64,${im.b64}` } })), { type:"text", text }] }] }) });
-  j = await r.json(); if(j.error) throw new Error(j.error.message || "The AI couldn't read the images");
-  return aiJSON(j.choices?.[0]?.message?.content || "") || {};
-}
-function dsBrandCtx(a){ const b = ccA(a).brand || {}, nm = (ccAccts().find(x => x.id === a) || {}).name || ""; return `Brand: ${nm}. ${b.what || ""} Audience: ${b.audience || "not set"}. Voice: ${b.voice || "warm, clear, confident"}. Pillars: ${b.pillars || ""}. Offer and CTAs: ${b.offer || ""}.`; }
-const DS_SYS = `You are Z, a senior social content designer. You write carousel, Story, Reel cover and thumbnail copy that is specific, punchy and worth saving.
-Rules: headlines short (max 9 words, covers max 7). Body max 28 words per slide. Lists max 6 items, each under 9 words. No em dashes. No hashtags on slides. Never invent stats, prices or results. Write like a human, not an AI.
-Return JSON: {"title":"short internal title","slides":[{"kind":"cover|content|list|close","head":"","body":"","items":[],"cta":"only on close","imgPrompt":"one background or photo idea, no text in the image"}],"caption":"Instagram caption in the brand voice with a value-led CTA and 3 to 5 relevant hashtags at the end","recipe":"soft|editorial|bold|scrapbook|y2k"}`;
-async function dsGenerate(){
-  const dr = DS.draft, a = ccAcct().id, f = DS_FMT[dr.fmt], n = f.multi ? Math.max(1, Math.min(12, num(dr.n) || 6)) : 1;
-  const txt = dr.text.trim(); if(!txt) throw new Error("Tell me what it's about first");
-  const kit = dsKitOf(a);
-  let slides = [], title = "", caption = "", recipe = dr.recipe === "auto" ? kit.recipe || "soft" : dr.recipe, notes = "";
-  const ins = dr.insp || [];
-  if(ins.length){
-    DS.busy = `Reading your ${ins.length} example${ins.length === 1 ? "" : "s"}`; render();
-    try { const pal = await dsPalette(ins); if(pal) Object.assign(kit, pal); } catch(e){}
-    for(const im of ins){ try { await dsAddAsset(a, "insp", `data:${im.mime};base64,${im.b64}`, "Inspiration"); } catch(e){} }
-    if(dsAIready()){
-      try {
-        const st = await dsAsk({ system:`You are a brand designer. Look at these example social posts and describe their shared style so it can be recreated. Pick fonts only from: ${DS_FONTS.join(", ")}. Looks you can pick: ${Object.entries(DS_REC).map(([k2, r]) => `${k2} (${r.d})`).join("; ")}.`, text:`Return JSON {"hf":"headline font","bf":"body font","tex":"none|grain|paper|grid|dots","recipe":"one look id","motifs":"the decorations and objects in them, e.g. christmas tree, gold ribbon, snow, polaroid frame","notes":"one sentence on the style"}` , images:ins });
-        if(DS_FONTS.includes(st.hf)) kit.hf = st.hf; if(DS_FONTS.includes(st.bf)) kit.bf = st.bf;
-        if(DS_TEX.some(t => t[0] === st.tex)) kit.tex = st.tex; if(DS_REC[st.recipe] && dr.recipe === "auto") recipe = st.recipe;
-        notes = [st.notes, st.motifs ? `Decorations to add as elements: ${st.motifs}.` : ""].filter(Boolean).join(" ");
-      } catch(err){ notes = "Colours taken from your examples. Z couldn't read the fonts this time: " + err.message; }
-    }
-    toast(`Took the colours from your ${ins.length} example${ins.length === 1 ? "" : "s"}. They're saved in Elements, ready to use.`);
-  }
-  if(dr.mode === "slides"){
-    slides = txt.split(/\n\s*\n|\n---\n/).map(b => b.trim()).filter(Boolean).slice(0, 12).map((b, i, L) => { const [h, ...rest] = b.split("\n"); return { kind:i === 0 ? "cover" : i === L.length - 1 && L.length > 2 ? "close" : rest.length > 2 && rest.every(r => /^\s*[-•\d]/.test(r)) ? "list" : "content", head:h.trim(), body:rest.filter(r => !/^\s*[-•]/.test(r)).join("\n").trim(), items:rest.filter(r => /^\s*[-•]|^\s*\d+[.)]/.test(r)).map(r => r.replace(/^\s*(?:[-•]|\d+[.)])\s*/, "")) }; });
-    if(dsAIready()){ DS.busy = "Writing the caption"; render(); try { const j = await dsAsk({ system:DS_SYS, text:`${dsBrandCtx(a)}\nKeep these slides exactly as written. Only write the caption and one imgPrompt per slide.\nSlides: ${JSON.stringify(slides)}` }); caption = j.caption || ""; (j.slides || []).forEach((s, i) => { if(slides[i] && s.imgPrompt) slides[i].imgPrompt = s.imgPrompt; }); } catch(e){} }
-    title = slides[0] ? slides[0].head : "Design";
-  } else if(dsAIready()){
-    DS.busy = `Writing your ${f.n.toLowerCase()}`; render();
-    const what = dr.mode === "repurpose" ? `Repurpose this content into the ${f.n}:\n${txt}` : `Idea: ${txt}`;
-    const shape = dr.fmt === "portrait" ? "One single post, not a carousel: one slide of kind cover with a headline of max 8 words and a body of max 25 words that carries the whole message." : dr.fmt === "cover" ? "One slide only, kind cover: a 3 to 6 word headline that makes people tap the Reel, plus an optional 4 word body line." : dr.fmt === "thumb" ? "One slide only, kind cover: a 2 to 5 word thumbnail headline that creates curiosity, and a body of max 4 words." : dr.fmt === "story" ? `${n} Story frames: a hook frame, then frames that each land one point, end with a frame asking people to reply or tap the link.` : `${n} slides: a cover, content slides (use one list slide where it helps), and a closing slide with a save or follow CTA.`;
-    const j = await dsAsk({ system:DS_SYS, text:`${dsBrandCtx(a)}\nFormat: ${f.n}. ${shape}\n${what}` });
-    slides = (j.slides || []).slice(0, f.multi ? n : 1); title = j.title || txt.slice(0, 40); caption = j.caption || "";
-    if(dr.recipe === "auto" && !ins.length && DS_REC[j.recipe]) recipe = j.recipe;
-  } else {
-    const parts = txt.split(/\n+/).filter(Boolean);
-    slides = (f.multi ? parts.slice(0, n) : [parts[0]]).map((t, i, L) => ({ kind:i === 0 ? "cover" : i === L.length - 1 && L.length > 2 ? "close" : "content", head:t.slice(0, 80), body:"" }));
-    title = parts[0].slice(0, 40); toast("Set up the assistant in Settings so Z can write the slides. I split your text for now.");
-  }
-  if(!slides.length) throw new Error("Z came back empty. Try again with a bit more detail.");
-  slides.forEach(s => { s.items = Array.isArray(s.items) ? s.items : []; s.body = s.body || ""; s.head = s.head || ""; });
-  const r = await addDoc(col("cc_designs"), { acct:a, title, fmt:dr.fmt, recipe, kit, slides, caption, notes, status:"draft", createdAt:Date.now(), updatedAt:Date.now() });
-  DS.open = r.id; DS.sel = 0; DS.draft = { ...DS.draft, text:"", insp:[] };
-}
-
-/* ---------- views ---------- */
-function dsKitCard(a){
-  const k = dsKitOf(a.id), logo = k.logo ? dsSrc(k.logo) : "";
-  return `<div class="cccard dskit"><div class="dskitl">${logo ? `<img src="${logo}" alt="Logo">` : `<span class="dskitz">${esc((a.name || "Z")[0])}</span>`}<div><b>${esc(a.name)} brand kit</b><small>${esc(k.hf)} + ${esc(k.bf)} &middot; ${esc((DS_REC[k.recipe] || DS_REC.soft).n)} look</small></div></div>
-    <div class="dssw">${["bg", "ink", "acc", "acc2", "soft", "pop"].map(c => `<i style="background:${esc(k[c])}" title="${c}"></i>`).join("")}</div>
-    <button class="btn ghost sm" data-act="ds:kitedit">Edit brand kit</button></div>`;
-}
-function viewCCDesign(){
-  dsFontLink();
-  if(DS.open){ const d = dsCur(); if(d) return dsEditor(d); if(DS.loaded) DS.open = ""; }
-  const dr = DS.draft; if(!DS_FMT[dr.fmt]) dr.fmt = "carousel";
-  const f = DS_FMT[dr.fmt], a = ccAcct(), mine = DS.list.filter(d => d.acct === a.id);
-  const body = `${dsKitCard(a)}
-  <div class="dsbox cccard dshero">
-    <h2>What are we creating today?</h2>
-    <div class="dsfmts">${Object.entries(DS_FMT).map(([k2, x]) => `<button type="button" class="${dr.fmt === k2 ? "on" : ""}" data-act="ds:fmt" data-v="${k2}"><i>${x.ico}</i><b>${x.n}</b><small>${x.sub}</small></button>`).join("")}</div>
-    <div class="ccseg dsmode">${[["idea", "From an idea"], ["repurpose", "Repurpose content"], ["slides", f.multi ? "Slide by slide" : "My exact words"]].map(([k2, l]) => `<button type="button" class="${dr.mode === k2 ? "on" : ""}" data-act="ds:mode" data-v="${k2}">${l}</button>`).join("")}</div>
-    <textarea class="dsprompt" data-dsdraft="text" rows="5" placeholder="${dr.mode === "slides" ? (f.multi ? "Write each slide as a block. First line is the headline. Leave an empty line between slides." : "First line is the headline, the rest is the text under it.") : dr.mode === "repurpose" ? "Paste a video script, caption, blog or voice note transcript" : f.multi ? "e.g. 5 signs your brand is ready for billboard ads in Lagos" : dr.fmt === "thumb" ? "What's the video about?" : dr.fmt === "cover" ? "What's the Reel about?" : "e.g. Merry Christmas from the team, offices close 24 Dec"}">${esc(dr.text)}</textarea>
-    <div class="dsopts">
-      ${f.multi && dr.mode !== "slides" ? `<label>${dr.fmt === "story" ? "Frames" : "Slides"}<select data-dsdraft="n">${[2, 3, 4, 5, 6, 7, 8, 10].map(x => `<option ${num(dr.n) === x ? "selected" : ""}>${x}</option>`).join("")}</select></label>` : `<span class="dsone">One page</span>`}
-      <label>Look<select data-dsdraft="recipe"><option value="auto">${esc(a.name)}'s look</option>${Object.entries(DS_REC).map(([k2, r]) => `<option value="${k2}" ${dr.recipe === k2 ? "selected" : ""}>${r.n}</option>`).join("")}</select></label>
-      <label class="dsup">+ Inspiration<input type="file" accept="image/*" multiple data-dsinsp hidden></label>
-      <button class="btn accent" data-act="ds:go" ${DS.busy ? "disabled" : ""}>${DS.busy ? esc(DS.busy) + "..." : "&#10022; Create"}</button>
-    </div>
-    ${(dr.insp || []).length ? `<div class="dsinsp">${dr.insp.map((im, i) => `<span><img src="data:${im.mime};base64,${im.b64}" alt="Example ${i + 1}"><button type="button" data-act="ds:rmi" data-v="${i}" aria-label="Remove">&times;</button></span>`).join("")}<small>Z takes the real colours from these, picks the closest look and fonts, and saves them to your assets so you can use them as backgrounds or elements.</small></div>` : `<p class="small muted" style="margin:8px 0 0">Add posts you love, from Pinterest too. The app reads their real colours. Christmas trees, stickers and photos go in as elements you can drag, from the Elements tab.</p>`}
-  </div>
-  <div class="ccch" style="margin:22px 0 10px"><h2>Saved for ${esc(a.name)}</h2><span class="small muted">${mine.length} design${mine.length === 1 ? "" : "s"}</span></div>
-  ${mine.length ? `<div class="dsgrid">${mine.map(d => `<button class="dscard" data-act="ds:open" data-id="${esc(d.id)}">${d.thumb ? `<img src="${d.thumb}" alt="">` : `<span class="dsph">${dsFmt(d).ico}</span>`}<b>${esc(d.title || "Untitled")}</b><small>${dsFmt(d).n} &middot; ${dsPages(d).length} page${dsPages(d).length === 1 ? "" : "s"} &middot; ${esc((DS_REC[d.recipe] || {}).n || "")}</small></button>`).join("")}</div>` : `<div class="ccempty"><b>Nothing saved yet</b><p>Your first design lands here.</p></div>`}`;
-  return ccShell("Design studio", "Carousels, single posts, Stories, Reel covers and thumbnails in each client's look.", body);
-}
-function dsEditor(d){
-  const f = dsFmt(d), S2 = d.slides || [], P = dsPages(d), i = Math.min(DS.sel, Math.max(0, P.length - 1)), sl = S2[i] || {}, k = { ...DS_KIT0, ...(d.kit || {}) };
-  DS.sel = i;
-  const col = (key, l) => `<label class="dscol"><input type="color" value="${esc(k[key])}" data-dskit="${key}"><span>${l}</span></label>`;
-  const fonts = key => `<select data-dskit="${key}">${DS_FONTS.map(x => `<option ${k[key] === x ? "selected" : ""}>${x}</option>`).join("")}</select>`;
-  const els = sl.els || [], selEl = els.find(e => e.id === DS.elSel), assets = dsAcctAssets(d.acct);
-  const tab = DS.tab;
-  const body = `<div class="dsbox dsed">
-  <div class="dsbar"><button class="btn ghost sm" data-act="ds:back">&larr; Studio</button><input class="dstitle" data-dsf="title" value="${esc(d.title || "")}" placeholder="Title">
-    <div class="dsbarr"><button class="btn ghost sm" data-act="ds:prev">Preview</button><button class="btn ghost sm" data-act="ds:png">PNG${P.length > 1 ? "s" : ""}</button><button class="btn ghost sm" data-act="ds:pdf">PDF</button><button class="btn accent sm" data-act="ds:canva">Canva</button></div></div>
-  ${!f.multi && S2.length > 1 ? `<div class="ccwarn"><p>${f.n} is one page, so only page 1 is used. Switch the format to Carousel or Story to use all ${S2.length}.</p></div>` : ""}
-  <div class="dsgridx ${f.multi ? "" : "single"}">
-    ${f.multi ? `<div class="dsstrip">${P.map((s, j) => `<button class="dsth ${j === i ? "on" : ""} ${DS.warn[j] ? "bad" : ""}" data-act="ds:sel" data-v="${j}"><canvas data-dsthumb="${j}"></canvas><i>${j + 1}</i></button>`).join("")}<button class="dsth add" data-act="ds:add" aria-label="Add slide">+</button></div>` : ""}
-    <div class="dsstage"><canvas id="dscv" class="${DS.elSel ? "drag" : ""}" style="aspect-ratio:${f.w}/${f.h}"></canvas>
-      <div class="dsnav">${P.length > 1 ? `<button class="icon" data-act="ds:sel" data-v="${Math.max(0, i - 1)}" ${i === 0 ? "disabled" : ""}>&larr;</button><span>${i + 1} / ${P.length}</span><button class="icon" data-act="ds:sel" data-v="${Math.min(P.length - 1, i + 1)}" ${i === P.length - 1 ? "disabled" : ""}>&rarr;</button>` : ""}${d.fmt === "cover" ? `<label class="small"><input type="checkbox" data-dsguide ${DS.guide ? "checked" : ""}> Grid guide</label>` : ""}${els.length ? `<span class="small muted">Tap an element, then drag it</span>` : ""}</div></div>
-    <div class="dspanel">
-      <div class="ccseg dstabs">${[["content", "Text"], ["els", "Elements"], ["design", "Look"], ["post", "Caption"]].map(([v, l]) => `<button class="${tab === v ? "on" : ""}" data-act="ds:tab" data-v="${v}">${l}</button>`).join("")}</div>
-      ${tab === "content" ? `<div class="fgrid one">
-        <div><label>Page type</label><select data-dssl="kind">${[["cover", "Cover / headline"], ["content", "Point"], ["list", "List"], ["close", "Closing / CTA"]].map(([v, l]) => `<option value="${v}" ${(sl.kind || "content") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-        <div><label>Headline</label><textarea rows="2" data-dssl="head">${esc(sl.head || "")}</textarea></div>
-        ${sl.kind === "list" ? `<div><label>List items, one per line</label><textarea rows="5" data-dssl="items">${esc((sl.items || []).join("\n"))}</textarea></div>` : ""}
-        <div><label>${sl.kind === "list" ? "Line under the list (optional)" : "Body"}</label><textarea rows="3" data-dssl="body">${esc(sl.body || "")}</textarea></div>
-        ${sl.kind === "close" ? `<div><label>Button text</label><input data-dssl="cta" value="${esc(sl.cta || "")}" placeholder="Save this for later"></div>` : ""}
-        <div class="dsphoto">${sl.img ? `<img src="${dsSrc(sl.img)}" alt=""><button class="btn ghost sm" data-act="ds:rmimg">Remove photo</button>` : ""}<label class="btn ghost sm">${sl.img ? "Change photo" : "+ Photo in the layout"}<input type="file" accept="image/*" data-dsimg hidden></label></div>
-        <div class="dsask"><input data-dsask placeholder="Ask Z: shorter, punchier, more festive..."><button class="btn ghost sm aibtn" data-act="ds:ask" ${DS.busy ? "disabled" : ""}>${DS.busy ? "..." : "&#10022;"}</button></div>
-        <div class="row" style="gap:8px;flex-wrap:wrap">${f.multi ? `<button class="btn ghost sm" data-act="ds:mv" data-v="-1" ${i === 0 ? "disabled" : ""}>Move left</button><button class="btn ghost sm" data-act="ds:mv" data-v="1" ${i === P.length - 1 ? "disabled" : ""}>Move right</button><button class="btn ghost sm" data-act="ds:dup">Duplicate</button>` : ""}${P.length > 1 ? `<button class="icon" data-act="ds:rm" style="color:var(--berry)">Delete page</button>` : ""}</div>
-      </div>` : tab === "els" ? `<div class="fgrid one">
-        <div><label>Background photo</label>${sl.bg && sl.bg.src ? `<div class="dsbgrow"><img src="${dsSrc(sl.bg.src)}" alt=""><label class="small">Tint ${Math.round((sl.bg.dim ?? .35) * 100)}%<input type="range" min="0" max="85" value="${Math.round((sl.bg.dim ?? .35) * 100)}" data-dsbgdim></label><button class="icon" data-act="ds:bgrm">Remove</button></div>` : `<p class="small muted" style="margin:0">Any photo can fill the page behind the text, tinted with the brand colour so the words stay readable.</p>`}
-          <div class="row" style="gap:8px;margin-top:6px"><label class="btn ghost sm">+ Background photo<input type="file" accept="image/*" data-dsupbg hidden></label>${sl.bg && sl.bg.src ? `<button class="btn ghost sm" data-act="ds:bgall">Use on every page</button>` : ""}</div></div>
-        <div><label>Elements on this page</label>${els.length ? `<div class="dsellist">${els.map(e => `<button class="${e.id === DS.elSel ? "on" : ""}" data-act="ds:elsel" data-v="${esc(e.id)}"><img src="${dsSrc(e.src)}" alt=""></button>`).join("")}</div>` : `<p class="small muted" style="margin:0">Christmas trees, stickers, product shots, a face cut-out. Add one, tap it on the page, and drag it where you want.</p>`}
-          <label class="btn ghost sm" style="margin-top:6px">+ Upload an element<input type="file" accept="image/*" multiple data-dsupel hidden></label></div>
-        ${selEl ? `<div class="dselctl"><label>Size<input type="range" min="4" max="160" value="${Math.round((selEl.w || .4) * 100)}" data-dsel="w"></label><label>Turn<input type="range" min="-180" max="180" value="${Math.round(selEl.rot || 0)}" data-dsel="rot"></label><label>See-through<input type="range" min="10" max="100" value="${Math.round((selEl.op ?? 1) * 100)}" data-dsel="op"></label>
-          <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn ghost sm" data-act="ds:elfront">${selEl.front ? "Send behind text" : "Bring in front of text"}</button><button class="btn ghost sm" data-act="ds:elcut">Remove white background</button><button class="btn ghost sm" data-act="ds:elcopy">Put on every page</button><button class="icon" data-act="ds:eldel" style="color:var(--berry)">Delete</button></div></div>` : ""}
-        <div><label>Assets for ${esc((ccAccts().find(x => x.id === d.acct) || {}).name || "this account")}</label>${assets.length ? `<div class="dsassets">${assets.map(x => `<span><button data-act="ds:useasset" data-v="${esc(x.id)}" title="Add to this page"><img src="${x.data}" alt=""></button><small><a data-act="ds:assetbg" data-v="${esc(x.id)}">Background</a> &middot; <a data-act="ds:assetdel" data-v="${esc(x.id)}">Delete</a></small></span>`).join("")}</div>` : `<p class="small muted" style="margin:0">Uploads, logos and your inspiration images collect here for reuse.</p>`}</div>
-        <p class="small muted">From Canva: on the element in Canva, tap Share, then Download as PNG with a transparent background (Canva Pro), then upload it here.</p>
-      </div>` : tab === "design" ? `<div class="fgrid one">
-        <div><label>Look</label><div class="dsrecs">${Object.entries(DS_REC).map(([k2, r]) => `<button type="button" class="${d.recipe === k2 ? "on" : ""}" data-act="ds:rec" data-v="${k2}" title="${esc(r.d)}"><canvas data-dsrec="${k2}"></canvas><b>${r.n}</b></button>`).join("")}</div></div>
-        <div><label>Format</label><select data-dsf="fmt">${Object.entries(DS_FMT).map(([k2, x]) => `<option value="${k2}" ${(d.fmt === "square" ? "portrait" : d.fmt) === k2 ? "selected" : ""}>${x.n} (${x.w} x ${x.h})</option>`).join("")}</select></div>
-        <div><label>Colours</label><div class="dscols">${col("bg", "Background")}${col("ink", "Text")}${col("acc", "Accent")}${col("acc2", "Accent 2")}${col("soft", "Soft")}${col("pop", "Highlight")}</div></div>
-        <div class="fgrid"><div><label>Headline font</label>${fonts("hf")}</div><div><label>Body font</label>${fonts("bf")}</div></div>
-        <div class="fgrid"><div><label>Texture</label><select data-dskit="tex">${DS_TEX.map(([v, l]) => `<option value="${v}" ${k.tex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div><div><label>Handle</label><input data-dskit="handle" value="${esc(k.handle || "")}"></div></div>
-        <div class="fgrid"><div><label>Logo on pages</label><select data-dskit="logoPos">${[["none", "No logo"], ["top-left", "Top left"], ["top-right", "Top right"], ["bottom-left", "Bottom left"], ["bottom-right", "Bottom right"], ["bottom-center", "Bottom middle"]].map(([v, l]) => `<option value="${v}" ${(k.logoPos || "none") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div><div><label>Logo</label><label class="btn ghost sm">${k.logo ? "Change logo" : "+ Logo"}<input type="file" accept="image/*" data-dslogo hidden></label></div></div>
-        <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn ghost sm" data-act="ds:kit">Save as ${esc((ccAccts().find(x => x.id === d.acct) || {}).name || "this account")}'s brand kit</button><button class="btn ghost sm" data-act="ds:kitreset">Use the brand kit again</button></div>
-        ${d.notes ? `<p class="small muted">From your examples: ${esc(d.notes)}</p>` : ""}
-      </div>` : `<div class="fgrid one">
-        <div><label>Caption</label><textarea rows="8" data-dsf="caption">${esc(d.caption || "")}</textarea><button class="btn ghost sm" data-act="ds:cap" style="margin-top:6px">Copy caption</button></div>
-        <div><label>Image idea for this page</label><p class="small muted" style="margin:0 0 6px">Paste into ChatGPT, Nano Banana or Canva's image tool. Ask for no text in the picture, then add it as a background or element.</p><textarea rows="3" data-dssl="imgPrompt">${esc(sl.imgPrompt || "")}</textarea>
-          <div class="row" style="gap:8px;margin-top:6px"><button class="btn ghost sm" data-act="ds:copyp">Copy with brand colours</button><a class="btn ghost sm" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT &#8599;</a><a class="btn ghost sm" href="https://www.canva.com/ai" target="_blank" rel="noopener">Canva AI &#8599;</a></div></div>
-        <div><label>Status</label><select data-dsf="status">${[["draft", "Draft"], ["ready", "Ready to post"], ["posted", "Posted"]].map(([v, l]) => `<option value="${v}" ${(d.status || "draft") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-        <button class="btn ghost sm" data-act="ds:cal">Add to the content calendar</button>
-        <button class="icon" data-act="ds:del" style="color:var(--berry);justify-self:start">Delete this design</button>
-      </div>`}
-    </div>
-  </div></div>`;
-  setTimeout(() => dsPaint(d), 0);
-  return ccShell(esc(d.title || "Design"), `${f.n} &middot; ${f.w} x ${f.h}`, body);
-}
-
-let dsPaintN = 0;
-async function dsPaint(d){
-  const my = ++dsPaintN, k = { ...DS_KIT0, ...(d.kit || {}) }, P = dsPages(d);
-  await dsFontsReady(k); if(my !== dsPaintN) return;
-  const cv = $("#dscv"); if(!cv) return;
-  const i = Math.min(DS.sel, P.length - 1);
-  DS.warn = Object.fromEntries(Object.entries(DS.warn).filter(([x]) => +x < P.length));
-  DS.warn[i] = await dsDraw(cv, d, i, { guide:DS.guide, sel:DS.elSel });
-  for(const c of document.querySelectorAll("[data-dsthumb]")){ const j = +c.dataset.dsthumb, t = document.createElement("canvas"); const over = await dsDraw(t, d, j); if(my !== dsPaintN) return; DS.warn[j] = over; c.width = 120; c.height = Math.round(120 * t.height / t.width); c.getContext("2d").drawImage(t, 0, 0, c.width, c.height); c.parentElement.classList.toggle("bad", !!over); }
-  for(const c of document.querySelectorAll("[data-dsrec]")){ const t = document.createElement("canvas"); await dsDraw(t, { ...d, recipe:c.dataset.dsrec }, i); if(my !== dsPaintN) return; c.width = 110; c.height = Math.round(110 * t.height / t.width); c.getContext("2d").drawImage(t, 0, 0, c.width, c.height); }
-  const bad = Object.keys(DS.warn).filter(x => DS.warn[x]).map(x => +x + 1), w = document.querySelector(".dsfit");
-  const msg = `<p>Text doesn't fit on page ${bad.join(", ")}. Shorten it, or ask Z to.</p>`;
-  if(bad.length && !w){ const b = document.createElement("div"); b.className = "ccwarn dsfit"; b.innerHTML = msg; document.querySelector(".dsbar")?.after(b); }
-  else if(w){ if(!bad.length) w.remove(); else w.innerHTML = msg; }
-}
-async function dsReadImg(file, max = 1080, q = .82){
-  const url = URL.createObjectURL(file); const img = await dsImg(url); dsImgCache.delete(url);
-  if(!img) throw new Error("Couldn't open that image. Try a JPG or PNG.");
-  const r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-  return c.toDataURL("image/jpeg", q);
-}
-function dsPreview(d){
-  dsRenderAll(d).then(cvs => {
-    modal(d.title || "Preview", `<div class="dsprev">${cvs.map((c, i) => `<img src="${c.toDataURL("image/jpeg", .85)}" alt="Slide ${i + 1}">`).join("")}</div><p class="small muted" style="margin:8px 0 0">Swipe sideways, like on Instagram.</p>`, null, null);
-    $("#mform").classList.add("wide");
-  });
-}
-
-/* ---------- events ---------- */
-document.addEventListener("click", async e => {
-  const el = e.target.closest && e.target.closest("[data-act^='ds:']"); if(!el) return;
-  const act = el.dataset.act, d = dsCur();
-  try {
-    switch(act){
-      case "ds:fmt": DS.draft.fmt = el.dataset.v; render(); break;
-      case "ds:mode": DS.draft.mode = el.dataset.v; render(); break;
-      case "ds:rmi": DS.draft.insp.splice(+el.dataset.v, 1); render(); break;
-      case "ds:go": { const t = $("[data-dsdraft='text']"); if(t) DS.draft.text = t.value; DS.busy = "Starting"; render(); try { await dsGenerate(); } finally { DS.busy = ""; render(); } break; }
-      case "ds:open": DS.open = el.dataset.id; DS.sel = 0; DS.warn = {}; render(); window.scrollTo(0, 0); break;
-      case "ds:back": DS.open = ""; DS.warn = {}; render(); break;
-      case "ds:sel": DS.sel = +el.dataset.v; render(); break;
-      case "ds:tab": DS.tab = el.dataset.v; render(); break;
-      case "ds:rec": if(d){ dsSave(d, { recipe:el.dataset.v }); render(); } break;
-      case "ds:add": if(d){ const s = [...d.slides]; s.splice(DS.sel + 1, 0, { kind:"content", head:"New point", body:"", items:[] }); DS.sel++; dsSave(d, { slides:s }); render(); } break;
-      case "ds:dup": if(d){ const s = [...d.slides]; s.splice(DS.sel + 1, 0, JSON.parse(JSON.stringify(s[DS.sel]))); DS.sel++; dsSave(d, { slides:s }); render(); } break;
-      case "ds:rm": if(d && d.slides.length > 1){ const s = d.slides.filter((_, j) => j !== DS.sel); DS.sel = Math.max(0, DS.sel - 1); DS.warn = {}; dsSave(d, { slides:s }); render(); } break;
-      case "ds:mv": if(d){ const j = DS.sel + +el.dataset.v, s = [...d.slides]; if(j < 0 || j >= s.length) break; [s[DS.sel], s[j]] = [s[j], s[DS.sel]]; DS.sel = j; dsSave(d, { slides:s }); render(); } break;
-      case "ds:rmimg": if(d){ const s = [...d.slides]; s[DS.sel] = { ...s[DS.sel], img:"" }; dsSave(d, { slides:s }); render(); } break;
-      case "ds:kit": if(d){ const kk = { ...(d.kit || {}), recipe:d.recipe }; delete kk.name; await ccSaveAcct(d.acct, { kit:kk }); toast("Saved as the brand kit. New designs start from it."); } break;
-      case "ds:png": if(d){ toast("Making the images..."); await dsPNGs(d); } break;
-      case "ds:pdf": if(d){ toast("Making the PDF..."); await dsPDF(d); } break;
-      case "ds:prev": if(d) dsPreview(d); break;
-      case "ds:cap": if(d){ await navigator.clipboard.writeText(d.caption || ""); toast("Caption copied"); } break;
-      case "ds:copyp": if(d){ const k = { ...DS_KIT0, ...(d.kit || {}) }, sl = d.slides[DS.sel] || {}; await navigator.clipboard.writeText(`${sl.imgPrompt || sl.head}. Style: ${(DS_REC[d.recipe] || {}).n}. Colours ${k.bg}, ${k.acc}, ${k.soft}, ${k.pop}. No text, no letters, no logos in the image. Leave clean space for a headline. ${dsFmt(d).w > dsFmt(d).h ? "16:9" : dsFmt(d).h > 1500 ? "9:16" : "3:4"} aspect ratio.`); toast("Image prompt copied"); } break;
-      case "ds:canva": if(d) modal("Open it in Canva", `<p class="small" style="margin-top:0">Two ways, depending on how editable you want it:</p>
-        <div class="mlist"><button type="button" data-act="ds:pdf"><span class="ic" style="background:var(--lilac)">1</span><span style="flex:1"><b>Download the PDF, then import it into Canva</b><br><small class="muted">Looks exactly like here, but the words arrive as part of the picture. Good for posting, less good for editing.</small></span></button>
-        <button type="button" data-act="ds:pack"><span class="ic" style="background:var(--butter)">2</span><span style="flex:1"><b>Canva pack: backgrounds without text</b><br><small class="muted">Downloads every page with the words left off and copies the text. In Canva, upload the images and type or paste the text on top, so every word stays editable.</small></span></button>
-        <button type="button" data-act="ds:brief"><span class="ic" style="background:var(--mint)">3</span><span style="flex:1"><b>Copy the Canva brief</b><br><small class="muted">Paste it into Claude with Canva connected, or Canva's Magic Design. Canva rebuilds it fully editable in your brand colours and fonts.</small></span></button></div>
-        <a class="btn ghost sm" href="https://www.canva.com/" target="_blank" rel="noopener" style="margin-top:10px">Open Canva &#8599;</a>`, null, null); break;
-      case "ds:brief": if(d){ closeModal(); await navigator.clipboard.writeText(dsCanvaBrief(d)); toast("Canva brief copied. Paste it in Claude with Canva connected."); } break;
-      case "ds:cal": if(d){ const cid = ccClientId(d.acct) || ""; await addDoc(col("content"), { clientId:cid, date:today(), platform:d.fmt === "thumb" ? "YouTube" : d.fmt === "li" ? "LinkedIn" : "Instagram", format:d.fmt === "story" ? "Story" : d.fmt === "cover" ? "Reel" : "Carousel", title:d.title || "Design", caption:d.caption || "", status:"ready", createdAt:Date.now() }); toast("Added to today on the calendar. Move it to the right day there."); } break;
-      case "ds:ask": if(d){ const inp = $("[data-dsask]"), q = (inp && inp.value || "").trim(); if(!q) { toast("Type what to change"); break; } if(!dsAIready()){ toast("Set up the assistant in Settings first"); break; }
-        DS.busy = "Z is editing"; render();
-        try { const j = await dsAsk({ system:DS_SYS + '\nYou are editing ONE slide. Return JSON {"slide":{...same fields}}.', text:`${dsBrandCtx(d.acct)}\nFormat: ${dsFmt(d).n}. Slide ${DS.sel + 1} of ${d.slides.length}.\nCurrent slide: ${JSON.stringify({ ...d.slides[DS.sel], img:undefined })}\nChange: ${q}` }, "fast");
-          const ns = j.slide || j; if(ns && (ns.head || ns.body)){ const s = [...d.slides]; s[DS.sel] = { ...s[DS.sel], ...ns, img:s[DS.sel].img || "" }; dsSave(d, { slides:s }); toast("Done"); } else toast("Z didn't change anything. Try saying it another way."); }
-        finally { DS.busy = ""; render(); } } break;
-      case "ds:del": if(d) confirmDel("Delete this design?", esc(d.title || "This design"), async () => { DS.open = ""; await deleteDoc(dref("cc_designs", d.id)); toast("Deleted"); }); break;
-    }
-  } catch(err){ DS.busy = ""; toast(err.message || "Something went wrong"); render(); }
-});
-let dsInT = 0;
-document.addEventListener("input", e => {
-  const t = e.target; if(!t.matches) return;
-  if(t.matches("[data-dsdraft]")){ DS.draft[t.dataset.dsdraft] = t.value; return; }
-  const d = dsCur(); if(!d) return;
-  if(t.matches("[data-dssl]")){ const s = [...d.slides], k = t.dataset.dssl; s[DS.sel] = { ...s[DS.sel], [k]:k === "items" ? t.value.split("\n").map(x => x.trim()).filter(Boolean) : t.value }; dsSave(d, { slides:s }); clearTimeout(dsInT); dsInT = setTimeout(() => dsPaint(d), 120); }
-  else if(t.matches("[data-dskit]")){ dsSave(d, { kit:{ ...(d.kit || {}), [t.dataset.dskit]:t.value } }); clearTimeout(dsInT); dsInT = setTimeout(() => dsPaint(d), 120); }
-  else if(t.matches("[data-dsf]") && t.tagName !== "SELECT"){ dsSave(d, { [t.dataset.dsf]:t.value }); }
-});
-document.addEventListener("change", async e => {
-  const t = e.target; if(!t.matches) return;
-  try {
-    if(t.matches("[data-dsdraft]")){ DS.draft[t.dataset.dsdraft] = t.value; return; }
-    if(t.matches("[data-dsinsp]")){ const files = [...t.files].slice(0, 6 - (DS.draft.insp || []).length); for(const f of files){ const u = await dsReadImg(f, 1000, .8); DS.draft.insp.push({ mime:"image/jpeg", b64:u.split(",")[1] }); } render(); return; }
-    if(t.matches("[data-dsguide]")){ DS.guide = t.checked; const d = dsCur(); if(d) dsPaint(d); return; }
-    const d = dsCur(); if(!d) return;
-    if(t.matches("[data-dsimg]")){ const f = t.files[0]; if(!f) return; toast("Adding the photo..."); const u = await dsReadImg(f); const s = [...d.slides]; s[DS.sel] = { ...s[DS.sel], img:u }; dsSave(d, { slides:s }, true); render(); return; }
-    if(t.matches("[data-dssl='kind']")){ render(); return; }
-    if(t.matches("select[data-dskit]")){ dsSave(d, { kit:{ ...(d.kit || {}), [t.dataset.dskit]:t.value } }); dsPaint(d); return; }
-    if(t.matches("select[data-dsf]")){ dsSave(d, { [t.dataset.dsf]:t.value }); DS.warn = {}; render(); return; }
-  } catch(err){ toast(err.message || "Couldn't do that"); }
-});
-
-/* ================= v38 studio: client looks, brand kits, assets, elements you drag, real colour matching ================= */
-DS.assets = {}; DS.elSel = ""; DS.drag = null;
-function dsAssetsListen(){ unsubs.push(onSnapshot(col("cc_assets"), snap => { DS.assets = {}; snap.docs.forEach(x => DS.assets[x.id] = { id:x.id, ...x.data() }); if(S.view === "cc-design" && !DS.drag && !document.activeElement?.closest?.(".dsbox")) render(); })); }
-const dsSrc = src => !src ? "" : String(src).startsWith("asset:") ? ((DS.assets[String(src).slice(6)] || {}).data || "") : src;
-const dsAcctAssets = a => Object.values(DS.assets).filter(x => x.acct === a || x.acct === "all").sort((x, y) => (y.createdAt || 0) - (x.createdAt || 0));
-
-/* looks that come from the work already done for each client */
-const DS_PRESETS = [
-  { test:/blacksmith/i, kit:{ handle:"@blacksmithexp", bg:"#0B0B0C", ink:"#F4F4F2", acc:"#22C55E", acc2:"#9A9A9A", soft:"#1A1A1C", pop:"#22C55E", hf:"Inter", bf:"Inter", tex:"none", recipe:"minimal" } },
-  { test:/ziona/i, kit:{ handle:"ziona.app", bg:"#2B1546", ink:"#FFFFFF", acc:"#F5C542", acc2:"#8A5CD0", soft:"#EFE6FB", pop:"#F5C542", hf:"Fraunces", bf:"DM Sans", tex:"grain", recipe:"phone" } },
-  { test:/z\s*does|zdoes|^own$/i, kit:{ bg:"#FAF6EB", ink:"#2A2620", acc:"#4F6B1F", acc2:"#74308A", soft:"#EDE5FC", pop:"#E3F57A", hf:"Bricolage Grotesque", bf:"DM Sans", tex:"grain", recipe:"soft" } }
-];
-const dsHexes = t => (String(t || "").match(/#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi) || []).map(h => h.length === 4 ? "#" + h.slice(1).split("").map(c => c + c).join("") : h).map(h => h.toUpperCase());
-function dsKitOf(a){
-  const acc = ccAccts().find(x => x.id === a) || {}, name = a === "own" ? "own" : (acc.name || "");
-  const preset = (DS_PRESETS.find(p => p.test.test(name)) || {}).kit || {};
-  const kit = { ...DS_KIT0, ...preset };
-  /* colours and fonts typed into the account's brand profile */
-  const b = ccA(a).brand || {}, hx = dsHexes(b.colors);
-  if(hx.length){
-    const dark = hx.filter(h => dsLum(h) < .08), light = hx.filter(h => dsLum(h) > .8), mid = hx.filter(h => dsLum(h) >= .08 && dsLum(h) <= .8);
-    if(mid[0]) kit.acc = mid[0]; if(mid[1]) kit.acc2 = mid[1]; if(mid[2]) kit.pop = mid[2];
-    if(/background|bg/i.test(b.colors || "")){ const m = String(b.colors).match(/(?:background|bg)[^#]{0,20}(#[0-9a-f]{3,6})/i); if(m) kit.bg = dsHexes(m[1])[0]; }
-    else if(light[0] && !preset.bg) kit.bg = light[0];
-    if(dark[0] && dsLum(kit.bg) > .4) kit.ink = dark[0]; else if(light[0] && dsLum(kit.bg) < .2) kit.ink = light[0];
-    if(!mid.length && hx[0]) kit.acc = hx[0];
-  }
-  const fonts = DS_FONTS.filter(f => new RegExp("\\b" + f.replace(/ /g, "\\s*") + "\\b", "i").test(b.fonts || ""));
-  if(fonts[0]){ kit.hf = fonts[0]; kit.bf = fonts[1] || (fonts[0] === "Inter" ? "Inter" : kit.bf); }
-  const saved = ccA(a).kit || {};
-  Object.entries(saved).forEach(([k, v]) => { if(v !== "" && v != null) kit[k] = v; });
-  kit.handle = saved.handle || (ccH(a).ig ? "@" + ccClean("ig", ccH(a).ig) : ccH(a).x ? "@" + ccClean("x", ccH(a).x) : preset.handle || (a === "own" ? DS_KIT0.handle : "@" + String(acc.name || "brand").toLowerCase().replace(/[^a-z0-9]+/g, "")));
-  kit.name = acc.name || "";
-  return kit;
-}
-
-/* ---------- reading the real colours out of example images ---------- */
-async function dsPalette(images){
-  const bins = new Map();
-  for(const im of images){
-    const img = await dsImg(`data:${im.mime};base64,${im.b64}`); if(!img) continue;
-    const c = document.createElement("canvas"); c.width = 72; c.height = Math.max(1, Math.round(72 * img.height / img.width));
-    const x = c.getContext("2d", { willReadFrequently:true }); x.drawImage(img, 0, 0, c.width, c.height);
-    const d = x.getImageData(0, 0, c.width, c.height).data;
-    for(let i = 0; i < d.length; i += 4){ if(d[i + 3] < 200) continue; const k = (d[i] >> 4) << 8 | (d[i + 1] >> 4) << 4 | (d[i + 2] >> 4); const b = bins.get(k) || { n:0, r:0, g:0, b:0 }; b.n++; b.r += d[i]; b.g += d[i + 1]; b.b += d[i + 2]; bins.set(k, b); }
-  }
-  const hex = (r, g, b) => "#" + [r, g, b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
-  let cols = [...bins.values()].map(b => ({ n:b.n, r:b.r / b.n, g:b.g / b.n, b:b.b / b.n })).sort((a, b) => b.n - a.n);
-  const far = (a, b) => Math.abs(a.r - b.r) + Math.abs(a.g - b.g) + Math.abs(a.b - b.b) > 70;
-  const pick = []; for(const c of cols){ if(pick.every(p => far(p, c))) pick.push(c); if(pick.length >= 8) break; }
-  if(!pick.length) return null;
-  const sat = c => { const mx = Math.max(c.r, c.g, c.b), mn = Math.min(c.r, c.g, c.b); return mx ? (mx - mn) / mx : 0; };
-  const bg = pick[0], bgH = hex(bg.r, bg.g, bg.b);
-  const rest = pick.slice(1), vivid = rest.filter(c => sat(c) > .25).sort((a, b) => sat(b) * Math.sqrt(b.n) - sat(a) * Math.sqrt(a.n));
-  const ink = rest.slice().sort((a, b) => Math.abs(dsLum(hex(b.r, b.g, b.b)) - dsLum(bgH)) - Math.abs(dsLum(hex(a.r, a.g, a.b)) - dsLum(bgH)))[0];
-  const light = rest.filter(c => dsLum(hex(c.r, c.g, c.b)) > .6 && c !== ink)[0];
-  const out = { bg:bgH, ink:ink && Math.abs(dsLum(hex(ink.r, ink.g, ink.b)) - dsLum(bgH)) > .35 ? hex(ink.r, ink.g, ink.b) : (dsLum(bgH) > .45 ? "#1A1720" : "#FFFFFF") };
-  if(vivid[0]) out.acc = hex(vivid[0].r, vivid[0].g, vivid[0].b);
-  if(vivid[1]) out.acc2 = hex(vivid[1].r, vivid[1].g, vivid[1].b);
-  if(vivid[2]) out.pop = hex(vivid[2].r, vivid[2].g, vivid[2].b); else if(vivid[0]) out.pop = out.acc;
-  if(light) out.soft = hex(light.r, light.g, light.b);
-  return out;
-}
-
-/* ---------- elements and background images ---------- */
-function dsElBox(el, img, W, H){ const w = (el.w || .4) * W, h = img ? w * img.height / img.width : w; return { cx:(el.x ?? .5) * W, cy:(el.y ?? .5) * H, w, h, rot:(el.rot || 0) * Math.PI / 180 }; }
-function dsDrawEl(ctx, el, img, W, H, sel){
-  if(!img) return; const b = dsElBox(el, img, W, H);
-  ctx.save(); ctx.globalAlpha = el.op ?? 1; ctx.translate(b.cx, b.cy); ctx.rotate(b.rot);
-  if(el.round){ dsRR(ctx, -b.w / 2, -b.h / 2, b.w, b.h, Math.min(b.w, b.h) * .08); ctx.clip(); }
-  ctx.drawImage(img, -b.w / 2, -b.h / 2, b.w, b.h); ctx.restore();
-  if(sel){ ctx.save(); ctx.translate(b.cx, b.cy); ctx.rotate(b.rot); ctx.setLineDash([14, 10]); ctx.lineWidth = Math.max(3, W / 300); ctx.strokeStyle = "#8A5CD0"; ctx.strokeRect(-b.w / 2 - 6, -b.h / 2 - 6, b.w + 12, b.h + 12); ctx.restore(); }
-}
-function dsHit(d, i, px, py){
-  const f = dsFmt(d), sl = (d.slides || [])[i] || {}, els = sl.els || [];
-  for(let j = els.length - 1; j >= 0; j--){
-    const el = els[j], src = dsSrc(el.src), img = DS._imgs[src]; const b = dsElBox(el, img, f.w, f.h);
-    const dx = px - b.cx, dy = py - b.cy, lx = dx * Math.cos(-b.rot) - dy * Math.sin(-b.rot), ly = dx * Math.sin(-b.rot) + dy * Math.cos(-b.rot);
-    if(Math.abs(lx) <= b.w / 2 + 12 && Math.abs(ly) <= b.h / 2 + 12) return el;
-  }
-  return null;
-}
-DS._imgs = {};
-async function dsImgK(src){ if(!src) return null; const im = await dsImg(src); if(im) DS._imgs[src] = im; return im; }
-/* draws the photo background and the elements around the recipe, then the logo */
-async function dsLayers(ctx, d, i, W, H, opts, run){
-  const sl = (d.slides || [])[i] || {}, k = { ...DS_KIT0, ...(d.kit || {}) };
-  const bgImg = sl.bg && sl.bg.src ? await dsImgK(dsSrc(sl.bg.src)) : null;
-  const els = await Promise.all((sl.els || []).map(async el => ({ el, img:await dsImgK(dsSrc(el.src)) })));
-  const logo = k.logo && k.logoPos && k.logoPos !== "none" ? await dsImgK(dsSrc(k.logo)) : null;
-  const back = () => els.filter(e => !e.el.front).forEach(e => dsDrawEl(ctx, e.el, e.img, W, H, opts.sel === e.el.id));
-  const orig = ctx.fillRect; let done = false;
-  ctx.fillRect = function(x, y, w, h){
-    orig.call(ctx, x, y, w, h);
-    if(!done && x === 0 && y === 0 && w >= W && h >= H){
-      done = true;
-      if(bgImg){ dsCover(ctx, bgImg, 0, 0, W, H); const dim = sl.bg.dim ?? .35; if(dim > 0){ ctx.save(); ctx.globalAlpha = dim; orig.call(ctx, 0, 0, W, H); ctx.restore(); } }
-      back();
-    }
-  };
-  if(opts.noText){ ctx.fillText = () => {}; ctx.strokeText = () => {}; }
-  let over = false;
-  try { over = await run(); } finally { delete ctx.fillRect; delete ctx.fillText; delete ctx.strokeText; }
-  if(!done){ if(bgImg) { dsCover(ctx, bgImg, 0, 0, W, H); } back(); }
-  els.filter(e => e.el.front).forEach(e => dsDrawEl(ctx, e.el, e.img, W, H, opts.sel === e.el.id));
-  if(logo){ const lw = W * (k.logoSize || .14), lh = lw * logo.height / logo.width, m = W * .06, pos = k.logoPos; const x = /right/.test(pos) ? W - m - lw : /center/.test(pos) ? (W - lw) / 2 : m, y = /bottom/.test(pos) ? H - m - lh - (H / W > 1.6 ? H * .14 : 0) : m + (H / W > 1.6 ? H * .1 : 0); ctx.drawImage(logo, x, y, lw, lh); }
-  return over;
-}
-
-/* ---------- four looks built on the client work ---------- */
-function dsMinimal(st){
-  const { ctx, W, H, k, sl, img, kind, area, land, i, n } = st;
-  ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(k.bg, k.ink), dim = dsLum(k.bg) < .3 ? "rgba(255,255,255,.14)" : "rgba(0,0,0,.12)", mono = "IBM Plex Mono";
-  ctx.font = `500 ${Math.round(W * .021)}px "${mono}"`; ctx.fillStyle = ink; ctx.globalAlpha = .6; ctx.textBaseline = "top"; ctx.textAlign = "left";
-  ctx.fillText((k.handle || "").replace("@", ""), area.x, area.y); ctx.textAlign = "right"; if(n > 1) ctx.fillText(`${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}`, W - area.x, area.y); ctx.globalAlpha = 1;
-  ctx.fillStyle = dim; ctx.fillRect(area.x, area.y + W * .045, area.w, 2);
-  let y = area.y + W * .1 + (st.shift || 0);
-  if(land){
-    if(img){ const iw = W * .4; ctx.save(); dsRR(ctx, W - area.x - iw, area.y + W * .07, iw, area.h - W * .07, 12); ctx.clip(); dsCover(ctx, img, W - area.x - iw, area.y + W * .07, iw, area.h - W * .07); ctx.restore(); }
-    const f = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:img ? W * .46 : area.w, maxH:area.h * .72, size:Math.round(W * .08), min:36, lh:1 }); if(f.over) st.over = true;
-    dsText(ctx, f, area.x, area.y + (area.h - f.h) / 2 + W * .02, { color:ink, fam:k.hf, wt:800, lh:1 }); return;
-  }
-  if(img && kind !== "list"){ const ih = kind === "cover" ? area.h * .42 : area.h * .3; ctx.save(); dsRR(ctx, area.x, y, area.w, ih, 14); ctx.clip(); dsCover(ctx, img, area.x, y, area.w, ih); ctx.restore(); ctx.strokeStyle = dim; ctx.lineWidth = 2; dsRR(ctx, area.x, y, area.w, ih, 14); ctx.stroke(); y += ih + W * .05; }
-  if(kind === "cover" && !img) y = area.y + area.h * .3 + (st.shift || 0) * 0;
-  if(kind === "cover"){ ctx.fillStyle = k.acc; ctx.fillRect(area.x, y, W * .05, W * .05); y += W * .08; }
-  const f = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:area.w, maxH:(area.y + area.h - y) * (sl.body || kind === "list" ? .5 : .9), size:Math.round(W * (kind === "cover" ? .1 : .068)), min:Math.round(W * .04), lh:1.02, track:-1 }); if(f.over) st.over = true;
-  y = dsText(ctx, f, area.x, y, { color:ink, fam:k.hf, wt:800, lh:1.02, track:-1 }) + W * .04;
-  if(kind === "list"){
-    const items = dsItems(sl).slice(0, 7), each = Math.min((area.y + area.h - y - W * .06) / Math.max(1, items.length), W * .11);
-    items.forEach(t => { ctx.fillStyle = dim; ctx.fillRect(area.x, y, area.w, 2); const ft = dsFit(ctx, t, { fam:k.bf, wt:500, maxW:area.w - W * .09, maxH:each * .8, size:Math.round(W * .036), min:Math.round(W * .022), lh:1.25 }); if(ft.over) st.over = true;
-      ctx.strokeStyle = k.acc; ctx.lineWidth = W / 160; ctx.lineCap = "round"; ctx.lineJoin = "round"; const cx = area.x + W * .02, cy = y + each / 2; ctx.beginPath(); ctx.moveTo(cx - W * .015, cy); ctx.lineTo(cx - W * .003, cy + W * .012); ctx.lineTo(cx + W * .018, cy - W * .014); ctx.stroke();
-      dsText(ctx, ft, area.x + W * .07, y + (each - ft.h) / 2, { color:ink, fam:k.bf, wt:500, lh:1.25 }); y += each; });
-  } else if(sl.body){ const fb = dsFit(ctx, sl.body, { fam:k.bf, wt:400, maxW:area.w * .92, maxH:area.y + area.h - y - (kind === "close" ? W * .14 : W * .04), size:Math.round(W * .037), min:Math.round(W * .022), lh:1.42 }); if(fb.over) st.over = true; ctx.globalAlpha = .78; y = dsText(ctx, fb, area.x, y, { color:ink, fam:k.bf, wt:400, lh:1.42 }); ctx.globalAlpha = 1; }
-  if(kind === "close"){ const lbl = sl.cta || "Save this"; ctx.font = `700 ${Math.round(W * .03)}px "${k.bf}"`; const tw = ctx.measureText(lbl).width + W * .09, ph = W * .075, yy = Math.min(y + W * .05, area.y + area.h - ph); ctx.strokeStyle = k.acc; ctx.lineWidth = 3; dsRR(ctx, area.x, yy, tw, ph, ph / 2); ctx.stroke(); ctx.fillStyle = k.acc; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.fillText(lbl, area.x + W * .045, yy + ph / 2); y = yy + ph; }
-  st.endY = y;
-}
-dsMinimal.center = true;
-function dsThread(st){
-  const { ctx, W, H, k, sl, img, kind, area, i, n } = st;
-  const darkBg = dsLum(k.bg) < .3, bg = darkBg ? k.bg : "#FFFFFF"; ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-  const ink = darkBg ? "#E7E9EA" : "#0F1419", sub = darkBg ? "#71767B" : "#536471", line = darkBg ? "#2F3336" : "#EFF3F4";
-  let y = area.y + W * .02 + (st.shift || 0); const x0 = area.x, av = W * .1;
-  ctx.fillStyle = k.acc; ctx.beginPath(); ctx.arc(x0 + av / 2, y + av / 2, av / 2, 0, 7); ctx.fill();
-  const logo = k.logo ? DS._imgs[dsSrc(k.logo)] : null;
-  if(logo){ ctx.save(); ctx.beginPath(); ctx.arc(x0 + av / 2, y + av / 2, av / 2, 0, 7); ctx.clip(); ctx.fillStyle = "#FFF"; ctx.fill(); const s2 = av * .8; ctx.drawImage(logo, x0 + av / 2 - s2 / 2, y + av / 2 - s2 / 2 * logo.height / logo.width, s2, s2 * logo.height / logo.width); ctx.restore(); }
-  else { ctx.fillStyle = dsOn(k.acc, "#FFFFFF"); ctx.font = `800 ${Math.round(av * .45)}px "${k.bf}"`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(((k.name || k.handle || "Z").replace("@", "")[0] || "Z").toUpperCase(), x0 + av / 2, y + av / 2 + 2); }
-  const nx = x0 + av + W * .03; ctx.textAlign = "left"; ctx.textBaseline = "top";
-  ctx.font = `700 ${Math.round(W * .033)}px "${k.bf}"`; ctx.fillStyle = ink; const nm = k.name || (k.handle || "").replace("@", ""); ctx.fillText(nm, nx, y + av * .08);
-  const nw = ctx.measureText(nm).width; ctx.fillStyle = "#1D9BF0"; ctx.beginPath(); ctx.arc(nx + nw + W * .025, y + av * .08 + W * .018, W * .016, 0, 7); ctx.fill(); ctx.strokeStyle = "#FFF"; ctx.lineWidth = W / 280; ctx.beginPath(); ctx.moveTo(nx + nw + W * .017, y + av * .08 + W * .018); ctx.lineTo(nx + nw + W * .023, y + av * .08 + W * .024); ctx.lineTo(nx + nw + W * .033, y + av * .08 + W * .011); ctx.stroke();
-  ctx.font = `400 ${Math.round(W * .029)}px "${k.bf}"`; ctx.fillStyle = sub; ctx.fillText(`${k.handle || ""}${n > 1 ? `  ·  ${i + 1}/${n}` : ""}`, nx, y + av * .55);
-  y += av + W * .05;
-  const txt = [dsHead(sl), kind === "list" ? dsItems(sl).map(t => "→ " + t).join("\n") : sl.body].filter(Boolean).join("\n\n");
-  const room = area.y + area.h - y - (img && kind !== "list" ? area.h * .32 : 0) - W * .12;
-  const f = dsFit(ctx, txt, { fam:k.bf, wt:kind === "cover" ? 700 : 400, maxW:area.w, maxH:room, size:Math.round(W * (kind === "cover" ? .058 : .046)), min:Math.round(W * .026), lh:1.32 }); if(f.over) st.over = true;
-  y = dsText(ctx, f, x0, y, { color:ink, fam:k.bf, wt:kind === "cover" ? 700 : 400, lh:1.32 }) + W * .035;
-  if(img && kind !== "list"){ const ih = area.h * .3; ctx.save(); dsRR(ctx, x0, y, area.w, ih, 24); ctx.clip(); dsCover(ctx, img, x0, y, area.w, ih); ctx.restore(); ctx.strokeStyle = line; ctx.lineWidth = 2; dsRR(ctx, x0, y, area.w, ih, 24); ctx.stroke(); y += ih + W * .035; }
-  ctx.fillStyle = line; ctx.fillRect(x0, y, area.w, 2); y += W * .03;
-  const ic = (cx, draw) => { ctx.save(); ctx.translate(cx, y + W * .02); ctx.strokeStyle = sub; ctx.lineWidth = W / 380; ctx.lineCap = "round"; ctx.lineJoin = "round"; draw(W * .02); ctx.restore(); };
-  ic(x0 + W * .02, r => { ctx.beginPath(); ctx.ellipse(0, 0, r, r * .8, 0, 0, 7); ctx.stroke(); });
-  ic(x0 + area.w * .3, r => { ctx.beginPath(); ctx.moveTo(-r, -r * .3); ctx.lineTo(-r, r * .6); ctx.lineTo(r * .5, r * .6); ctx.moveTo(r, r * .3); ctx.lineTo(r, -r * .6); ctx.lineTo(-r * .5, -r * .6); ctx.stroke(); });
-  ic(x0 + area.w * .58, r => { ctx.beginPath(); ctx.moveTo(0, r * .9); ctx.bezierCurveTo(-r * 1.6, -r * .2, -r * .5, -r * 1.3, 0, -r * .4); ctx.bezierCurveTo(r * .5, -r * 1.3, r * 1.6, -r * .2, 0, r * .9); ctx.stroke(); });
-  ic(x0 + area.w * .86, r => { ctx.beginPath(); ctx.moveTo(-r * .6, -r); ctx.lineTo(r * .6, -r); ctx.lineTo(r * .6, r); ctx.lineTo(0, r * .5); ctx.lineTo(-r * .6, r); ctx.closePath(); ctx.stroke(); });
-  st.endY = y + W * .05;
-}
-dsThread.center = true;
-function dsPhone(st){
-  const { ctx, W, H, k, sl, img, kind, area, land, tall } = st;
-  ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-  const g = ctx.createRadialGradient(W * .5, H * .78, 10, W * .5, H * .78, W * .8); g.addColorStop(0, k.acc2 + "AA"); g.addColorStop(1, k.bg + "00"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(k.bg, k.ink);
-  const phone = (px, py, pw) => {
-    const ph = pw * 2.05, r = pw * .14; ctx.save(); ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 50; ctx.shadowOffsetY = 24; ctx.fillStyle = "#111014"; dsRR(ctx, px, py, pw, ph, r); ctx.fill(); ctx.restore();
-    const m = pw * .045; ctx.save(); dsRR(ctx, px + m, py + m, pw - 2 * m, ph - 2 * m, r * .8); ctx.clip();
-    if(img) dsCover(ctx, img, px + m, py + m, pw - 2 * m, ph - 2 * m);
-    else { ctx.fillStyle = k.soft; ctx.fillRect(px + m, py + m, pw, ph); ctx.fillStyle = k.acc2; ctx.globalAlpha = .9; for(let j = 0; j < 4; j++){ dsRR(ctx, px + m * 3, py + ph * (.16 + j * .19), pw - m * 6, ph * .14, 16); ctx.fill(); ctx.globalAlpha = .45; } ctx.globalAlpha = 1; }
-    ctx.restore(); ctx.fillStyle = "#111014"; dsRR(ctx, px + pw * .36, py + m * 1.6, pw * .28, m * 1.5, m); ctx.fill();
-    return ph;
-  };
-  if(land){ const pw = H * .4; phone(W - area.x - pw - W * .02, H * .12, pw); const f = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:W * .5, maxH:area.h * .7, size:Math.round(W * .075), min:36, lh:1.02 }); if(f.over) st.over = true; dsText(ctx, f, area.x, area.y + (area.h - f.h) / 2, { color:ink, fam:k.hf, wt:800, lh:1.02 }); return; }
-  let y = area.y + (st.shift || 0);
-  if(kind === "cover" || kind === "close") { ctx.fillStyle = k.pop; dsRR(ctx, (W - W * .22) / 2, y, W * .22, W * .012, 6); ctx.fill(); y += W * .045; }
-  const f = dsFit(ctx, dsHead(sl), { fam:k.hf, wt:800, maxW:area.w * .94, maxH:area.h * (kind === "list" ? .22 : .26), size:Math.round(W * (kind === "cover" ? .085 : .064)), min:Math.round(W * .038), lh:1.04 }); if(f.over) st.over = true;
-  y = dsText(ctx, f, W / 2, y, { color:ink, fam:k.hf, wt:800, align:"center", lh:1.04 }) + W * .025;
-  if(kind === "list"){ y = dsBodyBlock(st, area.x + area.w * .05, y, area.w * .9, area.y + area.h - y, ink); st.endY = y; return; }
-  if(sl.body){ const fb = dsFit(ctx, sl.body, { fam:k.bf, wt:400, maxW:area.w * .86, maxH:area.h * .14, size:Math.round(W * .034), min:Math.round(W * .022), lh:1.38 }); if(fb.over) st.over = true; ctx.globalAlpha = .88; y = dsText(ctx, fb, W / 2, y, { color:ink, fam:k.bf, wt:400, align:"center", lh:1.38 }) + W * .03; ctx.globalAlpha = 1; }
-  if(kind === "close"){ const lbl = sl.cta || "Download the app"; ctx.font = `700 ${Math.round(W * .032)}px "${k.bf}"`; const tw = ctx.measureText(lbl).width + W * .09; y = dsCta(st, (W - tw) / 2, y, lbl, k.pop, dsOn(k.pop, "#1A1720")) + W * .04; }
-  const pw = Math.min(W * .5, (H - y - (tall ? H * .02 : 0)) / 2.05 + W * .2);
-  phone((W - pw) / 2, Math.max(y + W * .02, H - pw * 2.05 * .78), pw);
-  st.endY = area.y + area.h;
-}
-function dsFaith(st){
-  const { ctx, W, H, k, sl, img, kind, area, land } = st;
-  ctx.fillStyle = k.bg; ctx.fillRect(0, 0, W, H);
-  const ink = dsOn(k.bg, k.ink), serif = /Fraunces|Playfair|Instrument/.test(k.hf) ? k.hf : "Fraunces";
-  ctx.strokeStyle = k.pop; ctx.globalAlpha = .55; ctx.lineWidth = 2; dsRR(ctx, W * .04, W * .04, W - W * .08, H - W * .08, 0); ctx.stroke(); ctx.globalAlpha = 1;
-  let y = area.y + (st.shift || 0);
-  if(img && kind !== "list" && !land){ const aw = area.w * .58, ah = aw * 1.15, ax = (W - aw) / 2; ctx.save(); dsRR(ctx, ax, y, aw, ah, [aw / 2, aw / 2, 0, 0]); ctx.clip(); dsCover(ctx, img, ax, y, aw, ah); ctx.restore(); y += ah + W * .05; }
-  if(kind === "content" && !img){ ctx.font = `700 ${Math.round(W * .16)}px "${serif}"`; ctx.fillStyle = k.pop; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText("\u201C", W / 2, y - W * .02); y += W * .12; }
-  const f = dsFit(ctx, dsHead(sl), { fam:serif, wt:600, maxW:area.w * .9, maxH:(area.y + area.h - y) * (sl.body || kind === "list" ? .48 : .85), size:Math.round(W * (kind === "cover" ? .088 : .066)), min:Math.round(W * .04), lh:1.1 }); if(f.over) st.over = true;
-  y = dsText(ctx, f, W / 2, y, { color:ink, fam:serif, wt:600, align:"center", lh:1.1 }) + W * .03;
-  ctx.fillStyle = k.pop; ctx.fillRect((W - W * .12) / 2, y, W * .12, 3); y += W * .045;
-  if(kind === "list") y = dsBodyBlock(st, area.x + area.w * .08, y, area.w * .84, area.y + area.h - y, ink);
-  else y = dsBodyBlock(st, area.x + area.w * .06, y, area.w * .88, area.y + area.h - y - (kind === "close" ? W * .12 : 0), ink, { center:true });
-  if(kind === "close"){ const lbl = sl.cta || "Join the circle"; ctx.font = `700 ${Math.round(W * .032)}px "${k.bf}"`; const tw = ctx.measureText(lbl).width + W * .09; y = dsCta(st, (W - tw) / 2, y + W * .04, lbl, k.pop, dsOn(k.pop, "#1A1720")); }
-  ctx.font = `600 ${Math.round(W * .022)}px "${k.bf}"`; ctx.fillStyle = ink; ctx.globalAlpha = .7; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(k.handle || "", W / 2, H - (st.tall ? H * .15 : W * .08)); ctx.globalAlpha = 1;
-  st.endY = y;
-}
-dsFaith.center = true;
-Object.assign(DS_REC, {
-  minimal:{ n:"Minimal tech", d:"Flat, no gradients, big left headline, sparing accent ticks. Built from the blacksmithexp work" },
-  thread:{ n:"X thread", d:"Each page looks like a post in a dark or light X thread. Built from the blacksmithexp carousel" },
-  phone:{ n:"Phone mockup", d:"Headline over a phone showing your screenshot or photo. Built from the Ziona teaser" },
-  faith:{ n:"Warm editorial", d:"Mature serif headline, thin frame, gold accent rule. Built from Ziona's purple and yellow" }
-});
-const DS_FNS = { minimal:dsMinimal, thread:dsThread, phone:dsPhone, faith:dsFaith };
-
-/* ---------- images in: elements, backgrounds, logos ---------- */
-async function dsReadPng(file, max = 900){
-  const url = URL.createObjectURL(file); const img = await dsImg(url); dsImgCache.delete(url);
-  if(!img) throw new Error("Couldn't open that image. Try a PNG or JPG.");
-  const r = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
-  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-  let out = c.toDataURL("image/png");
-  if(out.length > 700000){ const c2 = document.createElement("canvas"), r2 = Math.sqrt(650000 / out.length); c2.width = Math.round(c.width * r2); c2.height = Math.round(c.height * r2); c2.getContext("2d").drawImage(c, 0, 0, c2.width, c2.height); out = c2.toDataURL("image/png"); }
-  if(out.length > 900000) out = c.toDataURL("image/jpeg", .82);
-  return out;
-}
-async function dsAddAsset(acct, kind, data, name = ""){ const r = await addDoc(col("cc_assets"), { acct, kind, data, name, createdAt:Date.now() }); DS.assets[r.id] = { id:r.id, acct, kind, data, name }; return r.id; }
-/* make near-white pixels see-through: for elements saved from Pinterest or Google with a white box */
-async function dsCutWhite(data, tol = 32){
-  const img = await dsImg(data); if(!img) return data;
-  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const x = c.getContext("2d", { willReadFrequently:true }); x.drawImage(img, 0, 0);
-  const d = x.getImageData(0, 0, c.width, c.height), p = d.data, lim = 255 - tol;
-  for(let i = 0; i < p.length; i += 4){ const m = Math.min(p[i], p[i + 1], p[i + 2]); if(m >= lim) p[i + 3] = 0; else if(m >= lim - 24) p[i + 3] = Math.round(p[i + 3] * (lim - m) / 24); }
-  x.putImageData(d, 0, 0); return c.toDataURL("image/png");
-}
-async function dsCanvaPack(d){
-  await dsFontsReady({ ...DS_KIT0, ...(d.kit || {}) });
-  const pages = dsPages(d), files = [];
-  for(let i = 0; i < pages.length; i++){ const cv = document.createElement("canvas"); await dsDraw(cv, d, i, { noText:true }); files.push(await new Promise(r => cv.toBlob(b => r(new File([b], dsName(d, i) + "-no-text.png", { type:"image/png" })), "image/png"))); }
-  const text = pages.map((s, i) => `Page ${i + 1}\n${s.head || ""}${s.body ? "\n" + s.body : ""}${(s.items || []).length ? "\n" + s.items.map((t, j) => `${j + 1}. ${t}`).join("\n") : ""}${s.cta ? "\nButton: " + s.cta : ""}`).join("\n\n");
-  try { await navigator.clipboard.writeText(text); } catch(e){}
-  if(navigator.canShare && navigator.canShare({ files }) && /Android|iPhone|iPad/i.test(navigator.userAgent)){ try { await navigator.share({ files, title:(d.title || "Design") + " for Canva" }); toast("Text copied. Upload the images to Canva and paste the text on top."); return; } catch(e){ if(e.name === "AbortError") return; } }
-  for(const f of files){ const a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); await new Promise(r => setTimeout(r, 350)); }
-  toast("Backgrounds downloaded and the text copied. In Canva, upload them and paste the text on top, fully editable.");
-}
-
-/* ---------- editor events: drag, elements, kit, assets ---------- */
-const dsSl = d => (d.slides || [])[DS.sel] || {};
-function dsSetSl(d, patch, now){ const s = [...d.slides]; s[DS.sel] = { ...s[DS.sel], ...patch }; dsSave(d, { slides:s }, now); }
-function dsSetEl(d, id, patch, now){ const sl = dsSl(d); dsSetSl(d, { els:(sl.els || []).map(e => e.id === id ? { ...e, ...patch } : e) }, now); }
-function dsPt(e, cv){ const r = cv.getBoundingClientRect(), f = dsFmt(dsCur()); return { x:(e.clientX - r.left) / r.width * f.w, y:(e.clientY - r.top) / r.height * f.h, f }; }
-let dsDragT = 0;
-document.addEventListener("pointerdown", e => {
-  const cv = e.target.closest && e.target.closest("#dscv"); if(!cv) return;
-  const d = dsCur(); if(!d) return;
-  const pt = dsPt(e, cv), hit = dsHit(d, DS.sel, pt.x, pt.y);
-  if(!hit){ if(DS.elSel){ DS.elSel = ""; render(); } return; }
-  e.preventDefault();
-  const first = DS.elSel !== hit.id; DS.elSel = hit.id; cv.classList.add("drag");
-  DS.drag = { id:hit.id, ox:pt.x - (hit.x ?? .5) * pt.f.w, oy:pt.y - (hit.y ?? .5) * pt.f.h, moved:false };
-  try { cv.setPointerCapture(e.pointerId); } catch(err){}
-  if(first){ if(DS.tab !== "els"){ DS.tab = "els"; } dsPaint(d); }
-});
-document.addEventListener("pointermove", e => {
-  if(!DS.drag) return; const cv = $("#dscv"), d = dsCur(); if(!cv || !d) return;
-  const pt = dsPt(e, cv), sl = dsSl(d), el = (sl.els || []).find(x => x.id === DS.drag.id); if(!el) return;
-  el.x = Math.max(-.2, Math.min(1.2, (pt.x - DS.drag.ox) / pt.f.w)); el.y = Math.max(-.2, Math.min(1.2, (pt.y - DS.drag.oy) / pt.f.h)); DS.drag.moved = true;
-  cancelAnimationFrame(dsDragT); dsDragT = requestAnimationFrame(() => dsDraw(cv, d, DS.sel, { guide:DS.guide, sel:DS.elSel }));
-});
-document.addEventListener("pointerup", () => {
-  if(!DS.drag) return; const d = dsCur(), moved = DS.drag.moved; DS.drag = null;
-  if(d && moved){ dsSave(d, { slides:[...d.slides] }); dsPaint(d); } else if(d) render();
-});
-async function dsUploadEls(d, files, kind = "element"){
-  const out = [];
-  for(const f of files){ const data = await dsReadPng(f, kind === "bg" ? 1400 : 900); out.push(await dsAddAsset(d.acct, kind, data, f.name || "")); }
-  return out;
-}
-function dsAddEls(d, ids){
-  const sl = dsSl(d), els = [...(sl.els || [])];
-  ids.forEach((id, j) => els.push({ id:nRid ? nRid() : String(Date.now() + j), src:"asset:" + id, x:.5 + j * .06, y:.55 + j * .06, w:.38, rot:0, op:1, front:false }));
-  DS.elSel = els[els.length - 1].id; DS.tab = "els"; dsSetSl(d, { els }, true); render();
-}
-document.addEventListener("change", async e => {
-  const t = e.target; if(!t.matches) return; const d = dsCur();
-  try {
-    if(t.matches("[data-dsupel]") && d){ toast("Adding..."); const ids = await dsUploadEls(d, [...t.files].slice(0, 6)); dsAddEls(d, ids); }
-    if(t.matches("[data-dsupbg]") && d){ toast("Adding the background..."); const [id] = await dsUploadEls(d, [t.files[0]], "bg"); dsSetSl(d, { bg:{ src:"asset:" + id, dim:.35 } }, true); render(); }
-    if(t.matches("[data-dslogo]")){ const f = t.files[0]; if(!f) return; const data = await dsReadPng(f, 500); const acct = d ? d.acct : ccAcct().id, id = await dsAddAsset(acct, "logo", data, "Logo"); if(d){ dsSave(d, { kit:{ ...(d.kit || {}), logo:"asset:" + id, logoPos:(d.kit || {}).logoPos && d.kit.logoPos !== "none" ? d.kit.logoPos : "bottom-right" } }, true); render(); } else { await ccSaveAcct(acct, { kit:{ logo:"asset:" + id, logoPos:"bottom-right" } }); toast("Logo saved to the brand kit"); } }
-  } catch(err){ toast(err.message || "Couldn't add that image"); }
-});
-document.addEventListener("input", e => {
-  const t = e.target; if(!t.matches) return; const d = dsCur(); if(!d) return;
-  if(t.matches("[data-dsel]") && DS.elSel){ const k = t.dataset.dsel, v = +t.value; const sl = dsSl(d), el = (sl.els || []).find(x => x.id === DS.elSel); if(!el) return; el[k] = k === "rot" ? v : v / 100; dsSave(d, { slides:[...d.slides] }); clearTimeout(dsDragT); dsDragT = setTimeout(() => dsPaint(d), 40); }
-  if(t.matches("[data-dsbgdim]")){ const sl = dsSl(d); if(sl.bg){ sl.bg.dim = +t.value / 100; t.previousSibling && (t.parentElement.firstChild.textContent = `Tint ${t.value}% `); dsSave(d, { slides:[...d.slides] }); clearTimeout(dsDragT); dsDragT = setTimeout(() => dsPaint(d), 40); } }
-});
-document.addEventListener("click", async e => {
-  const el = e.target.closest && e.target.closest("[data-act^='ds:']"); if(!el) return;
-  const act = el.dataset.act, d = dsCur();
-  try {
-    switch(act){
-      case "ds:elsel": DS.elSel = el.dataset.v; render(); break;
-      case "ds:eldel": if(d){ const sl = dsSl(d); dsSetSl(d, { els:(sl.els || []).filter(x => x.id !== DS.elSel) }, true); DS.elSel = ""; render(); } break;
-      case "ds:elfront": if(d){ const x = (dsSl(d).els || []).find(y => y.id === DS.elSel); if(x){ dsSetEl(d, x.id, { front:!x.front }, true); render(); } } break;
-      case "ds:elcopy": if(d){ const x = (dsSl(d).els || []).find(y => y.id === DS.elSel); if(x){ const s2 = d.slides.map((sl, j) => j === DS.sel ? sl : { ...sl, els:[...(sl.els || []), { ...x, id:nRid() }] }); dsSave(d, { slides:s2 }, true); toast("Added to every page"); render(); } } break;
-      case "ds:elcut": if(d){ const x = (dsSl(d).els || []).find(y => y.id === DS.elSel); if(x){ toast("Cutting out the white..."); const data = await dsCutWhite(dsSrc(x.src)); const id = await dsAddAsset(d.acct, "element", data, "Cut out"); dsSetEl(d, x.id, { src:"asset:" + id }, true); render(); } } break;
-      case "ds:useasset": if(d) dsAddEls(d, [el.dataset.v]); break;
-      case "ds:assetbg": if(d){ dsSetSl(d, { bg:{ src:"asset:" + el.dataset.v, dim:.35 } }, true); render(); } break;
-      case "ds:assetdel": { const id = el.dataset.v; confirmDel("Delete this asset?", "Pages already using it will lose it.", async () => { await deleteDoc(dref("cc_assets", id)); delete DS.assets[id]; render(); }); break; }
-      case "ds:bgrm": if(d){ dsSetSl(d, { bg:null }, true); render(); } break;
-      case "ds:bgall": if(d){ const bg = dsSl(d).bg; dsSave(d, { slides:d.slides.map(sl => ({ ...sl, bg })) }, true); toast("Background on every page"); render(); } break;
-      case "ds:kitreset": if(d){ dsSave(d, { kit:dsKitOf(d.acct), recipe:dsKitOf(d.acct).recipe || d.recipe }, true); toast("Back on the brand kit"); render(); } break;
-      case "ds:pack": if(d){ closeModal(); toast("Making the Canva pack..."); await dsCanvaPack(d); } break;
-      case "ds:kitedit": {
-        const a = ccAcct(), k = dsKitOf(a.id);
-        modal(`${a.name} brand kit`, `<p class="small muted" style="margin-top:0">New designs for ${esc(a.name)} start from this. It also reads the colours and fonts typed into the account's brand profile in Command settings.</p>
-          <div class="fgrid">${[["bg", "Background"], ["ink", "Text"], ["acc", "Accent"], ["acc2", "Accent 2"], ["soft", "Soft tone"], ["pop", "Highlight"]].map(([c, l]) => `<div><label>${l}</label><input type="color" name="${c}" value="${esc(k[c])}" style="height:44px;padding:4px"></div>`).join("")}
-          <div><label>Headline font</label><select name="hf">${DS_FONTS.map(x => `<option ${k.hf === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
-          <div><label>Body font</label><select name="bf">${DS_FONTS.map(x => `<option ${k.bf === x ? "selected" : ""}>${x}</option>`).join("")}</select></div>
-          <div><label>Default look</label><select name="recipe">${Object.entries(DS_REC).map(([v, r]) => `<option value="${v}" ${k.recipe === v ? "selected" : ""}>${r.n}</option>`).join("")}</select></div>
-          <div><label>Texture</label><select name="tex">${DS_TEX.map(([v, l]) => `<option value="${v}" ${k.tex === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-          ${field("handle", "Handle", k.handle || "")}
-          <div><label>Logo on pages</label><select name="logoPos">${[["none", "No logo"], ["top-left", "Top left"], ["top-right", "Top right"], ["bottom-left", "Bottom left"], ["bottom-right", "Bottom right"], ["bottom-center", "Bottom middle"]].map(([v, l]) => `<option value="${v}" ${(k.logoPos || "none") === v ? "selected" : ""}>${l}</option>`).join("")}</select></div>
-          <div class="full"><label class="btn ghost sm">${k.logo ? "Change logo" : "+ Upload logo"}<input type="file" accept="image/*" data-dslogo hidden></label></div></div>`, "Save kit", async f2 => {
-          const kit = {}; ["bg", "ink", "acc", "acc2", "soft", "pop", "hf", "bf", "recipe", "tex", "handle", "logoPos"].forEach(x => { if(f2[x] != null) kit[x] = String(f2[x]).trim(); });
-          await ccSaveAcct(a.id, { kit }); DS.draft.recipe = "auto"; toast("Brand kit saved");
-        }); break; }
-    }
-  } catch(err){ toast(err.message || "Something went wrong"); }
-});
-
 /* ================= v37: the agents. Morning, News and Content briefs ================= */
 const AG = { d:{}, busy:{}, tab:"morning" };
 function agListen(){ unsubs.push(onSnapshot(col("cc_agents"), snap => { AG.d = {}; snap.docs.forEach(x => AG.d[x.id] = x.data()); if(S.view === "cc-agents" && !document.activeElement?.closest?.(".agset")) render(); })); }
@@ -6556,18 +5654,48 @@ async function agMorning(){
 JSON: {"first":"the single most important thing to do first, one line","risk":"the biggest risk today, one line","priorities":[{"title":"","meta":"why and when","level":"high|med|low","view":"tasks|c-cal|mb-vendors|mb-bookings|m-home|cc-home|cc-ideas"}],"today":[{"time":"HH:MM or empty","title":""}],"watchouts":[{"type":"warn|alert|info","title":"","meta":""}],"win":"one small thing that would make today feel good"}
 priorities 3 to 5. today lists posts going out, lessons, bookings and timed tasks for today only.`, `Now: ${agNow()}.\n${agFacts()}`);
 }
+/* News: built from the feeds in the Trends tracker, no web search */
+const agStatus = t => { AG.status = t; const el = document.querySelector(".agstatus"); if(el) el.textContent = t; };
+async function agFeedItems(){
+  const cols = tCols().filter(c => !c.off && c.type !== "music"), cutoff = Date.now() - 8 * 864e5, out = [];
+  let fetched = 0;
+  for(const c of cols){
+    let f = TR.feeds[c.id];
+    if(!f || !(f.items || []).length){ const cached = tCache()[tURL(c)]; if(cached && (cached.items || []).length) f = { items:cached.items, at:cached.at }; }
+    if((!f || !(f.items || []).length) && fetched < 18){ agStatus(`Reading your Trends feeds: ${c.title}`); if(fetched) await new Promise(r => setTimeout(r, 1100)); await tFetch(c); fetched++; f = TR.feeds[c.id]; }
+    const all = (f && f.items) || [], recent = all.filter(it => !it.at || !tTime(it.at) || tTime(it.at) >= cutoff);
+    const items = (recent.length ? recent : all.slice(0, 3)).slice(0, c.type === "trends" ? 10 : 6);
+    items.forEach(it => out.push({ col:c.title, client:c.client || "", type:c.type, title:clip(it.title || "", 120), source:it.source || "", link:it.link || "", at:it.at || "" }));
+  }
+  return out.filter(x => x.title);
+}
+function agNewsPlain(items){ // used when there is no AI, or the AI fails
+  const by = {}; items.filter(x => x.type !== "trends").forEach(x => (by[x.col] = by[x.col] || []).push(x));
+  return { plain:true, lanes:Object.entries(by).slice(0, 8).map(([name, L]) => ({ name, items:L.slice(0, 3).map(x => ({ insight:x.title, why:"", action:"", angle:"", source:x.source, url:x.link })) })), opportunities:[], ignore:[] };
+}
 async function agNews(){
+  const items = await agFeedItems();
+  if(!items.length) throw new Error("Your Trends feeds came back empty. Open Trends, check your columns load, then run the brief again.");
+  const ready = typeof aiReady === "function" && aiReady();
+  if(!ready) return agNewsPlain(items);
+  agStatus(`Picking what matters from ${items.length} headlines`);
   const lanes = agCfg().lanes || AG_LANES0;
-  return agSearch(`You are a news analyst for Oiza, a Nigerian social media marketer and media buyer at Antropee (an African marketing agency) who also runs Z Does Marketing. Do 2 to 4 web searches. Be fast and decisive. Only keep what she could act on this week.
+  const list = items.map((x, i) => `[${i}] (${x.col}${x.client ? ", for " + x.client : ""}${x.type === "trends" ? ", search trend" : ""}) ${x.title}${x.source ? " | " + x.source : ""}${x.at ? " | " + ago(x.at) : ""}`).join("\n");
+  try {
+    const D = await agAsk(`You are a news analyst for Oiza, a Nigerian social media marketer and media buyer at Antropee (an African marketing agency) who also runs Z Does Marketing. Her clients include ${S.clients.map(c => c.name).slice(0, 12).join(", ") || "several brands"}. Below are this week's headlines from her own Trends tracker, each with a number. Use ONLY these headlines, never invent news. Keep only what she could act on this week.
 Lanes:
 ${lanes.map((l, i) => `Lane ${i + 1}: ${l}`).join("\n")}
-Ignore celebrity news, funding announcements with no marketing angle, hype with no impact. No em dashes.
-JSON: {"lanes":[{"name":"short lane name","items":[{"insight":"what happened, one line","why":"why it matters to her, 1 to 2 lines","action":"specific thing to do this week","angle":"a first line she could post about it, under 12 words","source":"","url":""}]}],"opportunities":["specific, tied to today's news"],"ignore":[{"trend":"","reason":""}]}
-Each lane 0 to 3 items. Return an empty items array if nothing clears the bar.`, `Today is ${agNow()}. Run the news brief.`);
+Ignore celebrity gossip, crime, politics with no marketing angle and hype with no impact. Search trends are things Nigerians or Americans are searching; use them only for content angles. No em dashes.
+JSON: {"lanes":[{"name":"short lane name","items":[{"ref":0,"insight":"what happened, one line","why":"why it matters to her, 1 to 2 lines","action":"specific thing to do this week","angle":"a first line she could post about it, under 12 words"}]}],"opportunities":["specific, tied to these headlines"],"ignore":[{"trend":"","reason":""}]}
+One lane per lane above. Each lane 0 to 4 items. ref is the headline's number.`, `Today is ${agNow()}.\nHEADLINES:\n${list}`);
+    (D.lanes || []).forEach(l => (l.items || []).forEach(n => { const x = items[+n.ref]; if(x){ n.source = x.source || x.col; n.url = /^https?:/.test(x.link) ? x.link : ""; n.col = x.col; } else { n.source = ""; n.url = ""; } }));
+    D.count = items.length;
+    return D;
+  } catch(err){ toast((err.message || "The AI couldn't read the headlines") + ". Showing the plain headlines."); return agNewsPlain(items); }
 }
 async function agContent(aid){
   const a = ccAccts().find(x => x.id === aid) || ccAcct();
-  let ctx = ""; try { ctx = ccCtx(a); } catch(e){ ctx = dsBrandCtx(a.id); }
+  let ctx = ""; try { ctx = ccCtx(a); } catch(e){}
   return agAsk(`You are a content strategist. From this account's real posts, numbers and tracked trends, say what is working, what isn't, and give ready-to-make ideas. Hooks are the exact first words on screen or the first line of the post. Never invent numbers; if there is no data say so and base ideas on the brand profile. No em dashes.
 JSON: {"summary":"two lines on how the account is doing","working":["specific pattern"],"notWorking":["specific pattern"],"ideas":[{"hook":"","detail":"format, platform, why it lands","platform":"x|li|ig|tt|yt","format":"Carousel|Reel|Text post|Thread|Story|Video"}]}
 ideas: 5.`, `Today is ${agNow()}.\n${ctx}`);
@@ -6575,14 +5703,14 @@ ideas: 5.`, `Today is ${agNow()}.\n${ctx}`);
 async function agRun(which, aid){
   const key = which === "content" ? `content__${aid}` : which;
   if(AG.busy[key]) return;
-  if(!(typeof aiReady === "function" && aiReady())){ toast("Set up the assistant in Settings first. Claude or Groq works best for the agents."); return; }
+  if(which !== "news" && !(typeof aiReady === "function" && aiReady())){ toast("Set up the assistant in Settings first."); return; }
   AG.busy[key] = true; render();
   try {
     const data = which === "morning" ? await agMorning() : which === "news" ? await agNews() : await agContent(aid);
     await setDoc(dref("cc_agents", key), { at:Date.now(), data, done:{} });
     toast("Brief ready");
   } catch(err){ toast(err.message || "The agent couldn't finish"); }
-  finally { delete AG.busy[key]; render(); }
+  finally { delete AG.busy[key]; AG.status = ""; render(); }
 }
 function agWhen(x){ return x && x.at ? new Date(x.at).toLocaleString("en-GB", { weekday:"short", hour:"2-digit", minute:"2-digit" }) : "Not run yet"; }
 
@@ -6590,20 +5718,20 @@ function viewCCAgents(){
   const t = AG.tab, a = ccAcct(), key = t === "content" ? `content__${a.id}` : t, x = AG.d[key], D = (x && x.data) || null, busy = AG.busy[key];
   const btn = `<button class="btn accent sm" data-act="ag:run" data-v="${t}" ${busy ? "disabled" : ""}>${busy ? "Working..." : "&#8635; Run it"}</button>`;
   const tabs = `<div class="ccseg agtabs">${[["morning", "☀️ Morning"], ["news", "📰 News"], ["content", "🎬 Content"]].map(([k, l]) => `<button class="${t === k ? "on" : ""}" data-act="ag:tab" data-v="${k}">${l}</button>`).join("")}</div>`;
-  const intro = { morning:"Reads your tasks, money, posts, clients and media buying follow-ups, then ranks your day.", news:`Searches the web for what moved in your two lanes and only keeps what you can act on.${aiProv() === "groq" || aiProv() === "claude" ? "" : " Works best with Claude or Groq as the assistant brain."}`, content:`Looks at ${esc(a.name)}'s real posts, numbers and hashtags, then hands you hooks to make.` }[t];
+  const intro = { morning:"Reads your tasks, money, posts, clients and media buying follow-ups, then ranks your day.", news:"Reads the headlines in your Trends tracker and keeps only what you can act on this week. Change the feeds in Trends.", content:`Looks at ${esc(a.name)}'s real posts, numbers and hashtags, then hands you hooks to make.` }[t];
   let inner = "";
-  if(busy && !D) inner = `<div class="ccempty"><b>Working on it</b><p>This takes 20 to 60 seconds.</p></div>`;
+  if(busy && !D) inner = `<div class="ccempty"><b>Working on it</b><p class="agstatus">${esc(AG.status || "This takes 20 to 60 seconds.")}</p></div>`;
   else if(!D) inner = `<div class="ccempty"><b>Not run yet</b><p>${intro}</p>${btn}</div>`;
   else if(t === "morning") inner = `<div class="agtop"><div><small>Do first</small><b>${esc(D.first || "")}</b></div><div class="risk"><small>Watch out</small><b>${esc(D.risk || "")}</b></div></div>
     <div class="ccgrid2"><div class="cccard"><div class="ccch"><h2>Priorities</h2></div>${(D.priorities || []).map((p, i) => { const done = (x.done || {})[i]; return `<div class="agpri ${done ? "done" : ""}"><button class="agck" data-act="ag:done" data-k="${key}" data-v="${i}" aria-label="Done">${done ? "&#10003;" : ""}</button><div><b>${esc(p.title)}</b><small>${esc(p.meta || "")}</small></div><span class="aglv ${esc(p.level || "med")}">${esc(p.level || "med")}</span>${p.view ? `<button class="icon" data-act="goto" data-view="${esc(p.view)}" aria-label="Open">&rarr;</button>` : ""}</div>`; }).join("")}</div>
     <div class="ccstack"><div class="cccard"><div class="ccch"><h2>Today</h2></div>${(D.today || []).length ? D.today.map(e => `<div class="agev"><span>${esc(e.time || "")}</span><b>${esc(e.title)}</b></div>`).join("") : `<p class="small muted">Nothing timed today.</p>`}</div>
     <div class="cccard"><div class="ccch"><h2>Watchouts</h2></div>${(D.watchouts || []).map(w => `<div class="agw ${esc(w.type || "info")}"><b>${esc(w.title)}</b><small>${esc(w.meta || "")}</small></div>`).join("") || `<p class="small muted">All clear.</p>`}${D.win ? `<p class="agwin">&#10022; ${esc(D.win)}</p>` : ""}</div></div></div>`;
-  else if(t === "news") inner = `${(D.lanes || []).map(l => `<div class="cccard"><div class="ccch"><h2>${esc(l.name || "")}</h2></div>${(l.items || []).length ? l.items.map(n => `<div class="agnews"><b>${esc(n.insight)}</b><p>${esc(n.why || "")}</p><p class="agact">&rarr; ${esc(n.action || "")}</p>${n.angle ? `<p class="agangle">Post it: "${esc(n.angle)}" <button class="icon" data-act="ag:idea" data-v="${esc(n.angle)}">+ Idea</button></p>` : ""}<small>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source || "Source")} &#8599;</a>` : esc(n.source || "")}</small></div>`).join("") : `<p class="small muted">Nothing cleared the bar today.</p>`}</div>`).join("")}
+  else if(t === "news") inner = `${(D.lanes || []).map(l => `<div class="cccard"><div class="ccch"><h2>${esc(l.name || "")}</h2></div>${(l.items || []).length ? l.items.map(n => `<div class="agnews"><b>${esc(n.insight)}</b>${n.why ? `<p>${esc(n.why)}</p>` : ""}${n.action ? `<p class="agact">&rarr; ${esc(n.action)}</p>` : ""}${n.angle ? `<p class="agangle">Post it: "${esc(n.angle)}" <button class="icon" data-act="ag:idea" data-v="${esc(n.angle)}">+ Idea</button></p>` : ""}<small>${n.url ? `<a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.source || "Source")} &#8599;</a>` : esc(n.source || "")}</small></div>`).join("") : `<p class="small muted">Nothing cleared the bar today.</p>`}</div>`).join("")}
     <div class="ccgrid2"><div class="cccard"><div class="ccch"><h2>Opportunities</h2></div>${(D.opportunities || []).map(o => `<p class="agopp">&#10022; ${esc(o)}</p>`).join("") || `<p class="small muted">None today.</p>`}</div><div class="cccard"><div class="ccch"><h2>Safe to ignore</h2></div>${(D.ignore || []).map(o => `<p class="small"><b>${esc(o.trend)}</b>: ${esc(o.reason)}</p>`).join("") || `<p class="small muted">Nothing loud today.</p>`}</div></div>
-    <details class="ccdet agset"><summary>Change what it watches</summary>${(agCfg().lanes || AG_LANES0).map((l, i) => `<label class="small">Lane ${i + 1}</label><textarea rows="2" data-aglane="${i}">${esc(l)}</textarea>`).join("")}<p class="small muted">Saves when you leave the box.</p></details>`;
+    ${D.plain ? `<p class="small muted">These are your latest headlines. Set up the assistant in Settings and the brief will also explain why each matters and what to do.</p>` : ""}<details class="ccdet agset"><summary>Change what it looks for</summary>${(agCfg().lanes || AG_LANES0).map((l, i) => `<label class="small">Lane ${i + 1}</label><textarea rows="2" data-aglane="${i}">${esc(l)}</textarea>`).join("")}<p class="small muted">Saves when you leave the box. To change where the headlines come from, edit your columns in Trends.</p><button class="btn ghost sm" data-act="goto" data-view="t-sources">Open Trends sources</button></details>`;
   else inner = `<div class="cccard"><p>${esc(D.summary || "")}</p></div><div class="ccgrid2"><div class="cccard"><div class="ccch"><h2>Working</h2></div>${(D.working || []).map(w => `<p class="small">&#10003; ${esc(w)}</p>`).join("") || `<p class="small muted">Not enough data yet.</p>`}</div><div class="cccard"><div class="ccch"><h2>Not working</h2></div>${(D.notWorking || []).map(w => `<p class="small">&times; ${esc(w)}</p>`).join("") || `<p class="small muted">Nothing obvious.</p>`}</div></div>
-    <div class="cccard"><div class="ccch"><h2>Make these</h2></div>${(D.ideas || []).map(i => `<div class="agnews"><b>"${esc(i.hook)}"</b><p>${esc(i.detail || "")}</p><small>${esc([ccPName(i.platform || "") || "", i.format].filter(Boolean).join(" · "))}</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-act="ag:idea" data-v="${esc(i.hook)}" data-p="${esc(i.platform || "")}">+ Ideas</button><button class="btn ghost sm" data-act="ag:design" data-v="${esc(i.hook + ". " + (i.detail || ""))}" data-f="${/Carousel/i.test(i.format || "") ? "carousel" : /Story/i.test(i.format || "") ? "story" : /Reel|Video/i.test(i.format || "") ? "cover" : "carousel"}">Design it</button></div></div>`).join("")}</div>`;
-  const body = `${tabs}<div class="agbar"><p class="small muted">${intro}</p><div class="row" style="gap:8px;align-items:center"><span class="small muted">${D ? "Last run " + agWhen(x) : ""}</span>${D ? btn : ""}</div></div>${inner}`;
+    <div class="cccard"><div class="ccch"><h2>Make these</h2></div>${(D.ideas || []).map(i => `<div class="agnews"><b>"${esc(i.hook)}"</b><p>${esc(i.detail || "")}</p><small>${esc([ccPName(i.platform || "") || "", i.format].filter(Boolean).join(" · "))}</small><div class="row" style="gap:6px;margin-top:6px"><button class="btn ghost sm" data-act="ag:idea" data-v="${esc(i.hook)}" data-p="${esc(i.platform || "")}">+ Ideas</button></div></div>`).join("")}</div>`;
+  const body = `${tabs}<div class="agbar"><p class="small muted">${intro}</p><div class="row" style="gap:8px;align-items:center"><span class="small muted agstatus">${busy && AG.status ? esc(AG.status) : D ? "Last run " + agWhen(x) + (t === "news" && D.count ? `, from ${D.count} headlines` : "") : ""}</span>${D ? btn : ""}</div></div>${inner}`;
   return ccShell("Daily briefs", "Three agents that read your world so you start the day knowing what matters.", body);
 }
 document.addEventListener("click", async e => {
@@ -6614,13 +5742,12 @@ document.addEventListener("click", async e => {
     if(act === "ag:run") await agRun(el.dataset.v, ccAcct().id);
     if(act === "ag:done"){ const k = el.dataset.k, x = AG.d[k]; if(x){ const done = { ...(x.done || {}) }; done[el.dataset.v] = !done[el.dataset.v]; x.done = done; render(); await setDoc(dref("cc_agents", k), { done }, { merge:true }); } }
     if(act === "ag:idea"){ const pl = ["x", "li", "ig", "tt", "yt"].includes(el.dataset.p) ? [el.dataset.p] : []; await addDoc(col("cc_ideas"), { acct:ccAcct().id, title:el.dataset.v, hook:el.dataset.v, plats:pl, pri:"med", stage:"idea", tags:[], research:{}, script:{}, caption:"", shots:"", shotDone:[], filmDate:"", contentId:"", createdAt:Date.now(), updatedAt:Date.now() }); toast("Saved to Ideas"); }
-    if(act === "ag:design"){ DS.draft = { ...DS.draft, fmt:el.dataset.f || "carousel", mode:"idea", text:el.dataset.v }; DS.open = ""; go("cc-design"); }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
 document.addEventListener("change", async e => { const t = e.target; if(t.matches && t.matches("[data-aglane]")){ const L = [...(agCfg().lanes || AG_LANES0)]; L[+t.dataset.aglane] = t.value; await ccSaveCfg({ agents:{ lanes:L } }); toast("Saved"); } });
 
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-design","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -6671,7 +5798,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "cc-design":viewCCDesign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
