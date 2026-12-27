@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); window.__bip = e; });</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,400..700&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,400..700&family=Caveat:wght@500;700&family=Grandstander:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* =========================================================
    Z DOES MARKETING TRACKER | brand tokens (from the ZDM site)
@@ -3092,6 +3092,246 @@ body.reading{overflow:hidden}
 @media (max-width:420px){.rdb{min-width:38px;height:40px;padding:0 6px;font-size:15px}.rdtools{gap:3px}.rdtop{gap:6px}.jrdnav{flex-wrap:nowrap}}
 .jrdnav .btn{flex:none}
 
+/* ================= v41: "Butter" redesign: cream, cocoa and butter, chunky handwriting headings, flowers, motion ================= */
+:root{--zbutter:#F2A7C6;--zbutter2:#FCE6F0;--zlilac:#D7C4F6;--zlilac2:#F1E9FC;--zmint:#C7E5B4;--zmint2:#E9F3D6;--zsky:#CFE2F6;--zpeach:#F8D5BC;--zcocoa:#74308A;--zacci:#FFFFFF;--zr:26px;
+  --display:"Grandstander","DM Sans",system-ui,sans-serif;--serif:"Grandstander","DM Sans",system-ui,sans-serif}
+html[data-pal=lilac]{--zbutter:#C9B1F4;--zbutter2:#F1E9FC}
+html[data-pal=butter]{--zbutter:#F6D460;--zbutter2:#FFF2C4}
+html.dark{--zbutter:#E7A6C6;--zbutter2:#2A1B25;--zlilac2:#251E35;--zmint2:#16241C;--zcocoa:#CFA3E6;--zacci:#24112C}
+html.dark[data-pal=lilac]{--zbutter:#CFA3E6;--zbutter2:#251E35}
+html.dark[data-pal=butter]{--zbutter:#F2C14E;--zbutter2:#2A2416}
+html:not(.dark) body{--bg:#FAF6EB;--white:#FFFFFF;--paper2:#F5EFE2;--soft2:#FBF7EE;--line:#ECE3D3;--edge:#E2D8C8;--ink:#2A2620;--plum:#2A2620;--muted:#7A7064;--inkrgb:42,38,32;--plumrgb:42,38,32;
+  --olive:#4F6B1F;--acc:#74308A;--acc-ink:#FFFFFF;--acc-tint:#F1E8F6;--acc-text:#5B2370;--side:#F3EDE0;--ringfg:#4F6B1F;--ringbg:#ECE3D3;
+  --soft:0 1px 0 rgba(58,18,54,.03),0 14px 34px -22px rgba(58,18,54,.3);--pop:0 10px 26px -16px rgba(58,18,54,.3);background:#FAF6EB}
+html.dark body{--bg:#0F0D11;--white:#1B171F;--paper2:#151218;--soft2:#231E28;--line:#2C2533;--edge:#3B3243;--ink:#F3ECF4;--plum:#F3ECF4;--muted:#ADA2B4;--inkrgb:243,236,244;--plumrgb:243,236,244;--wrgb:27,23,31;
+  --acc:#CFA3E6;--acc-ink:#24112C;--acc-tint:#2A2032;--acc-text:#E5CCF3;--side:#141117;--ringfg:#CFA3E6;--ringbg:#2F2735;
+  --butter:#2A2416;--lilacs:#221C31;--mints:#14241C;--blushs:#2A1B25;
+  --soft:0 1px 0 rgba(255,255,255,.035) inset,0 16px 40px -24px rgba(0,0,0,.95);--pop:0 12px 30px -18px rgba(0,0,0,.9);background:#0F0D11}
+body{font-family:var(--body)}
+h1,h2,h3,.brand{font-family:var(--display)!important;letter-spacing:-.01em}
+h1{font-weight:800!important}
+h2{font-weight:700!important}
+html:not(.dark) h1,html:not(.dark) .cchead h1,html:not(.dark) .head h1{color:var(--olive)!important}
+
+/* surfaces */
+.card,.cccard,.mbcard{border:0!important;border-radius:var(--zr)!important;box-shadow:var(--soft)!important;background:var(--white)}
+.hero,.d5hero,.thero,.qhero{background:linear-gradient(135deg,var(--zbutter2),var(--zlilac2))!important;border-radius:30px!important;overflow:hidden;position:relative;border:0!important}
+html.dark .hero,html.dark .d5hero,html.dark .thero,html.dark .qhero{background:#2A1B25!important}
+.hero::after,.d5hero::after,.thero::after,.qhero::after{content:""!important;display:block!important;position:absolute;width:150px!important;height:150px!important;right:-26px!important;top:-30px!important;border-radius:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23FFFFFF'%3E%3Cellipse cx='50' cy='24' rx='17' ry='24'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(60 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(120 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(180 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(240 50 50)'/%3E%3Cellipse cx='50' cy='24' rx='17' ry='24' transform='rotate(300 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='15' fill='%23F2A7C6'/%3E%3C/svg%3E") center/contain no-repeat!important;opacity:.95;pointer-events:none;animation:zspin 40s linear infinite}
+html.dark .hero::after,html.dark .d5hero::after,html.dark .thero::after,html.dark .qhero::after{opacity:.9;filter:brightness(.96)}
+.hero>*,.d5hero>*,.thero>*{position:relative;z-index:1}
+.jrhero,.bkhero{background:var(--zlilac2)!important}
+html.dark .jrhero,html.dark .bkhero{background:#251E35!important}
+.stick{background:var(--white)!important;color:var(--ink)!important;border:0!important;box-shadow:var(--pop);border-radius:999px!important;font-family:var(--body);font-weight:700}
+
+/* buttons and controls */
+.btn{border-radius:999px!important;border:1.5px solid var(--edge)!important;background:var(--white)!important;color:var(--ink)!important;font-weight:700!important;transition:transform .12s ease,background .15s}
+.btn:active,.zdock button:active,.zc button:active{transform:scale(.95)}
+.btn.accent,.btn.primary{background:var(--zcocoa)!important;color:var(--zacci)!important;border-color:var(--zcocoa)!important}
+.btn.ghost{background:transparent!important}
+.seg{background:var(--paper2)!important;border:0!important;border-radius:999px!important;padding:4px!important}
+.seg button.on,.seg .on{background:var(--white)!important;color:var(--ink)!important;box-shadow:var(--pop)!important;border-radius:999px!important}
+.chk{border:2px solid var(--ink)!important;background:transparent!important;border-radius:50%!important}
+.chk.on{background:var(--zbutter)!important;border-color:var(--zbutter)!important;color:#3A1236!important}
+.chk.pop,.zchk.pop{animation:zpop .45s ease}
+.pill{border-radius:999px!important}
+.pill.over{background:#F6C9B5!important;color:#4A2412!important}
+html.dark .pill.over{background:#5A2E1D!important;color:#FFD9C7!important}
+input,select,textarea{border-radius:14px}
+.bar i,.jrprog div{background:var(--zcocoa)!important}
+.jrchip.on{background:var(--zcocoa)!important;border-color:var(--zcocoa)!important;color:var(--zacci)!important}
+
+/* desktop sidebar */
+aside{background:var(--side)!important;border-right:0!important}
+aside .brand{font-size:24px!important;font-weight:800!important}
+aside .nav{border-radius:16px!important;font-weight:600}
+aside .nav.on{background:var(--white)!important;box-shadow:var(--pop)!important}
+aside .nav.on .dot{background:var(--zbutter)!important}
+aside .space button.on,.modesw button.on{background:var(--white)!important;color:var(--ink)!important;box-shadow:var(--pop)!important}
+.modesw{background:var(--paper2)!important;border:0!important}
+.modesw button{color:var(--muted)!important;background:transparent!important}
+.modesw button.on{color:var(--ink)!important;background:var(--white)!important}
+body.zhomev aside .nav[class*="only-"]{display:none!important}
+body.zhomev aside .space [data-md]{display:block!important}
+aside .nav.zhomenav{background:var(--zbutter2);margin-bottom:6px}
+html.dark aside .nav.zhomenav{background:#2A1B25}
+
+/* ===== phone shell ===== */
+#ztop,#zchips,#zdock{display:none}
+@media (max-width:900px){
+  .mtop,.mnav,.fab,.aifab{display:none!important}
+  #ztop{display:flex;align-items:center;gap:8px;position:sticky;top:0;z-index:40;padding:calc(10px + env(safe-area-inset-top)) 14px 8px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .zib{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+  .ztitle{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;display:grid;line-height:1.1;padding:0}
+  #ztitle{font-family:var(--display);font-weight:800;font-size:22px}
+  #zsub{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .zav{width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:var(--zbutter);color:#3A1236;font-family:var(--display);font-weight:800;font-size:16px;cursor:pointer;flex:none}
+  #zchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 14px 10px;position:sticky;top:calc(60px + env(safe-area-inset-top));z-index:39;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  #zchips::-webkit-scrollbar{display:none}
+  #zchips button{flex:none;border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,transform .12s}
+  #zchips button.on{background:var(--zcocoa);border-color:var(--zcocoa);color:var(--zacci)}
+  body.zno-chips #zchips{display:none}
+  #zdock{display:grid;grid-template-columns:repeat(5,1fr);align-items:end;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:var(--white);border-radius:28px;padding:8px 6px;box-shadow:0 18px 40px -16px rgba(58,18,54,.45),0 0 0 1px var(--line)}
+  #zdock button{border:0;background:none;color:var(--muted);display:grid;justify-items:center;gap:3px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;padding:4px 0;border-radius:18px;transition:color .15s,transform .12s}
+  #zdock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+  #zdock button.on{color:var(--ink)}
+  #zdock button.on svg{transform:translateY(-2px) scale(1.08)}
+  #zdock button.on span{background:var(--zbutter2);border-radius:999px;padding:0 8px}
+  html.dark #zdock button.on span{background:#3A2434}
+  #zdock .zplus{width:58px;height:58px;margin:-26px auto 0;border-radius:50%;background:var(--zbutter);color:#3A1236;display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(58,18,54,.5),0 0 0 5px var(--bg)}
+  #zdock .zplus svg{width:28px;height:28px;stroke-width:2.8}
+  main{padding-bottom:120px!important;padding-top:4px!important}
+  .zsheet .zmpanel{top:auto;bottom:0;left:0;right:0;width:auto;max-height:80vh;border-radius:28px 28px 0 0;transform:translateY(100%)}
+}
+/* menu drawer + add sheet (phone and desktop) */
+#zmenu{position:fixed;inset:0;z-index:300}
+.zmback{position:absolute;inset:0;background:rgba(30,12,28,.38);opacity:0;transition:opacity .2s}
+.zmpanel{position:absolute;top:0;bottom:0;left:0;width:min(340px,88vw);background:var(--bg);overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));transform:translateX(-102%);transition:transform .28s cubic-bezier(.2,.9,.3,1);border-radius:0 28px 28px 0;box-shadow:12px 0 40px -18px rgba(0,0,0,.4)}
+#zmenu.open .zmback{opacity:1}
+#zmenu.open .zmpanel{transform:none}
+.zmhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.zmhead>div{flex:1;display:grid}
+.zmhead b{font-family:var(--display);font-size:20px;font-weight:800}
+.zmhead small{color:var(--muted);font-size:12.5px;font-weight:600}
+.zmhead .zib{width:40px;height:40px;border-radius:50%;border:0;background:var(--paper2);color:var(--ink);cursor:pointer}
+.zav.big{width:46px;height:46px;font-size:20px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);background:var(--zbutter);color:#3A1236;font-family:var(--display);font-weight:800}
+.zml{font-size:12px;font-weight:800;color:var(--muted);margin:16px 4px 8px}
+.zmhome{display:block;width:100%;text-align:left;border:0;background:var(--white);color:var(--ink);border-radius:18px;padding:13px 16px;font:inherit;font-weight:700;font-size:15px;margin-top:8px;cursor:pointer;box-shadow:var(--soft)}
+.zmhome.on{background:var(--zbutter2)}
+html.dark .zmhome.on{background:#3A2434}
+.zmpages{display:flex;flex-wrap:wrap;gap:6px}
+.zmpages button{border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.zmpages button.on{background:var(--zcocoa);border-color:var(--zcocoa);color:var(--zacci)}
+.ztiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ztile{border:0;border-radius:20px;padding:12px 6px;display:grid;justify-items:center;gap:4px;font:inherit;font-size:13px;font-weight:700;color:#3A1236;cursor:pointer;transition:transform .15s}
+.ztile span{font-size:24px}
+.ztile:nth-child(5n+1){background:#FCE4EE}.ztile:nth-child(5n+2){background:#EBE1FB}.ztile:nth-child(5n+3){background:#DDF0CF}.ztile:nth-child(5n+4){background:#D6E7F8}.ztile:nth-child(5n+5){background:#FADCC8}
+.ztile.on{outline:2.5px solid var(--ink);outline-offset:2px}
+.ztile:active{transform:scale(.94)}
+.zlook{display:flex;flex-wrap:wrap;gap:6px}
+.zlook button{border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.zlook button.on{border-color:var(--ink)}
+.zpal i{width:16px;height:16px;border-radius:50%;display:inline-block}
+.zpal.p-rosy i{background:#F2A7C6}.zpal.p-lilac i{background:#C9B1F4}.zpal.p-butter i{background:#F6D460}
+.zsheet-t{font-family:var(--display);font-size:22px;font-weight:800;flex:1}
+.zsheet .zmpanel{top:auto;bottom:0;left:0;right:0;margin:0 auto;width:min(520px,100%);border-radius:28px 28px 0 0;transform:translateY(105%)}
+.zadd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.zadd button{border:0;border-radius:22px;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:4px;font:inherit;font-size:13px;font-weight:700;color:#3A1236;cursor:pointer;transition:transform .15s}
+.zadd button span{font-size:28px}
+.zadd .z1{background:#FCE4EE}.zadd .z2{background:#EBE1FB}.zadd .z3{background:#DDF0CF}.zadd .z4{background:#D6E7F8}.zadd .z5{background:#FADCC8}
+#zmenu.open .zadd button{animation:zrise .35s cubic-bezier(.2,.9,.3,1.2) both}
+#zmenu.open .zadd button:nth-child(2){animation-delay:.03s}#zmenu.open .zadd button:nth-child(3){animation-delay:.06s}#zmenu.open .zadd button:nth-child(4){animation-delay:.09s}#zmenu.open .zadd button:nth-child(5){animation-delay:.12s}#zmenu.open .zadd button:nth-child(6){animation-delay:.15s}#zmenu.open .zadd button:nth-child(7){animation-delay:.18s}#zmenu.open .zadd button:nth-child(8){animation-delay:.21s}
+
+/* ===== home feed ===== */
+.zhome{max-width:1240px;margin:0 auto}
+.zhero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--zbutter2) 0%,var(--zlilac2) 100%);border-radius:32px;padding:26px 24px 22px;margin-bottom:14px}
+html.dark .zhero{background:#2E1D2A}
+.zhi{position:relative;z-index:1;max-width:620px}
+.zdate{display:inline-block;font-size:13.5px;font-weight:700;color:var(--muted)}
+html.dark .zdate{color:#D9C9A8}
+.zhero h1{font-size:clamp(30px,7vw,46px);line-height:1.04;margin:6px 0 8px}
+.zhero p{margin:0 0 16px;font-size:16px;font-weight:600;color:var(--ink);opacity:.8}
+.zquick{display:flex;flex-wrap:wrap;gap:8px}
+.zquick button{border:0;background:var(--white);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;box-shadow:var(--pop);transition:transform .12s}
+.zquick button:first-child{background:var(--zcocoa);color:var(--zacci)}
+.zflower{position:absolute;width:150px;height:150px;right:-28px;top:-32px;animation:zspin 36s linear infinite}
+.zflower.sm{width:54px;height:54px;right:34px;top:auto;bottom:18px;animation-duration:22s;animation-direction:reverse}
+@media (max-width:600px){.zflower{width:104px;height:104px;right:-28px;top:-28px}.zflower.sm{right:14px;bottom:14px;top:auto;width:38px;height:38px}}
+.zfilters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 12px}
+.zfilters::-webkit-scrollbar{display:none}
+.zfilters button{flex:none;border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;padding:8px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s}
+.zfilters button.on{background:var(--zcocoa);border-color:var(--zcocoa);color:var(--zacci)}
+.zfeed{columns:1;column-gap:14px}
+@media (min-width:760px){.zfeed{columns:2}}
+@media (min-width:1280px){.zfeed{columns:3}}
+.zc{break-inside:avoid;display:block;margin:0 0 14px;background:var(--white);border-radius:var(--zr);box-shadow:var(--soft);padding:18px;animation:zrise .5s cubic-bezier(.2,.9,.3,1.1) both}
+.zfeed .zc:nth-child(2){animation-delay:.05s}.zfeed .zc:nth-child(3){animation-delay:.1s}.zfeed .zc:nth-child(4){animation-delay:.15s}.zfeed .zc:nth-child(5){animation-delay:.2s}.zfeed .zc:nth-child(6){animation-delay:.25s}.zfeed .zc:nth-child(7){animation-delay:.3s}.zfeed .zc:nth-child(8){animation-delay:.35s}
+.zch{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.zch h2{margin:0;font-size:21px}
+.zlink{border:0;background:var(--paper2);color:var(--ink);border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.zrow{display:flex;align-items:center;gap:12px;padding:12px;border-radius:20px;background:var(--paper2);margin-bottom:8px;transition:transform .2s,box-shadow .2s}
+.zrow.picked{background:var(--zbutter2);box-shadow:0 0 0 2.5px var(--ink);animation:zwiggle .6s ease 2}
+.zchk{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:transparent;flex:none;cursor:pointer;position:relative;transition:background .15s}
+.zchk::after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:14px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;transform:translate(0,-2px) rotate(45deg) scale(0);transition:transform .2s}
+.zchk:hover::after,.zchk.pop::after{transform:translate(0,-2px) rotate(45deg) scale(1)}
+.zchk.pop{background:var(--zbutter);border-color:var(--zbutter)}
+.zrt{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;display:grid;gap:2px;font:inherit;cursor:pointer;padding:0}
+.zrt b{font-size:15.5px;font-weight:700;line-height:1.3}
+.zrt small{font-size:12.5px;color:var(--muted);font-weight:600}
+.zlate{flex:none;font-size:12px;font-weight:800;background:#F6C9B5;color:#4A2412;border-radius:999px;padding:4px 10px}
+html.dark .zlate{background:#5A2E1D;color:#FFD9C7}
+.ztags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ztag{display:inline-block;font-size:11.5px;font-weight:700;background:var(--tg);color:#3A1236;border-radius:999px;padding:2px 9px}
+.zmore,.zpick{display:block;width:100%;border:1.5px dashed var(--edge);background:transparent;color:var(--ink);border-radius:18px;padding:10px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;margin-top:4px}
+.zpick{border-style:solid;background:var(--zlilac2)}
+html.dark .zpick{background:#251E35}
+.zempty{display:grid;gap:4px;padding:14px;border-radius:20px;background:var(--paper2);text-align:center}
+.zempty b{font-size:15px}.zempty span{font-size:13.5px;color:var(--muted)}
+.zpost{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--paper2);color:var(--ink);border-radius:18px;padding:10px 12px;margin-bottom:8px;font:inherit;text-align:left;cursor:pointer}
+.zpd{flex:none;font-size:11.5px;font-weight:800;background:var(--white);border-radius:10px;padding:6px 8px}
+.zpd.td{background:var(--zbutter);color:#3A1236}
+.zpt{flex:1;min-width:0;display:grid}
+.zpt b{font-size:14.5px;line-height:1.3}
+.zpt small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zst{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--white);color:var(--ink)}
+.zst.st-ready{background:#FFF1C9;color:#3A1236}.zst.st-scheduled{background:#D6E7F8;color:#3A1236}.zst.st-progress{background:#EBE1FB;color:#3A1236}
+.zq{margin:0 0 10px;font-weight:700}
+.zmoods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.zmoods button{border:0;background:var(--paper2);border-radius:18px;padding:10px 2px;display:grid;justify-items:center;gap:2px;font:inherit;cursor:pointer;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.zmoods button:hover{transform:translateY(-3px) rotate(-4deg)}
+.zmoods span{font-size:28px}.zmoods small{font-size:11px;font-weight:700;color:var(--muted)}
+.zjdone{display:flex;gap:12px;align-items:center;background:var(--zlilac2);border-radius:20px;padding:12px}
+html.dark .zjdone{background:#251E35}
+.zjm{font-size:38px}
+.zjdone div{display:grid;gap:2px}.zjdone span{font-size:13.5px;color:var(--muted)}
+.zstreak{margin:10px 0 0;font-weight:700;font-size:14px}
+.zhb{height:8px;border-radius:99px;background:var(--paper2);overflow:hidden;margin-bottom:10px}
+.zhb i{display:block;height:100%;background:var(--zbutter);border-radius:99px;transition:width .5s}
+.zc-money{cursor:pointer;background:var(--zmint2)}
+html.dark .zc-money{background:#16241C}
+.zmon{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.zmon div{background:var(--white);border-radius:18px;padding:12px;display:grid}
+.zmon small{font-size:12.5px;color:var(--muted);font-weight:700}
+.zmon b{font-family:var(--display);font-size:24px;font-weight:800}
+.zwarn{margin:10px 0 0;font-weight:700;font-size:13.5px}
+.zbtn{margin-top:12px;width:100%;border:0;background:var(--zcocoa);color:var(--zacci);border-radius:999px;padding:11px;font:inherit;font-weight:700;cursor:pointer}
+.zreadb{display:flex;gap:14px;align-items:center;width:100%;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0}
+.zreadb img,.zrc{width:58px;height:84px;border-radius:8px;object-fit:cover;flex:none;box-shadow:0 6px 14px rgba(0,0,0,.18);display:grid;place-items:center;font-size:28px;background:var(--zlilac2)}
+.zreadb>span{display:grid;gap:4px;flex:1;min-width:0}
+.zreadb small{font-size:12.5px;color:var(--muted);font-weight:600}
+.zcome{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;color:var(--ink);padding:8px 0;font:inherit;text-align:left;cursor:pointer;border-bottom:1px solid var(--line)}
+.zcome:last-child{border-bottom:0}
+.zcd{flex:none;width:46px;height:50px;border-radius:14px;background:var(--zbutter2);display:grid;place-items:center;align-content:center;line-height:1}
+html.dark .zcd{background:#3A2434}
+.zcd b{font-family:var(--display);font-size:19px}.zcd small{font-size:10.5px;font-weight:700;color:var(--muted)}
+.zcome>span:last-child{display:grid}.zcome>span:last-child small{font-size:12.5px;color:var(--muted)}
+.zc-fun{background:var(--zlilac2)}
+html.dark .zc-fun{background:#251E35}
+.zspark{font-family:var(--hand);font-size:27px;font-weight:700;line-height:1.15;margin:0 0 12px}
+.zfun{display:flex;flex-wrap:wrap;gap:6px}
+.zfun button{border:0;background:var(--white);color:var(--ink);border-radius:999px;padding:9px 13px;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.zfun button:hover{transform:rotate(-3deg) scale(1.04)}
+.ztaglist{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+
+/* confetti + motion */
+.zconf{position:fixed;width:8px;height:11px;z-index:999;pointer-events:none;animation:zconf 1s cubic-bezier(.2,.7,.4,1) forwards}
+@keyframes zconf{to{transform:translate(var(--dx),calc(var(--dy) + 160px)) rotate(var(--r));opacity:0}}
+@keyframes zspin{to{transform:rotate(360deg)}}
+@keyframes zrise{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes zpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes zwiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-1.5deg)}75%{transform:rotate(1.5deg)}}
+.view>.card,.view>section,.view>.hero,.view>.d5hero,.view>div>.card{animation:zrise .45s cubic-bezier(.2,.9,.3,1.1) both}
+@media (prefers-reduced-motion:reduce){.zflower,.hero::after,.d5hero::after,.thero::after,.qhero::after{animation:none!important}.zc,.view>*,#zmenu .zadd button{animation:none!important}.zmpanel{transition:none}}
+
+/* Command Center keeps its own phone bars */
+@media (max-width:900px){body.ccview #ztop,body.ccview #zchips,body.ccview #zdock{display:none!important}body.ccview main{padding-bottom:90px!important}}
+/* narrow desktop rail: Work and Personal stay reachable, and the Z badge opens the chooser */
+.ccsfoot button:not(:last-child){display:block!important}
+@media (max-width:1100px){.ccsfoot{grid-template-columns:1fr!important}.ccsfoot button{font-size:10.5px!important;padding:6px 2px!important}}
+.ccbadge{cursor:pointer}
+
+@media (max-width:900px){body:not(.ccview) #toast{bottom:calc(104px + env(safe-area-inset-bottom))!important}}
+
 </style>
 </head>
 <body>
@@ -3120,6 +3360,7 @@ body.reading{overflow:hidden}
     <div class="brand">Z Does Marketing<small id="brandsub">Oiza's space</small></div>
     <div class="modesw three" role="group" aria-label="Switch side"><button data-act="mode" data-v="work" type="button">Work</button><button data-act="mode" data-v="personal" type="button">Personal</button><button data-act="mode" data-v="control" type="button">Command</button></div>
     <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button></div>
+    <button class="nav zhomenav" data-view="home"><span>&#127968; Home</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
     <button class="nav only-work" data-view="clients"><span>Clients</span><span class="dot"></span></button>
@@ -3322,9 +3563,9 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("reports"), snap => { S.reports = {}; snap.docs.forEach(d => S.reports[d.id] = d.data()); if(S.view === "report") render(); }));
   ccListen();
   const h = location.hash.slice(1); let saved = ""; try { saved = localStorage.getItem("zdm_view") || ""; } catch(e){}
-  if(VIEWS.includes(h)) S.view = h; else if(OLDVIEWS[h]) S.view = OLDVIEWS[h]; else if(!h && VIEWS.includes(saved)) { S.view = saved; history.replaceState(null, "", "#" + saved); }
+  if(VIEWS.includes(h)) S.view = h; else if(OLDVIEWS[h]) S.view = OLDVIEWS[h]; else if(!h){ S.view = "home"; history.replaceState(null, "", "#home"); }
   render();
-  if(!MD.picked && !h.startsWith("quick")) setTimeout(() => mdShow(true), 0);
+  MD.picked = true;
 });
 
 /* ================= v25: Work / Personal modes ================= */
@@ -3333,11 +3574,11 @@ const modeOfSpace = sp => sp === "cc" ? "control" : WORK_SPACES.includes(sp) ? "
 const MD = { picked:false };
 try { MD.picked = sessionStorage.getItem("zdm_picked") === "1"; } catch(e){}
 function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : m === "control" ? "cc-home" : "p-home"); }
-function spaceOf(v){ return (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
+function spaceOf(v){ return v === "home" ? "home" : (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
 function mdSwitch(m){
   MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e){}
   const box = $("#modepick"); if(box) box.hidden = true; document.body.classList.remove("picking");
-  if(S.mode === m && S.view !== "settings" && box && !box.dataset.fresh) return;
+  if(S.mode === m && S.view !== "settings" && S.view !== "home" && box && !box.dataset.fresh) return;
   if(box) delete box.dataset.fresh;
   go(mdHome(m));
 }
@@ -3373,10 +3614,10 @@ document.addEventListener("click", e => {
   if(el.dataset.act === "mode:buyer"){ MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e2){} const box = $("#modepick"); if(box){ box.hidden = true; delete box.dataset.fresh; } document.body.classList.remove("picking"); go("mb-home"); }
 });
 function mdApply(space){
-  const md = (S.view === "settings" || S.view.startsWith("quick")) ? (S.mode || modeOfSpace(space)) : modeOfSpace(space);
+  const md = (S.view === "settings" || S.view === "home" || S.view.startsWith("quick")) ? (S.mode || modeOfSpace(space)) : modeOfSpace(space);
   S.mode = md;
   document.body.classList.toggle("md-work", md === "work"); document.body.classList.toggle("md-personal", md === "personal"); document.body.classList.toggle("md-control", md === "control");
-  if(S.view !== "settings" && !S.view.startsWith("quick")) try { localStorage.setItem("zdm_last_" + md, S.view === "client" ? "clients" : S.view); } catch(e){}
+  if(S.view !== "settings" && S.view !== "home" && !S.view.startsWith("quick")) try { localStorage.setItem("zdm_last_" + md, S.view === "client" ? "clients" : S.view); } catch(e){}
   document.querySelectorAll('[data-act="mode"]').forEach(b => { if(!b.closest("#modepick")) b.classList.toggle("on", b.dataset.v === md); });
   const ml = $("#mmodel"); if(ml) ml.textContent = md === "work" ? "Work" : md === "control" ? "Command" : "Personal";
   mdFill();
@@ -5186,7 +5427,7 @@ document.addEventListener("click", e => {
   const el = e.target.closest && e.target.closest('[data-act="cc:more"]'); if(!el) return;
   const buy = S.view.startsWith("mb-"), NAV = buy ? MB_NAV : [...CC_NAV, ["", [["cc-settings", "Settings"]]]];
   modal(buy ? "Z the Buyer" : "Command Center", `<div class="ccmore">${NAV.map(([g, items]) => `${g ? `<p>${esc(g)}</p>` : ""}<div class="ccmoreg">${items.map(([v, l]) => `<button type="button" class="${S.view === v ? "on" : ""}" data-act="goto" data-view="${v}">${ccIco(v)}<span>${l}</span></button>`).join("")}</div>`).join("")}
-    <p>Switch</p><div class="ccmoreg"><button type="button" data-act="goto" data-view="${buy ? "cc-home" : "mb-home"}">${ccIco(buy ? "cc-home" : "mb-vendors")}<span>${buy ? "Social command" : "Z the Buyer"}</span></button><button type="button" data-act="mode" data-v="work">${ccIco("cc-posts")}<span>Work</span></button><button type="button" data-act="mode" data-v="personal">${ccIco("cc-clients")}<span>Personal</span></button></div></div>`, null, null);
+    <p>Switch</p><div class="ccmoreg"><button type="button" data-act="goto" data-view="home">${ccIco("cc-home")}<span>Home feed</span></button><button type="button" data-act="goto" data-view="${buy ? "cc-home" : "mb-home"}">${ccIco(buy ? "cc-home" : "mb-vendors")}<span>${buy ? "Social command" : "Z the Buyer"}</span></button><button type="button" data-act="mode" data-v="work">${ccIco("cc-posts")}<span>Work</span></button><button type="button" data-act="mode" data-v="personal">${ccIco("cc-clients")}<span>Personal</span></button></div></div>`, null, null);
 });
 document.addEventListener("change", async e => {
   const t = e.target;
@@ -6299,8 +6540,163 @@ document.addEventListener("change", async e => {
   if(t.dataset && t.dataset.sgopen && t.files[0]){ try { await sgOpen(await t.files[0].arrayBuffer(), t.files[0].name); } catch(err){ toast(err.message || "Couldn't open that PDF"); } t.value = ""; }
 });
 
+/* ================= v41: Home feed, tags, menu drawer, bottom dock ================= */
+const HM = { tag:"all", pick:"" };
+const tagsOf = t => (Array.isArray(t && t.tags) ? t.tags : String((t && t.tags) || "").split(",")).map(x => String(x).trim().replace(/^#+/, "").toLowerCase()).filter(Boolean).slice(0, 8);
+const TAGC = ["#FCE4EE", "#E6DAFB", "#D8EEC9", "#D3E6F7", "#FBDCC8"];
+const tagBg = t => TAGC[[...t].reduce((s, c) => s + c.charCodeAt(0), 0) % TAGC.length];
+const tagChip = t => `<span class="ztag" style="--tg:${tagBg(t)}">#${esc(t)}</span>`;
+const HM_SPACES = [
+  ["work", "Work", "💼", "work"], ["content", "Content", "📅", "work"], ["trends", "Trends", "📈", "work"],
+  ["personal", "Me", "🌼", "personal"], ["money", "Money", "💸", "personal"], ["year", "2027", "✨", "personal"], ["skills", "Skills", "🎓", "personal"],
+  ["lists", "Lists", "📝", "personal"], ["journal", "Journal", "📔", "personal"], ["library", "Library", "📚", "personal"]
+];
+const spaceLabel = sp => sp === "home" ? "Home" : sp === "cc" ? (S.view.startsWith("mb-") ? "Z the Buyer" : "Command") : ((HM_SPACES.find(x => x[0] === sp) || [])[1] || "Z");
+const FLOWER = (c = "#FFFFFF", m = "var(--zbutter)") => `<svg class="zflower" viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="50" cy="24" rx="17" ry="24" transform="rotate(${a} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="15" fill="${m}"/></svg>`;
+const SPARK = ["You're doing better than you think.", "Small steps still count as moving.", "Drink some water, then pick one thing.", "Done is prettier than perfect.", "Your future self is cheering for you.", "Romanticise the to-do list.", "One task at a time, soft girl.", "Rest is part of the plan too.", "Show up, then show off.", "Today is a good day to finish something."];
+const hmSpark = () => SPARK[(parse(today()).getDate() + parse(today()).getMonth()) % SPARK.length];
+
+function viewHome(){
+  const td = today(), tm = addDays(td, 1), hr = new Date().getHours();
+  const open = S.tasks.filter(t => t.status !== "done");
+  const late = open.filter(t => t.due && t.due < td), dueT = open.filter(t => t.due === td);
+  const doneT = S.tasks.filter(t => t.status === "done" && t.completedAt && ymd(new Date(t.completedAt)) === td);
+  const tasks = [...late.sort((a, b) => a.due.localeCompare(b.due)), ...dueT.sort((a, b) => (a.dueTime || "99").localeCompare(b.dueTime || "99"))];
+  const posts = (CT.items || []).filter(x => (x.date === td || x.date === tm) && x.status !== "posted").sort((a, b) => a.date.localeCompare(b.date) || num(a.postNo) - num(b.postNo));
+  const postedT = (CT.items || []).filter(x => x.date === td && x.status === "posted").length;
+  const hs = HB.loaded ? hToday(td) : [], sc = HB.loaded && hs.length ? hDayScore(td) : null;
+  const jx = JR.d[td], reading = (BK.list || []).filter(b => !b.finished && num(b.pct) > 0).sort((a, b) => (b.lastRead || 0) - (a.lastRead || 0))[0];
+  let mon = null; try { const k = mKey(td), P = periodStats(td, td), w = walletMonth(k), pl = planOf(k); mon = { spent:P.spent, now:w.now, free:w.now === null ? null : w.now - pl.stillToGo, bills:pl.bl.filter(x => !x.done && x.late).length }; } catch(e){}
+  const coming = [];
+  try { (Y.lines || []).filter(l => l.date && l.date > td && l.date <= addDays(td, 14) && l.status !== "skip").forEach(l => coming.push({ d:l.date, t:l.name, k:"2027", v:"y-month", tg:["personal"] })); } catch(e){}
+  try { (WL.items || []).filter(x => x.plan && x.plan >= td && x.plan <= addDays(td, 14) && x.status !== "watched").forEach(x => coming.push({ d:x.plan, t:x.title, k:"Movie night", v:"p-watch", tg:["personal"] })); } catch(e){}
+  open.filter(t => t.due && t.due > td && t.due <= addDays(td, 6)).forEach(t => coming.push({ d:t.due, t:t.title, k:t.clientId ? clientName(t.clientId) : "Task", v:"tasks", tg:["work", ...tagsOf(t)], task:t.id }));
+  coming.sort((a, b) => a.d.localeCompare(b.d));
+  // tags in the filter row: built-in ones plus any you've put on tasks
+  const userTags = [...new Set(open.flatMap(tagsOf))].slice(0, 10);
+  const F = HM.tag, show = tg => F === "all" || tg.includes(F);
+  const tRow = t => { const tg = tagsOf(t), cl = t.clientId ? clientName(t.clientId) : ""; return `<div class="zrow ${HM.pick === t.id ? "picked" : ""}" data-tags="${esc(tg.join(" "))}"><button class="zchk" data-act="toggle" data-id="${esc(t.id)}" aria-label="Mark done"></button><button class="zrt" data-act="taskmenu" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><small>${t.due < td ? `Was due ${t.due === addDays(td, -1) ? "yesterday" : fmt(t.due)}` : t.dueTime ? `Today, ${esc(t.dueTime)}` : "Today"}${cl ? ` · ${esc(cl)}` : ""}</small>${tg.length ? `<span class="ztags">${tg.map(tagChip).join("")}</span>` : ""}</button>${t.due < td ? `<span class="zlate">Late</span>` : ""}</div>`; };
+  const taskList = F === "all" || F === "work" ? tasks : tasks.filter(t => tagsOf(t).includes(F));
+  const cards = [];
+  // tasks
+  if(show(["work", "tasks", ...userTags])) cards.push(`<section class="zc zc-tasks"><div class="zch"><h2>Today's tasks</h2><button class="zlink" data-act="newtask">+ Add</button></div>
+    ${taskList.length ? taskList.slice(0, 7).map(tRow).join("") + (taskList.length > 7 ? `<button class="zmore" data-act="goto" data-view="tasks">See all ${taskList.length}</button>` : "") : `<div class="zempty">${doneT.length ? `<b>All clear. ${doneT.length} done today.</b><span>Go treat yourself to something small.</span>` : `<b>Nothing due today.</b><span>Plan something or enjoy the calm.</span>`}</div>`}
+    ${taskList.length > 1 ? `<button class="zpick" data-act="hm:pick">🎲 Pick one for me</button>` : ""}</section>`);
+  // posts
+  if(show(["work", "content"])) cards.push(`<section class="zc zc-posts"><div class="zch"><h2>Posts going out</h2><button class="zlink" data-act="goto" data-view="c-today">Calendar</button></div>
+    ${posts.length ? posts.slice(0, 6).map(x => `<button class="zpost" data-act="c:edit" data-id="${esc(x.id)}"><span class="zpd ${x.date === td ? "td" : ""}">${x.date === td ? "Today" : "Tmrw"}</span><span class="zpt"><b>${esc(clip(cTitle(x), 70))}</b><small>${esc([clientName(x.clientId), x.platform || x.platforms, x.format].flat().filter(Boolean).join(" · "))}</small></span><span class="zst st-${esc(x.status || "planned")}">${esc(((CSTAT.find(s => s[0] === x.status) || [])[1]) || "Planned")}</span></button>`).join("") : `<div class="zempty"><b>${postedT ? `${postedT} posted today. Nice.` : "No posts due today or tomorrow."}</b><span>Your content calendar is clear.</span></div>`}</section>`);
+  // journal
+  if(show(["personal", "me", "journal"])) cards.push(`<section class="zc zc-journal"><div class="zch"><h2>Dear diary</h2><button class="zlink" data-act="goto" data-view="j-today">${jrHas(jx) ? "Open" : "Write"}</button></div>
+    ${jx && jx.mood ? `<div class="zjdone"><span class="zjm">${JR_MOOD[jx.mood - 1][1]}</span><div><b>You felt ${JR_MOOD[jx.mood - 1][2].toLowerCase()} today.</b>${jx.high ? `<span>High: ${esc(clip(jx.high, 70))}</span>` : `<span>Tap Open to add your high and low.</span>`}</div></div>` : `<p class="zq">How are you feeling right now?</p><div class="zmoods">${JR_MOOD.map(([v, e, l]) => `<button data-act="hm:mood" data-v="${v}" aria-label="${l}"><span>${e}</span><small>${l}</small></button>`).join("")}</div>`}
+    ${jrStreak() > 1 ? `<p class="zstreak">🔥 ${jrStreak()} days in a row</p>` : ""}</section>`);
+  // habits
+  if(hs.length && show(["personal", "me", "habits"])) cards.push(`<section class="zc zc-habits"><div class="zch"><h2>Habits</h2><button class="zlink" data-act="goto" data-view="habits">${sc ? sc.p : 0}%</button></div><div class="zhb"><i style="width:${sc ? sc.p : 0}%"></i></div>${hs.slice(0, 6).map(h => hRow(h, td, true)).join("")}</section>`);
+  // money
+  if(mon && show(["personal", "money"])) cards.push(`<section class="zc zc-money" data-act="goto" data-view="m-today"><div class="zch"><h2>Money</h2><span class="zlink">Open</span></div><div class="zmon"><div><small>Spent today</small><b>${money(mon.spent || 0)}</b></div><div><small>Free to spend</small><b>${mon.free === null ? "Set up" : money(mon.free)}</b></div></div>${mon.bills ? `<p class="zwarn">${mon.bills} bill${mon.bills === 1 ? " is" : "s are"} late</p>` : ""}<button class="zbtn" data-act="m:add" data-k="spend">+ Log a spend</button></section>`);
+  // reading
+  if(reading && show(["personal", "me", "reading"])) cards.push(`<section class="zc zc-read"><button class="zreadb" data-act="bk:open" data-v="${esc(reading.id)}">${reading.cover ? `<img src="${esc(reading.cover)}" alt="">` : `<span class="zrc">📖</span>`}<span><small>Carry on reading</small><b>${esc(clip(reading.title, 60))}</b><span class="bkbar"><i style="width:${bkPct(reading)}%"></i></span><small>${bkPct(reading)}% read</small></span></button></section>`);
+  // coming up
+  const cm = coming.filter(x => show(x.tg)).slice(0, 6);
+  if(cm.length) cards.push(`<section class="zc zc-coming"><div class="zch"><h2>Coming up</h2></div>${cm.map(x => `<button class="zcome" ${x.task ? `data-act="taskmenu" data-id="${esc(x.task)}"` : `data-act="goto" data-view="${x.v}"`}><span class="zcd"><b>${parse(x.d).getDate()}</b><small>${parse(x.d).toLocaleDateString("en-GB", { weekday:"short" })}</small></span><span><b>${esc(clip(x.t, 60))}</b><small>${esc(x.k)}</small></span></button>`).join("")}</section>`);
+  // fun
+  if(F === "all") cards.push(`<section class="zc zc-fun"><p class="zspark">${esc(hmSpark())}</p><div class="zfun"><button data-act="hm:confetti">🎉 Celebrate me</button><button data-act="goto" data-view="y-vision">✨ My vision</button><button data-act="goto" data-view="l-thoughts">💭 Brain dump</button></div></section>`);
+  const n = tasks.length, lateN = late.length;
+  const sub = `${n ? `${n} thing${n === 1 ? "" : "s"} to do today` : "Nothing due today"}${lateN ? `, ${lateN} late` : ""}${posts.filter(x => x.date === td).length ? `, ${posts.filter(x => x.date === td).length} post${posts.filter(x => x.date === td).length === 1 ? "" : "s"} going out` : ""}.`;
+  return `<div class="zhome">
+  <div class="zhero"><div class="zhi"><span class="zdate">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}</span><h1>${hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening"},<br>${esc(S.name || "Oiza")}</h1><p>${sub}</p>
+    <div class="zquick"><button data-act="newtask">+ Task</button><button data-act="m:add" data-k="spend">+ Spend</button><button data-act="goto" data-view="j-today">+ Journal</button><button data-act="ai:open">✦ Ask Z</button></div></div>${FLOWER()}${FLOWER("#FFFFFF", "var(--zlilac)").replace("zflower", "zflower sm")}</div>
+  <div class="zfilters" role="group" aria-label="Filter the feed">${[["all", "Everything"], ["work", "Work"], ["content", "Content"], ["personal", "Personal"], ["money", "Money"], ["journal", "Journal"], ["reading", "Reading"], ...userTags.map(t => [t, "#" + t])].map(([k, l]) => `<button class="${F === k ? "on" : ""}" data-act="hm:tag" data-v="${esc(k)}">${esc(l)}</button>`).join("")}</div>
+  <div class="zfeed">${cards.join("") || `<section class="zc"><div class="zempty"><b>Nothing tagged #${esc(F)} today.</b><span>Pick another filter.</span></div></section>`}</div></div>`;
+}
+
+/* ---------- confetti ---------- */
+function zConfetti(x, y, n = 26){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cols = ["#F2A7C6", "#C9B2F5", "#A8D98C", "#9CC8F0", "#F7D35B"];
+  for(let i = 0; i < n; i++){
+    const p = document.createElement("i"); p.className = "zconf";
+    const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 120;
+    p.style.cssText = `left:${x}px;top:${y}px;background:${cols[i % cols.length]};--dx:${Math.cos(a) * v}px;--dy:${Math.sin(a) * v - 60}px;--r:${Math.random() * 540 - 270}deg;border-radius:${i % 3 ? "2px" : "50%"}`;
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1100);
+  }
+}
+
+/* ---------- phone shell: top bar, page chips, dock, menu, add sheet ---------- */
+function zShell(){
+  if($("#ztop")) return;
+  const app = $("#app"); if(!app) return;
+  app.insertAdjacentHTML("afterbegin", `<header id="ztop"><button class="zib" data-act="z:menu" aria-label="Open menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h11M4 17h16"/></svg></button><button class="ztitle" data-act="z:menu"><span id="ztitle">Home</span><small id="zsub"></small></button><button class="zib" data-act="theme" aria-label="Light or dark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="zav" data-act="goto" data-view="settings" aria-label="Settings" id="zav">O</button></header><nav id="zchips" aria-label="Pages"></nav>`);
+  app.insertAdjacentHTML("beforeend", `<nav id="zdock" aria-label="Main"><button data-z="home" data-act="goto" data-view="home"><svg viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></button><button data-z="work" data-act="mode" data-v="work"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5h6v2"/></svg><span>Work</span></button><button class="zplus" data-act="z:add" aria-label="Add something"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button data-z="personal" data-act="mode" data-v="personal"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>Me</span></button><button data-z="menu" data-act="z:menu"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Menu</span></button></nav>`);
+}
+const zLab = b => [...b.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join("").trim() || b.getAttribute("aria-label") || "";
+function zAfterDraw(){
+  zShell();
+  const sp = S.view === "home" ? "home" : S.space;
+  const t = $("#ztitle"); if(t) t.textContent = spaceLabel(sp);
+  const nav = [...document.querySelectorAll(".mnav .tab")].filter(b => getComputedStyle(b).display !== "none");
+  const cur = nav.find(b => b.dataset.view === S.view);
+  const sub = $("#zsub"); if(sub) sub.textContent = sp === "home" ? new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }) : (cur ? zLab(cur) : "");
+  const ch = $("#zchips");
+  if(ch){
+    const sig = sp + "|" + nav.map(b => b.dataset.view).join(",");
+    if(ch.dataset.sig !== sig){ ch.dataset.sig = sig; ch.innerHTML = sp === "home" ? "" : nav.map(b => `<button data-act="goto" data-view="${esc(b.dataset.view)}">${esc(zLab(b))}</button>`).join(""); }
+    ch.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.view === S.view));
+    const on = ch.querySelector(".on"); if(on && ch.scrollWidth > ch.clientWidth) ch.scrollLeft = Math.max(0, on.offsetLeft - (ch.clientWidth - on.offsetWidth) / 2);
+    document.body.classList.toggle("zno-chips", sp === "home" || nav.length < 2);
+  }
+  const md = sp === "home" ? "home" : S.mode === "control" ? "menu" : S.mode;
+  document.querySelectorAll("#zdock [data-z]").forEach(b => b.classList.toggle("on", b.dataset.z === md));
+  const av = $("#zav"); if(av) av.textContent = (S.name || "O").trim()[0].toUpperCase();
+  document.body.classList.toggle("zhomev", S.view === "home");
+}
+function zMenu(){
+  const sp = S.view === "home" ? "home" : S.space, el = document.createElement("div"); el.id = "zmenu";
+  const tile = ([k, l, e, m]) => `<button class="ztile ${sp === k ? "on" : ""}" data-act="space" data-space="${k}"><span>${e}</span>${l}</button>`;
+  const pages = [...document.querySelectorAll(`aside .nav.only-${sp === "home" ? "zz" : sp === "cc" ? "zz" : sp}`)];
+  el.innerHTML = `<div class="zmback" data-act="z:close"></div><div class="zmpanel" role="dialog" aria-label="Menu">
+    <div class="zmhead"><span class="zav big">${esc((S.name || "O").trim()[0].toUpperCase())}</span><div><b>${esc(S.name || "Oiza")}</b><small>Z Does Marketing</small></div><button class="zib" data-act="z:close" aria-label="Close menu">&#10005;</button></div>
+    <button class="zmhome ${sp === "home" ? "on" : ""}" data-act="goto" data-view="home">🏠 Home feed</button>
+    ${pages.length ? `<p class="zml">In ${esc(spaceLabel(sp))}</p><div class="zmpages">${pages.map(b => `<button class="${b.dataset.view === S.view ? "on" : ""}" data-act="goto" data-view="${esc(b.dataset.view)}">${esc(b.textContent.trim())}</button>`).join("")}</div>` : ""}
+    <p class="zml">Work</p><div class="ztiles">${HM_SPACES.filter(x => x[3] === "work").map(tile).join("")}</div>
+    <p class="zml">Personal</p><div class="ztiles">${HM_SPACES.filter(x => x[3] === "personal").map(tile).join("")}</div>
+    <p class="zml">Command</p><div class="ztiles"><button class="ztile ${sp === "cc" && !S.view.startsWith("mb-") ? "on" : ""}" data-act="mode" data-v="control"><span>🎛️</span>Command center</button><button class="ztile ${S.view.startsWith("mb-") ? "on" : ""}" data-act="goto" data-view="mb-home"><span>📺</span>Z the Buyer</button></div>
+    <p class="zml">Look</p><div class="zlook"><button data-act="theme">🌗 Light or dark</button>${[["rosy", "Rosy"], ["lilac", "Lilac"], ["butter", "Butter"]].map(([k, l]) => `<button class="zpal p-${k} ${zPal() === k ? "on" : ""}" data-act="z:pal" data-v="${k}"><i></i>${l}</button>`).join("")}</div>
+    <button class="zmhome" data-act="goto" data-view="settings">⚙️ Settings</button></div>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("open"));
+}
+function zAdd(){
+  const el = document.createElement("div"); el.id = "zmenu"; el.className = "zsheet";
+  el.innerHTML = `<div class="zmback" data-act="z:close"></div><div class="zmpanel" role="dialog" aria-label="Add something"><div class="zmhead"><b class="zsheet-t">What are we adding?</b><button class="zib" data-act="z:close" aria-label="Close">&#10005;</button></div>
+    <div class="zadd">${[["newtask", "", "✅", "Task", "z1"], ["m:add", "spend", "💸", "Spend", "z2"], ["goto:j-today", "", "📔", "Journal", "z3"], ["goto:quick-note", "", "📝", "Note", "z4"], ["goto:habits", "", "🌱", "Habit tick", "z5"], ["goto:c-board", "", "📅", "Post", "z1"], ["goto:bk-shelf", "", "📚", "Book", "z2"], ["ai:open", "", "✦", "Ask Z", "z3"]].map(([a, k, e, l, c]) => a.startsWith("goto:") ? `<button class="${c}" data-act="goto" data-view="${a.slice(5)}"><span>${e}</span>${l}</button>` : `<button class="${c}" data-act="${a}" ${k ? `data-k="${k}"` : ""}><span>${e}</span>${l}</button>`).join("")}</div>
+    ${!$("#fab").hidden && S.view !== "home" ? `<button class="zmhome" data-act="z:fab">➕ Add on this page</button>` : ""}</div>`;
+  document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("open"));
+}
+function zClose(){ const el = $("#zmenu"); if(!el) return; el.classList.remove("open"); setTimeout(() => el.remove(), 220); }
+const zPal = () => { try { return localStorage.getItem("zdm_pal") || "rosy"; } catch(e){ return "rosy"; } };
+function zApplyPal(){ document.documentElement.dataset.pal = zPal(); }
+zApplyPal();
+
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return;
+  const a = el.dataset.act;
+  // anything tapped inside the menu or add sheet closes it after it runs
+  if(el.closest("#zmenu") && !["z:pal", "theme"].includes(a)) setTimeout(zClose, 10);
+  if(a === "z:menu"){ e.stopPropagation(); if($("#zmenu")) zClose(); else zMenu(); }
+  else if(a === "z:add"){ e.stopPropagation(); zAdd(); }
+  else if(a === "z:close") zClose();
+  else if(a === "z:fab") $("#fab").click();
+  else if(a === "z:pal"){ try { localStorage.setItem("zdm_pal", el.dataset.v); } catch(err){} zApplyPal(); document.querySelectorAll(".zpal").forEach(b => b.classList.toggle("on", b === el)); }
+  else if(a === "hm:tag"){ HM.tag = el.dataset.v; render(); }
+  else if(a === "hm:pick"){ const L = S.tasks.filter(t => t.status !== "done" && t.due && t.due <= today()); if(!L.length) return; const t = L[Math.floor(Math.random() * L.length)]; HM.pick = t.id; render(); toast(`Do this one: ${clip(t.title, 50)}`); setTimeout(() => { HM.pick = ""; }, 4000); }
+  else if(a === "hm:mood"){ const r = el.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top + r.height / 2, 14); jrSave(today(), { mood:+el.dataset.v }); JR.date = today(); setTimeout(() => go("j-today"), 350); }
+  else if(a === "hm:confetti"){ const r = el.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top, 40); toast(["You're that girl.", "Look at you go!", "Proud of you, Oiza.", "Main character energy."][Math.floor(Math.random() * 4)]); }
+  else if(a === "toggle" && el.classList.contains("zchk") || (a === "toggle" && !el.classList.contains("on") && el.classList.contains("chk"))){ const r = el.getBoundingClientRect(); el.classList.add("pop"); zConfetti(r.left + r.width / 2, r.top + r.height / 2, 18); }
+}, true);
+document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#zmenu")) zClose(); });
+document.addEventListener("click", e => { if(e.target.closest && e.target.closest(".ccbadge")) mdShow(false); });
+
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -6341,7 +6737,7 @@ function draw(){
   document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-") || S.view.startsWith("mb-"));
   S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists"); document.body.classList.toggle("sp-journal", space === "journal"); document.body.classList.toggle("sp-library", space === "library");
   mdApply(space); pinQueue();
-  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  if(S.view !== "settings" && S.view !== "home") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
@@ -6351,7 +6747,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -6359,6 +6755,7 @@ function draw(){
   if(fresh) countUp($("#main"));
   if(isNV(S.view)){ if(NT.open) nMount(); else nHydrateList(); }
   if(S.view === "tasks") drawTaskList();
+  zAfterDraw();
 }
 
 /* ---------------- Task rendering ---------------- */
@@ -6384,6 +6781,7 @@ function taskRow(t, showClient = true){
         ${t.status === "doing" ? `<span class="pill doing">In progress</span>` : ""}
         ${dueLabel(t)}
         ${t.est ? `<span>${esc(t.est)}h</span>` : ""}
+        ${tagsOf(t).map(tagChip).join("")}
         ${t.repeat && t.repeat !== "none" ? `<span>Repeats ${esc(t.repeat)}</span>` : ""}
         ${done && t.completedAt ? `<span>Done ${fmt(msDay(t.completedAt))}</span>` : ""}
       </div>
@@ -11738,9 +12136,10 @@ function taskForm(t = {}, presetClient = ""){
     ${sel("status","Status",[["todo","To do"],["doing","In progress"],["done","Done"]], t.status || "todo")}
     ${field("est","Estimated hours", t.est ?? "", "number", 'min="0" step="0.25"')}
     ${sel("repeat","Repeat",[["none","Does not repeat"],["daily","Daily"],["weekly","Weekly"],["monthly","Monthly"]], t.repeat || "none")}
+    ${field("tags","Tags (comma separated)", tagsOf(t).join(", "), "text", 'placeholder="urgent, ziona, admin" autocomplete="off"', true)}
     ${area("notes","Notes", t.notes)}
   </div>`, isNew ? "Add task" : "Save", async d => {
-    const data = { title:d.title.trim(), clientId:d.clientId || "", priority:d.priority, due:d.due || "", dueTime:d.due ? (d.dueTime || "") : "", status:d.status, est:num(d.est), repeat:d.repeat, notes:d.notes.trim() };
+    const data = { tags:tagsOf({ tags:d.tags || "" }), title:d.title.trim(), clientId:d.clientId || "", priority:d.priority, due:d.due || "", dueTime:d.due ? (d.dueTime || "") : "", status:d.status, est:num(d.est), repeat:d.repeat, notes:d.notes.trim() };
     if(isNew){ data.createdAt = Date.now(); data.completedAt = d.status === "done" ? Date.now() : null; await addDoc(col("tasks"), data); toast("Task added"); if(t.__after) await t.__after("Work task"); }
     else {
       if(d.status === "done" && t.status !== "done") data.completedAt = Date.now();
