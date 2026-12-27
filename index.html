@@ -2955,6 +2955,143 @@ html:not(.dark) .ccbar button.on svg{background:#E3F57A}
 html.dark h1{letter-spacing:-.02em}
 html.dark .cchead h1,html.dark .head h1{color:#D9E8A8}
 
+/* ================= v40: Journal, Library, PDF signer, swipeable menu ================= */
+body.sp-journal .only-work,body.sp-library .only-work{display:none!important}
+body:not(.sp-journal) .only-journal{display:none!important}
+body:not(.sp-library) .only-library{display:none!important}
+/* phone: the section bar scrolls sideways like WhatsApp's */
+@media (max-width:900px){
+  .mtop>.space{overflow-x:auto!important;overflow-y:hidden!important;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;justify-content:flex-start!important}
+  .mtop>.space::-webkit-scrollbar{display:none}
+  .mtop>.space button{flex:none!important;padding:8px 15px!important;scroll-snap-align:center}
+  body.md-personal .mtop>.space{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)!important;mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)!important}
+}
+body.md-personal aside .space{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.md-personal aside .space button{font-size:12.5px!important;padding:6px 2px!important}
+
+/* journal */
+.jrhero{background:linear-gradient(135deg,var(--lilacs,#EDE5FC),var(--mints,#E9F3D6))}
+html.dark .jrhero{background:linear-gradient(135deg,#231D36,#14231B)}
+.jrdnav{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.jrpick{width:auto!important;flex:0 1 160px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:12px;padding:7px 10px;font:inherit;font-size:14px;min-height:38px}
+.jrweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}
+.jrweek button{border:1px solid transparent;background:rgba(255,255,255,.55);border-radius:14px;padding:6px 0;display:grid;gap:2px;justify-items:center;cursor:pointer;color:var(--ink);font:inherit}
+html.dark .jrweek button{background:rgba(255,255,255,.05)}
+.jrweek button small{font-size:11px;color:var(--muted);font-weight:600}
+.jrweek button span{font-size:20px;line-height:1.2}
+.jrweek button.on{border-color:var(--acc);background:var(--white)}
+.jrprog{height:8px;border-radius:99px;background:rgba(0,0,0,.08);margin-top:14px;overflow:hidden}
+html.dark .jrprog{background:rgba(255,255,255,.1)}
+.jrprog div{height:100%;background:var(--acc);border-radius:99px;transition:width .4s}
+.jrcount{margin:6px 0 0;font-weight:600}
+.jrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.jrgrid .wide{grid-column:1/-1}
+.jrq h2,.jrh{display:block;font-family:var(--display);font-size:19px;font-weight:750;margin:0 0 10px;color:var(--ink)}
+.jrl{display:block;font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.jrmood{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.jrmood button{border:1.5px solid var(--line);background:var(--white);border-radius:16px;padding:8px 2px;display:grid;justify-items:center;gap:2px;cursor:pointer;color:var(--ink);font:inherit;transition:transform .15s}
+.jrmood button span{font-size:28px;line-height:1.15}
+.jrmood button small{font-size:11.5px;font-weight:700;color:var(--muted)}
+.jrmood button.on{border-color:var(--acc);background:var(--acc-tint);transform:scale(1.06)}
+.jrmood button.on small{color:var(--acc-text)}
+.jrchips{display:flex;flex-wrap:wrap;gap:6px}
+.jrchip{border:1.5px solid var(--line);background:var(--white);color:var(--ink);border-radius:99px;padding:8px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;min-height:40px}
+.jrchip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink,#fff)}
+.jrin{width:100%;border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:14px;padding:12px 14px;font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+.jrin:focus{outline:2px solid var(--acc);outline-offset:1px;background:var(--white)}
+.jrbq{font-family:var(--hand);font-size:22px;font-weight:600;margin:0 0 6px;color:var(--acc-text)}
+.jrsearch{margin-top:14px;width:100%;max-width:460px;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:14px;padding:11px 14px;font:inherit;font-size:16px}
+.jrpast{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;margin-bottom:14px}
+.jrcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:12px}
+.jrcal b{font-size:11px;color:var(--muted);text-align:center;font-weight:700}
+.jrcal button{aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--white);display:grid;place-items:center;align-content:center;gap:0;font-size:18px;cursor:pointer;color:var(--ink);padding:0}
+.jrcal button small{font-size:10.5px;color:var(--muted);font-weight:700}
+.jrcal button:disabled{opacity:.35;cursor:default}
+.jrcal button.has{border-color:var(--acc)}
+.jrcal button.m1{background:#E4DDEA}.jrcal button.m2{background:#E7E2F3}.jrcal button.m3{background:#EDE5FC}.jrcal button.m4{background:#DCCDF6}.jrcal button.m5{background:#C9B5F2}
+html.dark .jrcal button.m1{background:#221F28}html.dark .jrcal button.m2{background:#251F33}html.dark .jrcal button.m3{background:#2C2440}html.dark .jrcal button.m4{background:#3A2C5C}html.dark .jrcal button.m5{background:#4A3576}
+.jrcal button.td{outline:2px solid var(--olive,var(--acc));outline-offset:1px}
+.jrstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}
+.jrstats h2{grid-column:1/-1;margin:0 0 4px}
+.jrstats div{background:var(--paper2);border-radius:16px;padding:12px}
+.jrstats b{display:block;font-family:var(--display);font-size:26px;font-weight:800}
+.jrstats span{font-size:13px;color:var(--muted);font-weight:600}
+.jrlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.jritem{text-align:left;cursor:pointer;font:inherit;color:var(--ink)}
+.jritem p{margin:8px 0 0;line-height:1.5}
+.jrem{font-size:22px}
+@media (max-width:760px){.jrgrid,.jrpast{grid-template-columns:minmax(0,1fr)}.jrmood button span{font-size:24px}}
+
+/* library */
+.bkhero{background:linear-gradient(135deg,var(--butter,#FFF1B8),var(--lilacs,#EDE5FC))}
+html.dark .bkhero{background:linear-gradient(135deg,#29251A,#231D36)}
+.bkcont{display:flex;gap:14px;align-items:center;margin-top:16px;padding:12px;border-radius:18px;border:0;background:rgba(255,255,255,.7);color:var(--ink);font:inherit;text-align:left;cursor:pointer;max-width:460px;width:100%}
+html.dark .bkcont{background:rgba(255,255,255,.06)}
+.bkcont img{width:52px;height:74px;object-fit:cover;border-radius:6px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.bkcont div{display:grid;gap:4px;flex:1;min-width:0}
+.bkcont b{font-size:16px;line-height:1.25}
+.bkcont small{font-size:12px;color:var(--muted);font-weight:600}
+.bkbar{display:block;height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.bkbar i{display:block;height:100%;background:var(--olive,var(--acc));border-radius:99px}
+.bkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:18px 14px;margin-top:6px}
+.bkcard{display:grid;gap:6px;align-content:start;min-width:0}
+.bkcard>b{font-size:14.5px;line-height:1.25}
+.bkcard>small{font-size:12.5px;color:var(--muted)}
+.bkcov{position:relative;aspect-ratio:2/3;border:0;border-radius:10px;overflow:hidden;padding:0;cursor:pointer;background:var(--acc-tint);box-shadow:0 6px 16px rgba(0,0,0,.14);transition:transform .15s}
+.bkcov:hover{transform:translateY(-2px)}
+.bkcov img{width:100%;height:100%;object-fit:cover;display:block}
+.bkph{display:grid;place-items:center;height:100%;padding:12px;font-family:var(--display);font-weight:800;font-size:15px;color:var(--acc-text);text-align:center}
+.bkcov em{position:absolute;top:6px;left:6px;font-style:normal;font-size:10px;font-weight:800;background:rgba(0,0,0,.62);color:#fff;border-radius:6px;padding:2px 6px}
+.bkoff{position:absolute;left:0;right:0;bottom:0;font-style:normal;font-size:11px;font-weight:700;background:rgba(30,20,40,.78);color:#fff;padding:4px 6px}
+.bkacts{display:flex;justify-content:space-between;align-items:center}
+.bkacts small{font-size:12px;color:var(--muted);font-weight:600}
+body.reading{overflow:hidden}
+#bkreader{position:fixed;inset:0;z-index:200;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);overflow:hidden;--rbg:#FFFFFF;--rink:#222;background:var(--rbg);color:var(--rink)}
+#bkreader.rd-sepia{--rbg:#F5ECD7;--rink:#3B2F20}
+#bkreader.rd-dark{--rbg:#121115;--rink:#E6E1EC}
+.rdtop,.rdbot{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(127,127,127,.2)}
+.rdtop{padding-top:max(8px,env(safe-area-inset-top))}
+.rdbot{border-bottom:0;border-top:1px solid rgba(127,127,127,.2);justify-content:space-between;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.rdtop b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.rdtools{display:flex;gap:4px}
+.rdb{min-width:42px;height:42px;padding:0 8px;flex:none;border:0;border-radius:12px;background:rgba(127,127,127,.12);color:inherit;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+#rdpos{font-size:13px;font-weight:600;opacity:.75;text-align:center;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdbody{overflow:auto;position:relative}
+.rdload{text-align:center;margin-top:30vh;opacity:.7}
+.rdpdf{display:flex;justify-content:center;padding:8px;min-height:100%}
+.rdpdf canvas{box-shadow:0 2px 14px rgba(0,0,0,.18);background:#fff;max-width:none}
+#rdepub{height:100%;max-width:760px;margin:0 auto;padding:10px 14px}
+.rdtoc{position:absolute;top:62px;right:10px;left:10px;max-width:420px;margin-left:auto;max-height:65vh;overflow:auto;background:var(--rbg);border:1px solid rgba(127,127,127,.3);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:6px;z-index:5}
+.rdtoc button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;padding:11px 12px;border-radius:10px;cursor:pointer}
+.rdtoc button:hover{background:rgba(127,127,127,.12)}
+
+/* signer */
+.sgsig{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:14px;display:grid;place-items:center}
+.sgsig img{max-width:100%;max-height:110px}
+.sgbar{position:sticky;top:0;z-index:15;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.sgname{flex:1;min-width:120px;font-size:15px}
+.sgtools{display:flex;gap:6px;flex-wrap:wrap}
+.sghint{margin:8px 0 12px}
+.sgpages{display:grid;gap:16px;justify-items:center;padding-bottom:40px}
+.sgpage{position:relative;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.14);max-width:100%}
+.sgpage canvas{width:100%;height:100%;display:block}
+.sglayer{position:absolute;inset:0}
+.sgitem{position:absolute;touch-action:none;cursor:grab;color:#000;font-family:Helvetica,Arial,sans-serif;line-height:1;white-space:nowrap;border:1.5px dashed transparent;border-radius:4px;user-select:none;-webkit-user-select:none}
+.sgitem.img img{width:100%;height:100%;display:block;pointer-events:none}
+.sgitem.on{border-color:#7C4DFF;background:rgba(124,77,255,.06)}
+.sgx,.sgrs{display:none}
+.sgitem.on .sgx{display:grid;place-items:center;position:absolute;top:-16px;right:-16px;width:30px;height:30px;border-radius:50%;border:0;background:#2A2620;color:#fff;font-size:18px;cursor:pointer;line-height:1}
+.sgitem.on .sgrs{display:block;position:absolute;right:-10px;bottom:-10px;width:22px;height:22px;border-radius:50%;background:#7C4DFF;border:3px solid #fff;cursor:nwse-resize;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#sgcv{width:100%;height:auto;aspect-ratio:900/330;background:#fff;border:1.5px dashed var(--edge,#ccc);border-radius:14px;touch-action:none;display:block;cursor:crosshair}
+.sgmode{margin-bottom:10px}
+.sgprev{font-family:"Caveat",cursive;font-weight:700;font-size:54px;min-height:70px;background:#fff;border-radius:14px;border:1.5px dashed var(--edge,#ccc);padding:6px 14px;margin-top:8px;overflow:hidden;white-space:nowrap}
+.sgink{width:30px;height:30px;border-radius:50%;border:3px solid var(--white);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
+.sgink.on{box-shadow:0 0 0 2.5px var(--acc)}
+@media (prefers-reduced-motion:reduce){.jrmood button,.bkcov,.jrprog div{transition:none}.jrmood button.on{transform:none}}
+
+@media (max-width:420px){.rdb{min-width:38px;height:40px;padding:0 6px;font-size:15px}.rdtools{gap:3px}.rdtop{gap:6px}.jrdnav{flex-wrap:nowrap}}
+.jrdnav .btn{flex:none}
+
 </style>
 </head>
 <body>
@@ -2982,7 +3119,7 @@ html.dark .cchead h1,html.dark .head h1{color:#D9E8A8}
   <aside>
     <div class="brand">Z Does Marketing<small id="brandsub">Oiza's space</small></div>
     <div class="modesw three" role="group" aria-label="Switch side"><button data-act="mode" data-v="work" type="button">Work</button><button data-act="mode" data-v="personal" type="button">Personal</button><button data-act="mode" data-v="control" type="button">Command</button></div>
-    <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button></div>
+    <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button></div>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
     <button class="nav only-work" data-view="clients"><span>Clients</span><span class="dot"></span></button>
@@ -3023,11 +3160,15 @@ html.dark .cchead h1,html.dark .head h1{color:#D9E8A8}
     <button class="nav only-personal" data-view="p-cycle"><span>Cycle</span><span class="dot"></span></button>
     <button class="nav only-personal" data-view="p-date"><span>Dating</span><span class="dot"></span></button>
     <button class="nav only-personal" data-view="p-watch"><span>Watchlist</span><span class="dot"></span></button>
+    <button class="nav only-journal" data-view="j-today"><span>Write today</span><span class="dot"></span></button>
+    <button class="nav only-journal" data-view="j-past"><span>Past entries</span><span class="dot"></span></button>
+    <button class="nav only-library" data-view="bk-shelf"><span>Books</span><span class="dot"></span></button>
+    <button class="nav only-library" data-view="bk-sign"><span>Sign a PDF</span><span class="dot"></span></button>
     <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="thm" data-act="theme" type="button"><span class="tk"></span><span id="thmlbl">Theme</span></button><button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
-  <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button></nav>
+  <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button><button class="tab only-journal" data-view="j-today" aria-label="Write today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Today</button><button class="tab only-journal" data-view="j-past" aria-label="Past entries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Past</button><button class="tab only-library" data-view="bk-shelf" aria-label="Books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Books</button><button class="tab only-library" data-view="bk-sign" aria-label="Sign a PDF"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 4-2 6-2s3 2 6 2M14 4l6 6-8 8H6v-6z"/></svg></span>Sign</button></nav>
   <button class="aifab" data-act="ai:open" aria-label="Voice assistant" title="Assistant">&#10022;</button>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
@@ -3172,6 +3313,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(dref("settings", "body"), snap => { BODY.cfg = snap.exists() ? snap.data() : {}; if(["p-weight", "p-cycle"].includes(S.view)) render(); }));
   unsubs.push(onSnapshot(col("jots"), snap => { JT.lists = snap.docs.map(d => ({ id:d.id, ...d.data() })); JT.loaded = true; if(S.view.startsWith("l-") && !document.activeElement?.closest?.(".jlist,.jhead,.jquick,.jnote")) render(); }));
   unsubs.push(onSnapshot(col("watch"), snap => { WL.items = snap.docs.map(d => ({ id:d.id, ...d.data() })); WL.loaded = true; if(S.view === "p-watch" || S.view === "p-home" || S.view.startsWith("l-")) render(); }));
+  jrListen(); bkListen();
   unsubs.push(onSnapshot(col("exps"), snap => { LF.exps = snap.docs.map(d => ({ id:d.id, ...d.data() })); LF.loaded.exps = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(col("maint"), snap => { LF.maint = {}; snap.docs.forEach(d => LF.maint[d.id] = d.data()); LF.loaded.maint = true; if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "life"), snap => { LF.cfg = snap.exists() ? snap.data() : {}; LF.loaded.cfg = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
@@ -3191,7 +3333,7 @@ const modeOfSpace = sp => sp === "cc" ? "control" : WORK_SPACES.includes(sp) ? "
 const MD = { picked:false };
 try { MD.picked = sessionStorage.getItem("zdm_picked") === "1"; } catch(e){}
 function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : m === "control" ? "cc-home" : "p-home"); }
-function spaceOf(v){ return (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
+function spaceOf(v){ return (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
 function mdSwitch(m){
   MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e){}
   const box = $("#modepick"); if(box) box.hidden = true; document.body.classList.remove("picking");
@@ -5746,8 +5888,419 @@ document.addEventListener("click", async e => {
 });
 document.addEventListener("change", async e => { const t = e.target; if(t.matches && t.matches("[data-aglane]")){ const L = [...(agCfg().lanes || AG_LANES0)]; L[+t.dataset.aglane] = t.value; await ccSaveCfg({ agents:{ lanes:L } }); toast("Saved"); } });
 
+/* ================= v40: Journal, Library and PDF signer ================= */
+
+/* ---------- shared: load a library from a CDN once ---------- */
+const LIBS = {
+  jszip:"https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js",
+  epub:"https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js",
+  pdf:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js",
+  pdfw:"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js",
+  pdflib:"https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"
+};
+const libP = {};
+function libLoad(k){
+  if(!libP[k]) libP[k] = new Promise((res, rej) => { const s = document.createElement("script"); s.src = LIBS[k]; s.async = true; s.onload = () => res(); s.onerror = () => { delete libP[k]; rej(new Error("Couldn't load the reader. Check your internet and try again.")); }; document.head.appendChild(s); });
+  return libP[k];
+}
+async function pdfLib(){ await libLoad("pdf"); const P = window.pdfjsLib; if(P && !P.GlobalWorkerOptions.workerSrc) P.GlobalWorkerOptions.workerSrc = LIBS.pdfw; return P; }
+async function epubLib(){ await libLoad("jszip"); await libLoad("epub"); return window.ePub; }
+
+/* ================= JOURNAL ================= */
+const JR = { d:{}, loaded:false, date:"", month:"", q:"", t:{} };
+const JR_MOOD = [[1, "😞", "Rough"], [2, "😕", "Meh"], [3, "🙂", "Okay"], [4, "😊", "Good"], [5, "🤩", "Great"]];
+const JR_SMILE = [["lots", "Yes, a lot"], ["little", "A little"], ["no", "Not really"]];
+const JR_SLEEP = [["bad", "Badly"], ["ok", "Okay"], ["great", "Really well"]];
+const JR_ENERGY = [["low", "Low"], ["ok", "Steady"], ["high", "High"]];
+const JR_MEALS = [["breakfast", "Breakfast"], ["lunch", "Lunch"], ["dinner", "Dinner"], ["snacks", "Snacks"], ["water", "Enough water"]];
+const JR_TEXT = [
+  ["day", "How was your day?", "Tell it like you'd tell a friend."],
+  ["work", "How was work?", "What did you get done, what dragged, who stood out?"],
+  ["high", "Your high", "The best moment today."],
+  ["low", "Your low", "What weighed on you?"],
+  ["grateful", "One thing you're grateful for", ""],
+  ["tomorrow", "One thing for tomorrow", "The thing that would make tomorrow a win."]
+];
+const JR_BONUS = ["What made you laugh today?", "Who did you talk to that you enjoyed?", "What did you do just for you?", "What would you tell this morning's you?", "What drained you, and what filled you back up?", "Did you move your body today? How did it feel?", "What did you learn today?", "What are you proud of, even if it was small?", "Where did your money go today, and did it feel good?", "What are you looking forward to this week?", "What did you see that was beautiful?", "What would you like to let go of tonight?", "Who do you want to check on tomorrow?", "What's one thing you'd do differently?"];
+const jrBonusQ = d => JR_BONUS[[...d].reduce((s, c) => s + c.charCodeAt(0), 0) % JR_BONUS.length];
+const jrHas = x => !!x && (!!x.mood || !!x.smiled || Object.values(x.meals || {}).some(Boolean) || JR_TEXT.some(([k]) => String(x[k] || "").trim()) || String(x.bonus || "").trim() || String(x.ate || "").trim());
+const jrAnswered = x => !x ? 0 : [x.mood, x.smiled, x.sleep, x.energy, Object.values(x.meals || {}).some(Boolean), ...JR_TEXT.map(([k]) => String(x[k] || "").trim()), String(x.bonus || "").trim()].filter(Boolean).length;
+const JR_TOTAL = 5 + JR_TEXT.length + 1;
+function jrStreak(){ let d = today(), n = 0; if(!jrHas(JR.d[d])) d = addDays(d, -1); while(jrHas(JR.d[d])){ n++; d = addDays(d, -1); } return n; }
+function jrListen(){ unsubs.push(onSnapshot(col("journal"), snap => { JR.d = {}; snap.docs.forEach(x => JR.d[x.id] = x.data()); JR.loaded = true; if(S.view.startsWith("j-") && !document.activeElement?.closest?.(".jrq")) render(); })); }
+function jrSave(date, patch, quiet){
+  JR.d[date] = { ...(JR.d[date] || {}), ...patch };
+  clearTimeout(JR.t[date]); const st = $("#jrsaved"); if(st) st.textContent = "Saving...";
+  JR.t[date] = setTimeout(async () => { try { await setDoc(dref("journal", date), { ...JR.d[date], updatedAt:Date.now() }, { merge:true }); const s = $("#jrsaved"); if(s) s.textContent = "Saved"; } catch(e){ toast(e.message || "Couldn't save your journal"); } }, quiet ? 900 : 150);
+}
+const jrDayName = d => parse(d).toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
+function viewJToday(){
+  const d = JR.date || today(), x = JR.d[d] || {}, td = today(), st = jrStreak(), ans = jrAnswered(x);
+  const chips = (k, opts) => `<div class="jrchips">${opts.map(([v, l]) => `<button type="button" class="jrchip ${x[k] === v ? "on" : ""}" data-act="j:set" data-k="${k}" data-v="${v}">${l}</button>`).join("")}</div>`;
+  const week = Array.from({ length:7 }, (_, i) => addDays(td, i - 6));
+  const bq = x.bonusQ || jrBonusQ(d);
+  return `<div class="hero jrhero"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap">
+      <div><span class="stick">Dear diary</span><h1>${d === td ? "How was today?" : jrDayName(d)}</h1><p class="sub">${d === td ? jrDayName(d) + ". " : ""}${st ? `${st} day${st === 1 ? "" : "s"} in a row. Keep it going.` : "Write a few lines. Nobody sees this but you."}</p></div>
+      <div class="jrdnav"><button class="btn ghost sm" data-act="j:day" data-v="-1" aria-label="Day before">&larr;</button>${d !== td ? `<button class="btn ghost sm" data-act="j:day" data-v="0">Today</button>` : ""}<input type="date" class="jrpick" value="${d}" max="${td}" aria-label="Pick a day"><button class="btn ghost sm" data-act="j:day" data-v="1" ${d >= td ? "disabled" : ""} aria-label="Next day">&rarr;</button></div></div>
+    <div class="jrweek">${week.map(w => { const m = (JR.d[w] || {}).mood; return `<button type="button" class="${w === d ? "on" : ""} ${jrHas(JR.d[w]) ? "has" : ""}" data-act="j:go" data-v="${w}"><small>${parse(w).toLocaleDateString("en-GB", { weekday:"short" }).slice(0, 2)}</small><span>${m ? JR_MOOD[m - 1][1] : "·"}</span></button>`; }).join("")}</div>
+    <div class="jrprog"><div style="width:${Math.round(ans / JR_TOTAL * 100)}%"></div></div><p class="small jrcount">${ans} of ${JR_TOTAL} answered <span id="jrsaved" class="muted"></span></p></div>
+  <div class="jrgrid">
+    <div class="card jrq"><h2>Your mood</h2><div class="jrmood">${JR_MOOD.map(([v, e, l]) => `<button type="button" class="${x.mood === v ? "on" : ""}" data-act="j:set" data-k="mood" data-v="${v}" aria-label="${l}"><span>${e}</span><small>${l}</small></button>`).join("")}</div>
+      <label class="jrl">Did you smile today?</label>${chips("smiled", JR_SMILE)}
+      <label class="jrl">How did you sleep?</label>${chips("sleep", JR_SLEEP)}
+      <label class="jrl">Energy</label>${chips("energy", JR_ENERGY)}</div>
+    <div class="card jrq"><h2>Did you eat?</h2><div class="jrchips">${JR_MEALS.map(([k, l]) => `<button type="button" class="jrchip ${(x.meals || {})[k] ? "on" : ""}" data-act="j:meal" data-v="${k}">${(x.meals || {})[k] ? "&#10003; " : ""}${l}</button>`).join("")}</div>
+      <label class="jrl" for="jr_ate">What did you eat?</label><input id="jr_ate" class="jrin" data-jk="ate" value="${esc(x.ate || "")}" placeholder="Jollof and chicken, an apple...">
+      <label class="jrl">Today's question</label><p class="jrbq">${esc(bq)}</p><textarea class="jrin" rows="3" data-jk="bonus" data-bq="${esc(bq)}" placeholder="Answer if you feel like it">${esc(x.bonus || "")}</textarea></div>
+    ${JR_TEXT.map(([k, l, ph]) => `<div class="card jrq ${k === "day" ? "wide" : ""}"><label class="jrh" for="jr_${k}">${l}</label><textarea id="jr_${k}" class="jrin" rows="${k === "day" ? 6 : 3}" data-jk="${k}" placeholder="${esc(ph)}">${esc(x[k] || "")}</textarea></div>`).join("")}
+  </div>
+  <p class="small muted" style="text-align:center;margin:18px 0 6px">Everything saves as you type.</p>`;
+}
+function viewJPast(){
+  const td = today(), mo = JR.month || td.slice(0, 7), [yy, mm] = mo.split("-").map(Number);
+  const first = new Date(yy, mm - 1, 1), days = new Date(yy, mm, 0).getDate(), lead = (first.getDay() + 6) % 7;
+  const ids = Object.keys(JR.d).filter(k => jrHas(JR.d[k])).sort().reverse();
+  const q = JR.q.trim().toLowerCase();
+  const list = (q ? ids.filter(k => JSON.stringify(JR.d[k]).toLowerCase().includes(q)) : ids.filter(k => k.startsWith(mo)));
+  const inMo = ids.filter(k => k.startsWith(mo)), moods = inMo.map(k => JR.d[k].mood).filter(Boolean);
+  const avg = moods.length ? moods.reduce((s, v) => s + v, 0) / moods.length : 0;
+  const smiled = inMo.filter(k => ["lots", "little"].includes(JR.d[k].smiled)).length;
+  const ate3 = inMo.filter(k => { const m = JR.d[k].meals || {}; return m.breakfast && m.lunch && m.dinner; }).length;
+  const prevMo = ymd(new Date(yy, mm - 2, 1)).slice(0, 7), nextMo = ymd(new Date(yy, mm, 1)).slice(0, 7);
+  const cells = [...Array(lead).fill(""), ...Array.from({ length:days }, (_, i) => `${mo}-${String(i + 1).padStart(2, "0")}`)];
+  return `<div class="hero jrhero"><span class="stick">Looking back</span><h1>Your journal</h1><p class="sub">${ids.length} entr${ids.length === 1 ? "y" : "ies"} so far${jrStreak() ? `, ${jrStreak()} day streak` : ""}.</p>
+    <input class="jrsearch" type="search" placeholder="Search everything you've written" value="${esc(JR.q)}" data-jsearch="1"></div>
+  ${q ? "" : `<div class="jrpast"><div class="card"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn ghost sm" data-act="j:mo" data-v="${prevMo}" aria-label="Previous month">&larr;</button><h2 style="margin:0">${first.toLocaleDateString("en-GB", { month:"long", year:"numeric" })}</h2><button class="btn ghost sm" data-act="j:mo" data-v="${nextMo}" ${nextMo > td.slice(0, 7) ? "disabled" : ""} aria-label="Next month">&rarr;</button></div>
+    <div class="jrcal">${["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"].map(w => `<b>${w}</b>`).join("")}${cells.map(c => { if(!c) return `<span></span>`; const x = JR.d[c], m = x && x.mood; return `<button type="button" class="m${m || 0} ${jrHas(x) ? "has" : ""} ${c === td ? "td" : ""}" data-act="j:go" data-v="${c}" ${c > td ? "disabled" : ""}><small>${+c.slice(8)}</small>${m ? JR_MOOD[m - 1][1] : ""}</button>`; }).join("")}</div></div>
+    <div class="card jrstats"><h2>This month</h2><div><b>${inMo.length}</b><span>days written</span></div><div><b>${avg ? JR_MOOD[Math.round(avg) - 1][1] : "–"}</b><span>average mood${avg ? ` (${avg.toFixed(1)} of 5)` : ""}</span></div><div><b>${smiled}</b><span>days you smiled</span></div><div><b>${ate3}</b><span>days with three meals</span></div></div></div>`}
+  ${list.length ? `<div class="jrlist">${list.map(k => { const x = JR.d[k]; return `<button type="button" class="card jritem" data-act="j:go" data-v="${k}"><div class="row" style="justify-content:space-between;gap:8px"><b>${jrDayName(k)}</b><span class="jrem">${x.mood ? JR_MOOD[x.mood - 1][1] : ""}</span></div>${x.day ? `<p>${esc(clip(x.day, 180))}</p>` : ""}${x.high ? `<p class="small"><b>High:</b> ${esc(clip(x.high, 90))}</p>` : ""}${x.low ? `<p class="small"><b>Low:</b> ${esc(clip(x.low, 90))}</p>` : ""}</button>`; }).join("")}</div>` : `<div class="card empty"><span class="big">${q ? "Nothing matches" : "Nothing written this month"}</span><button class="btn accent" data-act="goto" data-view="j-today" style="margin-top:12px">Write today's entry</button></div>`}`;
+}
+
+/* ================= LIBRARY ================= */
+const BK = { list:[], loaded:false, tab:"all", local:null, sign:null };
+function bkListen(){
+  unsubs.push(onSnapshot(col("books"), snap => { BK.list = snap.docs.map(x => ({ id:x.id, ...x.data() })); BK.loaded = true; if(S.view.startsWith("bk-")) render(); }));
+  unsubs.push(onSnapshot(dref("settings", "sign"), snap => { SG.cfg = snap.exists() ? snap.data() : {}; if(S.view === "bk-sign") render(); }));
+}
+/* files live in this device's storage (IndexedDB); the list and reading spot sync through Firebase */
+let idbP = null;
+function idb(){ if(!idbP) idbP = new Promise((res, rej) => { const r = indexedDB.open("zdm_library", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return idbP; }
+async function idbDo(mode, fn){ const db2 = await idb(); return new Promise((res, rej) => { const tx = db2.transaction("files", mode), st = tx.objectStore("files"), r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error || new Error("Storage error")); }); }
+const idbPut = (k, v) => idbDo("readwrite", s => s.put(v, k));
+const idbGet = k => idbDo("readonly", s => s.get(k));
+const idbDel = k => idbDo("readwrite", s => s.delete(k));
+const idbKeys = () => idbDo("readonly", s => s.getAllKeys());
+async function bkLocal(){ try { BK.local = new Set(await idbKeys()); } catch(e){ BK.local = new Set(); } return BK.local; }
+const bkPct = b => Math.round(num(b.pct) * 100);
+const bkStat = b => b.finished ? "done" : bkPct(b) > 0 ? "reading" : "want";
+async function bkCover(cv){ const t = document.createElement("canvas"), w = 180, r = w / cv.width; t.width = w; t.height = Math.round(cv.height * r); t.getContext("2d").drawImage(cv, 0, 0, t.width, t.height); return t.toDataURL("image/jpeg", .7); }
+async function bkImgCover(url){ const img = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = url; }); if(!img) return ""; const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0); return bkCover(c); }
+async function bkAdd(files, attachTo){
+  const L = [...files].filter(f => /\.(epub|pdf)$/i.test(f.name) || /epub|pdf/.test(f.type));
+  if(!L.length){ toast("Pick an EPUB or PDF file"); return; }
+  for(const f of L){
+    const type = /pdf/i.test(f.type) || /\.pdf$/i.test(f.name) ? "pdf" : "epub";
+    toast(`Adding ${f.name}...`);
+    try {
+      const buf = await f.arrayBuffer();
+      let title = f.name.replace(/\.(epub|pdf)$/i, "").replace(/[_-]+/g, " ").trim(), author = "", cover = "", pages = 0;
+      if(type === "pdf"){
+        const P = await pdfLib(), doc2 = await P.getDocument({ data:buf.slice(0) }).promise; pages = doc2.numPages;
+        try { const md = await doc2.getMetadata(); if(md && md.info){ if(md.info.Title && md.info.Title.length > 2 && !/untitled|microsoft word/i.test(md.info.Title)) title = md.info.Title; author = md.info.Author || ""; } } catch(e){}
+        try { const pg = await doc2.getPage(1), vp = pg.getViewport({ scale:.5 }), cv = document.createElement("canvas"); cv.width = vp.width; cv.height = vp.height; await pg.render({ canvasContext:cv.getContext("2d"), viewport:vp }).promise; cover = await bkCover(cv); } catch(e){}
+        doc2.destroy();
+      } else {
+        const E = await epubLib(), book = E(buf.slice(0));
+        try { const md = await book.loaded.metadata; if(md.title) title = md.title; author = md.creator || ""; } catch(e){}
+        try { const u = await book.coverUrl(); if(u) cover = await bkImgCover(u); } catch(e){}
+        try { await book.ready; book.destroy(); } catch(e){}
+      }
+      const id = attachTo || ("b" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+      await idbPut(id, new Blob([buf], { type:type === "pdf" ? "application/pdf" : "application/epub+zip" }));
+      if(attachTo) await setDoc(dref("books", id), { size:f.size, updatedAt:Date.now() }, { merge:true });
+      else await setDoc(dref("books", id), { title:clip(title, 140), author:clip(author, 80), type, cover, pages, size:f.size, pct:0, pos:"", finished:false, addedAt:Date.now(), updatedAt:Date.now() });
+      toast(attachTo ? "File linked on this device" : `${clip(title, 40)} added`);
+    } catch(err){ toast(err.message || "Couldn't read that file"); }
+  }
+  await bkLocal(); render();
+}
+function viewBKShelf(){
+  if(!BK.local){ bkLocal().then(() => render()); }
+  const loc = BK.local || new Set(), all = BK.list.slice().sort((a, b) => (b.lastRead || b.addedAt || 0) - (a.lastRead || a.addedAt || 0));
+  const cnt = s => all.filter(b => bkStat(b) === s).length;
+  const L = BK.tab === "all" ? all : all.filter(b => bkStat(b) === BK.tab);
+  const cur = all.find(b => bkStat(b) === "reading" && loc.has(b.id));
+  return `<div class="hero bkhero"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap"><div><span class="stick">Library</span><h1>Your books</h1><p class="sub">${all.length ? `${cnt("reading")} reading, ${cnt("want")} waiting, ${cnt("done")} finished.` : "Add EPUB or PDF books and read them right here."}</p></div>
+    <div class="row d5acts"><label class="btn accent" style="cursor:pointer">+ Add books<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple data-bkadd="1" hidden></label><button class="btn ghost" data-act="goto" data-view="bk-sign">Sign a PDF</button></div></div>
+    ${cur ? `<button class="bkcont" data-act="bk:open" data-v="${esc(cur.id)}">${cur.cover ? `<img src="${esc(cur.cover)}" alt="">` : ""}<div><small>Carry on reading</small><b>${esc(cur.title)}</b><span class="bkbar"><i style="width:${bkPct(cur)}%"></i></span><small>${bkPct(cur)}%</small></div></button>` : ""}</div>
+  <div class="seg">${[["all", "All"], ["reading", "Reading"], ["want", "Not started"], ["done", "Finished"]].map(([k, l]) => `<button class="${BK.tab === k ? "on" : ""}" data-act="bk:tab" data-v="${k}">${l} <small>${k === "all" ? all.length : cnt(k)}</small></button>`).join("")}</div>
+  ${L.length ? `<div class="bkgrid">${L.map(b => `<div class="bkcard"><button class="bkcov" data-act="bk:open" data-v="${esc(b.id)}" aria-label="Read ${esc(b.title)}">${b.cover ? `<img src="${esc(b.cover)}" alt="">` : `<span class="bkph">${esc(clip(b.title, 40))}</span>`}<em>${b.type === "pdf" ? "PDF" : "EPUB"}</em>${loc.has(b.id) ? "" : `<i class="bkoff">Not on this device</i>`}</button>
+      <b>${esc(clip(b.title, 60))}</b>${b.author ? `<small>${esc(clip(b.author, 40))}</small>` : ""}<span class="bkbar"><i style="width:${b.finished ? 100 : bkPct(b)}%"></i></span>
+      <div class="bkacts"><small>${b.finished ? "Finished" : bkPct(b) ? bkPct(b) + "%" : "Not started"}</small><button class="icon" data-act="bk:menu" data-v="${esc(b.id)}" aria-label="More">&#8943;</button></div></div>`).join("")}</div>`
+  : `<div class="card empty"><span class="big">${all.length ? "Nothing here" : "Your shelf is empty"}</span>${all.length ? "" : "Add an EPUB or PDF from your phone or laptop. Books are kept on the device you add them on, and your reading spot follows you everywhere."}<br><label class="btn accent" style="margin-top:12px;cursor:pointer">+ Add books<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple data-bkadd="1" hidden></label></div>`}
+  <p class="small muted" style="margin-top:16px">Book files stay on the device you added them on, so they don't use your Firebase space. Your list, covers and reading spot sync everywhere. To read on another device, add the same file there once.</p>`;
+}
+function bkMenu(id){
+  const b = BK.list.find(x => x.id === id); if(!b) return;
+  const has = (BK.local || new Set()).has(id);
+  modal(b.title, `<div class="mlist">
+    <button type="button" data-act="bk:open" data-v="${esc(id)}">&#128214; Read</button>
+    ${b.type === "pdf" && has ? `<button type="button" data-act="bk:signit" data-v="${esc(id)}">&#9997;&#65039; Sign or fill this PDF</button>` : ""}
+    <button type="button" data-act="bk:edit" data-v="${esc(id)}">&#9998; Edit title and author</button>
+    <button type="button" data-act="bk:fin" data-v="${esc(id)}">${b.finished ? "&#8634; Mark as not finished" : "&#10003; Mark as finished"}</button>
+    ${has ? "" : `<label style="cursor:pointer">&#128206; Link the file on this device<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" data-bkattach="${esc(id)}" hidden></label>`}
+    <button type="button" class="danger" data-act="bk:del" data-v="${esc(id)}">&#128465; Remove from library</button></div>`, null, null);
+}
+
+/* ---------- reader ---------- */
+const RD = { b:null, kind:"", pdf:null, page:1, zoom:1, book:null, rend:null, theme:"light", size:100, toc:[], saveT:0 };
+function rdTheme(){ try { return localStorage.getItem("zdm_rdtheme") || (document.documentElement.classList.contains("dark") ? "dark" : "light"); } catch(e){ return "light"; } }
+function rdSave(patch){ const b = RD.b; if(!b) return; Object.assign(b, patch); clearTimeout(RD.saveT); RD.saveT = setTimeout(() => setDoc(dref("books", b.id), { ...patch, lastRead:Date.now(), updatedAt:Date.now() }, { merge:true }).catch(() => {}), 1200); }
+async function bkOpen(id){
+  const b = BK.list.find(x => x.id === id); if(!b) return;
+  closeModal();
+  let blob = null; try { blob = await idbGet(id); } catch(e){}
+  if(!blob){ modal("This book isn't on this device", `<p>You added <b>${esc(b.title)}</b> on another device. Pick the same file here once and it will open with your reading spot.</p><label class="btn accent" style="cursor:pointer;margin-top:10px">Pick the file<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" data-bkattach="${esc(id)}" hidden></label>`, null, null); return; }
+  RD.b = b; RD.kind = b.type; RD.theme = rdTheme(); try { RD.size = +localStorage.getItem("zdm_rdsize") || 100; } catch(e){}
+  const box = document.createElement("div"); box.id = "bkreader"; box.className = "rd-" + RD.theme;
+  box.innerHTML = `<div class="rdtop"><button class="rdb" data-act="rd:close" aria-label="Close">&#10005;</button><b>${esc(b.title)}</b><div class="rdtools">${b.type === "epub" ? `<button class="rdb" data-act="rd:toc" aria-label="Contents">&#9776;</button><button class="rdb" data-act="rd:size" data-v="-10" aria-label="Smaller text">A-</button><button class="rdb" data-act="rd:size" data-v="10" aria-label="Bigger text">A+</button>` : `<button class="rdb" data-act="rd:zoom" data-v="-0.2" aria-label="Zoom out">&minus;</button><button class="rdb" data-act="rd:zoom" data-v="0.2" aria-label="Zoom in">+</button>`}<button class="rdb" data-act="rd:theme" aria-label="Page colour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></div>
+    <div class="rdbody" id="rdbody"><p class="rdload">Opening...</p></div>
+    <div class="rdbot"><button class="rdb" data-act="rd:prev" aria-label="Previous">&larr;</button><span id="rdpos"></span><button class="rdb" data-act="rd:next" aria-label="Next">&rarr;</button></div>`;
+  document.body.appendChild(box); document.body.classList.add("reading");
+  try {
+    if(b.type === "pdf") await rdPdf(blob); else await rdEpub(blob);
+    setDoc(dref("books", b.id), { lastRead:Date.now() }, { merge:true }).catch(() => {});
+  } catch(err){ $("#rdbody").innerHTML = `<p class="rdload">${esc(err.message || "Couldn't open this book")}</p>`; }
+}
+function rdClose(){ try { RD.rend && RD.rend.destroy(); RD.book && RD.book.destroy(); } catch(e){} try { RD.pdf && RD.pdf.destroy(); } catch(e){} RD.rend = RD.book = RD.pdf = null; RD.b = null; const el = $("#bkreader"); if(el) el.remove(); document.body.classList.remove("reading"); render(); }
+/* pdf */
+async function rdPdf(blob){
+  const P = await pdfLib(); RD.pdf = await P.getDocument({ data:await blob.arrayBuffer() }).promise;
+  RD.page = Math.min(Math.max(1, parseInt(RD.b.pos) || 1), RD.pdf.numPages); RD.zoom = 1;
+  $("#rdbody").innerHTML = `<div class="rdpdf"><canvas id="rdcv"></canvas></div>`;
+  await rdPdfDraw();
+  rdSwipe($("#rdbody"));
+}
+async function rdPdfDraw(){
+  if(!RD.pdf) return; const pg = await RD.pdf.getPage(RD.page), box = $("#rdbody"), cv = $("#rdcv"); if(!box || !cv) return;
+  const base = pg.getViewport({ scale:1 }), fit = Math.min((box.clientWidth - 16) / base.width, (box.clientHeight - 16) / base.height), wide = (box.clientWidth - 16) / base.width;
+  const scale = (window.innerWidth < 700 ? wide : fit) * RD.zoom, dpr = Math.min(window.devicePixelRatio || 1, 2.5), vp = pg.getViewport({ scale:scale * dpr });
+  cv.width = vp.width; cv.height = vp.height; cv.style.width = Math.round(vp.width / dpr) + "px"; cv.style.height = Math.round(vp.height / dpr) + "px";
+  if(RD.task) try { RD.task.cancel(); } catch(e){}
+  RD.task = pg.render({ canvasContext:cv.getContext("2d"), viewport:vp }); try { await RD.task.promise; } catch(e){}
+  box.scrollTop = 0;
+  $("#rdpos").textContent = `Page ${RD.page} of ${RD.pdf.numPages}`;
+  rdSave({ pos:String(RD.page), pct:RD.page / RD.pdf.numPages, pages:RD.pdf.numPages });
+}
+/* epub */
+async function rdEpub(blob){
+  const E = await epubLib(); RD.book = E(await blob.arrayBuffer());
+  $("#rdbody").innerHTML = `<div id="rdepub"></div>`;
+  RD.rend = RD.book.renderTo("rdepub", { width:"100%", height:"100%", flow:"paginated", spread:"none", allowScriptedContent:false });
+  rdEpubTheme();
+  RD.rend.on("relocated", loc => {
+    const pct = RD.book.locations.length() ? RD.book.locations.percentageFromCfi(loc.start.cfi) : null;
+    const ch = (RD.toc.find(t => loc.start.href && t.href && loc.start.href.split("#")[0].endsWith(t.href.split("#")[0])) || {}).label || "";
+    $("#rdpos").textContent = pct !== null ? `${Math.round(pct * 100)}%${ch ? " · " + ch.trim() : ""}` : (ch.trim() || "");
+    rdSave({ pos:loc.start.cfi, ...(pct !== null ? { pct } : {}), ...(loc.atEnd ? { pct:1 } : {}) });
+  });
+  RD.rend.hooks.content.register(c => { const doc2 = c.document; let x0 = null, y0 = null; doc2.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true }); doc2.addEventListener("touchend", e => { if(x0 === null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if(Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) dx < 0 ? RD.rend.next() : RD.rend.prev(); }, { passive:true }); doc2.addEventListener("keydown", rdKey); });
+  try { const nav = await RD.book.loaded.navigation; const flat = (L, out = []) => { (L || []).forEach(t => { out.push(t); flat(t.subitems, out); }); return out; }; RD.toc = flat(nav.toc); } catch(e){ RD.toc = []; }
+  await RD.rend.display(RD.b.pos || undefined);
+  RD.book.ready.then(() => RD.book.locations.generate(1600)).then(() => { if(RD.rend && RD.rend.location) RD.rend.emit("relocated", RD.rend.location); }).catch(() => {});
+}
+function rdEpubTheme(){
+  if(!RD.rend) return; const T = { light:["#FFFFFF", "#222222"], sepia:["#F5ECD7", "#3B2F20"], dark:["#121115", "#E6E1EC"] }[RD.theme] || ["#FFFFFF", "#222"];
+  RD.rend.themes.default({ body:{ background:T[0] + " !important", color:T[1] + " !important", "line-height":"1.6 !important" }, "p, li, span, div":{ color:T[1] + " !important" }, a:{ color:"#7C4DFF !important" } });
+  RD.rend.themes.fontSize(RD.size + "%");
+}
+function rdKey(e){ if(!RD.b) return; if(e.key === "ArrowRight" || e.key === "PageDown"){ e.preventDefault(); rdNav(1); } if(e.key === "ArrowLeft" || e.key === "PageUp"){ e.preventDefault(); rdNav(-1); } if(e.key === "Escape") rdClose(); }
+function rdNav(n){ if(RD.kind === "pdf"){ const p = RD.page + n; if(p >= 1 && p <= RD.pdf.numPages){ RD.page = p; rdPdfDraw(); } } else if(RD.rend){ n > 0 ? RD.rend.next() : RD.rend.prev(); } }
+function rdSwipe(el){ let x0 = null, y0 = null; el.addEventListener("touchstart", e => { if(e.touches.length !== 1){ x0 = null; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive:true }); el.addEventListener("touchend", e => { if(x0 === null || RD.zoom > 1) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) rdNav(dx < 0 ? 1 : -1); }, { passive:true }); }
+document.addEventListener("keydown", e => { if($("#bkreader") && !e.target.closest?.("input,textarea")) rdKey(e); });
+window.addEventListener("resize", () => { if(RD.kind === "pdf" && RD.pdf && $("#bkreader")){ clearTimeout(RD.rz); RD.rz = setTimeout(rdPdfDraw, 200); } });
+
+/* ================= PDF SIGNER ================= */
+const SG = { cfg:{}, bytes:null, name:"", pdf:null, items:[], sel:"", n:0, pages:[] };
+async function sgOpen(bytes, name){
+  SG.bytes = bytes; SG.name = name || "document.pdf"; SG.items = []; SG.sel = "";
+  const P = await pdfLib(); if(SG.pdf) try { SG.pdf.destroy(); } catch(e){}
+  SG.pdf = await P.getDocument({ data:bytes.slice(0) }).promise;
+  if(S.view !== "bk-sign") go("bk-sign"); else render();
+}
+function viewBKSign(){
+  const sig = SG.cfg.sig, myName = SG.cfg.name || "";
+  if(!SG.pdf){
+    const pdfs = BK.list.filter(b => b.type === "pdf" && (BK.local || new Set()).has(b.id));
+    if(!BK.local) bkLocal().then(() => render());
+    return `<div class="hero bkhero"><span class="stick">Sign a PDF</span><h1>Sign and fill documents</h1><p class="sub">Open a PDF, drop in your signature, your name, the date or any text, drag them into place, then download the signed copy.</p>
+      <div class="row d5acts" style="margin-top:14px"><label class="btn accent" style="cursor:pointer">Open a PDF<input type="file" accept=".pdf,application/pdf" data-sgopen="1" hidden></label><button class="btn ghost" data-act="sg:pad">${sig ? "Change my signature" : "Create my signature"}</button></div></div>
+    <div class="jrgrid"><div class="card"><h2>Your signature</h2>${sig ? `<div class="sgsig"><img src="${esc(sig)}" alt="Your saved signature"></div>` : `<p class="small muted">Not set yet. Draw it once with your finger or mouse, or type it, and it's saved for next time.</p>`}<p class="small" style="margin-top:10px"><b>Your name:</b> ${myName ? esc(myName) : `<span class="muted">not set</span>`} <button class="icon" data-act="sg:name" aria-label="Change name">&#9998;</button></p></div>
+    <div class="card"><h2>From your library</h2>${pdfs.length ? `<div class="mlist">${pdfs.map(b => `<button type="button" data-act="bk:signit" data-v="${esc(b.id)}">&#128196; ${esc(clip(b.title, 60))}</button>`).join("")}</div>` : `<p class="small muted">PDFs you add to your Library show up here.</p>`}</div></div>`;
+  }
+  return `<div class="sgbar"><button class="btn ghost sm" data-act="sg:close">&larr; Close</button><b class="sgname">${esc(clip(SG.name, 40))}</b>
+    <div class="sgtools"><button class="btn sm" data-act="sg:add" data-v="sig">&#9997;&#65039; Signature</button><button class="btn sm" data-act="sg:add" data-v="name">Name</button><button class="btn sm" data-act="sg:add" data-v="date">Date</button><button class="btn sm" data-act="sg:add" data-v="text">Text</button><button class="btn sm" data-act="sg:add" data-v="check">&#10003;</button><button class="btn accent sm" data-act="sg:save">Download</button></div></div>
+    <p class="small muted sghint">Tap a button to drop it on the page you're looking at, then drag it into place. Drag the corner to resize. Tap text to change it.</p>
+    <div class="sgpages" id="sgpages">${Array.from({ length:SG.pdf.numPages }, (_, i) => `<div class="sgpage" data-pg="${i}"><canvas></canvas><div class="sglayer"></div></div>`).join("")}</div>`;
+}
+async function sgPaint(){
+  const wrap = $("#sgpages"); if(!wrap || !SG.pdf) return;
+  const W = Math.min(wrap.clientWidth, 900), dpr = Math.min(window.devicePixelRatio || 1, 2);
+  for(const el of wrap.querySelectorAll(".sgpage")){
+    const i = +el.dataset.pg, pg = await SG.pdf.getPage(i + 1), base = pg.getViewport({ scale:1 }), sc = W / base.width, vp = pg.getViewport({ scale:sc * dpr }), cv = el.querySelector("canvas");
+    el.style.width = W + "px"; el.style.height = Math.round(base.height * sc) + "px";
+    if(cv.dataset.w !== String(W)){ cv.width = vp.width; cv.height = vp.height; cv.dataset.w = String(W); await pg.render({ canvasContext:cv.getContext("2d"), viewport:vp }).promise; }
+  }
+  sgItems();
+}
+function sgItems(){
+  document.querySelectorAll(".sglayer").forEach(l => l.innerHTML = "");
+  SG.items.forEach(it => {
+    const page = document.querySelector(`.sgpage[data-pg="${it.page}"]`); if(!page) return;
+    const H = page.clientHeight, el = document.createElement("div");
+    el.className = "sgitem " + (it.type === "img" ? "img" : "txt") + (SG.sel === it.id ? " on" : ""); el.dataset.id = it.id;
+    el.style.left = (it.x * 100) + "%"; el.style.top = (it.y * 100) + "%";
+    if(it.type === "img"){ el.style.width = (it.w * 100) + "%"; el.style.height = (it.h * 100) + "%"; el.innerHTML = `<img src="${esc(it.src)}" alt="" draggable="false">`; }
+    else { el.style.fontSize = (it.size * H) + "px"; el.textContent = it.text; }
+    el.insertAdjacentHTML("beforeend", `<button class="sgx" data-act="sg:del" data-v="${it.id}" aria-label="Remove">&times;</button><span class="sgrs" aria-hidden="true"></span>`);
+    page.querySelector(".sglayer").appendChild(el);
+  });
+}
+function sgVisiblePage(){ const pages = [...document.querySelectorAll(".sgpage")]; let best = 0, bv = -1; pages.forEach((p, i) => { const r = p.getBoundingClientRect(), v = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0); if(v > bv){ bv = v; best = i; } }); return best; }
+async function sgAdd(kind){
+  const pg = sgVisiblePage(), page = document.querySelector(`.sgpage[data-pg="${pg}"]`), r = page.getBoundingClientRect();
+  const stack = SG.items.filter(x => x.page === pg).length, yC = Math.min(Math.max((innerHeight / 2 - r.top) / r.height, .1), .8) + Math.min(stack, 6) * .045, id = "i" + (++SG.n);
+  if(kind === "sig"){
+    if(!SG.cfg.sig){ sgPad(() => sgAdd("sig")); return; }
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = SG.cfg.sig; });
+    const w = .3, h = w * (img.height / img.width) * (r.width / r.height);
+    SG.items.push({ id, page:pg, type:"img", src:SG.cfg.sig, x:.35, y:yC - h / 2, w, h, ratio:img.height / img.width });
+  } else {
+    let text = kind === "date" ? new Date().toLocaleDateString("en-GB", { day:"numeric", month:"long", year:"numeric" }) : kind === "check" ? "✓" : kind === "name" ? (SG.cfg.name || "") : "";
+    if(kind === "name" && !text){ sgNameForm(() => sgAdd("name")); return; }
+    if(kind === "text"){ sgTextForm("", t => { SG.items.push({ id, page:pg, type:"txt", text:t, x:.3, y:yC, size:.022 }); SG.sel = id; sgItems(); }); return; }
+    SG.items.push({ id, page:pg, type:"txt", text, x:.35, y:yC, size:kind === "check" ? .03 : .022 });
+  }
+  SG.sel = id; sgItems();
+}
+function sgTextForm(v, fn){ modal("Text to add", `<div class="fgrid">${field("t", "Text", v, "text", 'required autocomplete="off"', true)}</div>`, "Add", fd => { const t = String(fd.t || "").trim(); if(t) fn(t); }); }
+function sgNameForm(after){ modal("Your full name", `<div class="fgrid">${field("n", "Name as you sign documents", SG.cfg.name || "", "text", 'required autocomplete="name"', true)}</div>`, "Save", async fd => { const n = String(fd.n || "").trim(); if(!n) return; SG.cfg.name = n; await setDoc(dref("settings", "sign"), { name:n }, { merge:true }); if(after) setTimeout(after, 50); }); }
+function sgPad(after){
+  modal("Your signature", `<div class="seg sgmode"><button type="button" class="on" data-sgm="draw">Draw</button><button type="button" data-sgm="type">Type</button></div>
+    <div id="sgdraw"><canvas id="sgcv" width="900" height="330"></canvas><div class="row" style="justify-content:space-between;margin-top:6px"><span class="small muted">Sign with your finger or mouse</span><button type="button" class="btn ghost sm" id="sgclr">Clear</button></div></div>
+    <div id="sgtype" hidden>${field("tn", "Type your name", SG.cfg.name || "", "text", 'autocomplete="name"', true)}<div class="sgprev" id="sgprev"></div></div>
+    <div class="row" style="gap:6px;margin-top:8px"><span class="small muted">Ink</span><button type="button" class="sgink on" data-ink="#111111" style="background:#111111" aria-label="Black"></button><button type="button" class="sgink" data-ink="#1A3A9C" style="background:#1A3A9C" aria-label="Blue"></button></div>`, "Save signature", async () => {
+      const cv = document.createElement("canvas"), mode = document.querySelector(".sgmode .on").dataset.sgm;
+      let src;
+      if(mode === "draw"){ src = $("#sgcv"); if(!SG.drawn) throw new Error("Sign in the box first"); }
+      else { const n = ($("#f_tn").value || "").trim(); if(!n) throw new Error("Type your name first"); src = document.createElement("canvas"); src.width = 900; src.height = 330; const c = src.getContext("2d"); c.font = '700 150px "Caveat", cursive'; c.fillStyle = SG.ink; c.textBaseline = "middle"; c.fillText(n, 30, 170, 840); }
+      const ctx = src.getContext("2d"), d = ctx.getImageData(0, 0, src.width, src.height).data; let x0 = src.width, y0 = src.height, x1 = 0, y1 = 0;
+      for(let y = 0; y < src.height; y++) for(let x = 0; x < src.width; x++) if(d[(y * src.width + x) * 4 + 3] > 20){ if(x < x0) x0 = x; if(x > x1) x1 = x; if(y < y0) y0 = y; if(y > y1) y1 = y; }
+      if(x1 <= x0) throw new Error("Sign in the box first");
+      const p = 10; cv.width = x1 - x0 + p * 2; cv.height = y1 - y0 + p * 2; cv.getContext("2d").drawImage(src, x0 - p, y0 - p, cv.width, cv.height, 0, 0, cv.width, cv.height);
+      SG.cfg.sig = cv.toDataURL("image/png"); await setDoc(dref("settings", "sign"), { sig:SG.cfg.sig }, { merge:true });
+      toast("Signature saved"); if(after) setTimeout(after, 50); else render();
+    });
+  SG.ink = "#111111"; SG.drawn = false;
+  setTimeout(() => {
+    const cv = $("#sgcv"); if(!cv) return; const c = cv.getContext("2d"); c.lineCap = "round"; c.lineJoin = "round"; let last = null;
+    const pt = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * cv.width, (e.clientY - r.top) / r.height * cv.height]; };
+    cv.addEventListener("pointerdown", e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); last = pt(e); SG.drawn = true; });
+    cv.addEventListener("pointermove", e => { if(!last) return; const p2 = pt(e), dist = Math.hypot(p2[0] - last[0], p2[1] - last[1]); c.strokeStyle = SG.ink; c.lineWidth = Math.max(4, 9 - dist / 6); c.beginPath(); c.moveTo(last[0], last[1]); c.lineTo(p2[0], p2[1]); c.stroke(); last = p2; });
+    const end = () => last = null; cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    $("#sgclr").onclick = () => { c.clearRect(0, 0, cv.width, cv.height); SG.drawn = false; };
+    const prev = () => { const el = $("#sgprev"); if(el){ el.textContent = $("#f_tn").value; el.style.color = SG.ink; } };
+    $("#f_tn").addEventListener("input", prev); prev();
+    document.querySelectorAll("[data-sgm]").forEach(b => b.onclick = () => { document.querySelectorAll("[data-sgm]").forEach(x => x.classList.toggle("on", x === b)); $("#sgdraw").hidden = b.dataset.sgm !== "draw"; $("#sgtype").hidden = b.dataset.sgm === "draw"; });
+    document.querySelectorAll("[data-ink]").forEach(b => b.onclick = () => { SG.ink = b.dataset.ink; document.querySelectorAll("[data-ink]").forEach(x => x.classList.toggle("on", x === b)); prev(); });
+  }, 30);
+}
+async function sgSave(){
+  if(!SG.items.length){ toast("Add your signature or some text first"); return; }
+  toast("Making your signed PDF...");
+  await libLoad("pdflib"); const { PDFDocument, StandardFonts, rgb } = window.PDFLib;
+  const doc2 = await PDFDocument.load(SG.bytes.slice(0), { ignoreEncryption:true }), font = await doc2.embedFont(StandardFonts.Helvetica), pages = doc2.getPages();
+  for(const it of SG.items){
+    const page = pages[it.page]; if(!page) continue; const { width:W, height:H } = page.getSize();
+    if(it.type === "img"){ const png = await doc2.embedPng(it.src); page.drawImage(png, { x:it.x * W, y:H - (it.y + it.h) * H, width:it.w * W, height:it.h * H }); continue; }
+    const pt = it.size * H;
+    try { page.drawText(it.text, { x:it.x * W, y:H - it.y * H - pt * .82, size:pt, font, color:rgb(0, 0, 0) }); }
+    catch(e){ // characters Helvetica can't write (like ₦ or ✓) go in as a picture
+      const c = document.createElement("canvas"), cx = c.getContext("2d"), px = 120; cx.font = `${px}px sans-serif`; const w = Math.ceil(cx.measureText(it.text).width) + 10; c.width = w; c.height = Math.ceil(px * 1.25); const c2 = c.getContext("2d"); c2.font = `${px}px sans-serif`; c2.fillStyle = "#000"; c2.textBaseline = "top"; c2.fillText(it.text, 4, px * .08);
+      const png = await doc2.embedPng(c.toDataURL("image/png")), h = pt * 1.25, ww = h * c.width / c.height; page.drawImage(png, { x:it.x * W, y:H - it.y * H - h, width:ww, height:h });
+    }
+  }
+  const out = await doc2.save(), blob = new Blob([out], { type:"application/pdf" }), fn = SG.name.replace(/\.pdf$/i, "") + " (signed).pdf";
+  const file = new File([blob], fn, { type:"application/pdf" });
+  if(touch && navigator.canShare && navigator.canShare({ files:[file] })){ try { await navigator.share({ files:[file], title:fn }); return; } catch(e){ if(e && e.name === "AbortError") return; } }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  toast("Signed PDF downloaded");
+}
+/* drag and resize */
+let sgDrag = null;
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest && e.target.closest(".sgitem"); if(!el || e.target.closest(".sgx")) return;
+  const it = SG.items.find(x => x.id === el.dataset.id); if(!it) return;
+  e.preventDefault(); const page = el.closest(".sgpage"), r = page.getBoundingClientRect();
+  sgDrag = { it, el, page, r, rs:!!e.target.closest(".sgrs"), sx:e.clientX, sy:e.clientY, ox:it.x, oy:it.y, ow:it.w, oh:it.h, os:it.size, moved:false };
+  if(SG.sel !== it.id){ SG.sel = it.id; document.querySelectorAll(".sgitem").forEach(x => x.classList.toggle("on", x === el)); }
+  try { el.setPointerCapture(e.pointerId); } catch(err){}
+});
+document.addEventListener("pointermove", e => {
+  const D = sgDrag; if(!D) return; const dx = (e.clientX - D.sx) / D.r.width, dy = (e.clientY - D.sy) / D.r.height; if(Math.abs(e.clientX - D.sx) + Math.abs(e.clientY - D.sy) > 3) D.moved = true;
+  if(D.rs){ if(D.it.type === "img"){ const w = Math.max(.04, D.ow + dx); D.it.w = w; D.it.h = w * D.it.ratio * (D.r.width / D.r.height); D.el.style.width = (w * 100) + "%"; D.el.style.height = (D.it.h * 100) + "%"; } else { D.it.size = Math.max(.008, D.os + dy * .9); D.el.style.fontSize = (D.it.size * D.r.height) + "px"; } }
+  else { D.it.x = Math.min(Math.max(-.05, D.ox + dx), .98); D.it.y = Math.min(Math.max(-.02, D.oy + dy), .99); D.el.style.left = (D.it.x * 100) + "%"; D.el.style.top = (D.it.y * 100) + "%"; }
+});
+document.addEventListener("pointerup", () => { const D = sgDrag; sgDrag = null; if(D && !D.moved && !D.rs && D.it.type === "txt" && D.it.text !== "✓") sgTextForm(D.it.text, t => { D.it.text = t; sgItems(); }); });
+
+/* ================= events ================= */
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act^='j:'],[data-act^='bk:'],[data-act^='rd:'],[data-act^='sg:']"); if(!el) return;
+  const a = el.dataset.act, v = el.dataset.v;
+  try {
+    if(a === "j:set"){ const k = el.dataset.k, val = k === "mood" ? +v : v, d = JR.date || today(), cur = (JR.d[d] || {})[k]; jrSave(d, { [k]:cur === val ? "" : val }); render(); }
+    else if(a === "j:meal"){ const d = JR.date || today(), m = { ...((JR.d[d] || {}).meals || {}) }; m[v] = !m[v]; jrSave(d, { meals:m }); render(); }
+    else if(a === "j:day"){ const d = JR.date || today(); JR.date = +v === 0 ? today() : addDays(d, +v); if(JR.date > today()) JR.date = today(); render(); }
+    else if(a === "j:go"){ JR.date = v; if(S.view !== "j-today") go("j-today"); else render(); window.scrollTo(0, 0); }
+    else if(a === "j:mo"){ JR.month = v; render(); }
+    else if(a === "bk:tab"){ BK.tab = v; render(); }
+    else if(a === "bk:open") await bkOpen(v);
+    else if(a === "bk:menu") bkMenu(v);
+    else if(a === "bk:edit"){ const b = BK.list.find(x => x.id === v); modal("Edit book", `<div class="fgrid">${field("title", "Title", b.title || "", "text", "required", true)}${field("author", "Author", b.author || "", "text", "", true)}</div>`, "Save", async fd => { await setDoc(dref("books", v), { title:String(fd.title || "").trim() || b.title, author:String(fd.author || "").trim(), updatedAt:Date.now() }, { merge:true }); }); }
+    else if(a === "bk:fin"){ const b = BK.list.find(x => x.id === v); closeModal(); await setDoc(dref("books", v), { finished:!b.finished, ...(b.finished ? {} : { pct:1, finishedAt:today() }), updatedAt:Date.now() }, { merge:true }); toast(b.finished ? "Moved back to reading" : "Finished! Nice one."); }
+    else if(a === "bk:del"){ if(el.dataset.sure){ closeModal(); await deleteDoc(dref("books", v)); try { await idbDel(v); } catch(err){} await bkLocal(); toast("Removed"); } else { el.dataset.sure = "1"; el.textContent = "Tap again to remove it for good"; } }
+    else if(a === "bk:signit"){ closeModal(); const blob = await idbGet(v), b = BK.list.find(x => x.id === v); if(!blob){ toast("That file isn't on this device"); return; } await sgOpen(await blob.arrayBuffer(), (b ? b.title : "document") + ".pdf"); }
+    else if(a === "rd:close") rdClose();
+    else if(a === "rd:prev") rdNav(-1);
+    else if(a === "rd:next") rdNav(1);
+    else if(a === "rd:zoom"){ RD.zoom = Math.min(3, Math.max(.6, RD.zoom + +v)); rdPdfDraw(); }
+    else if(a === "rd:size"){ RD.size = Math.min(200, Math.max(70, RD.size + +v)); try { localStorage.setItem("zdm_rdsize", RD.size); } catch(err){} rdEpubTheme(); }
+    else if(a === "rd:theme"){ RD.theme = { light:"sepia", sepia:"dark", dark:"light" }[RD.theme] || "light"; try { localStorage.setItem("zdm_rdtheme", RD.theme); } catch(err){} const box = $("#bkreader"); if(box) box.className = "rd-" + RD.theme; rdEpubTheme(); }
+    else if(a === "rd:toc"){ const t = $(".rdtoc"); if(t){ t.remove(); return; } const box = document.createElement("div"); box.className = "rdtoc"; box.innerHTML = RD.toc.length ? RD.toc.map((x, i) => `<button type="button" data-act="rd:ch" data-v="${i}">${esc(x.label.trim())}</button>`).join("") : `<p>No chapters listed in this book.</p>`; $("#bkreader").appendChild(box); }
+    else if(a === "rd:ch"){ const t = RD.toc[+v]; $(".rdtoc")?.remove(); if(t) await RD.rend.display(t.href); }
+    else if(a === "sg:pad") sgPad();
+    else if(a === "sg:name") sgNameForm();
+    else if(a === "sg:add") await sgAdd(v);
+    else if(a === "sg:del"){ SG.items = SG.items.filter(x => x.id !== v); sgItems(); }
+    else if(a === "sg:save") await sgSave();
+    else if(a === "sg:close"){ if(SG.items.length && !el.dataset.sure){ el.dataset.sure = "1"; el.textContent = "Close without saving?"; return; } try { SG.pdf.destroy(); } catch(err){} SG.pdf = null; SG.items = []; render(); }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if(t.dataset && t.dataset.jk){ const d = JR.date || today(), p = { [t.dataset.jk]:t.value }; if(t.dataset.bq) p.bonusQ = t.dataset.bq; jrSave(d, p, true); }
+  if(t.dataset && t.dataset.jsearch){ JR.q = t.value; clearTimeout(JR.st); JR.st = setTimeout(() => { render(); setTimeout(() => { const s = document.querySelector("[data-jsearch]"); if(s){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }, 30); }, 350); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if(t.classList && t.classList.contains("jrpick") && t.value){ JR.date = t.value > today() ? today() : t.value; render(); }
+  if(t.dataset && t.dataset.bkadd && t.files.length){ await bkAdd(t.files); t.value = ""; }
+  if(t.dataset && t.dataset.bkattach && t.files.length){ closeModal(); await bkAdd(t.files, t.dataset.bkattach); }
+  if(t.dataset && t.dataset.sgopen && t.files[0]){ try { await sgOpen(await t.files[0].arrayBuffer(), t.files[0].name); } catch(err){ toast(err.message || "Couldn't open that PDF"); } t.value = ""; }
+});
+
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -5786,9 +6339,9 @@ function draw(){
   { const jed = document.querySelector(".jed"); if(jed){ if(S.view === "l-thoughts" && JT.open === jed.dataset.jed && document.activeElement === jed) return; jFlush(); } }
   const space = S.view === "settings" || S.view.startsWith("quick") ? (S.space || "work") : spaceOf(S.view);
   document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-") || S.view.startsWith("mb-"));
-  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists");
+  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists"); document.body.classList.toggle("sp-journal", space === "journal"); document.body.classList.toggle("sp-library", space === "library");
   mdApply(space); pinQueue();
-  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  if(S.view !== "settings") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
@@ -5798,11 +6351,11 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
-  $("#main").innerHTML = `<div class="${fresh ? "view" : ""}">${v()}</div>`; lastView = S.view;
+  $("#main").innerHTML = `<div class="${fresh ? "view" : ""}">${v()}</div>`; lastView = S.view; if(S.view === "bk-sign" && SG.pdf) sgPaint();
   if(fresh) countUp($("#main"));
   if(isNV(S.view)){ if(NT.open) nMount(); else nHydrateList(); }
   if(S.view === "tasks") drawTaskList();
@@ -7606,7 +8159,7 @@ document.addEventListener("click", async e => {
   if(el.closest("#modal")) closeModal();
   try {
     switch(act){
-      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : sp === "trends" ? (S.lastTrends || "t-deck") : sp === "skills" ? (S.lastSkills || "s-plan") : sp === "personal" ? (S.lastPersonal || "p-home") : sp === "lists" ? (S.lastLists || "l-all") : (S.lastWork || "dashboard")); break; }
+      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : sp === "trends" ? (S.lastTrends || "t-deck") : sp === "skills" ? (S.lastSkills || "s-plan") : sp === "personal" ? (S.lastPersonal || "p-home") : sp === "lists" ? (S.lastLists || "l-all") : sp === "journal" ? (S.lastJournal || "j-today") : sp === "library" ? (S.lastLibrary || "bk-shelf") : (S.lastWork || "dashboard")); break; }
       case "c:import": importContent(); break;
       case "c:new": cEdit(); break;
       case "c:open": if(!CT.justDragged) cOpen(item()); break;
