@@ -3092,6 +3092,8 @@ body.reading{overflow:hidden}
 @media (max-width:420px){.rdb{min-width:38px;height:40px;padding:0 6px;font-size:15px}.rdtools{gap:3px}.rdtop{gap:6px}.jrdnav{flex-wrap:nowrap}}
 .jrdnav .btn{flex:none}
 
+.bkoff.cl{background:rgba(116,48,138,.85)}
+
 /* ================= v41: "Butter" redesign: cream, cocoa and butter, chunky handwriting headings, flowers, motion ================= */
 :root{--zbutter:#F2A7C6;--zbutter2:#FCE6F0;--zlilac:#D7C4F6;--zlilac2:#F1E9FC;--zmint:#C7E5B4;--zmint2:#E9F3D6;--zsky:#CFE2F6;--zpeach:#F8D5BC;--zcocoa:#74308A;--zacci:#FFFFFF;--zr:26px;
   --display:"Grandstander","DM Sans",system-ui,sans-serif;--serif:"Grandstander","DM Sans",system-ui,sans-serif}
@@ -3434,7 +3436,7 @@ html.dark .zc-fun{background:#251E35}
 /* ---------------- Firebase ---------------- */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, arrayUnion, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, writeBatch, arrayUnion, getDoc, Bytes } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyAPw6ZOAHEL-8w79YCV8ySXOdj-YWD2q7A",
@@ -6220,10 +6222,56 @@ function viewJPast(){
 /* ================= LIBRARY ================= */
 const BK = { list:[], loaded:false, tab:"all", local:null, sign:null };
 function bkListen(){
-  unsubs.push(onSnapshot(col("books"), snap => { BK.list = snap.docs.map(x => ({ id:x.id, ...x.data() })); BK.loaded = true; if(S.view.startsWith("bk-")) render(); }));
+  unsubs.push(onSnapshot(col("books"), snap => { BK.list = snap.docs.map(x => ({ id:x.id, ...x.data() })); BK.loaded = true; bkSyncSoon(); if(S.view.startsWith("bk-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "sign"), snap => { SG.cfg = snap.exists() ? snap.data() : {}; if(S.view === "bk-sign") render(); }));
 }
-/* files live in this device's storage (IndexedDB); the list and reading spot sync through Firebase */
+/* Book files are saved to your account in Firestore, in pieces of 900 KB, so they open on every device.
+   Each device also keeps its own copy (IndexedDB) so books open instantly and work offline. */
+const BK_CHUNK = window.ZDM_PREVIEW ? 64 * 1024 : 900 * 1024, BK_MAX = 80 * 1024 * 1024;
+BK.up = {}; BK.dl = {};
+const u8b = d => { if(!d) return new Uint8Array(0); if(d.toUint8Array) return d.toUint8Array(); if(d._b){ const s = atob(d._b), u = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; } return new Uint8Array(0); };
+async function bkUpload(id, blob){
+  const max = window.ZDM_PREVIEW ? 1024 * 1024 : BK_MAX;
+  if(typeof Bytes === "undefined") return false;
+  if(blob.size > max){ await setDoc(dref("books", id), { cloud:false, tooBig:true }, { merge:true }); return false; }
+  const u8 = new Uint8Array(await blob.arrayBuffer()), n = Math.max(1, Math.ceil(u8.length / BK_CHUNK));
+  BK.up[id] = 0; if(S.view.startsWith("bk-")) render();
+  try {
+    for(let i = 0; i < n; i++){
+      await setDoc(dref("bookchunks", `${id}_${i}`), { book:id, i, n, data:Bytes.fromUint8Array(u8.subarray(i * BK_CHUNK, Math.min(u8.length, (i + 1) * BK_CHUNK))) });
+      BK.up[id] = (i + 1) / n; if(S.view.startsWith("bk-")) render();
+    }
+    await setDoc(dref("books", id), { cloud:true, chunks:n, size:u8.length, tooBig:false, updatedAt:Date.now() }, { merge:true });
+    return true;
+  } finally { delete BK.up[id]; if(S.view.startsWith("bk-")) render(); }
+}
+async function bkDownload(b){
+  const n = b.chunks || 0, parts = new Array(n); let got = 0;
+  if(!n) throw new Error("This book hasn't finished saving yet");
+  BK.dl[b.id] = 0; render();
+  try {
+    let next = 0;
+    const worker = async () => { while(next < n){ const i = next++; const s = await getDoc(dref("bookchunks", `${b.id}_${i}`)); if(!s.exists()) throw new Error("Part of this book is missing. Open your Library on the device you added it on so it can finish saving."); parts[i] = u8b(s.data().data); got++; BK.dl[b.id] = got / n; const el = document.querySelector(".rdload"); if(el) el.textContent = `Downloading ${Math.round(got / n * 100)}%`; } };
+    await Promise.all([worker(), worker(), worker()]);
+    const blob = new Blob(parts, { type:b.type === "pdf" ? "application/pdf" : "application/epub+zip" });
+    try { await idbPut(b.id, blob); } catch(e){}
+    await bkLocal();
+    return blob;
+  } finally { delete BK.dl[b.id]; }
+}
+let bkSyncT = 0, bkSyncing = false;
+function bkSyncSoon(){ clearTimeout(bkSyncT); bkSyncT = setTimeout(bkSync, 1500); }
+async function bkSync(){
+  if(bkSyncing || !BK.loaded) return; bkSyncing = true;
+  try {
+    const loc = await bkLocal();
+    for(const b of BK.list.filter(x => !x.cloud && !x.tooBig && loc.has(x.id))){
+      const blob = await idbGet(b.id); if(!blob) continue;
+      try { await bkUpload(b.id, blob); } catch(err){ toast("Couldn't save " + clip(b.title, 30) + " to your account yet. It will try again."); break; }
+    }
+  } finally { bkSyncing = false; }
+}
+/* this device's copies (IndexedDB) */
 let idbP = null;
 function idb(){ if(!idbP) idbP = new Promise((res, rej) => { const r = indexedDB.open("zdm_library", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); return idbP; }
 async function idbDo(mode, fn){ const db2 = await idb(); return new Promise((res, rej) => { const tx = db2.transaction("files", mode), st = tx.objectStore("files"), r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error || new Error("Storage error")); }); }
@@ -6260,6 +6308,7 @@ async function bkAdd(files, attachTo){
       await idbPut(id, new Blob([buf], { type:type === "pdf" ? "application/pdf" : "application/epub+zip" }));
       if(attachTo) await setDoc(dref("books", id), { size:f.size, updatedAt:Date.now() }, { merge:true });
       else await setDoc(dref("books", id), { title:clip(title, 140), author:clip(author, 80), type, cover, pages, size:f.size, pct:0, pos:"", finished:false, addedAt:Date.now(), updatedAt:Date.now() });
+      bkSyncSoon();
       toast(attachTo ? "File linked on this device" : `${clip(title, 40)} added`);
     } catch(err){ toast(err.message || "Couldn't read that file"); }
   }
@@ -6275,11 +6324,11 @@ function viewBKShelf(){
     <div class="row d5acts"><label class="btn accent" style="cursor:pointer">+ Add books<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple data-bkadd="1" hidden></label><button class="btn ghost" data-act="goto" data-view="bk-sign">Sign a PDF</button></div></div>
     ${cur ? `<button class="bkcont" data-act="bk:open" data-v="${esc(cur.id)}">${cur.cover ? `<img src="${esc(cur.cover)}" alt="">` : ""}<div><small>Carry on reading</small><b>${esc(cur.title)}</b><span class="bkbar"><i style="width:${bkPct(cur)}%"></i></span><small>${bkPct(cur)}%</small></div></button>` : ""}</div>
   <div class="seg">${[["all", "All"], ["reading", "Reading"], ["want", "Not started"], ["done", "Finished"]].map(([k, l]) => `<button class="${BK.tab === k ? "on" : ""}" data-act="bk:tab" data-v="${k}">${l} <small>${k === "all" ? all.length : cnt(k)}</small></button>`).join("")}</div>
-  ${L.length ? `<div class="bkgrid">${L.map(b => `<div class="bkcard"><button class="bkcov" data-act="bk:open" data-v="${esc(b.id)}" aria-label="Read ${esc(b.title)}">${b.cover ? `<img src="${esc(b.cover)}" alt="">` : `<span class="bkph">${esc(clip(b.title, 40))}</span>`}<em>${b.type === "pdf" ? "PDF" : "EPUB"}</em>${loc.has(b.id) ? "" : `<i class="bkoff">Not on this device</i>`}</button>
+  ${L.length ? `<div class="bkgrid">${L.map(b => `<div class="bkcard"><button class="bkcov" data-act="bk:open" data-v="${esc(b.id)}" aria-label="Read ${esc(b.title)}">${b.cover ? `<img src="${esc(b.cover)}" alt="">` : `<span class="bkph">${esc(clip(b.title, 40))}</span>`}<em>${b.type === "pdf" ? "PDF" : "EPUB"}</em>${BK.up[b.id] !== undefined ? `<i class="bkoff">Saving to your account ${Math.round(BK.up[b.id] * 100)}%</i>` : loc.has(b.id) ? (b.cloud ? "" : b.tooBig ? `<i class="bkoff">Too big to sync, this device only</i>` : `<i class="bkoff">Waiting to save</i>`) : b.cloud ? `<i class="bkoff cl">Tap to download</i>` : `<i class="bkoff">Still saving from another device</i>`}</button>
       <b>${esc(clip(b.title, 60))}</b>${b.author ? `<small>${esc(clip(b.author, 40))}</small>` : ""}<span class="bkbar"><i style="width:${b.finished ? 100 : bkPct(b)}%"></i></span>
       <div class="bkacts"><small>${b.finished ? "Finished" : bkPct(b) ? bkPct(b) + "%" : "Not started"}</small><button class="icon" data-act="bk:menu" data-v="${esc(b.id)}" aria-label="More">&#8943;</button></div></div>`).join("")}</div>`
-  : `<div class="card empty"><span class="big">${all.length ? "Nothing here" : "Your shelf is empty"}</span>${all.length ? "" : "Add an EPUB or PDF from your phone or laptop. Books are kept on the device you add them on, and your reading spot follows you everywhere."}<br><label class="btn accent" style="margin-top:12px;cursor:pointer">+ Add books<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple data-bkadd="1" hidden></label></div>`}
-  <p class="small muted" style="margin-top:16px">Book files stay on the device you added them on, so they don't use your Firebase space. Your list, covers and reading spot sync everywhere. To read on another device, add the same file there once.</p>`;
+  : `<div class="card empty"><span class="big">${all.length ? "Nothing here" : "Your shelf is empty"}</span>${all.length ? "" : "Add an EPUB or PDF from your phone or laptop. It saves to your account, so it opens on all your devices at the same page."}<br><label class="btn accent" style="margin-top:12px;cursor:pointer">+ Add books<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" multiple data-bkadd="1" hidden></label></div>`}
+  <p class="small muted" style="margin-top:16px">Books save to your account, so they open on every device you sign in on, at the page you stopped. The first time you open a book on a new device it downloads once, then it opens instantly. Books over 80 MB stay on the device you added them on.</p>`;
 }
 function bkMenu(id){
   const b = BK.list.find(x => x.id === id); if(!b) return;
@@ -6301,7 +6350,12 @@ async function bkOpen(id){
   const b = BK.list.find(x => x.id === id); if(!b) return;
   closeModal();
   let blob = null; try { blob = await idbGet(id); } catch(e){}
-  if(!blob){ modal("This book isn't on this device", `<p>You added <b>${esc(b.title)}</b> on another device. Pick the same file here once and it will open with your reading spot.</p><label class="btn accent" style="cursor:pointer;margin-top:10px">Pick the file<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" data-bkattach="${esc(id)}" hidden></label>`, null, null); return; }
+  if(!blob && b.cloud){
+    const box0 = document.createElement("div"); box0.id = "bkreader"; box0.className = "rd-" + rdTheme(); box0.innerHTML = `<div class="rdtop"><button class="rdb" data-act="rd:close" aria-label="Close">&#10005;</button><b>${esc(b.title)}</b></div><div class="rdbody"><p class="rdload">Downloading...</p></div><div class="rdbot"></div>`; document.body.appendChild(box0); document.body.classList.add("reading");
+    try { blob = await bkDownload(b); } catch(err){ box0.querySelector(".rdload").textContent = err.message || "Couldn't download this book. Check your internet and try again."; return; }
+    box0.remove();
+  }
+  if(!blob){ modal(b.tooBig ? "This book is too big to sync" : "This book is still saving", `<p>${b.tooBig ? `<b>${esc(b.title)}</b> is over 80 MB, so it stays on the device you added it on.` : `<b>${esc(b.title)}</b> hasn't finished saving from the device you added it on. Open the app there with internet for a minute and it will finish.`} You can also pick the same file here.</p><label class="btn accent" style="cursor:pointer;margin-top:10px">Pick the file<input type="file" accept=".epub,.pdf,application/epub+zip,application/pdf" data-bkattach="${esc(id)}" hidden></label>`, null, null); return; }
   RD.b = b; RD.kind = b.type; RD.theme = rdTheme(); try { RD.size = +localStorage.getItem("zdm_rdsize") || 100; } catch(e){}
   const box = document.createElement("div"); box.id = "bkreader"; box.className = "rd-" + RD.theme;
   box.innerHTML = `<div class="rdtop"><button class="rdb" data-act="rd:close" aria-label="Close">&#10005;</button><b>${esc(b.title)}</b><div class="rdtools">${b.type === "epub" ? `<button class="rdb" data-act="rd:toc" aria-label="Contents">&#9776;</button><button class="rdb" data-act="rd:size" data-v="-10" aria-label="Smaller text">A-</button><button class="rdb" data-act="rd:size" data-v="10" aria-label="Bigger text">A+</button>` : `<button class="rdb" data-act="rd:zoom" data-v="-0.2" aria-label="Zoom out">&minus;</button><button class="rdb" data-act="rd:zoom" data-v="0.2" aria-label="Zoom in">+</button>`}<button class="rdb" data-act="rd:theme" aria-label="Page colour"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button></div></div>
@@ -6509,7 +6563,7 @@ document.addEventListener("click", async e => {
     else if(a === "bk:menu") bkMenu(v);
     else if(a === "bk:edit"){ const b = BK.list.find(x => x.id === v); modal("Edit book", `<div class="fgrid">${field("title", "Title", b.title || "", "text", "required", true)}${field("author", "Author", b.author || "", "text", "", true)}</div>`, "Save", async fd => { await setDoc(dref("books", v), { title:String(fd.title || "").trim() || b.title, author:String(fd.author || "").trim(), updatedAt:Date.now() }, { merge:true }); }); }
     else if(a === "bk:fin"){ const b = BK.list.find(x => x.id === v); closeModal(); await setDoc(dref("books", v), { finished:!b.finished, ...(b.finished ? {} : { pct:1, finishedAt:today() }), updatedAt:Date.now() }, { merge:true }); toast(b.finished ? "Moved back to reading" : "Finished! Nice one."); }
-    else if(a === "bk:del"){ if(el.dataset.sure){ closeModal(); await deleteDoc(dref("books", v)); try { await idbDel(v); } catch(err){} await bkLocal(); toast("Removed"); } else { el.dataset.sure = "1"; el.textContent = "Tap again to remove it for good"; } }
+    else if(a === "bk:del"){ if(el.dataset.sure){ closeModal(); const bb = BK.list.find(x => x.id === v); await deleteDoc(dref("books", v)); for(let i = 0; i < ((bb && bb.chunks) || 0); i++) deleteDoc(dref("bookchunks", `${v}_${i}`)).catch(() => {}); try { await idbDel(v); } catch(err){} await bkLocal(); toast("Removed"); } else { el.dataset.sure = "1"; el.textContent = "Tap again to remove it for good"; } }
     else if(a === "bk:signit"){ closeModal(); const blob = await idbGet(v), b = BK.list.find(x => x.id === v); if(!blob){ toast("That file isn't on this device"); return; } await sgOpen(await blob.arrayBuffer(), (b ? b.title : "document") + ".pdf"); }
     else if(a === "rd:close") rdClose();
     else if(a === "rd:prev") rdNav(-1);
