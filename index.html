@@ -3334,6 +3334,134 @@ html.dark .zc-fun{background:#251E35}
 
 @media (max-width:900px){body:not(.ccview) #toast{bottom:calc(104px + env(safe-area-inset-bottom))!important}}
 
+/* ================= v44: Diet and workouts ================= */
+body:not(.sp-diet) .only-diet{display:none!important}
+body.sp-diet .only-work{display:none!important}
+.fdhero{background:linear-gradient(135deg,var(--zmint2),var(--zbutter2))!important}
+html.dark .fdhero{background:linear-gradient(135deg,#16241C,#2A1B25)!important}
+.fdgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+@media (max-width:760px){.fdgrid{grid-template-columns:minmax(0,1fr)}}
+.fdbadge{display:inline-block;font-size:12px;font-weight:800;background:var(--zbutter2);color:var(--ink);border-radius:999px;padding:4px 10px}
+html.dark .fdbadge{background:#3A2434}
+.fdwh h2{margin:8px 0 12px}
+.fdw.done{box-shadow:0 0 0 2.5px var(--zbutter),var(--soft)!important}
+.fdvids{display:grid;gap:10px}
+.fdvid{display:flex;gap:12px;align-items:center;background:var(--paper2);border-radius:18px;padding:10px}
+.fdvid.on{background:var(--zmint2)}
+html.dark .fdvid.on{background:#16241C}
+.fdthumb{flex:none;width:136px;aspect-ratio:16/9;border-radius:12px;background:#2A1B25 center/cover no-repeat;display:grid;place-items:center;text-decoration:none;position:relative;overflow:hidden}
+.fdthumb span{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);color:#3A1236;display:grid;place-items:center;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .2s}
+.fdthumb:hover span{transform:scale(1.12)}
+.fdvid>div{display:grid;gap:4px;justify-items:start}
+.fdvid a.small{color:var(--muted);font-weight:600}
+.fdex{margin-top:10px;background:var(--paper2);border-radius:16px;padding:10px 14px}
+.fdex summary{cursor:pointer;font-weight:700}
+.fdex ul{margin:8px 0 0;padding-left:20px}.fdex li{margin:3px 0}
+.fdex p{margin:8px 0 0}
+.fddone{margin-top:12px;width:100%}
+.fdmeal{display:flex;gap:12px;align-items:center;border-radius:18px;padding:10px 12px;margin-top:8px;background:var(--paper2)}
+.fdmeal.c-fruit{background:#FCE4EE}.fdmeal.c-green{background:#E3F1D6}.fdmeal.c-egg{background:#FFF3C9}.fdmeal.c-grain{background:#F8E6D2}.fdmeal.c-pot{background:#FBDCC8}.fdmeal.c-milk{background:#ECE5FB}
+html.dark .fdmeal.c-fruit,html.dark .fdtile.c-fruit{background:#3A2434}html.dark .fdmeal.c-green,html.dark .fdtile.c-green{background:#1D2E20}html.dark .fdmeal.c-egg,html.dark .fdtile.c-egg{background:#332B17}html.dark .fdmeal.c-grain,html.dark .fdtile.c-grain{background:#33261B}html.dark .fdmeal.c-pot,html.dark .fdtile.c-pot{background:#3A251B}html.dark .fdmeal.c-milk,html.dark .fdtile.c-milk{background:#2A2340}
+.fdmeal.on{opacity:.72}
+.fdmeal.on .fdmt b{text-decoration:line-through}
+.fdmeal.none{display:grid;gap:2px}
+.fdmt{flex:1;min-width:0;border:0;background:none;color:var(--ink);text-align:left;display:grid;gap:1px;font:inherit;cursor:pointer;padding:0}
+.fdmt small{font-size:12px;font-weight:700;color:var(--muted)}.fdmt b{font-size:15px;line-height:1.25}
+html:not(.dark) .fdmeal .fdmt small{color:#6E5F62}
+.fdk{flex:none;font-family:var(--display);font-weight:800;font-size:17px;display:grid;justify-items:end;line-height:1}
+.fdk small{font-family:var(--body);font-size:10.5px;color:var(--muted);font-weight:700}
+.fdring{--p:0;width:150px;height:150px;margin:8px auto 4px;border-radius:50%;background:conic-gradient(var(--zbutter) calc(var(--p)*1%),var(--paper2) 0);display:grid;place-items:center}
+.fdring>div{width:116px;height:116px;border-radius:50%;background:var(--white);display:grid;place-items:center;align-content:center;text-align:center}
+.fdring b{font-family:var(--display);font-size:28px;font-weight:800;line-height:1}.fdring small{font-size:12px;color:var(--muted);font-weight:700}
+.fdleft{text-align:center;font-weight:700;margin:4px 0 10px}
+.fdextra{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.fdextra span{display:inline-flex;align-items:center;gap:6px;background:var(--paper2);border-radius:999px;padding:5px 6px 5px 12px;font-size:13.5px}
+.fdextra button{width:24px;height:24px;border:0;border-radius:50%;background:var(--white);color:var(--ink);cursor:pointer}
+.fdadd{display:grid;grid-template-columns:minmax(0,1fr) 80px auto;gap:6px}
+.fdadd input{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:12px;padding:9px 11px;font:inherit;font-size:16px}
+.fdquick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fdquick button{border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:999px;padding:6px 11px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.fdquick small{color:var(--muted)}
+.fdhead,.fdwr{display:grid;grid-template-columns:44px repeat(7,minmax(0,1fr));gap:5px;align-items:center}
+.fdhead b{text-align:center;font-size:11px;color:var(--muted)}
+.fdweeks{display:grid;gap:5px;margin-top:6px}
+.fdwr>span{font-family:var(--display);font-weight:800;font-size:14px;display:grid;line-height:1}
+.fdwr>span small{font-family:var(--body);font-size:10px;color:var(--muted);font-weight:700}
+.fdwr.now{background:var(--zbutter2);border-radius:14px;padding:3px}
+html.dark .fdwr.now{background:#3A2434}
+.fdc{aspect-ratio:1;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;display:grid;place-items:center;padding:0}
+.fdc.ok{background:var(--zbutter);border-color:var(--zbutter);color:#3A1236}
+.fdc.miss{opacity:.45}
+.fdc.rest{background:var(--paper2);border-color:transparent;font-size:12px}
+.fdc.td{outline:2.5px solid var(--ink);outline-offset:1px}
+.fdboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:12px}
+.fdday h3{margin:0 0 8px;font-size:18px}
+.fdday.td{box-shadow:0 0 0 2.5px var(--zbutter),var(--soft)!important}
+.fdtile{display:grid;gap:2px;width:100%;text-align:left;border:0;border-radius:16px;padding:10px 12px;margin-top:6px;font:inherit;color:var(--ink);cursor:pointer;background:var(--paper2);transition:transform .15s}
+.fdtile:hover{transform:translateY(-2px)}
+.fdtile.c-fruit{background:#FCE4EE}.fdtile.c-green{background:#E3F1D6}.fdtile.c-egg{background:#FFF3C9}.fdtile.c-grain{background:#F8E6D2}.fdtile.c-pot{background:#FBDCC8}.fdtile.c-milk{background:#ECE5FB}
+.fdtile small{font-size:11.5px;font-weight:700;opacity:.75}.fdtile b{font-size:14.5px;line-height:1.25}.fdtile i{font-style:normal;font-size:12px;opacity:.8}
+.fdtile.none{cursor:default;opacity:.6}
+.fdtot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fdtot>div:not(.fdpay){background:var(--paper2);border-radius:16px;padding:10px 12px;display:grid}
+.fdtot small{font-size:12px;color:var(--muted);font-weight:700}.fdtot b{font-family:var(--display);font-size:22px;font-weight:800}
+.fdpay{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center}
+.fdpay label{font-weight:700;font-size:14px}
+@media (max-width:600px){.fdtot{grid-template-columns:minmax(0,1fr)}.fdpay{grid-template-columns:minmax(0,1fr)}}
+.fdshop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+.fdit{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.fdit:last-child{border-bottom:0}
+.fdit .zchk{margin-top:2px}
+.fdin2{flex:1;min-width:0;display:block}
+.fdin2 b{font-weight:700}.fdin2 em{font-style:normal;font-weight:700;color:var(--acc-text);font-size:13.5px}
+.fdin2 span{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.fdit.on .fdin2 b,.fdit.on .fdin2 em{text-decoration:line-through;opacity:.6}
+.fdlog{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;background:var(--zmint2);border-radius:999px;padding:2px 8px}
+html.dark .fdlog{background:#16241C}
+.fdprice{flex:none;display:flex;align-items:center;gap:2px;background:var(--paper2);border-radius:12px;padding:0 8px}
+.fdprice span{font-weight:700;color:var(--muted);font-size:14px}
+.fdprice input{width:74px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;font-weight:700;padding:8px 2px;text-align:right}
+.fdnote{background:var(--paper2);border-radius:12px;padding:10px 14px}
+.fdframe{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000}
+.fdframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.zc-fit{background:var(--zmint2)}
+html.dark .zc-fit{background:#16241C}
+.fdhw{margin:0 0 10px;display:grid}.fdhw b{font-size:16px}.fdhw small{color:var(--muted);font-weight:600}
+.fdplay{border:0;background:var(--zcocoa);color:var(--zacci)!important;border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;text-decoration:none}
+.fdplay.on{background:var(--white);color:var(--ink)!important}
+/* v46: plans, swaps, weekly chart */
+.fdsw{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.7);color:var(--ink);font-size:16px;cursor:pointer}
+html.dark .fdsw{background:rgba(255,255,255,.08)}
+.fdmeal.none{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fdmeal.none b{flex:1}
+.fdbars{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.fdbars::before{content:"";position:absolute;left:0;right:0;bottom:calc(38px + (100px * var(--gp,0)));pointer-events:none}
+.fdbars button{border:0;background:none;color:var(--ink);font:inherit;display:grid;justify-items:center;gap:3px;cursor:pointer;padding:0}
+.fdbar{position:relative;width:100%;height:100px;border-radius:12px;background:var(--paper2);overflow:hidden;display:flex;align-items:flex-end}
+.fdbar::after{content:"";position:absolute;left:0;right:0;bottom:var(--g);border-top:2px dashed var(--muted);opacity:.6}
+.fdbar i{display:block;width:100%;background:var(--zbutter);border-radius:10px 10px 0 0;transition:height .5s cubic-bezier(.2,.9,.3,1.1)}
+.fdbars button.over .fdbar i{background:#E9A48A}
+.fdbars button.on .fdbar{outline:2.5px solid var(--ink);outline-offset:1px}
+.fdbars small{font-size:11.5px;font-weight:800;color:var(--muted)}
+.fdbars em{font-style:normal;font-size:10px;min-height:13px;letter-spacing:-2px}
+.mpmonths{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.mpmonths div{background:var(--white);border-radius:18px;padding:10px;box-shadow:var(--soft);display:grid;gap:2px}
+.mpmonths small{font-family:var(--display);font-weight:800;font-size:15px}
+.mpmonths b{font-size:12.5px;font-weight:600;color:var(--muted);line-height:1.25}
+@media (max-width:700px){.mpmonths{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mpsch{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--paper2);border-radius:16px;margin-top:8px}
+.mpsch>div{flex:1;display:grid}.mpsch small{font-size:12px;color:var(--muted);font-weight:700}
+.mplist{display:grid;gap:8px}
+.mplan{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:18px;background:var(--paper2)}
+.mplan.on{background:var(--zbutter2);box-shadow:0 0 0 2px var(--zbutter)}
+html.dark .mplan.on{background:#3A2434}
+.mplan>div:first-child{display:grid}.mplan small{font-size:12.5px;color:var(--muted)}
+.mppick{margin-top:12px;max-width:320px;border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:14px;padding:9px 12px;font:inherit;font-size:15px;font-weight:600}
+.mpprev{display:grid;gap:6px;margin-top:12px;max-height:260px;overflow:auto}
+.mpprev div{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px}
+.mpprev b{width:38px}
+.mpprev span{background:var(--paper2);border-radius:999px;padding:2px 9px}
+
 </style>
 </head>
 <body>
@@ -3361,7 +3489,7 @@ html.dark .zc-fun{background:#251E35}
   <aside>
     <div class="brand">Z Does Marketing<small id="brandsub">Oiza's space</small></div>
     <div class="modesw three" role="group" aria-label="Switch side"><button data-act="mode" data-v="work" type="button">Work</button><button data-act="mode" data-v="personal" type="button">Personal</button><button data-act="mode" data-v="control" type="button">Command</button></div>
-    <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button></div>
+    <div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button><button data-act="space" data-space="diet" data-md="personal">Diet</button></div>
     <button class="nav zhomenav" data-view="home"><span>&#127968; Home</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="dashboard"><span>Dashboard</span><span class="dot"></span></button>
     <button class="nav only-work" data-view="tasks"><span>Tasks</span><span class="badge" id="odbadge" hidden></span><span class="dot"></span></button>
@@ -3407,11 +3535,16 @@ html.dark .zc-fun{background:#251E35}
     <button class="nav only-journal" data-view="j-past"><span>Past entries</span><span class="dot"></span></button>
     <button class="nav only-library" data-view="bk-shelf"><span>Books</span><span class="dot"></span></button>
     <button class="nav only-library" data-view="bk-sign"><span>Sign a PDF</span><span class="dot"></span></button>
+    <button class="nav only-diet" data-view="fd-today"><span>Today</span><span class="dot"></span></button>
+    <button class="nav only-diet" data-view="fd-fit"><span>Workouts</span><span class="dot"></span></button>
+    <button class="nav only-diet" data-view="fd-plan"><span>Meal plan</span><span class="dot"></span></button>
+    <button class="nav only-diet" data-view="fd-plans"><span>Plans</span><span class="dot"></span></button>
+    <button class="nav only-diet" data-view="fd-shop"><span>Groceries</span><span class="dot"></span></button>
     <button class="nav" data-view="settings"><span>Settings</span><span class="dot"></span></button>
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="thm" data-act="theme" type="button"><span class="tk"></span><span id="thmlbl">Theme</span></button><button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
-  <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button><button class="tab only-journal" data-view="j-today" aria-label="Write today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Today</button><button class="tab only-journal" data-view="j-past" aria-label="Past entries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Past</button><button class="tab only-library" data-view="bk-shelf" aria-label="Books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Books</button><button class="tab only-library" data-view="bk-sign" aria-label="Sign a PDF"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 4-2 6-2s3 2 6 2M14 4l6 6-8 8H6v-6z"/></svg></span>Sign</button></nav>
+  <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button><button data-act="space" data-space="diet" data-md="personal">Diet</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button><button class="tab only-journal" data-view="j-today" aria-label="Write today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Today</button><button class="tab only-journal" data-view="j-past" aria-label="Past entries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Past</button><button class="tab only-library" data-view="bk-shelf" aria-label="Books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Books</button><button class="tab only-library" data-view="bk-sign" aria-label="Sign a PDF"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 4-2 6-2s3 2 6 2M14 4l6 6-8 8H6v-6z"/></svg></span>Sign</button><button class="tab only-diet" data-view="fd-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Today</button><button class="tab only-diet" data-view="fd-fit" aria-label="Workouts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span>Workouts</button><button class="tab only-diet" data-view="fd-plan" aria-label="Meal plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg></span>Meals</button><button class="tab only-diet" data-view="fd-plans" aria-label="Plans"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg></span>Plans</button><button class="tab only-diet" data-view="fd-shop" aria-label="Groceries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2 9H6z"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></span>Groceries</button></nav>
   <button class="aifab" data-act="ai:open" aria-label="Voice assistant" title="Assistant">&#10022;</button>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
@@ -3545,7 +3678,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("lessons"), snap => { SK.lessons = snap.docs.map(d => ({ id:d.id, ...d.data() })); SK.loaded.lessons = true; skMaybeSeed(); if(S.view.startsWith("s-") || S.view === "dashboard" || S.view === "report") render(); if(S.view === "tasks") drawTaskList(); }));
   unsubs.push(onSnapshot(dref("settings", "skills"), snap => { SK.cfg = snap.exists() ? snap.data() : {}; SK.loaded.cfg = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
   unsubs.push(onSnapshot(col("notes"), snap => { NT.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); NT.loaded = true; if(isNV(S.view) || S.view.startsWith("l-")) render(); }));
-  unsubs.push(onSnapshot(col("habits"), snap => { HB.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); HB.loaded = true; hMaybeSeed(); if(S.view === "habits" || S.view === "dashboard") render(); }));
+  unsubs.push(onSnapshot(col("habits"), snap => { HB.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); HB.loaded = true; hMaybeSeed(); fdHabitEnsure(); if(S.view === "habits" || S.view === "dashboard" || S.view.startsWith("fd-") || S.view === "home") render(); }));
   unsubs.push(onSnapshot(dref("settings", "habits"), snap => { HB.cfg = snap.exists() ? snap.data() : {}; HB.cfgLoaded = true; hMaybeSeed(); }));
   unsubs.push(onSnapshot(dref("settings", "ai"), snap => { AI.cfg = snap.exists() ? snap.data() : {}; if(S.view === "settings") render(); }));
   unsubs.push(onSnapshot(col("pins"), snap => { BD.pins = snap.docs.map(d => ({ id:d.id, ...d.data() })); BD.loaded = true; bMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
@@ -3556,7 +3689,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(dref("settings", "body"), snap => { BODY.cfg = snap.exists() ? snap.data() : {}; if(["p-weight", "p-cycle"].includes(S.view)) render(); }));
   unsubs.push(onSnapshot(col("jots"), snap => { JT.lists = snap.docs.map(d => ({ id:d.id, ...d.data() })); JT.loaded = true; if(S.view.startsWith("l-") && !document.activeElement?.closest?.(".jlist,.jhead,.jquick,.jnote")) render(); }));
   unsubs.push(onSnapshot(col("watch"), snap => { WL.items = snap.docs.map(d => ({ id:d.id, ...d.data() })); WL.loaded = true; if(S.view === "p-watch" || S.view === "p-home" || S.view.startsWith("l-")) render(); }));
-  jrListen(); bkListen();
+  jrListen(); bkListen(); fdListen(); mpListen();
   unsubs.push(onSnapshot(col("exps"), snap => { LF.exps = snap.docs.map(d => ({ id:d.id, ...d.data() })); LF.loaded.exps = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(col("maint"), snap => { LF.maint = {}; snap.docs.forEach(d => LF.maint[d.id] = d.data()); LF.loaded.maint = true; if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "life"), snap => { LF.cfg = snap.exists() ? snap.data() : {}; LF.loaded.cfg = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
@@ -3576,7 +3709,7 @@ const modeOfSpace = sp => sp === "cc" ? "control" : WORK_SPACES.includes(sp) ? "
 const MD = { picked:false };
 try { MD.picked = sessionStorage.getItem("zdm_picked") === "1"; } catch(e){}
 function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : m === "control" ? "cc-home" : "p-home"); }
-function spaceOf(v){ return v === "home" ? "home" : (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
+function spaceOf(v){ return v === "home" ? "home" : (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("fd-") ? "diet" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
 function mdSwitch(m){
   MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e){}
   const box = $("#modepick"); if(box) box.hidden = true; document.body.classList.remove("picking");
@@ -6603,7 +6736,7 @@ const tagChip = t => `<span class="ztag" style="--tg:${tagBg(t)}">#${esc(t)}</sp
 const HM_SPACES = [
   ["work", "Work", "💼", "work"], ["content", "Content", "📅", "work"], ["trends", "Trends", "📈", "work"],
   ["personal", "Me", "🌼", "personal"], ["money", "Money", "💸", "personal"], ["year", "2027", "✨", "personal"], ["skills", "Skills", "🎓", "personal"],
-  ["lists", "Lists", "📝", "personal"], ["journal", "Journal", "📔", "personal"], ["library", "Library", "📚", "personal"]
+  ["lists", "Lists", "📝", "personal"], ["journal", "Journal", "📔", "personal"], ["library", "Library", "📚", "personal"], ["diet", "Diet", "🥗", "personal"]
 ];
 const spaceLabel = sp => sp === "home" ? "Home" : sp === "cc" ? (S.view.startsWith("mb-") ? "Z the Buyer" : "Command") : ((HM_SPACES.find(x => x[0] === sp) || [])[1] || "Z");
 const FLOWER = (c = "#FFFFFF", m = "var(--zbutter)") => `<svg class="zflower" viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="50" cy="24" rx="17" ry="24" transform="rotate(${a} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="15" fill="${m}"/></svg>`;
@@ -6643,6 +6776,7 @@ function viewHome(){
   if(show(["personal", "me", "journal"])) cards.push(`<section class="zc zc-journal"><div class="zch"><h2>Dear diary</h2><button class="zlink" data-act="goto" data-view="j-today">${jrHas(jx) ? "Open" : "Write"}</button></div>
     ${jx && jx.mood ? `<div class="zjdone"><span class="zjm">${JR_MOOD[jx.mood - 1][1]}</span><div><b>You felt ${JR_MOOD[jx.mood - 1][2].toLowerCase()} today.</b>${jx.high ? `<span>High: ${esc(clip(jx.high, 70))}</span>` : `<span>Tap Open to add your high and low.</span>`}</div></div>` : `<p class="zq">How are you feeling right now?</p><div class="zmoods">${JR_MOOD.map(([v, e, l]) => `<button data-act="hm:mood" data-v="${v}" aria-label="${l}"><span>${e}</span><small>${l}</small></button>`).join("")}</div>`}
     ${jrStreak() > 1 ? `<p class="zstreak">🔥 ${jrStreak()} days in a row</p>` : ""}</section>`);
+  cards.push(...fdHomeCards(show));
   // habits
   if(hs.length && show(["personal", "me", "habits"])) cards.push(`<section class="zc zc-habits"><div class="zch"><h2>Habits</h2><button class="zlink" data-act="goto" data-view="habits">${sc ? sc.p : 0}%</button></div><div class="zhb"><i style="width:${sc ? sc.p : 0}%"></i></div>${hs.slice(0, 6).map(h => hRow(h, td, true)).join("")}</section>`);
   // money
@@ -6659,7 +6793,7 @@ function viewHome(){
   return `<div class="zhome">
   <div class="zhero"><div class="zhi"><span class="zdate">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" })}</span><h1>${hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening"},<br>${esc(S.name || "Oiza")}</h1><p>${sub}</p>
     <div class="zquick"><button data-act="newtask">+ Task</button><button data-act="m:add" data-k="spend">+ Spend</button><button data-act="goto" data-view="j-today">+ Journal</button><button data-act="ai:open">✦ Ask Z</button></div></div>${FLOWER()}${FLOWER("#FFFFFF", "var(--zlilac)").replace("zflower", "zflower sm")}</div>
-  <div class="zfilters" role="group" aria-label="Filter the feed">${[["all", "Everything"], ["work", "Work"], ["content", "Content"], ["personal", "Personal"], ["money", "Money"], ["journal", "Journal"], ["reading", "Reading"], ...userTags.map(t => [t, "#" + t])].map(([k, l]) => `<button class="${F === k ? "on" : ""}" data-act="hm:tag" data-v="${esc(k)}">${esc(l)}</button>`).join("")}</div>
+  <div class="zfilters" role="group" aria-label="Filter the feed">${[["all", "Everything"], ["work", "Work"], ["content", "Content"], ["personal", "Personal"], ["money", "Money"], ["journal", "Journal"], ["diet", "Diet and fitness"], ["reading", "Reading"], ...userTags.map(t => [t, "#" + t])].map(([k, l]) => `<button class="${F === k ? "on" : ""}" data-act="hm:tag" data-v="${esc(k)}">${esc(l)}</button>`).join("")}</div>
   <div class="zfeed">${cards.join("") || `<section class="zc"><div class="zempty"><b>Nothing tagged #${esc(F)} today.</b><span>Pick another filter.</span></div></section>`}</div></div>`;
 }
 
@@ -6749,8 +6883,474 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if(e.key === "Escape" && $("#zmenu")) zClose(); });
 document.addEventListener("click", e => { if(e.target.closest && e.target.closest(".ccbadge")) mdShow(false); });
 
+/* ================= v44: Diet (meals, calories, groceries) and Workouts ================= */
+/* Meal plan copied from your "3-week meal plan" artifact. k = rough calories per serving (an estimate, not a lab number). */
+const FR = {
+ws:{t:"Watermelon and ginger smoothie",c:"fruit",k:180,p:"750ml smoothie, or a bowl of 4 to 5 cups chopped watermelon",i:["2 cups chopped watermelon","1 big piece of ginger (optional)","A little water"],m:["Cut and measure the watermelon.","Peel and chop the ginger.","Blend everything with a little water and drink fresh."]},
+gs:{t:"Green smoothie",c:"green",k:370,p:"750ml",i:["1 handful spinach","1 medium avocado","1 medium cucumber","1 big apple","Ginger (optional)","A little water"],m:["Wash and chop the cucumber, avocado and apple.","Peel and chop the ginger, and wash the spinach.","Blend everything with a little water."]},
+cd:{t:"Cucumber detox",c:"green",k:130,p:"750ml",i:["1 medium cucumber","1 big apple","Thumb-size ginger (optional)","1 handful mint leaves","Water"],m:["Wash and chop the cucumber and apple.","Peel and chop the ginger.","Blend everything with a little water."]},
+om:{t:"Egg-white omelette",c:"egg",k:210,u:{eggs:3,tea:1},p:"3 egg whites, 1 cup vegetables, 1 tablespoon oil, 1 cup green tea",i:["3 egg whites","1 cup chopped vegetables","1 tablespoon oil","Very little seasoning","1 green tea bag"],m:["Whisk the egg whites with the vegetables and seasoning.","Fry in 1 tablespoon of oil until set.","Have it with plain green tea."]},
+be:{t:"Boiled eggs and green tea",c:"egg",k:155,u:{eggs:2,tea:1},p:"2 boiled eggs, 1 cup green tea",i:["2 eggs","1 green tea bag"],m:["Boil the eggs for about 10 minutes.","Have them with plain green tea."]},
+pk:{t:"Banana oat pancakes",c:"grain",k:520,u:{eggs:1,oats:1,milk:1,bp:1},p:"1 serving from 1/2 cup (125ml) raw oats",i:["1 sachet oats (1/2 cup)","1 egg","1 milk (2 tablespoons of skimmed milk)","1 banana","1 teaspoon baking powder","1 tablespoon oil","1 tablespoon Greek yogurt, to top"],m:["Blend everything except the oil. Add up to 60ml water if it is too thick.","Fry in 1 tablespoon of oil.","Top with the yogurt."],n:"The dietitian's recipe says 1 tablespoon of baking powder. That is a lot for one serving, so this uses 1 teaspoon. No yogurt? Leave the topping out."},
+op:{t:"Oats",c:"grain",k:435,u:{oats:1,milk:1,chia:2},p:"1/2 cup (125ml) raw oats, 1 milk, 2 tablespoons chia seeds, 1 big apple",i:["1 sachet oats (1/2 cup)","1 milk","2 tablespoons chia seeds","1 big apple, chopped","Water"],m:["Cook the oats in water until soft.","Stir in the milk and chia seeds.","Top with the chopped apple."],n:"If apples are expensive that week, use 1 banana instead."},
+bm:{t:"Greek yogurt and 2 bananas",c:"milk",k:400,u:{alt:1},p:"1 cup (250ml) Greek yogurt, 2 fingers of banana",i:["1 cup Greek yogurt","2 bananas"],m:["Slice the bananas into the yogurt, or eat them on the side."],n:"No yogurt? Use 1 milk made up to 1 cup, and blend it with the bananas."},
+sp:{t:"Air-fried sweet potato and pepper sauce",c:"pot",k:355,u:{eggs:1},p:"1 medium sweet potato (150g), 2 cups tomato and pepper sauce, 1 boiled egg",i:["150g sweet potato","2 cups cooked tomato and pepper sauce","1 egg","Very little oil"],m:["Peel, cut and air-fry the potato until soft inside.","Cook the sauce with very little oil.","Serve with 1 boiled egg."]},
+rice:{t:"Rice, veggies and beef",c:"grain",k:565,u:{rice:1},p:"1 cup cooked rice, lots of vegetables, 2 pieces boiled or grilled beef (140g)",i:["1 cup cooked rice (about 1/3 cup raw)","Lots of mixed vegetables","2 pieces beef, 70g each","Very little oil"],m:["Cook the rice with very little oil.","Stir-fry or steam the vegetables.","Boil or grill the beef and serve together."]},
+rv:{t:"Rice, veggies and chicken",c:"grain",k:700,u:{rice:1},p:"1 cup cooked rice, 3 cups cooked vegetables, 2 pieces boiled or grilled protein (250g)",i:["1 cup cooked rice (about 1/3 cup raw)","3 cups cooked vegetables","250g chicken, turkey or fish"],m:["Cook the rice.","Cook the vegetables with very little oil.","Boil or grill the protein and serve together."]},
+rb:{t:"Rice and beans with beef",c:"grain",k:595,u:{rice:.5},p:"1 cup cooked rice and beans together, lots of vegetables, 2 pieces beef (140g)",i:["1/2 cup cooked rice","1/2 cup cooked beans","Little stew or stir-fried vegetable sauce","2 pieces beef, 70g each"],m:["Cook the beans until soft, then add the rice. Make it plain or jollof.","Serve with little stew or vegetable sauce.","Add the boiled or grilled beef."]},
+po:{t:"Unripe plantain porridge",c:"pot",k:580,p:"1 cup cooked porridge, lots of vegetables, 150g chicken, turkey or fish",i:["1 to 2 fingers unripe plantain","Ugu or spinach","Pepper, tomato and onion","150g chicken, turkey or fish","A little oil"],m:["Cut the plantain and cook with the blended pepper, onion and a little oil.","Add the vegetables at the end.","Serve with the boiled or grilled protein."],n:"Or grill 1 finger of unripe plantain (130g) and have it with little sauce and the same protein."},
+bn:{t:"Beans, fish and veggie sauce",c:"pot",k:600,p:"1 cup (250ml) cooked beans, 2 pieces tilapia or hake (150g), 2 cups cooked veggie sauce",i:["1 cup cooked beans","150g tilapia or hake","2 cups veggie sauce","1 tablespoon oil for the sauce"],m:["Boil the beans until soft.","Cook the veggie sauce with 1 tablespoon of oil.","Grill or boil the fish and serve together."]},
+pa:{t:"Penne, veggies and fish",c:"grain",k:490,u:{pasta:70},p:"70g raw pasta, lots of vegetables, 1 medium piece boiled fish (100g)",i:["70g raw penne","Lots of mixed vegetables","Tomato, pepper and onion","100g fish"],m:["Boil the penne.","Cook the tomato, pepper and vegetables with very little oil, then mix in the penne.","Serve with the boiled fish."]},
+sw:{t:"Garri swallow and okra soup",c:"pot",k:730,u:{garri:125},p:"125ml raw garri, 3 to 5 cups cooked vegetable or okra soup, 150g turkey or hake",i:["125ml (1/2 cup) raw garri","Okra and ugu","1 to 2 tablespoons oil","1 piece boiled turkey or hake (150g)"],m:["Cook the soup with 1 to 2 tablespoons of oil for each serving.","Boil the turkey or fish and add it.","Make the garri with hot water and wrap single portions."]},
+mm:{t:"Moi moi and fish",c:"pot",k:430,p:"1 wrap moi moi, 2 pieces hake",i:["Moi moi powder for 1 wrap","Pepper and onion","2 pieces hake, 100g each"],m:["Mix the powder with water, blended pepper and onion, and a little oil.","Wrap and steam until firm.","Serve with the boiled or grilled fish."],n:"You can swap the fish for 3 boiled eggs."},
+mb:{t:"Moi moi and fish",c:"pot",k:340,p:"1 wrap moi moi, 1 piece boiled protein (100g fish)",i:["1 wrap moi moi, already cooked","1 piece fish, 100g"],m:["Steam or microwave the moi moi until very hot.","Serve with the fish."]},
+es:{t:"Egg salad",c:"egg",k:275,u:{eggs:2,cream:1},p:"2 boiled eggs, 4 cups chopped salad, 1 tablespoon light salad cream",i:["2 eggs","4 cups salad mix: cabbage, carrot, cucumber, lettuce","1 tablespoon light salad cream"],m:["Boil and mash the eggs.","Mix with the chopped salad.","Add the salad cream just before eating."]},
+pf:{t:"Greek yogurt parfait",c:"milk",k:615,u:{alt:1,chia:2,gran:1},p:"250ml Greek yogurt, 1/3 cup granola, 2 tablespoons chia seeds, 1 big apple, 1/2 cup grapes",i:["250ml Greek yogurt","2 tablespoons chia seeds","1/3 cup granola","1 big apple, chopped","1/2 cup grapes"],m:["Put the yogurt in a bowl and stir in the chia seeds.","Top with the granola, apple and grapes when eating."],n:"No yogurt? Mix 1 milk with 1/2 cup water, stir in the chia seeds and chill for at least 2 hours to thicken. Then add the same toppings."},
+fw:{t:"Watermelon and pineapple bowl",c:"fruit",k:345,p:"4 cups watermelon, 2 cups pineapple (1 cup is 250ml)",i:["4 cups chopped watermelon","2 cups chopped pineapple"],m:["Chop, chill and eat."]},
+fa:{t:"Apple, pineapple and cucumber bowl",c:"fruit",k:385,p:"2 big apples, 2 cups chopped pineapple, 1 cucumber",i:["2 big apples","2 cups chopped pineapple","1 cucumber"],m:["Chop the pineapple ahead.","Cut the apple and cucumber when you are ready to eat."]},
+wb:{t:"Watermelon bowl",c:"fruit",k:250,p:"5 to 6 cups chopped watermelon (1 cup is 250ml)",i:["5 to 6 cups chopped watermelon"],m:["Chop, chill and eat."]},
+pe:{t:"Potatoes and egg sauce",c:"egg",k:565,u:{eggs:2},p:"1 big sweet potato or 3 medium Irish potatoes, tomato and egg sauce with 2 eggs and 1 tablespoon oil",i:["1 big sweet potato or 3 medium Irish potatoes","2 eggs","Tomato, pepper and onion","1 tablespoon oil"],m:["Boil or air-fry the potatoes.","Fry the tomato, pepper and onion in the oil.","Stir in the eggs until cooked."]},
+ch:{t:"Chia pudding",c:"milk",k:755,u:{milk:1,chia:4,gran:1,nuts:10},p:"60ml chia seeds, 1/2 cup milk, 1/4 cup Greek yogurt, 1/3 cup granola, 10 nuts, 1 cup berries, 1 banana",i:["60ml (4 tablespoons) chia seeds","1 milk, mixed with 1/2 cup water","1/4 cup Greek yogurt","1/3 cup granola","10 almonds or cashews","1 cup berries or grapes","1 banana"],m:["Stir the chia into the milk, then mix in the yogurt. Stir again after 10 minutes.","Cover and chill for 3 hours or overnight.","Add the fruit, nuts and granola when eating."],n:"No yogurt? Mix the milk with 3/4 cup water instead of 1/2 cup."},
+ps:{t:"Fish pepper soup",c:"pot",k:260,p:"2 big slices tilapia, hake or catfish (200g), with lots of the soup water",i:["200g tilapia, hake or catfish","Pepper soup spice","Pepper, onion, ginger","Scent leaf"],m:["Boil the water with the spice, pepper, onion and ginger.","Add the fish and cook gently until done.","Finish with scent leaf."]}};
+const FW = [
+[["ws",""],["rice","Cook 2 portions"],["es","Prep 2 portions"]],[["om",""],["po","Cook 2 portions"],["es","From Monday"]],[["ws",""],["rice","From Monday"],["pf",""]],[["om",""],["po","From Tuesday"],["fw","Cut 2 portions"]],[["pk","Make 2 portions"],["bn","Cook 2 portions"],["pf",""]],[["pk","From Friday"],["bn","From Friday"],["fw","From Thursday"]],[["gs",""],["rb","Cook 2 portions"],["es",""]],
+[["op",""],["rb","From Sunday"],["pf",""]],[["be","Boil 4 eggs"],["pa","Cook 2 portions"],["pe","Cook 2 portions"]],[["be","From Tuesday"],["pa","From Tuesday"],["pe","From Tuesday"]],[["bm",""],["sw","Cook 3 portions"],["ch","Make 2 portions"]],[["op",""],["sw","From Thursday"],["ch","From Thursday"]],[["gs",""],["sw","From Thursday"],["wb","Cut 2 portions"]],[["gs",""],["rv","Cook 3 portions"],["wb","From Saturday"]],
+[["sp","Cook 2 portions"],["rv","From Sunday"],["gs",""]],[["sp","From Monday"],["rv","From Sunday"],["gs",""]],[["op",""],["pa","Cook 2 portions"],["ps","Cook 2 portions"]],[["op",""],["pa","From Wednesday"],["ps","From Wednesday"]],[["cd",""],["mm","Cook 3 wraps"],["fa","Cut 2 portions"]],[["op",""],["mm","From Friday"],["fa","From Friday"]],[["mb","From Friday"],null,["rice",""]]];
+const FDF = [
+{Protein:[["Beef","8 pieces (560g)","4 meals: rice twice, rice and beans on Sunday, and next Monday"],["Chicken or turkey","300g","2 meals: plantain porridge twice"],["Tilapia or hake","4 pieces (300g)","2 meals: beans twice"],["Eggs","14","7 meals: egg salad 3 times, omelette twice, pancakes twice. Take from your crate"],["Greek yogurt (if the budget allows)","About 530ml","2 parfaits, plus 1 tablespoon on pancakes twice. No yogurt? Use 2 milks for the parfaits"]],
+"Vegetables and foodstuff":[["Salad mix","3 times","Cabbage, carrot, cucumber, lettuce. 4 cups each time"],["Veggies for cooking","10 meals","Ugu, spinach, carrot, green beans"],["Unripe plantain","3 fingers","2 meals: porridge twice"],["Tomatoes, pepper, onions","For the week","Porridge, veggie sauce, rice and beans"],["Ginger","1 piece","3 smoothies"],["Spinach","1 handful","1 green smoothie"],["Cucumber","1","1 green smoothie. Salad cucumber is extra"],["Avocado","1","1 green smoothie"]],
+Fruit:[["Watermelon","1 large","Smoothie twice, fruit bowl twice"],["Pineapple","1 large","2 fruit bowls, 2 cups each"],["Apples","3","2 parfaits, 1 green smoothie"],["Grapes","1 cup","2 parfaits"],["Bananas","2","Pancakes twice"]]},
+{Protein:[["Fish","2 pieces (200g)","2 meals: penne twice"],["Turkey or hake","3 pieces (450g)","3 meals: okra soup 3 times"],["Chicken or turkey","6 pieces (750g)","3 meals: rice on Sunday, and next Monday and Tuesday"],["Eggs","8","4 meals: boiled eggs twice, potatoes twice. Take from your crate"],["Greek yogurt (if the budget allows)","About 625ml","Parfait, Thursday breakfast, chia pudding twice. No yogurt? Use 2 extra milks"]],
+"Vegetables and foodstuff":[["Okra and ugu","For 3 meals","1 pot of soup, 9 cups"],["Potatoes","2 big sweet or 6 Irish","Potatoes and egg sauce twice"],["Veggies for cooking","5 meals","Penne twice, rice 3 times"],["Tomatoes, pepper, onions","For the week","Penne, egg sauce, soup"],["Spinach","2 handfuls","2 green smoothies"],["Cucumbers","2","2 green smoothies"],["Avocados","2","2 green smoothies"],["Ginger","1 piece","2 green smoothies"]],
+Fruit:[["Watermelon","1 large","2 watermelon bowls"],["Bananas","4","1 breakfast (2), chia pudding twice"],["Apples","5","Oats twice, parfait, 2 green smoothies"],["Grapes","1/2 cup","1 parfait"],["Berries or more grapes","2 cups","Chia pudding twice"]]},
+{Protein:[["Fish: hake, tilapia or catfish","About 1.1kg","Penne twice, pepper soup twice, moi moi 3 times"],["Beef","2 pieces (140g)","Rice on Sunday"],["Eggs","2","Sweet potato twice. Take from your crate"]],
+"Vegetables and foodstuff":[["Sweet potatoes","2 medium (300g)","2 breakfasts"],["Tomatoes, pepper, onions","A bigger batch","Sauce for sweet potato, plus penne, moi moi, pepper soup"],["Veggies for cooking","3 meals","Penne twice, rice once"],["Pepper soup spice, scent leaf","For 2 meals","Skip the spice if you have it"],["Cucumbers","5","2 green smoothies, 1 detox, 2 fruit bowls"],["Spinach","2 handfuls","2 green smoothies"],["Avocados","2","2 green smoothies"],["Ginger","2 pieces","Smoothies, detox, pepper soup"],["Mint leaves","1 handful","1 cucumber detox"]],
+Fruit:[["Apples","10","Oats 3 times, 2 green smoothies, detox, 2 fruit bowls. Swap banana into the oats to save 3"],["Pineapple","1 large","2 fruit bowls, 2 cups each"]]}];
+/* week 4 repeats week 1, so a round of meals is 4 weeks */
+const FW4 = [...FW, ...FW.slice(0, 7)];
+FDF.push((() => { const w = JSON.parse(JSON.stringify(FDF[0])); w.Protein[0] = ["Beef", "6 pieces (420g)", "3 meals: rice twice, rice and beans on Sunday"]; return w; })());
+function fdStaples(){
+  const T = {}; for(const day of FW4) for(const m of day) if(m) for(const [k, v] of Object.entries(FR[m[0]].u || {})) T[k] = (T[k] || 0) + v;
+  const g = Math.round(T.rice / 3 * 200 / 50) * 50;
+  return [["Oats", `${T.oats} sachets`, "1 roll of 10 covers it"], ["Milk", `${T.milk} small sachets`, `Oats, pancakes and chia pudding. Skipping yogurt? Buy ${T.alt} more`], ["Eggs", `${T.eggs}`, T.eggs > 30 ? `1 crate of 30 plus ${T.eggs - 30}` : "1 crate of 30 covers it"], ["Rice", "1kg", `You will use about ${g}g raw`], ["Penne pasta", "1 pack (250g)", `4 meals at 70g is ${T.pasta}g`], ["Garri", `${T.garri / 250} cups raw`, "3 meals of swallow. Skip if you have it"], ["Chia seeds", "1 bowl", `You need ${T.chia} tablespoons`], ["Granola", `About ${Math.ceil(T.gran / 3 * 2) / 2} cups`, "Parfait and chia pudding"], ["Almonds or cashews", `${T.nuts} pieces`, "Chia pudding twice"], ["Light salad cream", "1 small bottle", `${T.cream} egg salads`], ["Green tea", `${T.tea} bags`, "With the omelettes and boiled eggs"], ["Black pepper", "1 serving", "From the market"], ["Baking powder", "1 small tin", `${T.bp} teaspoons for pancakes. Skip if you have it`]];
+}
+
+/* Workout plan from your PDF: weeks 1 and 2 use plan A, weeks 3 and 4 use plan B, then it repeats. */
+const WK = {
+A:[
+ { n:"Intense lower body and core", v:["3MpUrM_z_Ws"], x:["Squats, 15 reps", "Reverse lunges, 15 reps per leg", "Glute bridge, 20 reps", "Sumo squats, 15 reps", "Plank, 30 seconds", "Leg raises, 15 reps", "Russian twists, 20 reps"] },
+ { n:"HIIT upper body", v:["fAFRjgjsF8Q"], x:["Shoulder press with 2 dumbbells, 15 reps", "Burpees, 10 reps", "Mountain climbers, 30 seconds", "Jumping jacks, 25 reps", "High knees tap, 20 reps", "Around the world with a dumbbell, 10 reps", "Push ups, 10 reps"] },
+ { n:"Cardio and abs burn", v:["htNphBVfl4w"], x:["1000 skips, or 30 mins treadmill, walking, cycling or dance", "Then 3 rounds:", "Bicycle crunch, 20 reps", "Heel taps, 20 reps", "Sit ups, 20 reps"] },
+ null,
+ { n:"Glutes, abs and cardio burn", v:["xuVFv_4HtRQ"], x:["Deadlifts, 20 reps", "Glute kickbacks, 15 reps per leg", "Squats with dumbbell, 20 reps", "Side planks, 30 seconds per side", "Toe touches, 20 each", "Glute bridge, 60 seconds", "Walking lunges, 15 reps per leg"] },
+ { n:"Full body HIIT", v:["HKKu1BR3cBw"], x:["Jumping lunges, 60 seconds", "Jump squats, 20 reps", "Push ups, 10 reps", "Mountain climbers, 30 seconds", "Bicycle crunch, 20 reps", "Russian twists, 20 reps", "Shoulder press with dumbbell, 15 reps"] },
+ null],
+B:[
+ { n:"Upper body", v:["EIKHnykTI5Y", "Ksui3Ui1o60"], x:["Bench press, 10 reps x 4", "Seated shoulder press, 10 reps x 4", "Shoulder taps in plank, 20 reps x 4", "Arm circles, 60 seconds x 3", "Dumbbell shoulder press, 25 reps x 4", "One-arm dumbbell row, 15 reps per arm x 4", "Boxing arm punches, 30 seconds x 4"] },
+ { n:"Legs and glutes", v:["DpoYzQGcKug", "vK_DQYimccw"], x:["Squats, 15 reps x 4", "Glute bridge, 20 reps x 3", "Wall sit, 60 seconds x 2", "Pulse squats with a dumbbell, 25 reps x 3", "Reverse lunges, 20 reps x 3", "Chair squats, 15 reps x 3", "Single-leg stand, 30 seconds per leg x 4"] },
+ { n:"Abs", v:["8AAmaSOSyIA", "ymhTNB1Dpgw"], x:["Crunches, 20 reps x 4", "Sit ups, 20 reps x 5", "Bicycle crunches, 25 reps x 4", "Leg raises, 15 reps x 4", "Plank, 60 seconds x 2", "Standing side bend, 25 reps x 4", "Dead bugs, 10 reps x 3"] },
+ null,
+ { n:"Cardio burn", v:["-7M_dhq-xw4"], x:["Jumping jacks, 25 reps x 6", "Jump squats, 20 reps x 4", "Fast walking on the spot, 60 seconds x 5", "Mountain climbers, 60 seconds x 4", "High knees, 60 seconds x 3", "Then 500 skips, or 10,000 steps before the day ends"] },
+ { n:"Full body", v:["sinkIlViPG8"], x:["Plank to squat, 15 reps x 4", "Burpees, 10 reps x 4", "Plank hold, 60 seconds x 2", "Shoulder press with 2 dumbbells, 15 reps x 4", "Leg raises, 15 reps x 4", "Knee push-ups, 15 reps x 4", "Slow jumping jacks, 20 reps x 3"] },
+ null]};
+const DAYN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+const FD = { d:{}, cfg:{}, shop:{ items:{}, prices:{} }, loaded:false, date:"", wk:-1, tab:"", t:{} };
+const FD_START = "2027-01-04";
+const fdStart = () => FD.cfg.start || FD_START, fdMealStart = () => FD.cfg.mealStart || fdStart();
+const dayDiff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
+const fdDow = d => (parse(d).getDay() + 6) % 7;
+function fdWork(d){ const n = dayDiff(fdStart(), d); if(n < 0) return null; const wk = Math.floor(n / 7), blk = wk % 4 < 2 ? "A" : "B", dw = fdDow(d), w = WK[blk][dw]; return { wk, num:wk + 1, blk, dw, w, cycleWeek:(wk % 4) + 1 }; }
+const fdGoal = () => num(FD.cfg.kcal) || 1500;
+const fdDay = d => FD.d["d_" + d] || {};
+/* Your workouts also live in Habits as "Workout video": ticking either one ticks the other */
+const FD_HID = "fd-workout";
+const fdHabit = () => (HB.list || []).find(h => h.id === FD_HID);
+const fdDone = d => { const h = fdHabit(); return h ? hDone(h, d) : !!fdDay(d).wdone; };
+function fdHabitEnsure(){
+  if(!HB.loaded || !FD.loaded || fdHabit() || FD.cfg.habitMade || FD.habitBusy) return;
+  FD.habitBusy = true;
+  const log = {}; Object.keys(FD.d).forEach(k => { if(k.startsWith("d_") && FD.d[k].wdone) log[k.slice(2)] = 1; });
+  setDoc(dref("habits", FD_HID), { name:"Workout video", target:1, days:[1, 2, 3, 5, 6], times:["06:00"], time:"06:00", from:fdStart(), note:"35 minutes from your Diet plan. Thursday and Sunday are rest days.", color:"#FD7AC0", log, order:-1, createdAt:Date.now(), src:"diet" })
+    .then(() => setDoc(dref("diet", "cfg"), { habitMade:true }, { merge:true })).catch(() => {}).finally(() => { FD.habitBusy = false; });
+}
+function fdSetDone(d, on){
+  fdSaveDay(d, { wdone:on });
+  const h = fdHabit(); if(!h) return;
+  h.log = { ...(h.log || {}), [d]:on ? hTarget(h) : 0 };
+  updateDoc(dref("habits", h.id), { log:h.log }).catch(() => {});
+}
+function fdListen(){ unsubs.push(onSnapshot(col("diet"), snap => { FD.d = {}; snap.docs.forEach(x => { if(x.id === "cfg") FD.cfg = x.data(); else if(x.id === "shop"){ if(!FD.shopDirty) FD.shop = { items:{}, prices:{}, ...x.data() }; } else FD.d[x.id] = x.data(); }); FD.loaded = true; fdHabitEnsure(); if((S.view.startsWith("fd-") || S.view === "home") && !document.activeElement?.closest?.(".fdin")) render(); })); }
+function fdSaveDay(d, patch){ FD.d["d_" + d] = { ...fdDay(d), ...patch }; setDoc(dref("diet", "d_" + d), { ...patch, updatedAt:Date.now() }, { merge:true }).catch(e => toast(e.message || "Couldn't save")); }
+function fdSaveShop(quick){ FD.shopDirty = true; clearTimeout(FD.t.shop); FD.t.shop = setTimeout(() => { const data = { items:JSON.parse(JSON.stringify(FD.shop.items)), prices:{ ...FD.shop.prices }, updatedAt:Date.now() }; setDoc(dref("diet", "shop"), data).catch(e => toast(e.message || "Couldn't save")).finally(() => { if(!FD.t.pend) FD.shopDirty = false; }); }, quick ? 30 : 700); }
+const yt = id => `https://youtu.be/${id}`;
+const ytThumb = id => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const fdDate = d => parse(d).toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"long" });
+
+/* ---------- shared bits ---------- */
+function fdWorkoutCard(d, compact){
+  const W = fdWork(d), x = fdDay(d), td = today();
+  if(!W) return `<div class="card fdw"><div class="fdwh"><span class="fdbadge">Starts ${fmt(fdStart())}</span><h2>Workouts start ${fdDate(fdStart())}</h2></div><p class="small muted">Week 1 is ${WK.A[0].n.toLowerCase()} on Monday. Until then, a walk counts.</p></div>`;
+  if(!W.w) return `<div class="card fdw rest"><div class="fdwh"><span class="fdbadge">Week ${W.num} · ${DAYN[W.dw]}</span><h2>Rest and recovery 💤</h2></div><p class="small muted">Stretch, drink water and sleep well. Your next workout is ${(() => { for(let i = 1; i < 4; i++){ const n = fdWork(addDays(d, i)); if(n && n.w) return `${DAYN[n.dw]}: ${n.w.n.toLowerCase()}`; } return "soon"; })()}.</p><button class="jrchip ${x.walk ? "on" : ""}" data-act="fd:walk" data-d="${d}">${x.walk ? "&#10003; " : ""}I still went for a walk</button></div>`;
+  const vids = x.vids || {}, done = fdDone(d);
+  return `<div class="card fdw ${done ? "done" : ""}"><div class="fdwh"><span class="fdbadge">Week ${W.num} · ${DAYN[W.dw]} · 35 mins</span><h2>${esc(W.w.n)}</h2></div>
+    <div class="fdvids">${W.w.v.map((id, i) => `<div class="fdvid ${vids[i] ? "on" : ""}"><a href="${yt(id)}" target="_blank" rel="noopener" class="fdthumb" data-act="fd:play" data-v="${id}" data-d="${d}" data-i="${i}" style="background-image:url(${ytThumb(id)})"><span>&#9654;</span></a><div><b>Video ${i + 1}${W.w.v.length > 1 ? ` of ${W.w.v.length}` : ""}</b><a href="${yt(id)}" target="_blank" rel="noopener" class="small">Open in YouTube</a><button class="jrchip ${vids[i] ? "on" : ""}" data-act="fd:vid" data-d="${d}" data-i="${i}">${vids[i] ? "&#10003; Watched" : "Mark watched"}</button></div></div>`).join("")}</div>
+    ${compact ? "" : `<details class="fdex"><summary>The exercises (4 rounds)</summary><ul>${W.w.x.map(e => `<li>${esc(e)}</li>`).join("")}</ul></details>`}
+    <button class="btn ${done ? "" : "accent"} fddone" data-act="fd:wdone" data-d="${d}">${done ? "&#10003; Workout done. Well done!" : "I finished today's workout"}</button></div>`;
+}
+function fdCalCard(d){
+  const x = fdDay(d), k = fdKcal(d), g = fdGoal(), p = Math.min(100, Math.round(k / g * 100)), left = g - k;
+  return `<div class="card fdcal"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Calories</h2><button class="zlink" data-act="fd:goal">Goal ${g.toLocaleString()}</button></div>
+    <div class="fdring" style="--p:${p}"><div><b>${k.toLocaleString()}</b><small>of ${g.toLocaleString()} kcal</small></div></div>
+    <p class="fdleft">${left >= 0 ? `${left.toLocaleString()} kcal left today` : `${(-left).toLocaleString()} kcal over today`}</p>
+    ${(x.extra || []).length ? `<div class="fdextra">${x.extra.map((e, i) => `<span>${esc(e.n)} <b>${num(e.k)}</b><button data-act="fd:xdel" data-d="${d}" data-i="${i}" aria-label="Remove">&times;</button></span>`).join("")}</div>` : ""}
+    <form class="fdadd" data-fdadd="${d}"><input class="fdin" name="n" placeholder="Ate something else? e.g. Puff-puff" autocomplete="off"><input class="fdin" name="k" inputmode="numeric" placeholder="kcal"><button class="btn sm" type="submit">Add</button></form>
+    <div class="fdquick">${[["Small snack", 150], ["Soft drink", 140], ["Plate of jollof", 600], ["Shawarma", 650], ["3 puff-puff", 300], ["Plantain chips", 250]].map(([n, kc]) => `<button data-act="fd:qx" data-d="${d}" data-n="${n}" data-k="${kc}">+ ${n} <small>${kc}</small></button>`).join("")}</div>
+    <p class="small muted" style="margin:8px 0 0">Meal calories are estimates for the portions in your plan.</p></div>`;
+}
+
+/* ---------- views ---------- */
+function viewFDToday(){
+  const td = today(), d = FD.date || td, W = fdWork(d);
+  const daysIn = dayDiff(fdStart(), td);
+  return `<div class="hero fdhero"><div class="row" style="justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap"><div><span class="stick">Diet and fitness</span><h1>${d === td ? "Eat well, move daily" : fdDate(d)}</h1><p class="sub">${daysIn < 0 ? `Your plan starts ${fdDate(fdStart())}, in ${-daysIn} day${daysIn === -1 ? "" : "s"}.` : `Day ${daysIn + 1} of your plan. ${fdStreak() > 1 ? `${fdStreak()} workouts in a row.` : "One day at a time."}`}</p></div>
+    <div class="jrdnav"><button class="btn ghost sm" data-act="fd:day" data-v="-1" aria-label="Day before">&larr;</button>${d !== td ? `<button class="btn ghost sm" data-act="fd:day" data-v="0">Today</button>` : ""}<input type="date" class="jrpick fdpick" value="${d}" aria-label="Pick a day"><button class="btn ghost sm" data-act="fd:day" data-v="1" aria-label="Next day">&rarr;</button></div></div></div>
+  <div class="fdgrid">${fdWorkoutCard(d)}${fdMealsCard(d)}${fdCalCard(d)}
+    ${fdWeekStrip(d)}
+    <div class="card"><h2>Plan dates</h2><p class="small muted">Workouts run in 4-week rounds (weeks 1 and 2, then weeks 3 and 4) and repeat until you switch to the gym. Meal plans can change each month under Plans.</p>
+      <div class="fgrid" style="margin-top:8px"><div><label for="fd_s">Workouts start</label><input type="date" id="fd_s" class="fdcfg" data-k="start" value="${fdStart()}"></div><div><label>Meal plans</label><button class="btn ghost" data-act="goto" data-view="fd-plans" style="width:100%">Change or add a plan</button></div></div></div></div>`;
+}
+function fdStreak(){ let d = today(), n = 0, guard = 0; if(!fdDone(d)) d = addDays(d, -1); while(guard++ < 400){ const W = fdWork(d); if(!W) break; if(!W.w){ d = addDays(d, -1); continue; } if(!fdDone(d)) break; n++; d = addDays(d, -1); } return n; }
+function viewFDFit(){
+  const td = today(), s = fdStart(), weeks = Math.max(12, Math.ceil((dayDiff(s, td) + 1) / 7));
+  let done = 0, due = 0;
+  const rows = Array.from({ length:weeks }, (_, w) => { const cells = Array.from({ length:7 }, (_, i) => { const d = addDays(s, w * 7 + i), W = fdWork(d), x = fdDay(d); if(!W.w) return `<button class="fdc rest" data-act="fd:open" data-d="${d}" title="${fmt(d)}: rest">💤</button>`; if(d <= td){ due++; if(fdDone(d)) done++; } return `<button class="fdc ${fdDone(d) ? "ok" : d < td ? "miss" : ""} ${d === td ? "td" : ""}" data-act="fd:open" data-d="${d}" title="${fmt(d)}: ${esc(W.w.n)}">${fdDone(d) ? "&#10003;" : parse(d).getDate()}</button>`; }).join(""); return `<div class="fdwr ${Math.floor(dayDiff(s, td) / 7) === w ? "now" : ""}"><span>W${w + 1}<small>${w % 4 < 2 ? "A" : "B"}</small></span>${cells}</div>`; }).join("");
+  const W0 = fdWork(td);
+  return `<div class="hero fdhero"><span class="stick">Workouts</span><h1>Your 35-minute plan</h1><p class="sub">${dayDiff(s, td) < 0 ? `Starts ${fdDate(s)}.` : `Week ${W0.num}, ${done} of ${due} workouts done so far.`} Weeks 1 and 2 use plan A, weeks 3 and 4 use plan B, then it repeats.</p></div>
+  <div class="fdgrid">${fdWorkoutCard(dayDiff(s, td) < 0 ? s : td)}
+    <div class="card"><h2>January to March</h2><div class="fdhead"><span></span>${["M", "T", "W", "T", "F", "S", "S"].map(x => `<b>${x}</b>`).join("")}</div><div class="fdweeks">${rows}</div><p class="small muted" style="margin-top:8px">Tap a day to see its workout or tick it off. ✓ done, faded = missed, 💤 rest.</p></div>
+    ${["A", "B"].map(b => `<div class="card"><h2>Plan ${b}: weeks ${b === "A" ? "1 and 2" : "3 and 4"}</h2>${WK[b].map((w, i) => `<details class="fdex"><summary><b>${DAYN[i]}</b> ${w ? esc(w.n) : "Rest"}</summary>${w ? `<ul>${w.x.map(e => `<li>${esc(e)}</li>`).join("")}</ul><p>${w.v.map((id, k) => `<a href="${yt(id)}" target="_blank" rel="noopener">&#9654; Video ${k + 1}</a>`).join(" &nbsp; ")}</p>` : ""}</details>`).join("")}</div>`).join("")}</div>`;
+}
+/* ---------- home feed cards ---------- */
+function fdHomeCards(show){
+  if(!FD.loaded) return [];
+  const td = today(), out = [];
+  if(show(["personal", "diet", "fitness"])){
+    const W = fdWork(td), x = fdDay(td);
+    if(W && W.w) out.push(`<section class="zc zc-fit"><div class="zch"><h2>Today's workout</h2><button class="zlink" data-act="goto" data-view="fd-fit">Plan</button></div><p class="fdhw"><b>${esc(W.w.n)}</b><small>Week ${W.num} · 35 mins</small></p><div class="zfun">${W.w.v.map((id, i) => `<a class="fdplay ${(x.vids || {})[i] ? "on" : ""}" href="${yt(id)}" target="_blank" rel="noopener" data-act="fd:play" data-v="${id}" data-d="${td}" data-i="${i}">&#9654; ${(x.vids || {})[i] ? "Watched" : "Play"}${W.w.v.length > 1 ? ` ${i + 1}` : ""}</a>`).join("")}<button data-act="fd:wdone" data-d="${td}">${fdDone(td) ? "&#10003; Done" : "Mark done"}</button></div></section>`);
+    else if(W) out.push(`<section class="zc zc-fit"><div class="zch"><h2>Rest day 💤</h2></div><p class="small muted" style="margin:0">No workout today. Stretch and drink water.</p></section>`);
+    else out.push(`<section class="zc zc-fit"><div class="zch"><h2>Workouts</h2></div><p class="small muted" style="margin:0">Your plan starts ${fdDate(fdStart())}.</p></section>`);
+  }
+  if(show(["personal", "diet"])){ const m = fdDay(td).meals || {}, k = fdKcal(td), rows = [0, 1, 2, 3].map(j => [j, fdMeal(td, j)]).filter(x => x[1]); if(rows.length) out.push(`<section class="zc"><div class="zch"><h2>Meals</h2><button class="zlink" data-act="goto" data-view="fd-today">${k.toLocaleString()} / ${fdGoal().toLocaleString()} kcal</button></div>${rows.map(([j, r]) => `<div class="zrow"><button class="zchk ${m[j] ? "pop" : ""}" data-act="fd:meal" data-d="${td}" data-j="${j}" aria-label="I had it"></button><button class="zrt" data-act="mp:recipe" data-d="${td}" data-j="${j}"><b>${esc(r.t)}</b><small>${SLOTS[j][1]} · ${num(r.k)} kcal</small></button></div>`).join("")}</section>`); }
+  return out;
+}
+
+/* ---------- events ---------- */
+function fdPlay(id, d, i){
+  modal("Workout video", `<div class="fdframe"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="Workout video" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn accent" data-act="fd:vid" data-d="${d}" data-i="${i}" data-close="1">&#10003; I watched it</button><a class="btn ghost" href="${yt(id)}" target="_blank" rel="noopener">Open in YouTube</a></div>`, null, null);
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act^='fd:']"); if(!el) return;
+  const a = el.dataset.act, d = el.dataset.d;
+  try {
+    if(a === "fd:play"){ if(e.metaKey || e.ctrlKey) return; e.preventDefault(); fdPlay(el.dataset.v, d, +el.dataset.i); }
+    else if(a === "fd:vid"){ const x = fdDay(d), v = { ...(x.vids || {}) }, i = +el.dataset.i; v[i] = el.dataset.close ? true : !v[i]; const W = fdWork(d), all = W && W.w && W.w.v.every((_, k) => v[k]); fdSaveDay(d, { vids:v }); if(all && !fdDone(d)){ fdSetDone(d, true); const r = el.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top, 30); toast("Workout done and ticked in your habits!"); } if(el.dataset.close) closeModal(); render(); }
+    else if(a === "fd:wdone"){ const on = !fdDone(d); if(on){ const r = el.getBoundingClientRect(); zConfetti(r.left + r.width / 2, r.top, 34); toast("Workout done and ticked in your habits!"); } fdSetDone(d, on); render(); }
+    else if(a === "fd:walk"){ fdSaveDay(d, { walk:!fdDay(d).walk }); render(); }
+    else if(a === "fd:meal"){ const x = fdDay(d), m = { ...(x.meals || {}) }, lg = { ...(x.log || {}) }, jj = el.dataset.j; m[jj] = !m[jj]; if(m[jj]){ const r = fdMeal(d, +jj); lg[jj] = r ? { t:r.t, k:num(r.k) } : null; const b = el.getBoundingClientRect(); zConfetti(b.left + b.width / 2, b.top + b.height / 2, 12); } else delete lg[jj]; fdSaveDay(d, { meals:m, log:lg }); render(); }
+    else if(a === "fd:day"){ const c = FD.date || today(); FD.date = +el.dataset.v === 0 ? today() : addDays(c, +el.dataset.v); render(); }
+    else if(a === "fd:open"){ FD.date = d; go("fd-today"); window.scrollTo(0, 0); }
+    else if(a === "fd:tab"){ FD.tab = el.dataset.v; render(); }
+    else if(a === "fd:qx"){ fdSaveDay(d, { extra:[...(fdDay(d).extra || []), { n:el.dataset.n, k:+el.dataset.k }] }); render(); }
+    else if(a === "fd:xdel"){ const L = [...(fdDay(d).extra || [])]; L.splice(+el.dataset.i, 1); fdSaveDay(d, { extra:L }); render(); }
+    else if(a === "fd:goal") modal("Daily calorie goal", `<div class="fgrid">${field("k", "Calories a day", fdGoal(), "number", 'min="800" max="5000" step="50" inputmode="numeric"', true)}<p class="small muted full" style="margin:0">If your dietitian gave you a number, use theirs.</p></div>`, "Save", async fd => { const k = Math.round(num(fd.k)); if(k < 800) throw new Error("Enter at least 800"); FD.cfg.kcal = k; await setDoc(dref("diet", "cfg"), { kcal:k }, { merge:true }); });
+    else if(a === "fd:buy"){ const id = el.dataset.v, I = FD.shop.items, st = { ...(I[id] || {}) }; st.done = !st.done; if(el.dataset.n) st.name = el.dataset.n; if(!st.done) delete st.logged; if(st.price === undefined && FD.shop.prices[id]) st.price = FD.shop.prices[id]; I[id] = st; fdSaveShop(true); render(); }
+    else if(a === "fd:log"){
+      const I = FD.shop.items, L = Object.entries(I).filter(([, st]) => st.done && !st.logged).map(([id, st]) => ({ id, name:st.name || "item" })), price = id => num((I[id] || {}).price ?? FD.shop.prices[id]);
+      const total = L.reduce((s, x) => s + price(x.id), 0); if(!(total > 0)) { toast("Type the prices of what you bought first"); return; }
+      let rt = []; try { rt = routines(); } catch(err){}
+      const from = $("#fd_from") ? $("#fd_from").value : "";
+      const names = L.filter(x => price(x.id) > 0).map(x => x.name);
+      await addDoc(col("fin_tx"), { type:"expense", amount:total, note:clip("Groceries: " + names.join(", "), 140), category:"food", date:today(), pocketId:from, ruleId:from, planId:"", createdAt:Date.now(), src:"diet" });
+      const I2 = FD.shop.items; L.forEach(x => { I2[x.id] = { ...(I2[x.id] || {}), logged:true }; });
+      fdSaveShop(true);
+      if(FD.cfg.payFrom !== from) setDoc(dref("diet", "cfg"), { payFrom:from }, { merge:true });
+      const r = rt.find(x => x.id === from);
+      toast(`${money(total)} logged from ${r ? r.name + " pocket" : "your main balance"}`); render();
+    }
+    else if(a === "fd:round"){ if(!el.dataset.sure){ el.dataset.sure = "1"; el.textContent = "Tap again to clear all ticks"; return; } FD.shop.items = {}; fdSaveShop(true); toast("New round. Your prices are kept."); render(); }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("input", e => {
+  const t = e.target; if(!t.dataset || !t.dataset.price) return;
+  const id = t.dataset.price, v = amt(t.value), I = FD.shop.items;
+  I[id] = { ...(I[id] || {}), price:v }; FD.shop.prices[id] = v; fdSaveShop();
+});
+document.addEventListener("change", e => {
+  const t = e.target;
+  if(t.classList && t.classList.contains("fdpick") && t.value){ FD.date = t.value; render(); }
+  if(t.classList && t.classList.contains("fdcfg")){ const k = t.dataset.k; FD.cfg[k] = t.value; if(k === "start" && fdHabit()) updateDoc(dref("habits", FD_HID), { from:t.value }).catch(() => {}); setDoc(dref("diet", "cfg"), { [k]:t.value }, { merge:true }).then(() => { if(k !== "payFrom") toast("Saved"); }); render(); }
+});
+document.addEventListener("submit", e => {
+  const f = e.target; if(!f.dataset || !f.dataset.fdadd) return; e.preventDefault();
+  const d = f.dataset.fdadd, n = f.n.value.trim(), k = Math.round(num(f.k.value)); if(!n || !(k > 0)){ toast("Add the food and its calories"); return; }
+  fdSaveDay(d, { extra:[...(fdDay(d).extra || []), { n:clip(n, 40), k }] }); render();
+});
+
+/* ================= v46: meal plans you can swap each month (Excel or PDF import), edit, and log ================= */
+const SLOTS = [["b", "Breakfast"], ["l", "Lunch"], ["d", "Dinner"], ["s", "Snack"]];
+const MPC = ["fruit", "green", "egg", "grain", "pot", "milk"];
+const fwToDays = rows => rows.map(r => ({ b:r[0] ? { d:r[0][0], n:r[0][1] } : null, l:r[1] ? { d:r[1][0], n:r[1][1] } : null, d:r[2] ? { d:r[2][0], n:r[2][1] } : null }));
+const DEF_PLAN = { id:"default", name:"Dietitian plan", builtin:true, dishes:FR, days:fwToDays(FW4) };
+const MP = { list:[], loaded:false, sel:"", wk:0 };
+LIBS.xlsx = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+function mpListen(){ unsubs.push(onSnapshot(col("mealplans"), snap => { MP.list = snap.docs.map(x => ({ id:x.id, ...x.data() })); MP.loaded = true; if(S.view.startsWith("fd-") || S.view === "home") render(); })); }
+function mpAll(){ const L = MP.list, d = L.find(p => p.id === "default"); return [d ? { ...DEF_PLAN, ...d, builtin:true, edited:true } : DEF_PLAN, ...L.filter(p => p.id !== "default")]; }
+const mpGet = id => mpAll().find(p => p.id === id);
+function mpSched(){ const s = (FD.cfg.sched || []).filter(x => x && x.from && x.id).slice().sort((a, b) => a.from.localeCompare(b.from)); return s.length ? s : [{ from:fdMealStart(), id:"default" }]; }
+function fdMealAt(d){
+  let a = null; for(const x of mpSched()) if(x.from <= d) a = x;
+  if(!a) return null; const p = mpGet(a.id) || DEF_PLAN; if(!(p.days || []).length) return null;
+  const idx = dayDiff(addDays(a.from, -fdDow(a.from)), d) % p.days.length;
+  return { plan:p, idx, week:Math.floor(idx / 7) + 1, weeks:Math.ceil(p.days.length / 7), day:p.days[idx] || {}, from:a.from };
+}
+function fdMeal(d, j){
+  const x = fdDay(d); if(x.swap && x.swap[j]) return { ...x.swap[j], swapped:true };
+  const M = fdMealAt(d); if(!M) return null; const sl = M.day[SLOTS[j][0]]; if(!sl || !sl.d) return null;
+  const di = (M.plan.dishes || {})[sl.d]; return di ? { ...di, key:sl.d, n:sl.n || "", plan:M.plan.id } : null;
+}
+function fdKcal(d){ const x = fdDay(d), m = x.meals || {}, lg = x.log || {}; let k = 0; for(let j = 0; j < 4; j++) if(m[j]) k += num((lg[j] || {}).k ?? (fdMeal(d, j) || {}).k); (x.extra || []).forEach(e => k += num(e.k)); return Math.round(k); }
+const dishColor = (di, j) => di.c && MPC.includes(di.c) ? di.c : MPC[(j * 2 + String(di.t || "").length) % MPC.length];
+
+/* ---------- today's meals ---------- */
+function fdMealsCard(d){
+  const M = fdMealAt(d), x = fdDay(d), meals = x.meals || {};
+  const slots = [0, 1, 2].concat(fdMeal(d, 3) ? [3] : []);
+  if(!M && !slots.some(j => fdMeal(d, j))) return `<div class="card"><h2>Meals</h2><p class="small muted">No meal plan covers this day yet. Your plan starts ${fdDate(mpSched()[0].from)}.</p><button class="btn ghost sm" data-act="goto" data-view="fd-plans">Choose a plan</button></div>`;
+  return `<div class="card fdmeals"><div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap"><h2 style="margin:0">Meals</h2>${M ? `<span class="fdbadge">${esc(clip(M.plan.name, 26))} · week ${M.week}</span>` : ""}</div>
+    ${slots.map(j => { const l = SLOTS[j][1], r = fdMeal(d, j); if(!r) return `<div class="fdmeal none"><small>${l}</small><b>Nothing planned</b><button class="zlink" data-act="mp:swap" data-d="${d}" data-j="${j}">+ Add a meal</button></div>`; const lg = (x.log || {})[j]; return `<div class="fdmeal c-${dishColor(r, j)} ${meals[j] ? "on" : ""}"><button class="zchk ${meals[j] ? "pop" : ""}" data-act="fd:meal" data-d="${d}" data-j="${j}" aria-label="I had ${esc(r.t)}"></button><button class="fdmt" data-act="mp:recipe" data-d="${d}" data-j="${j}"><small>${l}${r.swapped ? " · swapped" : r.n ? ` · ${esc(r.n)}` : ""}</small><b>${esc(meals[j] && lg && lg.t ? lg.t : r.t)}</b></button><span class="fdk">${num(meals[j] && lg ? lg.k : r.k)}<small>kcal</small></span><button class="fdsw" data-act="mp:swap" data-d="${d}" data-j="${j}" aria-label="Swap this meal" title="Swap this meal">&#8644;</button></div>`; }).join("")}</div>`;
+}
+function fdWeekStrip(d){
+  const mon = addDays(d, -fdDow(d)), g = fdGoal();
+  const days = Array.from({ length:7 }, (_, i) => addDays(mon, i)), ks = days.map(fdKcal), max = Math.max(g * 1.15, ...ks);
+  return `<div class="card fdwk"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">This week</h2><span class="small muted">${ks.filter(Boolean).length} days logged</span></div>
+    <div class="fdbars" style="--g:${Math.round(g / max * 100)}%">${days.map((x, i) => { const k = ks[i], h = Math.round(k / max * 100), eaten = Object.values(fdDay(x).meals || {}).filter(Boolean).length; return `<button class="${x === d ? "on" : ""} ${k > g ? "over" : ""}" data-act="fd:open" data-d="${x}" title="${fdDate(x)}: ${k} kcal"><span class="fdbar"><i style="height:${h}%"></i></span><small>${["M", "T", "W", "T", "F", "S", "S"][i]}</small><em>${eaten ? "🍽".repeat(Math.min(eaten, 3)) : ""}</em></button>`; }).join("")}</div>
+    <p class="small muted" style="margin:6px 0 0">The dashed line is your ${g.toLocaleString()} kcal goal. Tap a day to open it.</p></div>`;
+}
+
+/* ---------- recipe, edit, swap ---------- */
+function mpRecipeModal(r, ctx){
+  modal(r.t, `<p class="small muted" style="margin-top:0">${r.n ? esc(r.n) + " · " : ""}About ${num(r.k)} kcal${r.swapped ? " · swapped for this day" : ""}</p>${r.p ? `<h3>Your portion</h3><p>${esc(r.p)}</p>` : ""}${(r.i || []).length ? `<h3>Ingredients for 1</h3><ul>${r.i.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(r.m || []).length ? `<h3>How to make it</h3><ol>${r.m.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}${r.tip ? `<p class="fdnote">${esc(r.tip)}</p>` : ""}
+    <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:14px">${ctx.d !== undefined ? `<button type="button" class="btn ghost sm" data-act="mp:swap" data-d="${ctx.d}" data-j="${ctx.j}">&#8644; Swap for this day</button>` : ""}${r.key && r.plan ? `<button type="button" class="btn ghost sm" data-act="mp:dedit" data-p="${esc(r.plan)}" data-v="${esc(r.key)}">&#9998; Edit this dish</button>` : ""}</div>`, null, null);
+}
+const asTip = r => ({ ...r, tip:r.tip || (r.n && r.i ? "" : ""), n:r.n });
+function mpDishFromPlan(pid, key, note){ const p = mpGet(pid); const di = p && (p.dishes || {})[key]; return di ? { ...di, tip:di.n || "", n:note || "", key, plan:pid } : null; }
+async function mpSavePlan(p, patch){
+  const base = { name:p.name, dishes:p.dishes, days:p.days, shop:p.shop || null, src:p.src || (p.builtin ? "builtin" : ""), updatedAt:Date.now() };
+  await setDoc(dref("mealplans", p.id), { ...base, ...patch }, { merge:false });
+}
+function mpDishForm(pid, key){
+  const p = mpGet(pid), di = (p.dishes || {})[key]; if(!di) return;
+  modal("Edit dish", `<div class="fgrid">${field("t", "Name", di.t, "text", "required", true)}${field("k", "Calories", num(di.k), "number", 'min="0" inputmode="numeric"')}${field("p", "Portion", di.p || "", "text", "", true)}${area("i", "Ingredients, one per line", (di.i || []).join("\n"))}${area("m", "Steps, one per line", (di.m || []).join("\n"))}${field("n", "Tip", di.n || "", "text", "", true)}<p class="small muted full" style="margin:0">This changes the dish everywhere it shows up in ${esc(p.name)}.</p></div>`, "Save", async f => {
+    const t = String(f.t || "").trim(); if(!t) throw new Error("Give the dish a name");
+    const lines = s => String(s || "").split(/\n+/).map(x => x.trim()).filter(Boolean);
+    const dishes = { ...p.dishes, [key]:{ ...di, t, k:Math.round(num(f.k)), p:String(f.p || "").trim(), i:lines(f.i), m:lines(f.m), n:String(f.n || "").trim() } };
+    await mpSavePlan(p, { dishes }); toast("Dish saved");
+  });
+}
+function mpSwapForm(d, j){
+  const M = fdMealAt(d), p = M ? M.plan : mpGet(mpSched()[0].id), seen = new Set(), opts = [];
+  Object.entries(p.dishes || {}).forEach(([k, di]) => { if(!seen.has(di.t)){ seen.add(di.t); opts.push([k, di]); } });
+  opts.sort((a, b) => a[1].t.localeCompare(b[1].t));
+  const cur = fdDay(d).swap && fdDay(d).swap[j];
+  modal(`Swap ${SLOTS[j][1].toLowerCase()} on ${fmt(d)}`, `<div class="fgrid"><div class="full"><label for="f_pick">Pick a dish from ${esc(p.name)}</label><select id="f_pick" name="pick"><option value="">Something else (type it below)</option>${opts.map(([k, di]) => `<option value="${esc(k)}">${esc(di.t)} (${num(di.k)} kcal)</option>`).join("")}</select></div>${field("t", "Or what you're having", "", "text", 'placeholder="e.g. Bole and fish" autocomplete="off"')}${field("k", "Calories", "", "number", 'min="0" inputmode="numeric" placeholder="e.g. 450"')}<p class="small muted full" style="margin:0">Only this day changes. Your plan stays the same.</p></div>${cur ? `<button type="button" class="btn ghost sm" data-act="mp:unswap" data-d="${d}" data-j="${j}" style="margin-top:10px">Undo the swap</button>` : ""}`, "Swap", async f => {
+    let r;
+    if(f.pick){ const di = p.dishes[f.pick]; r = { t:di.t, k:num(di.k), p:di.p || "", i:di.i || [], m:di.m || [], c:di.c || "" }; }
+    else { const t = String(f.t || "").trim(); if(!t) throw new Error("Pick a dish or type what you're having"); r = { t:clip(t, 60), k:Math.round(num(f.k)), c:"" }; }
+    fdSaveDay(d, { swap:{ ...(fdDay(d).swap || {}), [j]:r } }); render();
+  });
+}
+
+/* ---------- import and export ---------- */
+const slugK = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "").slice(0, 24) || "dish";
+const DAYKEY = { mon:0, tue:1, wed:2, thu:3, fri:4, sat:5, sun:6 };
+const slotOf = s => { const x = String(s || "").toLowerCase(); return /break|morn/.test(x) ? 0 : /lunch|after/.test(x) ? 1 : /din|supp|even|night/.test(x) ? 2 : /snack/.test(x) ? 3 : -1; };
+const listOf = v => Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean) : String(v || "").split(/\s*(?:;|\n|\|)\s*/).map(x => x.trim()).filter(Boolean);
+/* rows: [{week, day, slot, t, k, p, i, m, n, note}], groceries: [{week, section, item, amount, for}] */
+function mpBuild(name, rows, groc){
+  const dishes = {}, byName = {}, days = [];
+  let maxIdx = -1;
+  rows.forEach(r => {
+    const j = typeof r.slot === "number" ? r.slot : slotOf(r.slot), t = String(r.t || "").trim(); if(j < 0 || !t) return;
+    let idx; const dn = String(r.day ?? "").trim().toLowerCase(), dnum = parseInt(dn, 10);
+    if(!isNaN(dnum) && dnum > 7) idx = dnum - 1;
+    else { const w = Math.max(1, parseInt(r.week, 10) || 1), dw = !isNaN(dnum) ? dnum - 1 : DAYKEY[dn.slice(0, 3)]; if(dw === undefined || dw < 0 || dw > 6) return; idx = (w - 1) * 7 + dw; }
+    let key = byName[t.toLowerCase()];
+    if(!key){ key = slugK(t); let n = 2; while(dishes[key]) key = slugK(t) + n++; byName[t.toLowerCase()] = key; dishes[key] = { t:clip(t, 70), k:Math.round(num(r.k)), p:String(r.p || "").trim(), i:listOf(r.i), m:listOf(r.m), n:String(r.n || "").trim(), c:MPC.includes(r.c) ? r.c : "" }; }
+    else { const di = dishes[key]; if(!di.k && num(r.k)) di.k = Math.round(num(r.k)); if(!di.i.length) di.i = listOf(r.i); if(!di.m.length) di.m = listOf(r.m); if(!di.p) di.p = String(r.p || "").trim(); }
+    while(days.length <= idx) days.push({});
+    days[idx][SLOTS[j][0]] = { d:key, n:String(r.note || "").trim() };
+    maxIdx = Math.max(maxIdx, idx);
+  });
+  if(maxIdx < 0) throw new Error("I couldn't find any meals. Check the file has Day, Meal and Dish columns.");
+  const len = Math.ceil((maxIdx + 1) / 7) * 7; while(days.length < len) days.push({});
+  const clean = days.map(x => ({ b:x.b || null, l:x.l || null, d:x.d || null, s:x.s || null }));
+  let shop = null;
+  if((groc || []).length){
+    const tabs = {};
+    groc.forEach(g => { const it = String(g.item || "").trim(); if(!it) return; const w = String(g.week || "").trim().toLowerCase(), wn = parseInt(w, 10); const k = !isNaN(wn) ? "w" + (wn - 1) : "once"; const sec = String(g.section || "Shopping").trim() || "Shopping"; tabs[k] = tabs[k] || {}; (tabs[k][sec] = tabs[k][sec] || []).push({ it:clip(it, 60), amt:String(g.amount || "").trim(), for:String(g.for || "").trim() }); });
+    shop = { tabs:Object.keys(tabs).sort((a, b) => a === "once" ? -1 : b === "once" ? 1 : a.localeCompare(b, undefined, { numeric:true })).map(k => ({ k, name:k === "once" ? "Buy once" : "Week " + (+k.slice(1) + 1), secs:tabs[k] })) };
+  }
+  return { name:clip(name || "My meal plan", 60), dishes, days:clean, shop };
+}
+function mpAutoShop(p){ // no grocery list in the file: list each week's ingredients
+  const weeks = Math.ceil(p.days.length / 7), tabs = [];
+  for(let w = 0; w < weeks; w++){
+    const cnt = {}, used = {};
+    p.days.slice(w * 7, w * 7 + 7).forEach(day => SLOTS.forEach(([s]) => { const sl = day[s]; const di = sl && p.dishes[sl.d]; if(!di) return; (di.i || []).forEach(ing => { const k = ing.toLowerCase(); cnt[k] = cnt[k] || { it:ing, n:0, f:new Set() }; cnt[k].n++; cnt[k].f.add(di.t); }); }));
+    const L = Object.values(cnt).map(x => ({ it:clip(x.it, 60), amt:x.n > 1 ? `For ${x.n} meals` : "For 1 meal", for:[...x.f].slice(0, 3).join(", ") }));
+    if(L.length) tabs.push({ k:"w" + w, name:"Week " + (w + 1), secs:{ "Ingredients":L } });
+  }
+  return { tabs, auto:true };
+}
+async function mpReadExcel(file){
+  await libLoad("xlsx"); const X = window.XLSX, wb = X.read(await file.arrayBuffer(), { type:"array" });
+  const norm = o => { const r = {}; Object.entries(o).forEach(([k, v]) => r[String(k).trim().toLowerCase()] = v); return r; };
+  const pick = (r, ...keys) => { for(const k of keys){ const f = Object.keys(r).find(x => x === k || x.startsWith(k)); if(f !== undefined && r[f] !== "") return r[f]; } return ""; };
+  const mealsName = wb.SheetNames.find(n => /meal|plan|menu/i.test(n)) || wb.SheetNames[0];
+  const rows = X.utils.sheet_to_json(wb.Sheets[mealsName], { defval:"" }).map(norm).map(r => ({ week:pick(r, "week", "wk"), day:pick(r, "day"), slot:pick(r, "meal", "slot", "time"), t:pick(r, "dish", "food", "menu", "name"), k:pick(r, "calories", "kcal", "cal"), p:pick(r, "portion", "serving"), i:pick(r, "ingredients", "ingredient"), m:pick(r, "method", "steps", "recipe", "how"), n:pick(r, "tip"), note:pick(r, "note", "prep", "cook"), c:pick(r, "colour", "color") }));
+  const gName = wb.SheetNames.find(n => /grocer|shop|market/i.test(n));
+  const groc = gName ? X.utils.sheet_to_json(wb.Sheets[gName], { defval:"" }).map(norm).map(r => ({ week:pick(r, "week"), section:pick(r, "section", "category", "type"), item:pick(r, "item", "name", "food"), amount:pick(r, "amount", "quantity", "qty"), for:pick(r, "for", "use", "note") })) : [];
+  return mpBuild(file.name.replace(/\.(xlsx|xls|csv)$/i, "").replace(/[_-]+/g, " "), rows, groc);
+}
+async function mpReadPdf(file){
+  if(!(typeof aiReady === "function" && aiReady())) throw new Error("Reading a PDF needs the assistant. Add your Groq or Claude key in Settings, or upload the plan as an Excel file instead.");
+  const P = await pdfLib(), doc2 = await P.getDocument({ data:await file.arrayBuffer() }).promise; let txt = "";
+  for(let i = 1; i <= Math.min(doc2.numPages, 30); i++){ const pg = await doc2.getPage(i), tc = await pg.getTextContent(); txt += tc.items.map(x => x.str + (x.hasEOL ? "\n" : " ")).join("") + "\n\n"; }
+  doc2.destroy(); txt = txt.replace(/[ \t]+/g, " ").trim();
+  if(txt.length < 40) throw new Error("That PDF has no text I can read (it may be a scanned picture). Ask Claude in chat to turn it into an Excel plan, then upload that.");
+  const j = await agAsk(`You turn a meal plan document into JSON for a meal tracking app. Use ONLY the meals in the document. Keep every text short.
+JSON shape: {"name":"short plan name","rows":[{"week":1,"day":"Monday","meal":"Breakfast|Lunch|Dinner|Snack","dish":"dish name","note":"cook-ahead note or empty"}],"dishes":{"dish name":{"kcal":number,"portion":"","ingredients":["..."],"steps":["..."],"tip":""}},"groceries":[{"week":"once or 1,2..","section":"Protein|Vegetables|Fruit|Staples","item":"","amount":"","for":""}]}
+Rules: one row per meal per day. If the document has no weeks, lay the meals out Monday to Sunday for as many weeks as it implies (max 6). If calories are missing, estimate them for the stated portion. Dish names in rows must match keys in "dishes". Leave groceries empty if the document has no shopping list.`, `DOCUMENT:\n${txt.slice(0, 24000)}`);
+  const D = j.dishes || {}, rows = (j.rows || []).map(r => { const di = D[r.dish] || {}; return { week:r.week, day:r.day, slot:r.meal, t:r.dish, k:di.kcal, p:di.portion, i:di.ingredients, m:di.steps, n:di.tip, note:r.note }; });
+  return mpBuild(j.name || file.name.replace(/\.pdf$/i, ""), rows, j.groceries || []);
+}
+function mpNextMonth(){ const t = parse(today()); return ymd(new Date(t.getFullYear(), t.getMonth() + 1, 1)); }
+function mpConfirm(plan, src){
+  const nd = Object.keys(plan.dishes).length, nw = Math.ceil(plan.days.length / 7);
+  MP.pending = { ...plan, src };
+  modal("New meal plan", `<p style="margin-top:0">I found <b>${nd} dishes</b> over <b>${nw} week${nw === 1 ? "" : "s"}</b>${plan.shop ? ", with a grocery list" : ". There's no grocery list, so I'll list each week's ingredients for you"}.</p>
+    <div class="fgrid">${field("name", "Plan name", plan.name, "text", "required", true)}<div><label for="f_from">Start using it on</label><input type="date" id="f_from" name="from" value="${mpNextMonth()}"></div>${chk("only", "Just save it, I'll schedule it later")}</div>
+    <div class="mpprev">${plan.days.slice(0, 7).map((day, i) => `<div><b>${DAYN[i].slice(0, 3)}</b>${SLOTS.map(([s]) => day[s] ? `<span>${esc(clip(plan.dishes[day[s].d].t, 28))}</span>` : "").join("")}</div>`).join("")}</div>`, "Save plan", async f => {
+    const P = MP.pending; if(!P) return;
+    const data = { name:clip(String(f.name || P.name).trim() || "My meal plan", 60), dishes:P.dishes, days:P.days, shop:P.shop || mpAutoShop(P), src:P.src, createdAt:Date.now(), updatedAt:Date.now() };
+    const ref = await addDoc(col("mealplans"), data);
+    if(!f.only && f.from){ const sch = mpSched().filter(x => x.from !== f.from); sch.push({ from:f.from, id:ref.id }); await setDoc(dref("diet", "cfg"), { sched:sch }, { merge:true }); FD.cfg.sched = sch; toast(`${data.name} starts ${fmt(f.from)}`); }
+    else toast(`${data.name} saved`);
+    MP.pending = null;
+  });
+}
+async function mpExport(p){
+  await libLoad("xlsx"); const X = window.XLSX, wb = X.utils.book_new();
+  const rows = [];
+  p.days.forEach((day, idx) => SLOTS.forEach(([s, l]) => { const sl = day[s]; const di = sl && p.dishes[sl.d]; if(!di) return; rows.push({ Week:Math.floor(idx / 7) + 1, Day:DAYN[idx % 7], Meal:l, Dish:di.t, Note:sl.n || "", Calories:num(di.k), Portion:di.p || "", Ingredients:(di.i || []).join("; "), Method:(di.m || []).join("; "), Tip:di.n || "" }); }));
+  X.utils.book_append_sheet(wb, X.utils.json_to_sheet(rows), "Meals");
+  const g = [];
+  if(p.builtin){ fdStaples().forEach(x => g.push({ Week:"Once", Section:"Staples", Item:x[0], Amount:x[1], For:x[2] })); FDF.forEach((w, i) => Object.entries(w).forEach(([sec, L]) => L.forEach(x => g.push({ Week:i + 1, Section:sec, Item:x[0], Amount:x[1], For:x[2] })))); }
+  else ((p.shop || {}).tabs || []).forEach(t => Object.entries(t.secs).forEach(([sec, L]) => L.forEach(x => g.push({ Week:t.k === "once" ? "Once" : +t.k.slice(1) + 1, Section:sec, Item:x.it, Amount:x.amt, For:x.for }))));
+  X.utils.book_append_sheet(wb, X.utils.json_to_sheet(g.length ? g : [{ Week:"", Section:"", Item:"", Amount:"", For:"" }]), "Groceries");
+  X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet([["How to make a new plan"], ["Meals sheet: one row per meal. Week (1, 2...), Day (Monday...), Meal (Breakfast, Lunch, Dinner or Snack), Dish, Calories."], ["Portion, Ingredients and Method are optional. Separate ingredients and steps with ; (semicolons)."], ["Note is the small line, like 'Cook 2 portions'. A dish only needs its details on its first row."], ["Groceries sheet is optional: Week (Once, 1, 2...), Section, Item, Amount, For."], ["Upload the file in your app under Diet, Plans, Add a plan."]]), "How to use");
+  X.writeFile(wb, `${p.name.replace(/[^\w\- ]+/g, "").trim() || "meal plan"}.xlsx`);
+}
+
+/* ---------- views: plans, meal board, groceries ---------- */
+function viewFDPlans(){
+  const td = today(), sch = mpSched(), act = fdMealAt(td), plans = mpAll();
+  const months = Array.from({ length:6 }, (_, i) => { const t = parse(td), m = new Date(t.getFullYear(), t.getMonth() + i, 1), k = ymd(m); const at = fdMealAt(k) || fdMealAt(addDays(k, 14)); return { k, label:m.toLocaleDateString("en-GB", { month:"short" }), name:at ? at.plan.name : "No plan" }; });
+  return `<div class="hero fdhero"><span class="stick">Meal plans</span><h1>Plan your table</h1><p class="sub">${act ? `You're on ${esc(act.plan.name)}, week ${act.week}.` : `Your first plan starts ${fdDate(sch[0].from)}.`} Switch plans each month, edit any dish, or bring in a new plan from Excel or PDF.</p></div>
+  <div class="mpmonths">${months.map(m => `<div><small>${m.label}</small><b>${esc(clip(m.name, 22))}</b></div>`).join("")}</div>
+  <div class="fdgrid">
+    <div class="card"><h2>When each plan runs</h2>${sch.map((x, i) => { const p = mpGet(x.id); return `<div class="mpsch"><div><small>From ${fdDate(x.from)}</small><b>${esc(p ? p.name : "Deleted plan")}</b></div><button class="icon" data-act="mp:schedit" data-v="${i}" aria-label="Change">&#9998;</button>${sch.length > 1 ? `<button class="icon" data-act="mp:schdel" data-v="${i}" aria-label="Remove">&times;</button>` : ""}</div>`; }).join("")}
+      <button class="btn accent" data-act="mp:schadd" style="margin-top:10px">Switch plan on a date</button><p class="small muted" style="margin:8px 0 0">A plan starts on the Monday of the week you pick and repeats until the next switch.</p></div>
+    <div class="card"><h2>Add a plan</h2><p class="small muted" style="margin-top:0">Upload an Excel or CSV sheet, or a PDF from your dietitian. The app pulls out every meal and builds the plan.</p>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><label class="btn accent" style="cursor:pointer">Excel or CSV<input type="file" accept=".xlsx,.xls,.csv" data-mpfile="xlsx" hidden></label><label class="btn" style="cursor:pointer">PDF<input type="file" accept=".pdf,application/pdf" data-mpfile="pdf" hidden></label><button class="btn ghost" data-act="mp:export" data-v="default">Get the Excel template</button></div>
+      <p class="small muted" style="margin:10px 0 0">PDFs are read by your assistant (Groq or Claude key in Settings). For the neatest result, ask Claude in chat to plan next month as an Excel file in the template's format, then upload it here.</p></div>
+    <div class="card" style="grid-column:1/-1"><h2>Your plans</h2><div class="mplist">${plans.map(p => { const nd = Object.keys(p.dishes || {}).length, nw = Math.ceil((p.days || []).length / 7), using = act && act.plan.id === p.id; return `<div class="mplan ${using ? "on" : ""}"><div><b>${esc(p.name)}</b><small>${nw} week${nw === 1 ? "" : "s"} · ${nd} dishes${p.builtin ? (p.edited ? " · edited" : " · from your dietitian") : p.src === "pdf" ? " · from a PDF" : " · from Excel"}${using ? " · in use now" : ""}</small></div><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" data-act="mp:open" data-v="${esc(p.id)}">Open</button><button class="btn ghost sm" data-act="mp:export" data-v="${esc(p.id)}">Excel</button><button class="btn ghost sm" data-act="mp:rename" data-v="${esc(p.id)}">Rename</button>${p.builtin ? (p.edited ? `<button class="btn ghost sm" data-act="mp:reset">Undo my edits</button>` : "") : `<button class="btn ghost sm" data-act="mp:del" data-v="${esc(p.id)}">Delete</button>`}</div></div>`; }).join("")}</div></div></div>`;
+}
+function viewFDPlan(){
+  const td = today(), act = fdMealAt(td), pid = MP.sel || (act ? act.plan.id : mpSched()[0].id), p = mpGet(pid) || DEF_PLAN;
+  const weeks = Math.max(1, Math.ceil(p.days.length / 7)), cur = act && act.plan.id === p.id ? act.week - 1 : -1;
+  const wk = Math.min(MP.wkSet ? MP.wk : (cur >= 0 ? cur : 0), weeks - 1);
+  return `<div class="hero fdhero"><span class="stick">Meals</span><h1>${esc(p.name)}</h1><p class="sub">Tap a meal for its portion and recipe, or to edit the dish. The small line tells you when to cook ahead.</p>
+    ${mpAll().length > 1 ? `<select class="mppick" aria-label="Which plan">${mpAll().map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
+  <div class="seg">${Array.from({ length:weeks }, (_, w) => `<button class="${wk === w ? "on" : ""}" data-act="mp:wk" data-v="${w}">Week ${w + 1}${cur === w ? " · now" : ""}</button>`).join("")}</div>
+  <div class="fdboard">${DAYN.map((dn, i) => { const idx = wk * 7 + i, day = p.days[idx] || {}, isT = act && act.plan.id === p.id && act.idx === idx; return `<div class="card fdday ${isT ? "td" : ""}"><h3>${dn}${isT ? " · today" : ""}</h3>${SLOTS.map(([s, l], j) => { const sl = day[s], di = sl && p.dishes[sl.d]; if(!di) return j < 3 ? `<div class="fdtile none"><small>${l}</small><b>Nothing planned</b></div>` : ""; return `<button class="fdtile c-${dishColor(di, j)}" data-act="mp:precipe" data-p="${esc(p.id)}" data-v="${esc(sl.d)}" data-n="${esc(sl.n || "")}"><small>${l} · ${num(di.k)} kcal</small><b>${esc(di.t)}</b>${sl.n ? `<i>${esc(sl.n)}</i>` : ""}</button>`; }).join("")}</div>`; }).join("")}</div>
+  <p class="small muted">Lunch for work: carry it cold and heat it once until steaming. Eat cooked food within 3 days, and freeze later portions if your light is unreliable.</p>`;
+}
+function mpShopTabs(p){
+  if(p.builtin) return [["staples", "Buy once", { Staples:fdStaples().map(x => ({ it:x[0], amt:x[1], for:x[2] })) }], ...FDF.map((w, i) => ["w" + i, "Week " + (i + 1), Object.fromEntries(Object.entries(w).map(([k, L]) => [k, L.map(x => ({ it:x[0], amt:x[1], for:x[2] }))]))])];
+  const sh = p.shop && (p.shop.tabs || []).length ? p.shop : mpAutoShop(p); return (sh.tabs || []).map(t => [t.k, t.name, t.secs]);
+}
+const mpItemId = (p, tab, sec, i) => p.builtin ? (tab === "staples" ? `s${i}` : `${tab}-${sec.slice(0, 3)}-${i}`) : `${p.id}~${tab}~${sec.slice(0, 6)}~${i}`;
+function viewFDShop(){
+  const td = today(), act = fdMealAt(td), pid = MP.shopSel || (act ? act.plan.id : mpSched()[0].id), p = mpGet(pid) || DEF_PLAN;
+  const tabs = mpShopTabs(p), curTab = act && act.plan.id === p.id ? "w" + (act.week - 1) : "";
+  const tab = (tabs.find(t => t[0] === FD.tab) || tabs.find(t => t[0] === curTab) || tabs[0] || [""])[0];
+  const I = FD.shop.items || {}, P = FD.shop.prices || {}, price = id => num((I[id] || {}).price ?? P[id]);
+  const done = Object.entries(I).filter(([, s]) => s.done), unlogged = done.filter(([, s]) => !s.logged), logged = done.filter(([, s]) => s.logged);
+  const sumE = L => L.reduce((s, [id]) => s + price(id), 0);
+  const T = tabs.find(t => t[0] === tab), tabIds = T ? Object.entries(T[2]).flatMap(([sec, L]) => L.map((_, i) => mpItemId(p, tab, sec, i))) : [];
+  let rt = []; try { rt = routines(); } catch(e){}
+  const from = FD.cfg.payFrom !== undefined ? FD.cfg.payFrom : ((rt.find(r => /food|grocer|feed|chop/i.test(r.name + " " + (r.category || ""))) || {}).id || "");
+  return `<div class="hero fdhero"><span class="stick">Groceries</span><h1>Shopping list</h1><p class="sub">Tick what you buy and type what it cost. When you're done shopping, log it and it comes out of your money.</p>
+    ${mpAll().length > 1 ? `<select class="mppick" data-shop="1" aria-label="Which plan">${mpAll().map(x => `<option value="${esc(x.id)}" ${x.id === p.id ? "selected" : ""}>${esc(x.name)}</option>`).join("")}</select>` : ""}</div>
+  <div class="card fdtot"><div><small>Planned for this list</small><b>${money(tabIds.reduce((s, id) => s + price(id), 0))}</b></div><div><small>Bought, not logged yet</small><b>${money(sumE(unlogged))}</b></div><div><small>Already logged</small><b>${money(sumE(logged))}</b></div>
+    <div class="fdpay"><label for="fd_from">Take it from</label><select id="fd_from" class="fdcfg" data-k="payFrom"><option value="">Main balance</option>${rt.map(r => { let bal = ""; try { bal = ` (${money(pocketState(r).bal)})`; } catch(e){} return `<option value="${esc(r.id)}" ${from === r.id ? "selected" : ""}>${esc(r.name)} pocket${bal}</option>`; }).join("")}</select>
+    <button class="btn accent" data-act="fd:log" ${sumE(unlogged) > 0 ? "" : "disabled"}>Log ${money(sumE(unlogged))} spent</button></div></div>
+  <div class="seg">${tabs.map(([k, l]) => `<button class="${tab === k ? "on" : ""}" data-act="fd:tab" data-v="${esc(k)}">${esc(l)}${k === curTab ? " · now" : ""}</button>`).join("")}</div>
+  ${T ? `<div class="fdshop">${Object.entries(T[2]).map(([sec, items]) => `<div class="card"><h2>${esc(sec)}</h2>${items.map((it, i) => { const id = mpItemId(p, tab, sec, i), st = I[id] || {}; return `<div class="fdit ${st.done ? "on" : ""}"><button class="zchk ${st.done ? "pop" : ""}" data-act="fd:buy" data-v="${esc(id)}" data-n="${esc(it.it)}" aria-label="Bought ${esc(it.it)}"></button><div class="fdin2"><b>${esc(it.it)}</b> <em>${esc(it.amt || "")}</em>${it.for ? `<span>${esc(it.for)}</span>` : ""}${st.logged ? `<small class="fdlog">Logged</small>` : ""}</div><label class="fdprice"><span>${esc(MC().currency)}</span><input class="fdin" inputmode="numeric" data-price="${esc(id)}" value="${price(id) || ""}" placeholder="0" aria-label="Price of ${esc(it.it)}"></label></div>`; }).join("")}</div>`).join("")}</div>` : `<div class="card empty">This plan has no grocery list.</div>`}
+  <div class="row" style="gap:8px;margin-top:6px"><button class="btn ghost" data-act="fd:round">Start a new shopping round</button><span class="small muted">Clears the ticks and keeps your prices for next time.</span></div>`;
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act^='mp:']"); if(!el) return;
+  const a = el.dataset.act, v = el.dataset.v, d = el.dataset.d, j = +el.dataset.j;
+  try {
+    if(a === "mp:recipe"){ const r = fdMeal(d, j); if(r) mpRecipeModal({ ...r, tip:r.swapped ? "" : ((r.key && (mpGet(r.plan) || {}).dishes || {})[r.key] || {}).n }, { d, j }); }
+    else if(a === "mp:precipe"){ const r = mpDishFromPlan(el.dataset.p, v, el.dataset.n); if(r) mpRecipeModal(r, {}); }
+    else if(a === "mp:dedit"){ closeModal(); setTimeout(() => mpDishForm(el.dataset.p, v), 60); }
+    else if(a === "mp:swap"){ closeModal(); setTimeout(() => mpSwapForm(d, j), 60); }
+    else if(a === "mp:unswap"){ const sw = { ...(fdDay(d).swap || {}) }; delete sw[j]; fdSaveDay(d, { swap:sw }); closeModal(); render(); }
+    else if(a === "mp:wk"){ MP.wk = +v; MP.wkSet = true; render(); }
+    else if(a === "mp:open"){ MP.sel = v; MP.wkSet = false; go("fd-plan"); }
+    else if(a === "mp:export"){ toast("Making your Excel file..."); await mpExport(mpGet(v) || DEF_PLAN); }
+    else if(a === "mp:rename"){ const p = mpGet(v); modal("Rename plan", `<div class="fgrid">${field("n", "Name", p.name, "text", "required", true)}</div>`, "Save", async f => { await mpSavePlan(p, { name:clip(String(f.n).trim() || p.name, 60) }); }); }
+    else if(a === "mp:reset"){ if(!el.dataset.sure){ el.dataset.sure = "1"; el.textContent = "Tap again to undo all edits"; return; } await deleteDoc(dref("mealplans", "default")); toast("Back to your dietitian's plan"); }
+    else if(a === "mp:del"){ if(!el.dataset.sure){ el.dataset.sure = "1"; el.textContent = "Tap again to delete"; return; } const sch = mpSched().filter(x => x.id !== v); await setDoc(dref("diet", "cfg"), { sched:sch.length ? sch : [{ from:fdMealStart(), id:"default" }] }, { merge:true }); await deleteDoc(dref("mealplans", v)); toast("Plan deleted"); }
+    else if(a === "mp:schadd" || a === "mp:schedit"){
+      const sch = mpSched(), cur = a === "mp:schedit" ? sch[+v] : { from:mpNextMonth(), id:(mpAll()[1] || mpAll()[0]).id };
+      modal(a === "mp:schadd" ? "Switch plan" : "Change this switch", `<div class="fgrid"><div class="full"><label for="f_id">Plan</label><select id="f_id" name="id">${mpAll().map(p => `<option value="${esc(p.id)}" ${p.id === cur.id ? "selected" : ""}>${esc(p.name)}</option>`).join("")}</select></div><div><label for="f_from">From</label><input type="date" id="f_from" name="from" value="${cur.from}" required></div><p class="small muted full" style="margin:0">Tip: pick the 1st of a month to change plans monthly.</p></div>`, "Save", async f => {
+        if(!f.from) throw new Error("Pick a date");
+        let L = mpSched().slice(); if(a === "mp:schedit") L.splice(+v, 1);
+        L = L.filter(x => x.from !== f.from); L.push({ from:f.from, id:f.id });
+        await setDoc(dref("diet", "cfg"), { sched:L }, { merge:true }); FD.cfg.sched = L; toast(`${(mpGet(f.id) || {}).name} from ${fmt(f.from)}`);
+      });
+    }
+    else if(a === "mp:schdel"){ const L = mpSched().slice(); L.splice(+v, 1); await setDoc(dref("diet", "cfg"), { sched:L }, { merge:true }); FD.cfg.sched = L; render(); }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target;
+  if(t.classList && t.classList.contains("mppick")){ if(t.dataset.shop){ MP.shopSel = t.value; FD.tab = ""; } else { MP.sel = t.value; MP.wkSet = false; } render(); }
+  if(t.dataset && t.dataset.mpfile && t.files[0]){
+    const f = t.files[0]; t.value = "";
+    try { toast(t.dataset.mpfile === "pdf" ? "Reading your PDF. This can take a minute..." : "Reading your sheet..."); const plan = t.dataset.mpfile === "pdf" ? await mpReadPdf(f) : await mpReadExcel(f); mpConfirm(plan, t.dataset.mpfile); }
+    catch(err){ toast(err.message || "Couldn't read that file"); }
+  }
+});
+
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home"];
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -6789,9 +7389,9 @@ function draw(){
   { const jed = document.querySelector(".jed"); if(jed){ if(S.view === "l-thoughts" && JT.open === jed.dataset.jed && document.activeElement === jed) return; jFlush(); } }
   const space = S.view === "settings" || S.view.startsWith("quick") ? (S.space || "work") : spaceOf(S.view);
   document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-") || S.view.startsWith("mb-"));
-  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists"); document.body.classList.toggle("sp-journal", space === "journal"); document.body.classList.toggle("sp-library", space === "library");
+  S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists"); document.body.classList.toggle("sp-journal", space === "journal"); document.body.classList.toggle("sp-library", space === "library"); document.body.classList.toggle("sp-diet", space === "diet");
   mdApply(space); pinQueue();
-  if(S.view !== "settings" && S.view !== "home") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
+  if(S.view !== "settings" && S.view !== "home") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "diet" ? "lastDiet" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
   document.querySelectorAll(".space button").forEach(b => b.classList.toggle("on", b.dataset.space === space));
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
@@ -6801,7 +7401,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "fd-today":viewFDToday, "fd-fit":viewFDFit, "fd-plan":viewFDPlan, "fd-plans":viewFDPlans, "fd-shop":viewFDShop, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -8611,7 +9211,7 @@ document.addEventListener("click", async e => {
   if(el.closest("#modal")) closeModal();
   try {
     switch(act){
-      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : sp === "trends" ? (S.lastTrends || "t-deck") : sp === "skills" ? (S.lastSkills || "s-plan") : sp === "personal" ? (S.lastPersonal || "p-home") : sp === "lists" ? (S.lastLists || "l-all") : sp === "journal" ? (S.lastJournal || "j-today") : sp === "library" ? (S.lastLibrary || "bk-shelf") : (S.lastWork || "dashboard")); break; }
+      case "space": { const sp = el.dataset.space; go(sp === "money" ? (S.lastMoney || "m-today") : sp === "content" ? (S.lastContent || "c-today") : sp === "year" ? (S.lastYear || "y-home") : sp === "trends" ? (S.lastTrends || "t-deck") : sp === "skills" ? (S.lastSkills || "s-plan") : sp === "personal" ? (S.lastPersonal || "p-home") : sp === "lists" ? (S.lastLists || "l-all") : sp === "journal" ? (S.lastJournal || "j-today") : sp === "library" ? (S.lastLibrary || "bk-shelf") : sp === "diet" ? (S.lastDiet || "fd-today") : (S.lastWork || "dashboard")); break; }
       case "c:import": importContent(); break;
       case "c:new": cEdit(); break;
       case "c:open": if(!CT.justDragged) cOpen(item()); break;
