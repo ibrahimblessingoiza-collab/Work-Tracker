@@ -3462,6 +3462,101 @@ html.dark .mplan.on{background:#3A2434}
 .mpprev b{width:38px}
 .mpprev span{background:var(--paper2);border-radius:999px;padding:2px 9px}
 
+/* v47: skincare, toiletries, extra money, goals, jobs */
+.lfseg{flex-wrap:wrap}
+.chip.skover{box-shadow:inset 0 0 0 2px var(--plum)}
+.skmonth h2{font-size:18px}
+.skdue{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1.5px dashed var(--line)}
+.skdue span:first-child{display:flex;flex-direction:column;min-width:0}
+.skdue small{color:var(--muted);font-weight:700}
+.skdue.done b{text-decoration:line-through;opacity:.7}
+.skrow{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1.5px dashed var(--line)}
+.skrow:first-of-type{border-top:0}
+.skmain{cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.skmain span{font-weight:700;font-size:14px}
+.skmain small{color:var(--muted);font-weight:700;font-size:12px}
+.skmain small b{color:var(--ink)}
+.skst{display:flex;gap:6px;flex-wrap:wrap}
+.skst button{border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;cursor:pointer}
+.skst button.on{border-color:var(--ink)}
+.skst button.st-have{background:var(--zmint2,#E8F4DE)}
+.skst button.st-low{background:var(--zbutter2,#FFF2C4)}
+.skst button.st-out{background:var(--zpeach,#F8D5BC)}
+.tllist{display:flex;flex-direction:column}
+.tlrow{display:grid;grid-template-columns:30px 1fr 92px 86px;gap:8px;align-items:center;padding:8px 0;border-top:1.5px dashed var(--line)}
+.tlrow:not(.on){opacity:.55}
+.tlrow.done .tln b{text-decoration:line-through}
+.tln{cursor:pointer;display:flex;flex-direction:column;min-width:0}
+.tln small{color:var(--muted);font-weight:700;font-size:12px}
+.tlp{width:100%;min-height:36px!important;padding:6px 8px!important;font-weight:800;text-align:right}
+.tlb{border:1.5px solid var(--edge);background:var(--white);color:var(--ink);border-radius:99px;padding:6px 8px;font-size:12px;font-weight:800;cursor:pointer}
+.tlb.on{background:var(--zmint2,#E8F4DE);border-color:var(--ink)}
+.excard{margin:14px 0;border:2px solid var(--edge)}
+.exsplit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.exsplit>div{background:var(--soft2);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.exsplit span{font-size:12px;font-weight:800;color:var(--muted)}
+.exsplit b{font-size:17px}
+.exsplit small{font-size:12px;color:var(--muted);font-weight:700}
+.exsplit.plan b{opacity:.75}
+.glnow{border:2px solid var(--edge)}
+.glgrp{margin-top:10px}
+.glgrp>b{display:block;font-size:14px;margin-bottom:2px}
+.glst{display:flex;align-items:center;gap:10px;padding:6px 0}
+.glst span{flex:1;font-weight:700;font-size:14px}
+.glst.done span{text-decoration:line-through;opacity:.6}
+.glst .vx{opacity:.35}
+.glgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.glcard h3{margin:2px 0 0;font-size:18px;cursor:pointer}
+.glem{font-size:24px}
+.gllive{font-weight:800;font-size:13px;background:var(--soft2);border-radius:12px;padding:8px 10px;margin:0 0 8px}
+.glqs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.glqs div{background:var(--soft2);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.glqs div.now{box-shadow:inset 0 0 0 2px var(--ink)}
+.glqs span{font-size:11px;font-weight:900;color:var(--muted)}
+.glqs b{font-size:12px;line-height:1.25}
+.glm{display:flex;align-items:center;gap:8px}
+.glm>em{font-style:normal;font-size:11px;font-weight:900;color:var(--muted);width:52px;flex:none}
+.glm .glst{flex:1}
+.jbbar{display:flex;gap:8px;align-items:center}
+.jbbar input{flex:1}
+.jblist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.jbcard{background:var(--white);border:1.5px solid var(--edge);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.jbt{display:flex;flex-direction:column;gap:3px}
+.jbt span{font-size:13px;color:var(--muted);font-weight:700}
+.jbmeta{display:flex;gap:6px;flex-wrap:wrap}
+.pill.jbok{background:var(--zmint2,#E8F4DE)}
+.pill.jbpay{background:var(--zbutter2,#FFF2C4)}
+.jbst{width:auto!important;min-height:34px!important;padding:4px 10px!important;font-weight:800}
+.jbchart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:170px;align-items:end;margin-top:12px}
+.jbchart>div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%}
+.jbb{position:relative;flex:1;width:100%;background:var(--soft2);border-radius:10px;overflow:hidden;display:flex;align-items:flex-end}
+.jbb i{display:block;width:100%;background:var(--zlilac,#D7C4F6);border-radius:10px 10px 0 0}
+.jbb em{position:absolute;left:0;right:0;border-top:2px dashed var(--ink)}
+.jbchart small{font-weight:900;font-size:11px}
+.jbchart .now small{text-decoration:underline}
+.jbrows{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.jbrow{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--soft2);border:0;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.jbrow span{font-size:13px;font-weight:700}
+.jbrow small{font-size:12px;color:var(--muted)}
+@media (max-width:700px){
+  .exsplit{grid-template-columns:1fr 1fr}
+  .tlrow{grid-template-columns:28px 1fr 78px;row-gap:4px}
+  .tlrow .tlb{grid-column:2/4;justify-self:start}
+  .glqs{grid-template-columns:1fr 1fr}
+  .glgrid,.jblist{grid-template-columns:1fr}
+}
+.skst .skadd,.skst .skon{border-style:dashed}
+.skst .skon{background:var(--zlilac2,#F0E8FD);border-style:solid;border-color:var(--ink)}
+.pgbox{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft2);border:1.5px dashed var(--edge);border-radius:16px;padding:12px 14px;margin-top:14px}
+.pgbox.on{border-style:solid}
+.pgbox>div:first-child{display:flex;flex-direction:column;gap:2px}
+.pgbox span{font-size:13px;font-weight:600;color:var(--muted)}
+.pgbadge{position:absolute;left:8px;bottom:34px;background:var(--white);color:var(--ink);border-radius:99px;padding:3px 8px;font-size:11px;font-weight:900;box-shadow:var(--pop)}
+@media (max-width:700px){
+  .skdue{flex-wrap:wrap}
+  .skdue>span:first-child{flex:1 1 100%}
+  .skdue>span.row{flex-wrap:wrap!important}
+}
 </style>
 </head>
 <body>
@@ -3508,6 +3603,7 @@ html.dark .mplan.on{background:#3A2434}
     <button class="nav only-content" data-view="c-clients"><span>Clients</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-home"><span>Overview</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-quarters"><span>Quarters</span><span class="dot"></span></button>
+    <button class="nav only-year" data-view="y-goals"><span>Goals</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-vision"><span>Vision</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-boards"><span>Boards</span><span class="dot"></span></button>
     <button class="nav only-year" data-view="y-month"><span>Months</span><span class="dot"></span></button>
@@ -3689,7 +3785,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(dref("settings", "body"), snap => { BODY.cfg = snap.exists() ? snap.data() : {}; if(["p-weight", "p-cycle"].includes(S.view)) render(); }));
   unsubs.push(onSnapshot(col("jots"), snap => { JT.lists = snap.docs.map(d => ({ id:d.id, ...d.data() })); JT.loaded = true; if(S.view.startsWith("l-") && !document.activeElement?.closest?.(".jlist,.jhead,.jquick,.jnote")) render(); }));
   unsubs.push(onSnapshot(col("watch"), snap => { WL.items = snap.docs.map(d => ({ id:d.id, ...d.data() })); WL.loaded = true; if(S.view === "p-watch" || S.view === "p-home" || S.view.startsWith("l-")) render(); }));
-  jrListen(); bkListen(); fdListen(); mpListen();
+  jrListen(); bkListen(); fdListen(); mpListen(); v47Listen();
   unsubs.push(onSnapshot(col("exps"), snap => { LF.exps = snap.docs.map(d => ({ id:d.id, ...d.data() })); LF.loaded.exps = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(col("maint"), snap => { LF.maint = {}; snap.docs.forEach(d => LF.maint[d.id] = d.data()); LF.loaded.maint = true; if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "life"), snap => { LF.cfg = snap.exists() ? snap.data() : {}; LF.loaded.cfg = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
@@ -3709,7 +3805,7 @@ const modeOfSpace = sp => sp === "cc" ? "control" : WORK_SPACES.includes(sp) ? "
 const MD = { picked:false };
 try { MD.picked = sessionStorage.getItem("zdm_picked") === "1"; } catch(e){}
 function mdHome(m){ let v = ""; try { v = localStorage.getItem("zdm_last_" + m) || ""; } catch(e){} return v && VIEWS.includes(v) && modeOfSpace(spaceOf(v)) === m ? v : (m === "work" ? "dashboard" : m === "control" ? "cc-home" : "p-home"); }
-function spaceOf(v){ return v === "home" ? "home" : (v.startsWith("cc-") || v.startsWith("mb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("fd-") ? "diet" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
+function spaceOf(v){ return v === "home" ? "home" : (v.startsWith("cc-") || v.startsWith("mb-") || v.startsWith("jb-")) ? "cc" : v.startsWith("j-") ? "journal" : v.startsWith("bk-") ? "library" : v.startsWith("fd-") ? "diet" : v.startsWith("l-") ? "lists" : v === "notes" ? "skills" : v === "w-notes" ? "work" : (v === "habits" || v.startsWith("p-")) ? "personal" : v.startsWith("m-") ? "money" : v.startsWith("c-") ? "content" : v.startsWith("y-") ? "year" : v.startsWith("t-") ? "trends" : v.startsWith("s-") ? "skills" : "work"; }
 function mdSwitch(m){
   MD.picked = true; try { sessionStorage.setItem("zdm_picked", "1"); } catch(e){}
   const box = $("#modepick"); if(box) box.hidden = true; document.body.classList.remove("picking");
@@ -5122,16 +5218,16 @@ const CC_ICO = {
 };
 const ccIco = v => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${CC_ICO[v] || ""}</svg>`;
 function ccShell(title, sub, body, right = ""){
-  const buy = S.view.startsWith("mb-"), NAV = buy ? MB_NAV : CC_NAV, TABS = buy ? MB_TABS : CC_TABS, setv = buy ? "mb-vendors" : "cc-settings";
+  const jb = S.view.startsWith("jb-"), buy = S.view.startsWith("mb-") || jb, NAV = jb ? JB_NAV : buy ? MB_NAV : CC_NAV, TABS = jb ? JB_TABS : buy ? MB_TABS : CC_TABS, setv = buy ? "mb-vendors" : "cc-settings";
   if(!buy) setTimeout(ccAuto, 50);
   const a = ccAcct(), run = buy ? "" : CC.run[a.id];
   const acctSel = cls => `<select class="${cls}" data-ccacct aria-label="Account">${ccAccts().map(x => `<option value="${esc(x.id)}" ${x.id === a.id ? "selected" : ""}>${esc(x.name)}${x.own ? " (you)" : ""}</option>`).join("")}</select>`;
-  const sw = `<div class="ccsw" role="group" aria-label="Section"><button type="button" class="${!buy ? "on" : ""}" data-act="goto" data-view="${S.lastCCs || "cc-home"}">Social</button><button type="button" class="${buy ? "on" : ""}" data-act="goto" data-view="${S.lastMBs || "mb-home"}">Buyer</button></div>`;
-  if(buy) S.lastMBs = S.view; else S.lastCCs = S.view;
+  const sw = `<div class="ccsw" role="group" aria-label="Section"><button type="button" class="${!buy ? "on" : ""}" data-act="goto" data-view="${S.lastCCs || "cc-home"}">Social</button><button type="button" class="${buy && !jb ? "on" : ""}" data-act="goto" data-view="${S.lastMBs || "mb-home"}">Buyer</button><button type="button" class="${jb ? "on" : ""}" data-act="goto" data-view="${S.lastJBs || "jb-home"}">Paid</button></div>`;
+  if(jb) S.lastJBs = S.view; else if(buy) S.lastMBs = S.view; else S.lastCCs = S.view;
   const tabOn = v => S.view === v || (v === "mb-vendors" && S.view === "mb-vendors");
   return `<div class="cc ${buy ? "ccbuy" : ""}">
-  <nav class="ccside" aria-label="${buy ? "Z the Buyer" : "Command Center"}">
-    <div class="ccbrand"><span class="ccbadge">Z</span><div><b>${buy ? "Z the Buyer" : "Command Center"}</b><small>${buy ? "Media buying" : "Z Does Marketing"}</small></div></div>
+  <nav class="ccside" aria-label="${jb ? "Z gets paid" : buy ? "Z the Buyer" : "Command Center"}">
+    <div class="ccbrand"><span class="ccbadge">Z</span><div><b>${jb ? "Z gets paid" : buy ? "Z the Buyer" : "Command Center"}</b><small>${jb ? "Jobs and earnings" : buy ? "Media buying" : "Z Does Marketing"}</small></div></div>
     ${sw}
     ${buy ? "" : `<label class="ccacct"><span>Account</span>${acctSel("")}</label>`}
     <div class="ccgroups">${NAV.map(([g, items]) => `<div class="ccgr"><p>${esc(g)}</p>${items.map(([v, l]) => `<button type="button" class="ccnav ${S.view === v ? "on" : ""}" data-act="goto" data-view="${v}">${ccIco(v)}<span>${l}</span></button>`).join("")}</div>`).join("")}
@@ -5560,9 +5656,9 @@ function ccSetPath(path, v){ const keys = path.split("."), out = {}; let o = out
 document.addEventListener("click", e => { if(e.target.closest && e.target.closest(".ccmore button")) setTimeout(closeModal, 0); });
 document.addEventListener("click", e => {
   const el = e.target.closest && e.target.closest('[data-act="cc:more"]'); if(!el) return;
-  const buy = S.view.startsWith("mb-"), NAV = buy ? MB_NAV : [...CC_NAV, ["", [["cc-settings", "Settings"]]]];
-  modal(buy ? "Z the Buyer" : "Command Center", `<div class="ccmore">${NAV.map(([g, items]) => `${g ? `<p>${esc(g)}</p>` : ""}<div class="ccmoreg">${items.map(([v, l]) => `<button type="button" class="${S.view === v ? "on" : ""}" data-act="goto" data-view="${v}">${ccIco(v)}<span>${l}</span></button>`).join("")}</div>`).join("")}
-    <p>Switch</p><div class="ccmoreg"><button type="button" data-act="goto" data-view="home">${ccIco("cc-home")}<span>Home feed</span></button><button type="button" data-act="goto" data-view="${buy ? "cc-home" : "mb-home"}">${ccIco(buy ? "cc-home" : "mb-vendors")}<span>${buy ? "Social command" : "Z the Buyer"}</span></button><button type="button" data-act="mode" data-v="work">${ccIco("cc-posts")}<span>Work</span></button><button type="button" data-act="mode" data-v="personal">${ccIco("cc-clients")}<span>Personal</span></button></div></div>`, null, null);
+  const jb = S.view.startsWith("jb-"), buy = S.view.startsWith("mb-"), NAV = jb ? JB_NAV : buy ? MB_NAV : [...CC_NAV, ["", [["cc-settings", "Settings"]]]];
+  modal(jb ? "Z gets paid" : buy ? "Z the Buyer" : "Command Center", `<div class="ccmore">${NAV.map(([g, items]) => `${g ? `<p>${esc(g)}</p>` : ""}<div class="ccmoreg">${items.map(([v, l]) => `<button type="button" class="${S.view === v ? "on" : ""}" data-act="goto" data-view="${v}">${ccIco(v)}<span>${l}</span></button>`).join("")}</div>`).join("")}
+    <p>Switch</p><div class="ccmoreg"><button type="button" data-act="goto" data-view="home">${ccIco("cc-home")}<span>Home feed</span></button><button type="button" data-act="goto" data-view="${buy ? "cc-home" : "mb-home"}">${ccIco(buy ? "cc-home" : "mb-vendors")}<span>${buy ? "Social command" : "Z the Buyer"}</span></button><button type="button" data-act="goto" data-view="${jb ? "cc-home" : "jb-home"}">${ccIco(jb ? "cc-home" : "jb-earn")}<span>${jb ? "Social command" : "Z gets paid"}</span></button><button type="button" data-act="mode" data-v="work">${ccIco("cc-posts")}<span>Work</span></button><button type="button" data-act="mode" data-v="personal">${ccIco("cc-clients")}<span>Personal</span></button></div></div>`, null, null);
 });
 document.addEventListener("change", async e => {
   const t = e.target;
@@ -6738,7 +6834,7 @@ const HM_SPACES = [
   ["personal", "Me", "🌼", "personal"], ["money", "Money", "💸", "personal"], ["year", "2027", "✨", "personal"], ["skills", "Skills", "🎓", "personal"],
   ["lists", "Lists", "📝", "personal"], ["journal", "Journal", "📔", "personal"], ["library", "Library", "📚", "personal"], ["diet", "Diet", "🥗", "personal"]
 ];
-const spaceLabel = sp => sp === "home" ? "Home" : sp === "cc" ? (S.view.startsWith("mb-") ? "Z the Buyer" : "Command") : ((HM_SPACES.find(x => x[0] === sp) || [])[1] || "Z");
+const spaceLabel = sp => sp === "home" ? "Home" : sp === "cc" ? (S.view.startsWith("mb-") ? "Z the Buyer" : S.view.startsWith("jb-") ? "Z gets paid" : "Command") : ((HM_SPACES.find(x => x[0] === sp) || [])[1] || "Z");
 const FLOWER = (c = "#FFFFFF", m = "var(--zbutter)") => `<svg class="zflower" viewBox="0 0 100 100" aria-hidden="true"><g fill="${c}">${[0, 60, 120, 180, 240, 300].map(a => `<ellipse cx="50" cy="24" rx="17" ry="24" transform="rotate(${a} 50 50)"/>`).join("")}</g><circle cx="50" cy="50" r="15" fill="${m}"/></svg>`;
 const SPARK = ["You're doing better than you think.", "Small steps still count as moving.", "Drink some water, then pick one thing.", "Done is prettier than perfect.", "Your future self is cheering for you.", "Romanticise the to-do list.", "One task at a time, soft girl.", "Rest is part of the plan too.", "Show up, then show off.", "Today is a good day to finish something."];
 const hmSpark = () => SPARK[(parse(today()).getDate() + parse(today()).getMonth()) % SPARK.length];
@@ -6847,7 +6943,7 @@ function zMenu(){
     ${pages.length ? `<p class="zml">In ${esc(spaceLabel(sp))}</p><div class="zmpages">${pages.map(b => `<button class="${b.dataset.view === S.view ? "on" : ""}" data-act="goto" data-view="${esc(b.dataset.view)}">${esc(b.textContent.trim())}</button>`).join("")}</div>` : ""}
     <p class="zml">Work</p><div class="ztiles">${HM_SPACES.filter(x => x[3] === "work").map(tile).join("")}</div>
     <p class="zml">Personal</p><div class="ztiles">${HM_SPACES.filter(x => x[3] === "personal").map(tile).join("")}</div>
-    <p class="zml">Command</p><div class="ztiles"><button class="ztile ${sp === "cc" && !S.view.startsWith("mb-") ? "on" : ""}" data-act="mode" data-v="control"><span>🎛️</span>Command center</button><button class="ztile ${S.view.startsWith("mb-") ? "on" : ""}" data-act="goto" data-view="mb-home"><span>📺</span>Z the Buyer</button></div>
+    <p class="zml">Command</p><div class="ztiles"><button class="ztile ${sp === "cc" && !S.view.startsWith("mb-") && !S.view.startsWith("jb-") ? "on" : ""}" data-act="mode" data-v="control"><span>🎛️</span>Command center</button><button class="ztile ${S.view.startsWith("mb-") ? "on" : ""}" data-act="goto" data-view="mb-home"><span>📺</span>Z the Buyer</button><button class="ztile ${S.view.startsWith("jb-") ? "on" : ""}" data-act="goto" data-view="jb-home"><span>💵</span>Z gets paid</button></div>
     <p class="zml">Look</p><div class="zlook"><button data-act="theme">🌗 Light or dark</button>${[["rosy", "Rosy"], ["lilac", "Lilac"], ["butter", "Butter"]].map(([k, l]) => `<button class="zpal p-${k} ${zPal() === k ? "on" : ""}" data-act="z:pal" data-v="${k}"><i></i>${l}</button>`).join("")}</div>
     <button class="zmhome" data-act="goto" data-view="settings">⚙️ Settings</button></div>`;
   document.body.appendChild(el); requestAnimationFrame(() => el.classList.add("open"));
@@ -7350,7 +7446,532 @@ document.addEventListener("change", async e => {
 });
 
 /* ---------------- Navigation ---------------- */
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop"];
+/* ================= v47: 2027 money plan, skincare, toiletries, goals, jobs ================= */
+const V7 = { loaded:false, jobs:[], jobsLoaded:false, feed:[], feedAt:0, feedBusy:false, feedErr:"", jq:"", jopen:true, jpay:false, jkw:"", jstage:"all", gm:"", skm:"", tlm:"", gall:{}, seededGoals:false };
+const V7S = "2027-01";
+const ymi = k => { const [y, m] = String(k).split("-").map(Number); return y * 12 + (m - 1); };
+const ymOf = i => `${Math.floor(i / 12)}-${pad(i % 12 + 1)}`;
+const ymAdd = (k, n) => ymOf(ymi(k) + n);
+const v7Now = () => { const k = today().slice(0, 7); return k < V7S ? V7S : k > "2027-12" ? "2027-12" : k; };
+const M27 = Array.from({ length:12 }, (_, i) => `2027-${pad(i + 1)}`);
+function v47Listen(){
+  unsubs.push(onSnapshot(col("life27"), { includeMetadataChanges:true }, snap => { snap.docs.forEach(d => { V7[d.id] = d.data(); }); V7.loaded = true; if(!snap.metadata.fromCache) v47Defaults(); if(S.view.startsWith("y-") || S.view.startsWith("jb-")) v7Re(); }));
+  unsubs.push(onSnapshot(col("jobs"), snap => { V7.jobs = snap.docs.map(d => ({ id:d.id, ...d.data() })); V7.jobsLoaded = true; if(S.view.startsWith("jb-") || S.view === "y-goals") v7Re(); }));
+}
+const v7Re = () => { if(!document.activeElement?.closest?.(".v7keep")) render(); };
+function v7Put(id, obj){ V7[id] = obj; render(); return setDoc(dref("life27", id), { ...obj, updatedAt:Date.now() }).catch(e => toast(e.message || "Couldn't save")); }
+const v7Clone = o => JSON.parse(JSON.stringify(o || {}));
+function v47Defaults(){
+  if(!V7.loaded || !S.uid) return;
+  if(!V7.care) v7Put("care", { budget:40000, items:SK_DEF.map(x => ({ ...x })) });
+  if(!V7.toil) v7Put("toil", { budget:18000, items:TL_DEF.map(([id, name, price, every, cat, off]) => ({ id, name, price, every, cat, off })), months:{} });
+  if(!V7.goals) v7Put("goals", { list:GL_DEF() });
+  if(!V7.earn) v7Put("earn", { min:2000, max:5000, by:"2027-11", rate:1500, months:{} });
+}
+/* Money planned buys: one helper for skincare and toiletries */
+async function v7ToMoney(k, name, amount, category, extra = {}){
+  const id = rid(); await setDoc(dref("fin_budgets", k), { buys:[...buysOf(k), { id, name, amount:num(amount), category, date:"", ...extra }] }, { merge:true });
+  return { t:"buy", k, id };
+}
+const v7Bought = link => { const m = link ? moneyOf(link, link.k) : null; return m && !m.gone && m.done ? m : null; };
+const v7Linked = link => { const m = link ? moneyOf(link, link.k) : null; return m && !m.gone ? m : null; };
+
+/* ---------------- Skincare ---------------- */
+const SK_DEF = [
+  { id:"bl", area:"body", step:"Exfoliating body lotion", product:"Alpha glycolic acid lotion", price:20000, lasts:2, last:"" },
+  { id:"bw", area:"body", step:"Body wash", product:"Olay exfoliating body wash", price:20000, lasts:3, last:"2026-12" },
+  { id:"bs", area:"body", step:"Herbal black soap", product:"Brightening black soap", price:10000, lasts:2, last:"2026-12" },
+  { id:"bm", area:"body", step:"Body moisturiser", product:"Face Facts ceramide body cream", price:7000, lasts:6, last:"" },
+  { id:"bsp", area:"body", step:"Body sunscreen", product:"", price:12000, lasts:4, last:"" },
+  { id:"ro", area:"body", step:"Roll-on", product:"Dr Teal's", price:5000, lasts:1, last:"" },
+  { id:"fw", area:"face", step:"Face wash", product:"", price:8000, lasts:3, last:"", est:true },
+  { id:"fm", area:"face", step:"Moisturiser", product:"Face Facts moisturiser", price:10000, lasts:3, last:"2026-12", est:true },
+  { id:"fs", area:"face", step:"Sunscreen", product:"", price:15000, lasts:2, last:"" },
+  { id:"az", area:"face", step:"Azelaic acid serum", product:"", price:12000, lasts:3, last:"", est:true },
+  { id:"ex", area:"face", step:"Exfoliating serum", product:"Lactic acid", price:12000, lasts:3, last:"2026-12", est:true, mood:"Lactic acid" }
+];
+const SKST = [["have", "Have it"], ["low", "Running low"], ["out", "Finished"]];
+const skItems = () => (V7.care && V7.care.items) || [];
+function skLast(it){ let l = it.last || ""; Object.entries(it.money || {}).forEach(([k, link]) => { if(v7Bought(link) && k > l) l = k; }); return l; }
+function skNext(it){
+  const l = skLast(it), cur = v7Now();
+  let n = l ? ymAdd(l, Math.max(1, num(it.lasts) || 1)) : cur;
+  if((it.status === "low" || it.status === "out") && n > cur && l !== cur) n = cur;
+  if(n < V7S) n = V7S;
+  if(it.hold && it.hold > n) n = it.hold;
+  return n;
+}
+function skPlan(){ // month -> [items due]
+  const out = {}; M27.forEach(k => out[k] = []);
+  skItems().forEach(it => { const l = skLast(it); if(l && out[l]) out[l].push(it); let n = skNext(it); const step = Math.max(1, num(it.lasts) || 1); let guard = 0; while(n <= "2027-12" && guard++ < 24){ if(out[n] && n !== l) out[n].push(it); n = ymAdd(n, step); } });
+  return out;
+}
+const skMo = k => ((V7.care || {}).months || {})[k] || {};
+function skList(k, P){ P = P || skPlan(); const mo = skMo(k), add = mo.add || {}, off = mo.off || {}; const inP = new Set((P[k] || []).map(x => x.id)); return skItems().filter(it => add[it.id] || (inP.has(it.id) && !off[it.id])); }
+const skBudget = k => k === V7S ? 30000 : num((V7.care || {}).budget) || 40000;
+const skName = it => it.product ? `${it.step}: ${it.product}` : it.step;
+function v47Care(){
+  if(!V7.care) return `<div class="card empty">Setting up your skincare list...</div>`;
+  const P = skPlan(), k = V7.skm && M27.includes(V7.skm) ? V7.skm : v7Now(); V7.skm = k;
+  const due = skList(k, P), tot = due.reduce((s, it) => s + num(it.price), 0), bud = skBudget(k), over = tot - bud;
+  const row = it => { const l = skLast(it), n = skNext(it), link = (it.money || {})[k], m = v7Linked(link), bought = l >= k && l === k;
+    return `<div class="skrow"><div class="skmain" data-act="sk:edit" data-id="${it.id}"><b>${esc(it.step)}</b><span>${it.product ? esc(it.product) : `<em class="muted">Which product?</em>`}${it.id === "ex" && it.mood ? ` &middot; this month: ${esc(it.mood)}` : ""}</span>
+      <small>${money(it.price)}${it.est ? " (rough price)" : ""} &middot; lasts ${num(it.lasts) || 1} month${num(it.lasts) === 1 ? "" : "s"} &middot; ${l ? `bought ${ymShort(l)}` : "not bought yet"} &middot; next: <b>${ymShort(n)}</b></small></div>
+      <div class="skst">${SKST.map(([v, lab]) => `<button class="${(it.status || "have") === v ? "on st-" + v : ""}" data-act="sk:st" data-id="${it.id}" data-v="${v}">${lab}</button>`).join("")}${due.some(x => x.id === it.id) ? `<button class="skon" data-act="sk:off" data-id="${it.id}">&#10003; On the ${ymLabel(k, { month:"short" })} list</button>` : `<button class="skadd" data-act="sk:add" data-id="${it.id}">+ Add to ${ymLabel(k, { month:"short" })} restock</button>`}</div></div>`; };
+  const area = a => skItems().filter(x => x.area === a).map(row).join("");
+  const plan = (it) => { const link = (it.money || {})[k], m = v7Linked(link), b = v7Bought(link) || (skLast(it) === k ? { actual:it.price } : null);
+    return `<div class="skdue ${b ? "done" : ""}"><span><b>${esc(skName(it))}</b><small>${money(it.price)}${b ? ` &middot; bought${v7Bought(link) ? ` for ${money(b.actual)}` : ""}` : m ? " &middot; planned in Money" : ""}</small></span>
+      <span class="row" style="gap:6px;flex-wrap:nowrap">${b ? `<span class="pill">&#10003; Bought</span>${it.last === k ? `<button class="icon" data-act="sk:unbuy" data-id="${it.id}">Undo</button>` : ""}` : `${m ? "" : `<button class="btn ghost sm" data-act="sk:money" data-id="${it.id}">&#8644; Money</button>`}<button class="btn ghost sm" data-act="sk:bought" data-id="${it.id}">Bought</button><button class="icon" data-act="sk:hold" data-id="${it.id}" title="Move to next month">Later</button><button class="icon" data-act="sk:off" data-id="${it.id}" title="Take it off this month's list">Remove</button>`}</span></div>`; };
+  return `<div class="ymonths scrollrow noprint">${M27.map(m => { const t = skList(m, P).reduce((s, it) => s + num(it.price), 0); return `<button class="chip ${m === k ? "on" : ""} ${t > skBudget(m) ? "skover" : ""}" data-act="sk:m" data-k="${m}">${ymShort(m)} &middot; ${t ? "₦" + Math.round(t / 1000) + "k" : "₦0"}</button>`; }).join("")}</div>
+  <div class="card skmonth"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Restock in ${ymLabel(k, { month:"long" })}</h2><span class="small" style="font-weight:800">${money(tot)} of ${money(bud)}</span></div>
+    <div class="bar" style="margin:10px 0 6px;height:10px"><i style="width:${pct(tot, bud)}%"></i></div>
+    <p class="small muted" style="font-weight:700;margin:0 0 10px">${!due.length ? "Nothing on the list this month. Tap Add to restock on a product below, or mark it running low or finished." : over > 0 ? `${money(over)} over. ${k === V7S ? "January is the big restock: the gym leftover and extra money cover the rest, or tap Later on the least urgent one." : "Tap Later on the least urgent item to push it to next month."}` : `${money(-over)} left in the skincare budget.`}</p>
+    ${due.map(plan).join("")}
+    <p class="small muted" style="font-weight:600;margin:8px 0 0">The list starts with what's due by how long each product lasts. Running low or Finished adds it straight away; Remove takes it off this month without moving it.</p>
+    ${due.length > 1 && due.some(it => !v7Linked((it.money || {})[k])) ? `<button class="btn accent sm" data-act="sk:allmoney" style="margin-top:10px">&#8644; Plan all of them in Money</button>` : ""}</div>
+  <div class="grid2" style="margin-top:16px"><div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Body</h2><button class="icon" data-act="sk:new" data-v="body">+ Add</button></div>${area("body")}</div>
+    <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Face</h2><button class="icon" data-act="sk:new" data-v="face">+ Add</button></div>${area("face")}</div></div>
+  <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Skincare budget</h2><button class="icon" data-act="sk:budget">Edit</button></div><p class="small muted" style="font-weight:600;margin:6px 0 0">${money(skBudget("2027-02"))} a month from February (₦30k in January's plan). It comes out of the ₦220k living money. Tap a product to change its name, price or how long it lasts; the restock months work themselves out from there. When you plan an item in Money and log it as bought there, it ticks off here too.</p></div>`;
+}
+function skMoW(care, k){ care.months = care.months || {}; const mo = care.months[k] = care.months[k] || {}; mo.add = mo.add || {}; mo.off = mo.off || {}; return mo; }
+function skForm(it, areaV){
+  const v = it || { area:areaV || "body", step:"", product:"", price:"", lasts:2, last:"", status:"have" };
+  modal(it ? it.step : "Add to the routine", `<div class="fgrid">${field("step", "Step", v.step, "text", "required", true)}${field("product", "Product", v.product || "", "text", 'placeholder="Brand and name"', true)}
+    ${field("price", "Price (₦)", v.price || "", "number", 'min="0" step="any" inputmode="decimal"')}${field("lasts", "Lasts how many months?", v.lasts || 1, "number", 'min="1" max="12" step="1"')}
+    ${sel("last", "Last bought", [["", "Not bought yet"], ["2026-11", "November 2026"], ["2026-12", "December 2026"], ...M27.map(m => [m, ymLabel(m)])], v.last || "")}${sel("area", "Routine", [["body", "Body"], ["face", "Face"]], v.area)}
+    ${v.id === "ex" ? sel("mood", "This month I'm using", [["Lactic acid", "Lactic acid"], ["Retinol", "Retinol"]], v.mood || "Lactic acid", true) : ""}</div>
+    ${it ? `<button type="button" class="icon" style="color:var(--plum);margin-top:10px" data-act="sk:del" data-id="${it.id}">Remove from the routine</button>` : ""}`, it ? "Save" : "Add", async d => {
+    const care = v7Clone(V7.care), items = care.items || [], data = { step:d.step.trim(), product:d.product.trim(), price:num(d.price), lasts:Math.max(1, Math.round(num(d.lasts) || 1)), last:d.last || "", area:d.area, ...(d.mood ? { mood:d.mood } : {}) };
+    if(!data.step) throw new Error("Name the step");
+    if(it){ const x = items.find(y => y.id === it.id); Object.assign(x, data); if(x.est && d.price !== String(it.price)) delete x.est; } else items.push({ id:rid(), status:"have", ...data });
+    await v7Put("care", care); toast("Saved");
+  });
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("sk:")) return;
+  if(el.closest("#modal")) closeModal();
+  try {
+    const care = v7Clone(V7.care), it = (care.items || []).find(x => x.id === el.dataset.id), k = V7.skm || v7Now();
+    if(a === "sk:m"){ V7.skm = el.dataset.k; render(); }
+    else if(a === "sk:edit") skForm((V7.care.items || []).find(x => x.id === el.dataset.id));
+    else if(a === "sk:new") skForm(null, el.dataset.v);
+    else if(a === "sk:st"){ it.status = el.dataset.v; if(el.dataset.v === "have") delete it.hold; else { const mo = skMoW(care, k); mo.add[it.id] = 1; delete mo.off[it.id]; delete it.hold; } await v7Put("care", care); if(el.dataset.v !== "have") toast(`${it.step} added to ${ymLabel(k, { month:"long" })}'s restock`); }
+    else if(a === "sk:add"){ const mo = skMoW(care, k); mo.add[it.id] = 1; delete mo.off[it.id]; delete it.hold; await v7Put("care", care); toast(`${it.step} added to ${ymLabel(k, { month:"long" })}'s restock`); }
+    else if(a === "sk:off"){ const mo = skMoW(care, k); delete mo.add[it.id]; mo.off[it.id] = 1; await v7Put("care", care); toast(`${it.step} is off ${ymLabel(k, { month:"long" })}'s list`); }
+    else if(a === "sk:bought"){ if(it.last !== k) it.prev = it.last || ""; it.last = k; it.status = "have"; delete it.hold; await v7Put("care", care); burst(el); toast(`${it.step}: bought in ${ymLabel(k, { month:"long" })}. Next restock ${ymShort(ymAdd(k, num(it.lasts) || 1))}.`); }
+    else if(a === "sk:unbuy"){ it.last = it.prev || ""; delete it.prev; await v7Put("care", care); }
+    else if(a === "sk:hold"){ const mo = skMoW(care, k); delete mo.add[it.id]; it.hold = ymAdd(k, 1); if(it.status === "out") it.status = "low"; await v7Put("care", care); toast(`${it.step} moved to ${ymLabel(it.hold, { month:"long" })}`); }
+    else if(a === "sk:money" || a === "sk:allmoney"){ const due = (a === "sk:money" ? [it] : skList(k).map(x => care.items.find(y => y.id === x.id))).filter(x => x && !v7Linked((x.money || {})[k]));
+      for(const x of due){ x.money = { ...(x.money || {}), [k]:await v7ToMoney(k, skName(x), x.price, "beauty", { skin:x.id }) }; }
+      await v7Put("care", care); toast(`${due.length === 1 ? due[0].step + " is" : due.length + " items are"} in ${ymLabel(k, { month:"long" })}'s planned buys in Money`); }
+    else if(a === "sk:del") confirmDel("Remove this step?", esc(it.step), async () => { care.items = care.items.filter(x => x.id !== it.id); await v7Put("care", care); });
+    else if(a === "sk:budget") modal("Skincare budget", `<div class="fgrid">${field("budget", "Monthly budget from February (₦)", (V7.care || {}).budget || 40000, "number", 'min="0" step="any"', true)}</div>`, "Save", async d => { care.budget = num(d.budget); await v7Put("care", care); });
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+
+/* ---------------- Household toiletries ---------------- */
+// id, name, price (your December prices where you had them), every N months, Money category, month offset
+const TL_DEF = [
+  ["mf", "Morning Fresh", 1750, 1, "home", 0], ["hw", "House wipes", 1790, 1, "home", 0], ["mw", "Mini wipes for my bag", 850, 1, "home", 0], ["ts", "Tissue (bedroom)", 2410, 1, "home", 0],
+  ["ws", "Washing soap (clothes)", 1400, 1, "home", 0], ["omo", "Omo (cleaning and mopping)", 1000, 1, "home", 0], ["bar", "Bar soap", 800, 1, "home", 0], ["af", "Air freshener", 3550, 2, "home", 1],
+  ["hyt", "Hypo (toilet)", 1200, 2, "home", 0], ["hyb", "Hypo bleach (laundry and mopping)", 1200, 2, "home", 0], ["ms", "Mosquito spray", 2500, 2, "home", 0], ["tp", "Toothpaste", 3755, 2, "health", 1],
+  ["pad", "Pads", 2920, 1, "health", 0], ["mel", "Meloxicam", 1500, 2, "health", 1], ["rab", "Rabeprazole", 2500, 2, "health", 1], ["dic", "Diclofenac", 750, 2, "health", 1],
+  ["veet", "Veet and shaving sticks", 7570, 2, "beauty", 1], ["mist", "Body mist or small perfume", 6500, 3, "beauty", 2], ["mkt", "Transport to the market", 3000, 1, "transport", 0]
+];
+const tlItems = () => (V7.toil && V7.toil.items) || [];
+const tlDue = (it, k) => { const d = ymi(k) - ymi(V7S) - (num(it.off) || 0), ev = Math.max(1, num(it.every) || 1); return d >= 0 && d % ev === 0; };
+const tlMon = k => ((V7.toil || {}).months || {})[k] || {};
+const tlPicked = (it, k) => { const p = (tlMon(k).pick || {})[it.id]; return p === undefined ? tlDue(it, k) : !!p; };
+const tlPrice = (it, k) => { const p = (tlMon(k).price || {})[it.id]; return p !== undefined && p !== null && p !== "" ? num(p) : num(it.price); };
+const tlDone = (it, k) => { const mo = tlMon(k); return !!(mo.bought || {})[it.id] || !!v7Bought((mo.money || {})[it.id]); };
+function v47Toil(){
+  if(!V7.toil) return `<div class="card empty">Setting up your toiletries list...</div>`;
+  const k = V7.tlm && M27.includes(V7.tlm) ? V7.tlm : v7Now(); V7.tlm = k;
+  const L = tlItems(), pick = L.filter(it => tlPicked(it, k)), tot = pick.reduce((s, it) => s + tlPrice(it, k), 0), bud = num(V7.toil.budget) || 18000;
+  const all = L.reduce((s, it) => s + num(it.price), 0), done = pick.filter(it => tlDone(it, k));
+  return `<div class="ymonths scrollrow noprint">${M27.map(m => { const t = tlItems().filter(it => tlPicked(it, m)).reduce((s, it) => s + tlPrice(it, m), 0); return `<button class="chip ${m === k ? "on" : ""} ${t > bud ? "skover" : ""}" data-act="tl:m" data-k="${m}">${ymShort(m)} &middot; ₦${Math.round(t / 1000)}k</button>`; }).join("")}</div>
+  <div class="card skmonth"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Buying in ${ymLabel(k, { month:"long" })}</h2><span class="small" style="font-weight:800">${money(tot)} of ${money(bud)}</span></div>
+    <div class="bar" style="margin:10px 0 6px;height:10px"><i style="width:${pct(tot, bud)}%"></i></div>
+    <p class="small muted" style="font-weight:700;margin:0 0 8px">${tot > bud ? `${money(tot - bud)} over. Untick what can wait, or what you still have at home.` : `${money(bud - tot)} to spare.`} ${done.length} of ${pick.length} bought. Things that last two or three months only come up in their month.</p>
+    <div class="tllist">${L.map(it => { const on = tlPicked(it, k), dn = tlDone(it, k), link = (tlMon(k).money || {})[it.id];
+      return `<div class="tlrow ${on ? "on" : ""} ${dn ? "done" : ""}"><button class="chk ${on ? "on" : ""}" data-act="tl:pick" data-id="${it.id}" aria-label="Buying this month">${on ? "&#10003;" : ""}</button>
+        <span class="tln" data-act="tl:edit" data-id="${it.id}"><b>${esc(it.name)}</b><small>${num(it.every) > 1 ? `every ${it.every} months` : "every month"}${!on && tlDue(it, k) ? " &middot; due, skipped" : !on ? "" : dn ? " &middot; bought" : v7Linked(link) ? " &middot; in Money" : ""}</small></span>
+        <input class="tlp v7keep" type="number" inputmode="decimal" min="0" step="any" data-tlp="${it.id}" value="${tlPrice(it, k)}" aria-label="Price">
+        ${on ? `<button class="tlb ${dn ? "on" : ""}" data-act="tl:bought" data-id="${it.id}">${dn ? "&#10003; Bought" : "Bought"}</button>` : `<span></span>`}</div>`; }).join("")}</div>
+    <div class="row" style="justify-content:space-between;margin-top:12px"><button class="icon" data-act="tl:new">+ Add an item</button><div class="row">${pick.some(it => !v7Linked((tlMon(k).money || {})[it.id]) && !tlDone(it, k)) ? `<button class="btn accent sm" data-act="tl:money">&#8644; Send the ticked ones to Money</button>` : ""}<button class="icon" data-act="tl:budget">Budget</button></div></div></div>
+  <p class="small muted" style="font-weight:600;margin-top:10px">Everything on the list at once would be ${money(all)}. Prices start from what you paid in December; change a price for the month in its box. Home repairs have their own ₦10k line in the plan, and the roll-on lives in Skincare.</p>`;
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("tl:")) return;
+  if(el.closest("#modal")) closeModal();
+  try {
+    const T = v7Clone(V7.toil), k = V7.tlm || v7Now(); T.months = T.months || {}; const mo = T.months[k] = T.months[k] || {}; const it = (T.items || []).find(x => x.id === el.dataset.id);
+    if(a === "tl:m"){ V7.tlm = el.dataset.k; render(); }
+    else if(a === "tl:pick"){ mo.pick = { ...(mo.pick || {}), [it.id]:!tlPicked(it, k) }; await v7Put("toil", T); }
+    else if(a === "tl:bought"){ mo.bought = { ...(mo.bought || {}) }; const on = !mo.bought[it.id]; if(on) mo.bought[it.id] = true; else delete mo.bought[it.id]; await v7Put("toil", T); if(on) burst(el); }
+    else if(a === "tl:money"){ const L = T.items.filter(x => tlPicked(x, k) && !v7Linked((mo.money || {})[x.id]) && !tlDone(x, k)); mo.money = { ...(mo.money || {}) };
+      for(const x of L) mo.money[x.id] = await v7ToMoney(k, x.name, tlPrice(x, k), x.cat || "home", { toil:x.id });
+      await v7Put("toil", T); toast(`${L.length} item${L.length === 1 ? "" : "s"} added to ${ymLabel(k, { month:"long" })}'s planned buys`); }
+    else if(a === "tl:edit" || a === "tl:new"){ const v = it || { name:"", price:"", every:1, cat:"home", off:0 };
+      modal(it ? it.name : "Add to the toiletries list", `<div class="fgrid">${field("name", "Item", v.name, "text", "required", true)}${field("price", "Usual price (₦)", v.price || "", "number", 'min="0" step="any"')}
+        ${sel("every", "How often", [["1", "Every month"], ["2", "Every two months"], ["3", "Every three months"]], String(v.every || 1))}${sel("cat", "Money category", [["home", "Home"], ["health", "Health"], ["beauty", "Cosmetics and skincare"], ["transport", "Transport"], ["shopping", "Shopping"]], v.cat || "home")}
+        ${sel("off", "First month", M27.slice(0, 3).map((m, i) => [String(i), ymLabel(m, { month:"long" })]), String(v.off || 0))}</div>
+        ${it ? `<button type="button" class="icon" style="color:var(--plum);margin-top:10px" data-act="tl:del" data-id="${it.id}">Remove from the list</button>` : ""}`, it ? "Save" : "Add", async d => {
+          const data = { name:d.name.trim(), price:num(d.price), every:Number(d.every) || 1, cat:d.cat, off:Number(d.off) || 0 }; if(!data.name) throw new Error("Name it");
+          const T2 = v7Clone(V7.toil); if(it) Object.assign(T2.items.find(x => x.id === it.id), data); else T2.items.push({ id:rid(), ...data }); await v7Put("toil", T2); toast("Saved"); }); }
+    else if(a === "tl:del") confirmDel("Remove this item?", esc(it.name), async () => { T.items = T.items.filter(x => x.id !== it.id); await v7Put("toil", T); });
+    else if(a === "tl:budget") modal("Toiletries budget", `<div class="fgrid">${field("budget", "Monthly budget (₦)", T.budget || 18000, "number", 'min="0" step="any"', true)}</div>`, "Save", async d => { T.budget = num(d.budget); await v7Put("toil", T); });
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target; if(!t.dataset || !t.dataset.tlp) return;
+  const T = v7Clone(V7.toil), k = V7.tlm || v7Now(); T.months = T.months || {}; const mo = T.months[k] = T.months[k] || {};
+  mo.price = { ...(mo.price || {}), [t.dataset.tlp]:num(t.value) }; t.blur(); await v7Put("toil", T);
+});
+
+/* ---------------- Extra money card on each month ---------------- */
+const EXTRA_IN = /^Extra income/i;
+function v47ExtraCard(k, t){
+  if(!M27.includes(k)) return "";
+  const L = t.L, inL = L.find(l => l.group === "in" && EXTRA_IN.test(l.name)), ex = L.filter(l => l.group === "extra");
+  if(!inL && !ex.length) return "";
+  const got = inL && hasAct(inL) ? num(inL.actual) : 0, used = ex.filter(hasAct).reduce((s, l) => s + num(l.actual), 0);
+  const shop = (Y.wish || []).map(wishSync).filter(x => x.when === k && x.synced && !x.synced.gone);
+  const shopSpent = shop.filter(x => x.synced.done).reduce((s, x) => s + num(x.synced.actual), 0), shopPlan = shop.reduce((s, x) => s + num(x.price), 0);
+  return `<div class="card excard"><div class="row" style="justify-content:space-between;gap:10px"><div><h2 style="margin:0">Extra money this month</h2><p class="small muted" style="font-weight:700;margin:4px 0 0">${got ? `${money(got)} landed above the ₦800k plan. ${used ? `${money(used)} has a job${got - used > 0 ? `, ${money(got - used)} still to place` : ""}.` : "Give it a job below."}` : "Planned on ₦800k. When commission or side work lands, log it here and say where it went."}</p></div>
+    <button class="btn accent sm" data-act="ex:log" data-k="${k}">${got ? "Change" : "Log extra money"}</button></div>
+    ${got ? `<div class="exsplit">${ex.map(l => `<div><span>${esc(l.name.replace(/ \(from extra money\)/, ""))}</span><b>${hasAct(l) ? money(l.actual) : "—"}</b>${l.note && /went on:/i.test(l.note) ? `<small>${esc(clip(l.note.split(/went on:/i)[1] || "", 70))}</small>` : ""}</div>`).join("")}</div>` : `<div class="exsplit plan">${ex.map(l => `<div><span>${esc(l.name.replace(/ \(from extra money\)/, ""))}</span><b>${money(l.planned)}</b></div>`).join("")}</div>`}
+    ${shop.length ? `<p class="small" style="font-weight:700;margin:10px 0 0">From the shopping list this month: ${shop.length} item${shop.length === 1 ? "" : "s"}, ${money(shopPlan)} planned${shopSpent ? `, ${money(shopSpent)} bought` : ""}.</p>` : ""}</div>`;
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest && e.target.closest('[data-act="ex:log"]'); if(!el) return;
+  const k = el.dataset.k, L = yLines(k), inL = L.find(l => l.group === "in" && EXTRA_IN.test(l.name)), ex = L.filter(l => l.group === "extra");
+  const find = re => ex.find(l => re.test(l.name)), sh = find(/^Shopping/i), em = find(/^Emergency/i), ch = find(/^Debts|choice/i);
+  const cur = l => l && hasAct(l) ? num(l.actual) : "";
+  modal(`Extra money in ${ymLabel(k, { month:"long" })}`, `<p class="small muted" style="font-weight:600;margin-top:0">How much came in above the ₦800k? The split starts at ₦50k shopping, ₦30k emergency and the rest to debts or your choice. Change any of it.</p>
+    <div class="fgrid">${field("got", "Extra that landed (₦)", inL && hasAct(inL) ? inL.actual : "", "number", 'min="0" step="any" inputmode="decimal" required', true)}
+    ${field("sh", "Shopping list (₦)", cur(sh), "number", 'min="0" step="any" placeholder="50000"')}${field("em", "Emergency top-up (₦)", cur(em), "number", 'min="0" step="any" placeholder="30000"')}
+    ${field("ch", "Debts or my choice (₦)", cur(ch), "number", 'min="0" step="any" placeholder="the rest"', true)}${field("on", "What the rest went on", ch && ch.note && /went on:/i.test(ch.note) ? ch.note.split(/went on:/i)[1].trim() : "", "text", 'placeholder="e.g. paid OPay early, wig deposit"', true)}</div>`, "Save", async d => {
+    const got = num(d.got); if(!(got >= 0)) throw new Error("How much came in?");
+    let s = d.sh === "" ? Math.min(50000, got) : num(d.sh), m = d.em === "" ? Math.min(30000, Math.max(0, got - s)) : num(d.em), c = d.ch === "" ? Math.max(0, got - s - m) : num(d.ch);
+    const b = writeBatch(db), now = Date.now();
+    const put = (l, v, name, note) => { if(l) b.update(dref("plan", l.id), { actual:v, status:v > 0 ? "done" : "skip", ...(note !== undefined ? { note } : {}), updatedAt:now }); else if(v > 0) b.set(doc(col("plan")), { month:k, group:"extra", name, planned:v, actual:v, status:"done", note:note || "", date:"", order:90, createdAt:now }); };
+    if(inL) b.update(dref("plan", inL.id), { actual:got, status:"done", updatedAt:now }); else b.set(doc(col("plan")), { month:k, group:"in", name:"Extra income (commission, side work)", planned:got, actual:got, status:"done", note:"", date:"", order:5, createdAt:now });
+    put(sh, s, "Shopping list (from extra money)"); put(em, m, "Emergency top-up (from extra money)");
+    put(ch, c, "Debts faster or my choice (from extra money)", d.on.trim() ? `Went on: ${d.on.trim()}` : (ch ? ch.note : ""));
+    await b.commit(); toast(`${money(got)} logged: ${money(s)} shopping, ${money(m)} emergency, ${money(c)} debts or your choice`);
+    if(s + m + c > got) setTimeout(() => toast(`That's ${money(s + m + c - got)} more than came in`), 1800);
+  });
+});
+
+/* ---------------- 2027 goals with monthly micro-steps ---------------- */
+function GL_DEF(){
+  const st = (pairs) => pairs.map(([m, t]) => ({ id:rid(), m, t, done:false }));
+  const every = (t, from = 1, to = 12) => M27.slice(from - 1, to).map(m => [m, t]);
+  return [
+    { id:"weight", em:"🏋🏾‍♀️", t:"Lose 15kg before August", why:"About 2kg a month from January. Diet, the workout plan and the tirzepatide plan with your doctor are already in motion.", link:"p-weight", lab:"Weight tracker",
+      q:{ q1:"Down about 6kg by 31 March", q2:"Down about 12kg by 30 June", q3:"15kg down by August", q4:"Keep it off" },
+      steps:st([["2027-01", "Weigh in and log your starting weight"], ["2027-01", "Start the home workouts on 4 January and the meal plan"], ...every("Weigh in every week and log it", 1, 8), ...every("Hit 4 workouts a week", 1, 8), ["2027-04", "Check in: switch to the gym if you're ready"], ["2027-08", "Weigh-in: 15kg goal"]]) },
+    { id:"laptop", em:"💻", t:"Buy my MacBook in March", why:"Paid for by the Ajo payout. Never topped up from the emergency fund.", link:"y-vision", lab:"Ajo fund",
+      q:{ q1:"Laptop bought from the Ajo payout", q2:"", q3:"", q4:"Ajo cycle finished" },
+      steps:st([["2027-01", "Confirm the Ajo order: March, and the net payout"], ["2027-01", "Shortlist 3 laptops with prices"], ["2027-02", "Decide the model and check the trade-in value of the old one"], ["2027-03", "Collect the payout and buy the laptop"], ["2027-03", "Accessories from what's left"]]) },
+    { id:"care", em:"💅🏾", t:"Monthly maintenance and a solo date every month", why:"Hair, nails and brows on schedule, and one intentional date with yourself. From the ₦100k experience fund.", link:"y-life", lab:"Experiences",
+      q:{ q1:"3 solo dates done", q2:"6 solo dates done", q3:"9 solo dates done", q4:"12 solo dates done" },
+      steps:st([...every("Book hair, nails and brows"), ...every("Go on this month's solo date")]) },
+    { id:"debt", em:"🧾", t:"Clear my debts, and no new debt", why:"₦50k every month: Fidelity and OPay first (done by May), then the NIRSAL reserve. Extra money can speed it up.", link:"y-vision", lab:"Debt funds",
+      q:{ q1:"Settlement figures in hand, ₦100k paid", q2:"Fidelity and OPay cleared by May", q3:"NIRSAL decision made", q4:"No new debt all year" },
+      steps:st([["2027-01", "Get current settlement figures from Fidelity and OPay"], ["2027-01", "Request the NIRSAL documents"], ...M27.slice(1, 5).map(m => [m, "Pay ₦50k to Fidelity and OPay"]), ...M27.slice(5).map(m => [m, "Put ₦50k in the NIRSAL reserve"]), ["2027-09", "Decide NIRSAL: pay, settle or restructure"], ...every("No new debt this month")]) },
+    { id:"bills", em:"💡", t:"Pay every bill on time", why:"Bills are tracked in Money. Check them on the 1st.", link:"m-today", lab:"Bills in Money", q:{ q1:"Every bill on time", q2:"Every bill on time", q3:"Every bill on time", q4:"Every bill on time" },
+      steps:st(every("Check the bills on the 1st and pay each one by its date")) },
+    { id:"brand", em:"✨", t:"Grow Z Does Marketing and launch my digital product by 31 March", why:"Content calendar, a monthly brand audit on the last Friday, and a step-by-step launch.", link:"cc-home", lab:"Command Center",
+      q:{ q1:"Digital product launched by 31 March", q2:"Product promoted every month, first sales review", q3:"Second product planned", q4:"Brand audit every month all year" },
+      steps:st([["2027-01", "Pick the product and outline it"], ["2027-01", "Set the price and where it'll sell"], ["2027-02", "Write and design the product"], ["2027-02", "Set up the sales page and payment"], ["2027-02", "Pre-launch posts: tell people it's coming"], ["2027-03", "Launch week posts and emails"], ["2027-03", "Launch by 31 March"], ...M27.slice(3).map(m => [m, "Promote the product at least 4 times"]), ...every("Last Friday: audit the brand and make next month's content calendar")]) },
+    { id:"dollar", em:"💵", t:"Earn $2,000 to $5,000 a month by November", why:"Remote roles and contracts paying in dollars, pounds or euros. Even $300 a month counts as a start. Track every application.", link:"jb-earn", lab:"Earnings tracker",
+      q:{ q1:"Job tracker running, 30+ applications", q2:"First foreign-currency income", q3:"$1,000 a month", q4:"$2,000 to $5,000 a month" },
+      steps:st([["2027-01", "Use Find jobs and save 10 roles"], ["2027-02", "Update LinkedIn and the CV for international roles"], ...every("Apply to at least 10 roles and log them"), ...every("Log this month's earnings"), ["2027-05", "Build a portfolio page with real results"], ["2027-06", "Start a second freelance or consulting stream"]]) },
+    { id:"wardrobe", em:"👗", t:"Build my wardrobe from the 2026 list", why:"₦50k from extra money each month: clothes, gym wear, intimates, shoes and bags.", link:"y-wish", lab:"Wishlist",
+      q:{ q1:"Gym wear and intimates first", q2:"Office clothes and shoes", q3:"Birthday outfit and bags", q4:"Finish the list" },
+      steps:st([...every("Price 3 things on the wishlist"), ...every("Buy from the list when extra money lands")]) }
+  ];
+}
+const glList = () => ((V7.goals || {}).list) || [];
+function glLive(g){
+  try {
+    if(g.id === "debt"){ const f = (Y.cfg.funds || []).find(x => x.id === "debt"); if(f){ const v = yFundVal(f); return `${money(v)} of ${money(f.target)} paid to Fidelity and OPay`; } }
+    if(g.id === "laptop"){ const f = (Y.cfg.funds || []).find(x => x.id === "ajo"); if(f) return `${money(yFundVal(f))} paid into the Ajo so far`; }
+    if(g.id === "dollar"){ const E = V7.earn || {}, ms = E.months || {}, last = M27.filter(m => num((ms[m] || {}).usd)).pop(), ap = V7.jobs.filter(j => j.appliedAt).length; return `${last ? `$${num(ms[last].usd).toLocaleString()} in ${ymLabel(last, { month:"long" })}` : "No dollar income logged yet"} &middot; ${ap} application${ap === 1 ? "" : "s"} logged`; }
+    if(g.id === "wardrobe"){ const W = (Y.wish || []).map(wishSync).filter(x => ["Clothes", "Gym wear", "Intimates", "Shoes", "Bags"].includes(x.cat)); return `${W.filter(x => x.status === "bought").length} of ${W.length} things bought`; }
+    if(g.id === "care"){ const a = Y.lines.filter(l => l.group === "act" && !/^Gym/.test(l.name) && M27.includes(l.month)); return `${a.filter(l => l.status === "done").length} of ${a.length} solo dates done`; }
+  } catch(e){}
+  return "";
+}
+function viewYGoals(){
+  if(!V7.goals || !Y.loaded.cfg) return yLoading();
+  const k = V7.gm && M27.includes(V7.gm) ? V7.gm : v7Now(); V7.gm = k;
+  const G = glList(), mine = G.flatMap(g => (g.steps || []).filter(s => s.m === k).map(s => ({ g, s })));
+  const allSt = G.flatMap(g => g.steps || []), doneAll = allSt.filter(s => s.done).length, q = qOf(k) || QS[0];
+  const stepRow = (g, s) => `<div class="glst ${s.done ? "done" : ""}"><button class="chk ${s.done ? "on" : ""}" data-act="gl:tick" data-g="${g.id}" data-s="${s.id}" aria-label="Done">${s.done ? "&#10003;" : ""}</button><span>${esc(s.t)}</span><button class="vx" data-act="gl:sdel" data-g="${g.id}" data-s="${s.id}" aria-label="Remove">&times;</button></div>`;
+  return `<div class="head"><div><h1>2027 goals</h1><div class="sub">Each goal is broken into quarter milestones and small steps for every month. Tick the steps; the quarters fill up as you go.</div></div><div class="row"><button class="btn accent" data-act="gl:new">+ Goal</button></div></div>
+  <div class="ymonths scrollrow noprint">${M27.map(m => { const xs = G.flatMap(g => (g.steps || []).filter(s => s.m === m)); return `<button class="chip ${m === k ? "on" : ""}" data-act="gl:m" data-k="${m}">${ymShort(m)} &middot; ${xs.filter(s => s.done).length}/${xs.length}</button>`; }).join("")}</div>
+  <div class="card glnow"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Micro-steps for ${ymLabel(k, { month:"long" })}</h2><span class="small" style="font-weight:800">${mine.filter(x => x.s.done).length} of ${mine.length} done &middot; ${q.n}</span></div>
+    <div class="bar" style="margin:10px 0 12px;height:10px"><i style="width:${pct(mine.filter(x => x.s.done).length, mine.length)}%"></i></div>
+    ${G.filter(g => mine.some(x => x.g === g)).map(g => `<div class="glgrp"><b>${g.em || "🎯"} ${esc(g.t)}</b>${mine.filter(x => x.g === g).map(x => stepRow(g, x.s)).join("")}</div>`).join("") || `<p class="small muted">No steps this month.</p>`}</div>
+  <p class="small muted" style="font-weight:700;margin:14px 0 8px">${doneAll} of ${allSt.length} steps done this year</p>
+  <div class="glgrid">${G.map(g => { const S2 = g.steps || [], d = S2.filter(s => s.done).length, live = glLive(g), open = V7.gall[g.id];
+    const near = S2.filter(s => s.m === k || s.m === ymAdd(k, 1)), list = open ? S2 : near;
+    return `<section class="card glcard"><div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap;gap:10px"><div><span class="glem">${g.em || "🎯"}</span><h3 data-act="gl:edit" data-g="${g.id}">${esc(g.t)}</h3></div><span class="qring">${ring(pct(d, S2.length), 40, 3.5)}<i>${pct(d, S2.length)}%</i></span></div>
+      ${g.why ? `<p class="small muted" style="font-weight:600;margin:4px 0 8px">${esc(g.why)}</p>` : ""}${live ? `<p class="gllive">${live}</p>` : ""}
+      <div class="glqs">${QS.map(Q => `<div class="${Q.id === q.id ? "now" : ""}"><span>${Q.n}</span><b>${esc((g.q || {})[Q.id] || "—")}</b></div>`).join("")}</div>
+      <div class="grp" style="margin-top:10px">${open ? "Every step" : `${ymLabel(k, { month:"short" })} and ${ymLabel(ymAdd(k, 1), { month:"short" })}`}</div>
+      ${list.length ? list.map(s => `<div class="glm"><em>${ymShort(s.m)}</em>${stepRow(g, s)}</div>`).join("") : `<p class="small muted">No steps in these two months.</p>`}
+      <div class="row" style="justify-content:space-between;margin-top:8px"><button class="icon" data-act="gl:all" data-g="${g.id}">${open ? "Show less" : `See all ${S2.length} steps`}</button><div class="row"><button class="icon" data-act="gl:step" data-g="${g.id}">+ Step</button>${g.link ? `<button class="btn ghost sm" data-act="goto" data-view="${g.link}">${esc(g.lab || "Open")}</button>` : ""}</div></div></section>`; }).join("")}</div>`;
+}
+async function glSave(list){ await v7Put("goals", { ...(V7.goals || {}), list }); }
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("gl:")) return;
+  if(el.closest("#modal")) closeModal();
+  try {
+    const list = v7Clone(glList()), g = list.find(x => x.id === el.dataset.g), s = g && (g.steps || []).find(x => x.id === el.dataset.s);
+    if(a === "gl:m"){ V7.gm = el.dataset.k; render(); }
+    else if(a === "gl:all"){ V7.gall[g.id] = !V7.gall[g.id]; render(); }
+    else if(a === "gl:tick"){ s.done = !s.done; if(s.done) burst(el); await glSave(list); }
+    else if(a === "gl:sdel"){ g.steps = g.steps.filter(x => x.id !== s.id); await glSave(list); }
+    else if(a === "gl:step") modal(`Add a step: ${g.t}`, `<div class="fgrid">${field("t", "Step", "", "text", "required", true)}${sel("m", "Month", M27.map(m => [m, ymLabel(m)]), V7.gm || v7Now(), true)}</div>`, "Add", async d => { if(!d.t.trim()) throw new Error("Write the step"); g.steps = [...(g.steps || []), { id:rid(), m:d.m, t:d.t.trim(), done:false }]; await glSave(list); });
+    else if(a === "gl:edit" || a === "gl:new"){ const v = g || { t:"", why:"", em:"🎯", q:{} };
+      modal(g ? "Edit goal" : "New goal", `<div class="fgrid">${field("t", "Goal", v.t, "text", "required", true)}${field("em", "Emoji", v.em || "", "text", 'maxlength="4"')}${field("why", "Why and how", v.why || "", "text", "", true)}${QS.map(Q => field("q_" + Q.id, `${Q.n} milestone`, (v.q || {})[Q.id] || "", "text", "", true)).join("")}</div>
+        ${g ? `<button type="button" class="icon" style="color:var(--plum);margin-top:10px" data-act="gl:del" data-g="${g.id}">Delete goal</button>` : ""}`, "Save", async d => {
+          const data = { t:d.t.trim(), em:d.em.trim(), why:d.why.trim(), q:Object.fromEntries(QS.map(Q => [Q.id, (d["q_" + Q.id] || "").trim()])) }; if(!data.t) throw new Error("Name the goal");
+          const L2 = v7Clone(glList()); if(g) Object.assign(L2.find(x => x.id === g.id), data); else L2.push({ id:rid(), steps:[], ...data }); await glSave(L2); }); }
+    else if(a === "gl:del") confirmDel("Delete this goal?", esc(g.t), async () => glSave(list.filter(x => x.id !== g.id)));
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+
+/* ---------------- runs once when the new plan is loaded ---------------- */
+async function v47OnUpgrade(){
+  // quarter goals from the 2027 goals
+  try {
+    const G = V7.goals ? glList() : GL_DEF(), all = { ...(Y.cfg.quarters || {}) };
+    QS.forEach(Q => { const cur = [...((all[Q.id] || {}).goals || [])]; G.forEach(g => { const t = (g.q || {})[Q.id]; if(t && !cur.some(x => x.t === t)) cur.push({ t, note:g.t, done:false }); }); all[Q.id] = { ...(all[Q.id] || {}), goals:cur }; });
+    await setDoc(dref("settings", "plan"), { quarters:all }, { merge:true });
+  } catch(e){}
+  // last Friday of every month: brand audit and next month's calendar
+  if(!Y.cfg.v47tasks){
+    const zc = (S.clients || []).find(c => /z\s*does|zdos|z\.?\s*marketing|zdoesmarketing/i.test(c.name || "")), td = today();
+    for(const m of M27){
+      const [y, mo] = m.split("-").map(Number), d = new Date(y, mo, 0); while(d.getDay() !== 5) d.setDate(d.getDate() - 1);
+      const due = ymd(d); if(due < td) continue;
+      await addDoc(col("tasks"), { title:"Audit Z Does Marketing and plan next month's content", clientId:zc ? zc.id : "", priority:"high", due, dueTime:"10:00", status:"todo", est:60, repeat:"", tags:["brand"],
+        notes:"1. Look at last month's posts: what worked, what didn't, followers and enquiries.\n2. Make next month's social media calendar (6 LinkedIn posts a week, a post on X every day).\n3. Do this month's step on the digital product (2027, Goals).", createdAt:Date.now(), completedAt:null });
+    }
+    await setDoc(dref("settings", "plan"), { v47tasks:true }, { merge:true });
+  }
+}
+
+/* ---------------- Z gets paid: jobs and earnings (Command) ---------------- */
+const JB_NAV = [["Z gets paid", [["jb-home", "Find jobs"], ["jb-track", "My applications"], ["jb-earn", "Earnings"]]]];
+const JB_TABS = [["jb-home", "Find"], ["jb-track", "Applied"], ["jb-earn", "Earnings"]];
+Object.assign(CC_ICO, {
+  "jb-home":'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>', "jb-track":'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+  "jb-earn":'<path d="M12 2v20M17 6.5c0-1.9-2.2-3.5-5-3.5S7 4.6 7 6.5 9.2 9.7 12 10.5s5 1.9 5 4.5-2.2 3.5-5 3.5-5-1.6-5-3.5"/>'
+});
+const JSTAGES = [["saved", "Saved", "#F0EDE6"], ["applied", "Applied", "#CFE2F6"], ["heard", "They replied", "#F0E8FD"], ["interview", "Interviewing", "#FFF2C4"], ["offer", "Offer", "#E8F4DE"], ["hired", "Got it!", "#C7E5B4"], ["no", "Not this time", "#EDE6DD"]];
+const JKW_DEF = ["social media", "marketing", "media buyer", "paid ads", "performance marketing", "paid social", "content", "community manager", "copywriter", "growth"];
+const jbCfg = () => ({ kw:JKW_DEF, min:300, ...((V7.earn || {}).jobs || {}) });
+const JOPEN = /worldwide|anywhere|global|africa|emea|nigeria|remote$|^remote|international|all countries|europe, middle east/i;
+function jbPay(lo, hi, cur, per){
+  lo = num(lo); hi = num(hi) || lo; if(!lo && !hi) return null;
+  const c = String(cur || "USD").toUpperCase(), sym = c === "EUR" ? "€" : c === "GBP" ? "£" : "$";
+  per = String(per || "").toLowerCase(); let mo = hi; if(/year|annual/.test(per) || (!per && hi > 20000)) mo = hi / 12; else if(/hour/.test(per)) mo = hi * 160; else if(/week/.test(per)) mo = hi * 4.3;
+  const f = n => n >= 10000 ? Math.round(n / 1000) + "k" : n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : Math.round(n);
+  return { cur:c, txt:`${sym}${f(lo)}${hi !== lo ? `–${sym}${f(hi)}` : ""}${/hour/.test(per) ? "/hr" : /month/.test(per) ? "/mo" : /week/.test(per) ? "/wk" : "/yr"}`, mo };
+}
+function jbParseStr(s){ // "$75k - $95k", "€40,000", "$14 - $20/hour"
+  if(!s) return null; const t = String(s), cur = /€|eur/i.test(t) ? "EUR" : /£|gbp/i.test(t) ? "GBP" : /\$|usd/i.test(t) ? "USD" : "";
+  const ns = [...t.replace(/,(\d{3})/g, "$1").matchAll(/(\d+(?:\.\d+)?)\s*(k)?/gi)].map(m => num(m[1]) * (m[2] ? 1000 : 1)).filter(n => n > 0);
+  if(!ns.length) return { cur, txt:t.slice(0, 40), mo:0 };
+  return jbPay(ns[0], ns[1] || ns[0], cur || "USD", /hour|hr/i.test(t) ? "hour" : /month|mo\b/i.test(t) ? "month" : /week/i.test(t) ? "week" : "");
+}
+const jbStrip = h => String(h || "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim();
+async function jbFetch(force){
+  if(V7.feedBusy) return; if(!force && V7.feedAt && Date.now() - V7.feedAt < 6 * 36e5) return;
+  if(!force){ try { const c = JSON.parse(localStorage.getItem("zdm_jobfeed") || "null"); if(c && Date.now() - c.at < 6 * 36e5){ V7.feed = c.items; V7.feedAt = c.at; render(); return; } } catch(e){} }
+  V7.feedBusy = true; V7.feedErr = ""; render();
+  const J = u => fetch(u).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); });
+  const tasks = [
+    J("https://remotive.com/api/remote-jobs?category=marketing").then(d => (d.jobs || []).map(x => ({ src:"Remotive", title:x.title, co:x.company_name, url:x.url, loc:x.candidate_required_location || "", at:x.publication_date, pay:jbParseStr(x.salary), type:x.job_type || "" }))),
+    J("https://remotive.com/api/remote-jobs?search=social%20media").then(d => (d.jobs || []).map(x => ({ src:"Remotive", title:x.title, co:x.company_name, url:x.url, loc:x.candidate_required_location || "", at:x.publication_date, pay:jbParseStr(x.salary), type:x.job_type || "" }))),
+    J("https://jobicy.com/api/v2/remote-jobs?count=50&tag=marketing").then(d => (d.jobs || []).map(x => ({ src:"Jobicy", title:jbStrip(x.jobTitle), co:x.companyName, url:x.url, loc:x.jobGeo || "", at:x.pubDate, pay:jbPay(x.salaryMin, x.salaryMax, x.salaryCurrency, x.salaryPeriod), type:[].concat(x.jobType || []).join(", ") }))),
+    J("https://jobicy.com/api/v2/remote-jobs?count=50&tag=social%20media").then(d => (d.jobs || []).map(x => ({ src:"Jobicy", title:jbStrip(x.jobTitle), co:x.companyName, url:x.url, loc:x.jobGeo || "", at:x.pubDate, pay:jbPay(x.salaryMin, x.salaryMax, x.salaryCurrency, x.salaryPeriod), type:[].concat(x.jobType || []).join(", ") }))),
+    J("https://remoteok.com/api?tag=marketing").then(d => (Array.isArray(d) ? d.slice(1) : []).map(x => ({ src:"Remote OK", title:x.position, co:x.company, url:x.url, loc:x.location || "Worldwide", at:x.date, pay:jbPay(x.salary_min, x.salary_max, "USD", "year"), type:"" }))),
+    J("https://www.arbeitnow.com/api/job-board-api").then(d => (d.data || []).filter(x => x.remote).map(x => ({ src:"Arbeitnow", title:x.title, co:x.company_name, url:x.url, loc:x.location ? `${x.location} (remote)` : "Remote", at:x.created_at ? new Date(x.created_at * 1000).toISOString() : "", pay:null, type:(x.job_types || []).join(", ") })))
+  ];
+  const res = await Promise.allSettled(tasks), seen = new Set(), out = [];
+  res.forEach(r => { if(r.status === "fulfilled") r.value.forEach(x => { if(!x.url || !x.title || seen.has(x.url)) return; seen.add(x.url); out.push(x); }); });
+  out.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+  const fails = res.filter(r => r.status === "rejected").length;
+  V7.feed = out; V7.feedAt = Date.now(); V7.feedBusy = false; V7.feedErr = !out.length ? "Couldn't reach the job boards. Check your connection and refresh." : fails ? `${fails} of ${res.length} sources didn't answer this time.` : "";
+  try { localStorage.setItem("zdm_jobfeed", JSON.stringify({ at:V7.feedAt, items:out.slice(0, 400) })); } catch(e){}
+  render();
+}
+const jbMine = url => V7.jobs.find(j => j.url === url);
+function jbMatch(x){
+  const C = jbCfg(), t = `${x.title || ""} ${x.co || ""}`.toLowerCase(), kws = V7.jkw ? [V7.jkw] : C.kw;
+  if(!kws.some(k => t.includes(k.toLowerCase()))) return false;
+  if(V7.jq && !`${x.title} ${x.co} ${x.loc}`.toLowerCase().includes(V7.jq.toLowerCase())) return false;
+  if(V7.jopen && x.loc && !JOPEN.test(x.loc)) return false;
+  if(V7.jpay && !(x.pay && x.pay.mo >= num(C.min))) return false;
+  return true;
+}
+const jbLinks = () => { const q = encodeURIComponent((V7.jkw || "social media manager") + " remote"); return [["LinkedIn (remote)", `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(V7.jkw || "social media manager")}&f_WT=2&sortBy=DD`], ["Google Jobs", `https://www.google.com/search?q=${q}+jobs&ibp=htl;jobs`], ["X: who's hiring", `https://x.com/search?q=${encodeURIComponent(`hiring "${V7.jkw || "social media manager"}" remote`)}&f=live`], ["Upwork", `https://www.upwork.com/nx/search/jobs/?q=${encodeURIComponent(V7.jkw || "social media manager")}&sort=recency`], ["We Work Remotely", "https://weworkremotely.com/categories/remote-sales-and-marketing-jobs"], ["Wellfound", `https://wellfound.com/role/r/${(V7.jkw || "social media manager").replace(/\s+/g, "-")}`]]; };
+function viewJBHome(){
+  setTimeout(() => jbFetch(false), 30);
+  const C = jbCfg(), L = V7.feed.filter(jbMatch), mineN = V7.jobs.length;
+  const card = x => { const m = jbMine(x.url), st = m ? JSTAGES.find(s => s[0] === m.stage) : null;
+    return `<div class="jbcard"><div class="jbt"><b>${esc(x.title)}</b><span>${esc(x.co || "")} &middot; ${esc(x.src)}${x.at ? ` &middot; ${fmt(String(x.at).slice(0, 10))}` : ""}</span></div>
+      <div class="jbmeta">${x.loc ? `<span class="pill ${JOPEN.test(x.loc) ? "jbok" : ""}">${esc(clip(x.loc, 40))}</span>` : `<span class="pill jbok">Remote</span>`}${x.pay ? `<span class="pill jbpay">${esc(x.pay.txt)}</span>` : `<span class="pill">Pay not listed</span>`}${x.type ? `<span class="pill">${esc(clip(x.type, 24))}</span>` : ""}</div>
+      <div class="row" style="gap:6px"><a class="btn ghost sm" href="${esc(x.url)}" target="_blank" rel="noopener">Open</a>${m ? `<span class="pill" style="background:${st[2]}">${st[1]}</span>` : `<button class="btn ghost sm" data-act="jb:save" data-u="${esc(x.url)}">Save</button><button class="btn accent sm" data-act="jb:applied" data-u="${esc(x.url)}">I applied</button>`}</div></div>`; };
+  const body = `<div class="jbbar v7keep"><input id="jbq" type="search" placeholder="Search titles or companies" value="${esc(V7.jq)}"><button class="btn ghost sm" data-act="jb:refresh" ${V7.feedBusy ? "disabled" : ""}>${V7.feedBusy ? "Looking..." : "&#8635; Refresh"}</button></div>
+    <div class="chips scrollrow" style="margin:10px 0"><button class="chip ${!V7.jkw ? "on" : ""}" data-act="jb:kw" data-v="">All my keywords</button>${C.kw.map(k => `<button class="chip ${V7.jkw === k ? "on" : ""}" data-act="jb:kw" data-v="${esc(k)}">${esc(k)}</button>`).join("")}<button class="chip" data-act="jb:kwedit">Edit keywords</button></div>
+    <div class="row" style="gap:8px;margin-bottom:12px"><button class="chip ${V7.jopen ? "on" : ""}" data-act="jb:open">Open to Nigeria / worldwide</button><button class="chip ${V7.jpay ? "on" : ""}" data-act="jb:pay">Pays ${C.min ? `$${C.min}+/month` : "anything"}, listed</button><span class="small muted" style="font-weight:700">${L.length} of ${V7.feed.length} jobs${V7.feedAt ? ` &middot; checked ${new Date(V7.feedAt).toLocaleTimeString("en-GB", { hour:"2-digit", minute:"2-digit" })}` : ""}</span></div>
+    ${V7.feedErr ? `<p class="small" style="font-weight:700">${esc(V7.feedErr)}</p>` : ""}
+    <div class="jblist">${L.slice(0, 80).map(card).join("") || `<div class="card empty">${V7.feedBusy ? "Checking Remotive, Jobicy, Remote OK and Arbeitnow..." : "Nothing matches right now. Try another keyword or turn a filter off."}</div>`}</div>
+    <div class="card" style="margin-top:16px"><h2 style="margin:0 0 6px">Search the big boards too</h2><p class="small muted" style="font-weight:600;margin:0 0 10px">LinkedIn, Google Jobs and X don't let apps read their listings, so these open the search for you. Found one? Add it to your tracker.</p>
+      <div class="row" style="gap:8px">${jbLinks().map(([l, u]) => `<a class="btn ghost sm" href="${esc(u)}" target="_blank" rel="noopener">${l}</a>`).join("")}<button class="btn accent sm" data-act="jb:add">+ Add a job I found</button></div></div>`;
+  return ccShell("Find jobs", `Remote marketing roles paying in dollars, pounds or euros. ${mineN} in your tracker.`, body);
+}
+function jbForm(j){
+  const v = j || { title:"", co:"", url:"", pay:"", loc:"", stage:"applied", notes:"", src:"" };
+  modal(j ? "Edit application" : "Add a job", `<div class="fgrid">${field("title", "Role", v.title, "text", "required", true)}${field("co", "Company", v.co || "")}${field("pay", "Pay", typeof v.pay === "string" ? v.pay : (v.pay || {}).txt || "", "text", 'placeholder="$800/month"')}
+    ${field("url", "Link", v.url || "", "url", "", true)}${sel("stage", "Stage", JSTAGES.map(s => [s[0], s[1]]), v.stage || "applied")}${field("applied", "Applied on", v.appliedAt ? String(v.appliedAt).slice(0, 10) : (v.stage === "saved" ? "" : today()), "date")}
+    ${area("notes", "Notes (interview dates, who you spoke to)", v.notes || "")}</div>
+    ${j ? `<button type="button" class="icon" style="color:var(--plum);margin-top:10px" data-act="jb:del" data-id="${j.id}">Delete</button>` : ""}`, j ? "Save" : "Add", async d => {
+    const data = { title:d.title.trim(), co:d.co.trim(), pay:d.pay.trim(), url:d.url.trim(), stage:d.stage, notes:d.notes.trim(), appliedAt:d.applied || (d.stage !== "saved" && !(j && j.appliedAt) ? today() : (j && j.appliedAt) || ""), updatedAt:Date.now() };
+    if(!data.title) throw new Error("What's the role?");
+    if(j) await updateDoc(dref("jobs", j.id), { ...data, ...(j.stage !== data.stage ? { stageAt:today() } : {}) }); else await addDoc(col("jobs"), { ...data, src:"Added by you", stageAt:today(), createdAt:Date.now() });
+    toast(j ? "Saved" : "Added to your tracker");
+  });
+}
+function viewJBTrack(){
+  const L = V7.jobs.slice().sort((a, b) => String(b.stageAt || b.appliedAt || "").localeCompare(String(a.stageAt || a.appliedAt || "")) || (b.createdAt || 0) - (a.createdAt || 0));
+  const k = today().slice(0, 7), apM = V7.jobs.filter(j => String(j.appliedAt || "").startsWith(k)).length, act = V7.jobs.filter(j => ["heard", "interview", "offer"].includes(j.stage)).length;
+  const F = V7.jstage, shown = F === "all" ? L : L.filter(j => j.stage === F);
+  const card = j => `<div class="jbcard"><div class="jbt" data-act="jb:edit" data-id="${j.id}" style="cursor:pointer"><b>${esc(j.title)}</b><span>${esc(j.co || "")}${j.appliedAt ? ` &middot; applied ${fmt(j.appliedAt)}` : ""}${j.pay ? ` &middot; ${esc(typeof j.pay === "string" ? j.pay : j.pay.txt || "")}` : ""}</span>${j.notes ? `<small class="muted">${esc(clip(j.notes, 110))}</small>` : ""}</div>
+    <div class="row" style="gap:6px"><select class="jbst" data-jbst="${j.id}" aria-label="Stage">${JSTAGES.map(s => `<option value="${s[0]}" ${j.stage === s[0] ? "selected" : ""}>${s[1]}</option>`).join("")}</select>${j.url ? `<a class="btn ghost sm" href="${esc(j.url)}" target="_blank" rel="noopener">Open</a>` : ""}</div></div>`;
+  const body = `<div class="d5kpis"><div class="d5kpi"><b>${apM}</b><span>Applied in ${ymLabel(k, { month:"long" })}</span></div><div class="d5kpi"><b>${V7.jobs.filter(j => j.appliedAt).length}</b><span>Applied in total</span></div><div class="d5kpi"><b>${act}</b><span>Talking to you</span></div><div class="d5kpi"><b>${V7.jobs.filter(j => j.stage === "hired").length}</b><span>Landed</span></div></div>
+    <div class="row" style="justify-content:space-between;margin:14px 0 10px"><div class="chips scrollrow"><button class="chip ${F === "all" ? "on" : ""}" data-act="jb:stage" data-v="all">All (${L.length})</button>${JSTAGES.map(s => `<button class="chip ${F === s[0] ? "on" : ""}" data-act="jb:stage" data-v="${s[0]}">${s[1]} (${L.filter(j => j.stage === s[0]).length})</button>`).join("")}</div><button class="btn accent sm" data-act="jb:add">+ Add a job</button></div>
+    <div class="jblist">${shown.map(card).join("") || `<div class="card empty"><span class="big">Nothing here yet</span>Save jobs from Find jobs, or add one you found on LinkedIn, X or anywhere else.</div>`}</div>`;
+  return ccShell("My applications", "Every role from saved to signed. Change the stage as you hear back.", body);
+}
+function viewJBEarn(){
+  const E = V7.earn || { min:2000, max:5000, rate:1500, months:{} }, ms = E.months || {}, rate = num(E.rate) || 1500;
+  const ap = m => V7.jobs.filter(j => String(j.appliedAt || "").startsWith(m)).length + num((ms[m] || {}).apps);
+  const usd = m => num((ms[m] || {}).usd) + num((ms[m] || {}).ngn) / rate, max = Math.max(num(E.max) || 5000, ...M27.map(usd));
+  const best = Math.max(0, ...M27.map(usd)), tot = M27.reduce((s, m) => s + usd(m), 0);
+  const body = `<div class="d5kpis"><div class="d5kpi"><b>$${Math.round(best).toLocaleString()}</b><span>Best month so far</span></div><div class="d5kpi"><b>$${Math.round(tot).toLocaleString()}</b><span>Earned in 2027 (₦ counted at ₦${rate.toLocaleString()} to $1)</span></div><div class="d5kpi"><b>$${num(E.min).toLocaleString()}–${num(E.max).toLocaleString()}</b><span>The target by ${ymLabel(E.by || "2027-11", { month:"long" })}</span></div><div class="d5kpi"><b>${M27.reduce((s, m) => s + ap(m), 0)}</b><span>Applications</span></div></div>
+    <div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Month by month</h2><button class="icon" data-act="jb:target">Target and rate</button></div>
+      <div class="jbchart">${M27.map(m => `<div class="${m === today().slice(0, 7) ? "now" : ""}"><span class="jbb"><i style="height:${Math.round(usd(m) / max * 100)}%"></i><em style="bottom:${Math.round(num(E.min) / max * 100)}%"></em></span><small>${ymLabel(m, { month:"narrow" })}</small></div>`).join("")}</div>
+      <p class="small muted" style="font-weight:600;margin:6px 0 0">The line is $${num(E.min).toLocaleString()} a month.</p></div>
+    <div class="card" style="margin-top:14px"><h2 style="margin:0 0 8px">Log a month</h2><div class="jbrows">${M27.map(m => { const r = ms[m] || {}; return `<button class="jbrow" data-act="jb:month" data-k="${m}"><b>${ymLabel(m, { month:"long" })}</b><span>${num(r.usd) ? `$${num(r.usd).toLocaleString()}` : "$0"}${num(r.ngn) ? ` + ${money(r.ngn)}` : ""}</span><span>${ap(m)} applied</span>${r.note ? `<small>${esc(clip(r.note, 60))}</small>` : ""}</button>`; }).join("")}</div></div>`;
+  return ccShell("Earnings", "How much did you make this month, and how many jobs did you go for? $2,000 to $5,000 a month by November.", body);
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("jb:")) return;
+  if(el.closest("#modal")) closeModal();
+  try {
+    const feedItem = () => V7.feed.find(x => x.url === el.dataset.u);
+    if(a === "jb:refresh") jbFetch(true);
+    else if(a === "jb:kw"){ V7.jkw = el.dataset.v; render(); }
+    else if(a === "jb:open"){ V7.jopen = !V7.jopen; render(); }
+    else if(a === "jb:pay"){ V7.jpay = !V7.jpay; render(); }
+    else if(a === "jb:stage"){ V7.jstage = el.dataset.v; render(); }
+    else if(a === "jb:add") jbForm(null);
+    else if(a === "jb:edit") jbForm(V7.jobs.find(j => j.id === el.dataset.id));
+    else if(a === "jb:del") confirmDel("Delete this application?", "", () => deleteDoc(dref("jobs", el.dataset.id)));
+    else if(a === "jb:save" || a === "jb:applied"){ const x = feedItem(); if(!x || jbMine(x.url)) return; const ap = a === "jb:applied";
+      await addDoc(col("jobs"), { title:x.title, co:x.co || "", url:x.url, src:x.src, loc:x.loc || "", pay:x.pay ? x.pay.txt : "", stage:ap ? "applied" : "saved", appliedAt:ap ? today() : "", stageAt:today(), notes:"", createdAt:Date.now() });
+      if(ap) burst(el); toast(ap ? "Logged as applied. Good luck!" : "Saved to your tracker"); }
+    else if(a === "jb:kwedit") modal("Job keywords", `<p class="small muted" style="font-weight:600;margin-top:0">A job shows if its title has one of these. One per line.</p><div class="fgrid">${area("kw", "Keywords", jbCfg().kw.join("\n"))}${field("min", "Lowest pay worth showing ($ a month)", jbCfg().min, "number", 'min="0" step="50"', true)}</div>`, "Save", async d => {
+        const E = v7Clone(V7.earn); E.jobs = { kw:d.kw.split("\n").map(s => s.trim()).filter(Boolean), min:num(d.min) }; await v7Put("earn", E); });
+    else if(a === "jb:target"){ const E = v7Clone(V7.earn); modal("Target and exchange rate", `<div class="fgrid">${field("min", "Monthly target from ($)", E.min || 2000, "number", 'min="0"')}${field("max", "Up to ($)", E.max || 5000, "number", 'min="0"')}${sel("by", "By", M27.map(m => [m, ymLabel(m)]), E.by || "2027-11")}${field("rate", "₦ to $1 (for naira income)", E.rate || 1500, "number", 'min="1"')}</div>`, "Save", async d => { Object.assign(E, { min:num(d.min), max:num(d.max), by:d.by, rate:num(d.rate) }); await v7Put("earn", E); }); }
+    else if(a === "jb:month"){ const k = el.dataset.k, E = v7Clone(V7.earn), r = (E.months || {})[k] || {}, auto = V7.jobs.filter(j => String(j.appliedAt || "").startsWith(k)).length;
+      modal(`Earnings in ${ymLabel(k)}`, `<div class="fgrid">${field("usd", "Foreign income (in $; convert £ or € roughly)", r.usd || "", "number", 'min="0" step="any" inputmode="decimal"')}${field("ngn", "Naira income from side work (₦)", r.ngn || "", "number", 'min="0" step="any" inputmode="decimal"')}
+        ${field("apps", `Other applications not in the tracker (${auto} already logged)`, r.apps || "", "number", 'min="0" step="1"', true)}${field("note", "Where it came from", r.note || "", "text", 'placeholder="e.g. US agency contract, 2 freelance clients"', true)}</div>`, "Save", async d => {
+        E.months = { ...(E.months || {}), [k]:{ usd:num(d.usd), ngn:num(d.ngn), apps:num(d.apps), note:d.note.trim() } }; await v7Put("earn", E); toast("Logged"); }); }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+document.addEventListener("change", async e => {
+  const t = e.target; if(!t.dataset || !t.dataset.jbst) return; const j = V7.jobs.find(x => x.id === t.dataset.jbst); if(!j) return;
+  const patch = { stage:t.value, stageAt:today(), updatedAt:Date.now(), ...(t.value !== "saved" && !j.appliedAt ? { appliedAt:today() } : {}) };
+  Object.assign(j, patch); try { await updateDoc(dref("jobs", j.id), patch); toast(JSTAGES.find(s => s[0] === t.value)[1]); if(["interview", "offer", "hired"].includes(t.value)) burst(t, true); } catch(err){ toast(err.message); }
+});
+document.addEventListener("input", e => { if(e.target.id === "jbq"){ V7.jq = e.target.value; clearTimeout(V7.qt); V7.qt = setTimeout(() => { const pos = e.target.selectionStart; render(); requestAnimationFrame(() => { const i = $("#jbq"); if(i){ i.focus(); i.setSelectionRange(pos, pos); } }); }, 250); } });
+
+/* ================= v48: relocation back, save towards a vision pin, life and career rules ================= */
+const LIFE_RULES = ["I'm intentional about my boundaries and I put my mental health first.", "My happiness and my comfort come before anyone else's.", "I don't go into debt or discomfort to satisfy another person. No more sacrificial lamb.", "I don't date a man who doesn't meet the dating standards I've set in the app.", "I'm intentional about my health: disciplined, consistent, and I stick to my routine.", "I prioritise myself, my beauty, everything."];
+const CAREER_RULES = ["No Nigerian client paying less than ₦300,000 this year."];
+const RELOC_NOTE = "Leaving Nigeria is still a priority, so this saves every month. It takes the month to ₦850k: the first ₦50k of extra money keeps it whole.";
+async function v48Maybe(){
+  if(V7.mig48 || !S.uid || !Y.loaded.cfg || !Y.loaded.lines || !Y.loaded.wish || !V7.loaded || Y.seeding || (Y.cfg.seedV || 0) < 3) return;
+  if(Y.cfg.mig48){ V7.mig48 = true; return; }
+  V7.mig48 = true;
+  try {
+    const b = writeBatch(db), now = Date.now();
+    // 1. relocation savings back in, February to December
+    M27.slice(1).forEach((m, i) => { if(!Y.lines.some(l => l.month === m && /^Relocation/i.test(l.name))) b.set(dref("plan", `p3r_${m}`), { month:m, group:"save", name:"Relocation savings", planned:50000, actual:null, status:"plan", note:RELOC_NOTE, date:"", order:60, seed:3, createdAt:now + i }); });
+    // 2. not a wish: take it off the wishlist
+    Y.wish.filter(x => /^Relocation fund/i.test(x.name || "") && !x.money && x.status !== "bought").forEach(x => b.delete(dref("wish", x.id)));
+    // 3. Ghana on the trip
+    Y.wish.filter(x => x.name === "Benin Republic + Togo trip").forEach(x => b.update(dref("wish", x.id), { name:"Benin Republic, Togo and maybe Ghana trip", updatedAt:now }));
+    // 4. settlement figures already in hand
+    Y.lines.filter(l => /^Get current settlement figures/i.test(l.name) && l.status !== "done").forEach(l => b.update(dref("plan", l.id), { status:"done", updatedAt:now }));
+    // 5. settings: relocation fund, travel list, ticks, rules
+    const funds = [...(Y.cfg.funds || [])]; if(!funds.some(f => f.id === "reloc")) funds.splice(3, 0, { id:"reloc", name:"Relocation fund", target:550000, start:0, match:"^Relocation", by:"2027-12-31", note:"₦50k a month from February. Leaving Nigeria is still the plan.", color:"#D4F1EF" });
+    const lists = (Y.cfg.lists || []).map(L => ({ ...L, items:L.items.map(x => ({ ...x, done:x.done || /^Get (current )?settlement figures/i.test(x.t) })) }));
+    const tl = lists.find(L => L.id === "travel"); if(tl){ tl.title = "Travel: Nigeria and West Africa (Benin, Togo, maybe Ghana)"; if(!tl.items.some(x => /Ghana/.test(x.t))) tl.items.splice(Math.max(0, tl.items.length - 1), 0, { t:"Plan the Ghana leg (maybe)", done:false }); }
+    const sets = yRuleSets().map(x => ({ ...x, rules:[...x.rules] }));
+    const V3R = { "Relocation, travel and furnishing are nice to haves. They live on the wishlist and get funded from extra money.":"Relocation savings happen every month. Travel and furnishing live on the wishlist and get funded from extra money.", "Every naira needs a job. Don't mix the rent, emergency and experience pots.":"Every naira needs a job. Don't mix the rent, emergency, relocation and experience pots." };
+    const mon = sets.find(x => x.id === "money"); if(mon) mon.rules = mon.rules.map(r => { const i = OLD_RULES.indexOf(r); const r2 = i >= 0 ? (Y.cfg.rules || [])[i] || r : r; return V3R[r2] || r2; });
+    const add = (id, name, emoji, rs) => { let x = sets.find(y => y.id === id); if(!x){ x = { id, name, emoji, rules:[] }; sets.push(x); } rs.forEach(r => { if(!x.rules.includes(r)) x.rules.push(r); }); };
+    add("life", "Life", "🌸", LIFE_RULES); add("career", "Career", "💼", CAREER_RULES);
+    b.set(dref("settings", "plan"), { funds, lists, ruleSets:sets, ...(mon ? { rules:mon.rules } : {}), mig48:true }, { merge:true });
+    await b.commit();
+    // 6. skincare: alpha glycolic lotion, face moisturiser in stock
+    if(V7.care){ const care = v7Clone(V7.care), bl = (care.items || []).find(x => x.id === "bl"), fm = (care.items || []).find(x => x.id === "fm");
+      if(bl && /eucerin/i.test(bl.product || "")){ bl.product = "Alpha glycolic acid lotion"; bl.price = 20000; delete bl.est; }
+      if(fm){ if(!fm.product) fm.product = "Face Facts moisturiser"; if(!fm.last) fm.last = "2026-12"; }
+      await v7Put("care", care); }
+    if(V7.goals){ const list = v7Clone(glList()); list.forEach(g => (g.steps || []).forEach(st => { if(/^Get current settlement figures/i.test(st.t)) st.done = true; })); await glSave(list); }
+  } catch(err){ V7.mig48 = false; console.warn(err); }
+}
+setInterval(() => { try { v48Maybe(); } catch(e){} }, 2500);
+
+/* Save towards a vision board pin: it becomes a savings goal in Money */
+const pinGoal = p => p && p.goalId ? M.goals.find(g => g.id === p.goalId) : null;
+function v48PinSave(p){
+  if(!p || p.kind === "quote") return "";
+  const g = pinGoal(p);
+  if(!g) return `<div class="pgbox"><div><b>Want to save towards it?</b><span>It becomes a savings goal in Money. Add money whenever you can and tick it off when it's yours.</span></div><button type="button" class="btn accent sm" data-act="pg:save" data-id="${esc(p.id)}">&#128176; Save towards it</button></div>`;
+  const s = goalSaved(g), t = num(g.target), pc = pct(s, t);
+  return `<div class="pgbox on"><div style="flex:1;min-width:0"><b>${g.done || p.done ? "&#10003; Got it" : "Saving for it"}: ${money(s)} of ${money(t)}</b><div class="bar" style="margin:6px 0;height:9px"><i style="width:${pc}%"></i></div><span>${g.done || p.done ? "Manifested and paid for." : t > s ? `${money(t - s)} to go${g.deadline ? ` by ${fmt(g.deadline)}` : ""}.` : "Fully saved. Go and get it."}</span></div>
+    ${g.done || p.done ? "" : `<div class="row" style="gap:6px"><button type="button" class="btn ghost sm" data-act="pg:add" data-id="${esc(p.id)}">Add money</button><button type="button" class="btn accent sm" data-act="pg:got" data-id="${esc(p.id)}">I've got it</button></div>`}</div>`;
+}
+const v48PinBadge = p => { const g = pinGoal(p); if(!g || p.done) return ""; return `<span class="pgbadge">${money(goalSaved(g))} / ${money(g.target)}</span>`; };
+document.addEventListener("click", async e => {
+  const el = e.target.closest && e.target.closest("[data-act]"); if(!el) return; const a = el.dataset.act; if(!a.startsWith("pg:")) return;
+  const p = BD.pins.find(x => x.id === el.dataset.id); if(!p) return; if(el.closest("#modal")) closeModal();
+  try {
+    if(a === "pg:save") modal(`Save towards "${p.title}"`, `<div class="fgrid">${field("target", `What it costs (${esc(MC().currency)})`, "", "text", 'inputmode="decimal" required', true)}${field("start", "Already put towards it", "", "text", 'inputmode="decimal" placeholder="0"')}${field("deadline", "By when? (optional)", p.tl === "date" ? p.tv : p.tl === "month" && p.tv ? `${p.tv}-${pad(daysIn(p.tv))}` : "", "date")}${field("monthly", "Plan to put aside each month (optional)", "", "text", 'inputmode="decimal"', true)}</div>`, "Start saving", async d => {
+        const t = amt(d.target); if(!(t > 0)) throw new Error("How much does it cost?");
+        const ref = await addDoc(col("fin_goals"), { name:p.title || "Vision board goal", target:t, deadline:d.deadline || "", start:amt(d.start), monthly:amt(d.monthly), pinId:p.id, createdAt:Date.now() });
+        await updateDoc(dref("pins", p.id), { goalId:ref.id, updatedAt:Date.now() }); toast(`${p.title} is a savings goal in Money now`); });
+    else if(a === "pg:add"){ const g = pinGoal(p); if(g) goalTxForm(g, "in"); }
+    else if(a === "pg:got") confirmDel(`Got "${p.title}"?`, "It's marked manifested on your board and the savings goal is closed in Money.", async () => {
+        await updateDoc(dref("pins", p.id), { done:true, updatedAt:Date.now() }); const g = pinGoal(p); if(g) await updateDoc(dref("fin_goals", g.id), { done:true, doneAt:Date.now() });
+        toast(`${p.title}: manifested 🎉`); try { rain(); } catch(e2){} }, "Yes, I got it");
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop","y-goals","jb-home","jb-track","jb-earn"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -7388,7 +8009,7 @@ function draw(){
   if(!S.uid) return;
   { const jed = document.querySelector(".jed"); if(jed){ if(S.view === "l-thoughts" && JT.open === jed.dataset.jed && document.activeElement === jed) return; jFlush(); } }
   const space = S.view === "settings" || S.view.startsWith("quick") ? (S.space || "work") : spaceOf(S.view);
-  document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-") || S.view.startsWith("mb-"));
+  document.body.classList.toggle("qmode", S.view.startsWith("quick")); document.body.classList.toggle("ccview", S.view.startsWith("cc-") || S.view.startsWith("mb-") || S.view.startsWith("jb-"));
   S.space = space; document.body.classList.toggle("sp-money", space === "money"); document.body.classList.toggle("sp-content", space === "content"); document.body.classList.toggle("sp-year", space === "year"); document.body.classList.toggle("sp-trends", space === "trends"); document.body.classList.toggle("sp-skills", space === "skills"); document.body.classList.toggle("sp-personal", space === "personal"); document.body.classList.toggle("sp-lists", space === "lists"); document.body.classList.toggle("sp-journal", space === "journal"); document.body.classList.toggle("sp-library", space === "library"); document.body.classList.toggle("sp-diet", space === "diet");
   mdApply(space); pinQueue();
   if(S.view !== "settings" && S.view !== "home") S[space === "money" ? "lastMoney" : space === "content" ? "lastContent" : space === "year" ? "lastYear" : space === "trends" ? "lastTrends" : space === "skills" ? "lastSkills" : space === "personal" ? "lastPersonal" : space === "lists" ? "lastLists" : space === "journal" ? "lastJournal" : space === "library" ? "lastLibrary" : space === "diet" ? "lastDiet" : space === "cc" ? "lastCC" : "lastWork"] = S.view === "client" ? "clients" : S.view;
@@ -7396,12 +8017,12 @@ function draw(){
   document.querySelectorAll(".mtop .space").forEach(w => { const b = w.querySelector("button.on"); if(b && w.scrollWidth > w.clientWidth) w.scrollLeft = Math.max(0, b.getBoundingClientRect().left - w.getBoundingClientRect().left + w.scrollLeft - (w.clientWidth - b.offsetWidth) / 2); });
   document.querySelectorAll(".nav,.tab").forEach(b => b.classList.toggle("on", b.dataset.view === S.view || (S.view === "client" && b.dataset.view === "clients") || (S.view === "y-quarter" && b.dataset.view === "y-quarters")));
   $("#mset").classList.toggle("on", S.view === "settings");
-  $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view) || S.view.startsWith("cc-") || S.view.startsWith("mb-");
+  $("#fab").hidden = ["report","settings","m-report","m-setup"].includes(S.view) || S.view.startsWith("cc-") || S.view.startsWith("mb-") || S.view.startsWith("jb-");
   const od = S.tasks.filter(t => t.status !== "done" && t.due && t.due < today()).length;
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "fd-today":viewFDToday, "fd-fit":viewFDFit, "fd-plan":viewFDPlan, "fd-plans":viewFDPlans, "fd-shop":viewFDShop, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-goals":viewYGoals, "jb-home":viewJBHome, "jb-track":viewJBTrack, "jb-earn":viewJBEarn, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "fd-today":viewFDToday, "fd-fit":viewFDFit, "fd-plan":viewFDPlan, "fd-plans":viewFDPlans, "fd-shop":viewFDShop, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -9271,6 +9892,7 @@ const YG = [
   ["health", "Health and gym", "#E3F6D8", "Done", "out"],
   ["fun", "Outings and experiences", "#FBE3F6", "Went", "out"],
   ["buy", "Planned buys", "#EDE7FF", "Bought", "out"],
+  ["extra", "Extra money (above ₦800k)", "#FDE7C8", "Done", "out"],
   ["next", "Set aside for next month", "#F0EDE6", "Set aside", "save"],
   ["act", "Activities", "#FFF0B8", "Went", "act"],
   ["todo", "To do", "#FFFFFF", "Done", "todo"]
@@ -9278,7 +9900,7 @@ const YG = [
 const yg = id => YG.find(g => g[0] === id) || YG[1];
 const YSTAT = [["plan", "Planned"], ["done", "Done"], ["maybe", "Maybe"], ["skip", "Skipped"]];
 const WSTAT = [["want", "Want", "#FFFFFF"], ["saving", "Saving for it", "#FFF5CC"], ["bought", "Bought", "#D9F5E6"], ["dropped", "Dropped", "#F0EDE6"]];
-const WCAT = ["Phone and tech", "Career", "Health", "Fitness", "Skincare", "Personal care", "Beauty", "Wardrobe", "Solo date outfits", "Travel", "Home", "Gifts", "Other"];
+const WCAT = ["Clothes", "Gym wear", "Intimates", "Shoes", "Bags", "Phone and tech", "Career", "Health", "Fitness", "Skincare", "Personal care", "Beauty", "Wardrobe", "Solo date outfits", "Travel", "Home", "Nice to have", "Gifts", "Other"];
 const WPRI = [["high", "High"], ["med", "Medium"], ["low", "Low"]];
 const hasAct = l => l.actual !== null && l.actual !== undefined && l.actual !== "";
 const counts = l => l.status !== "maybe" && l.status !== "skip";
@@ -9308,7 +9930,7 @@ function yCarry(){ // brought forward chain
 }
 
 /* ---------- seed v2: the full plan from the ChatGPT chats ---------- */
-const SEEDV = 2;
+const SEEDV = 3;
 function ySeed(){
   const L = [], W = [];
   const add = (month, group, name, planned = 0, o = {}) => L.push({ month, group, name, planned, actual:null, status:o.status || "plan", note:o.note || "", date:o.date || "", order:L.length });
@@ -9346,74 +9968,81 @@ function ySeed(){
     ["Hotel lobby goal-mapping", "A quiet corner in a high-end hotel lobby, a pastry, and map out your goals.", "Outfit: office trousers and a basic top. Elegant and effortless."],
     ["Get festive: holiday pop-up or market", "Festive treats and decor.", "Outfit: something festive you already have."]
   ];
-  const BILLS = [["Transport to work", 50000, "Twice-weekly office commute. ₦64k if you move to three office days."], ["MTN fibre", 30000], ["Airtel emergency data", 4000], ["MTN + Airtel call credit", 1000], ["Water dispenser", 5200], ["Canva", 2800], ["Netflix", 2500], ["Spotify Family", 2500], ["Cooking gas", 4500, "₦9k every two months."], ["Electricity", 7000, "A ₦30k bulk purchase from a bonus is separate (wishlist)."], ["Compound utility", 5000]];
+  // v3: the ₦800k plan from the ChatGPT breakdown, with your changes (31 Dec 2026)
+  const BILLS = [["MTN fibre", 30000], ["Airtel emergency data", 4000], ["MTN + Airtel call credit", 1000], ["Water", 5000, "Your water pocket."], ["Canva", 2800], ["Netflix", 2500], ["Spotify Family", 2500], ["Cooking gas", 4500, "₦9k every two months."], ["Electricity", 7000, "A ₦30k bulk buy from a bonus is separate (wishlist)."], ["Compound utility", 5000], ["Google subscription", 7700]];
   const EXPN = "Outing transport ₦10k, activity / venue ₦25k, clothing for outings ₦15k, hair ₦20k, BIAB nails ₦12k, brows ₦3k, flexible ₦15k. Unspent outfit money rolls over (save it for August).";
+  const BDAY = { "2027-02":[["Ivy's birthday (February)", ""]], "2027-03":[["Mum's birthday", "2027-03-04"]], "2027-05":[["Isi's birthday", "2027-05-11"], ["Awab's birthday", "2027-05-14"]], "2027-07":[["Dad's birthday", "2027-07-18"], ["My brother's birthday", "2027-07-21"]], "2027-08":[["My birthday 🎂", "2027-08-21"]], "2027-10":[["Mercy's birthday", "2027-10-11"]] };
   YMONTHS.slice(1).forEach((k, i) => {
     const m = i + 1;
-    // money in
-    add(k, "in", "Salary", 600000, { note:"Fixed salary. Edit if it changes." });
-    add(k, "in", "Antropee base", 200000, { note:"Planning assumption. Could be more or less." });
-    add(k, "in", "Commission (estimate)", 120000, { status:"maybe", note:"Counts once it lands (type the real amount in actual). Split it: half to the NIRSAL reserve, half to the wardrobe fund. ₦80k comes in? ₦40k / ₦40k." });
-    if(m <= 8) add(k, "in", "Digital products and side hustle", 250000, { status:"maybe", note:"Profit, not sales. All of it goes to the travel fund. No pressure: if it doesn't come, the trip date moves, not your rent." });
-    if(m === 1) add(k, "in", "Set aside in December", 220000, { note:"Your January living money from December. If it covers January bills, the extra rolls into February." });
-    if(m === 3) add(k, "in", "Ajo payout", 900000, { note:"If March is your turn (confirm the order and the net amount). It goes straight to the laptop." });
-    // bills bucket (₦250k)
+    /* money in: plan on ₦800k */
+    add(k, "in", "Salary", 600000, { note:"Fixed salary." });
+    if(m === 1) add(k, "in", "Set aside in December", 220000, { note:"Your January money from December. With the salary, January runs on about ₦820k." });
+    else add(k, "in", "Antropee base", 200000, { note:"The rest of the ₦800k you plan on." });
+    add(k, "in", "Extra income (commission, side work)", 150000, { status:"maybe", note:"You usually make about ₦950k, so roughly ₦150k sits above the ₦800k plan. It only counts once it lands: type the real amount in actual, then split it in Extra money below." });
+    if(m === 3) add(k, "in", "Ajo payout", 900000, { note:"If March is your turn. Confirm the order and the net amount. It goes straight to the laptop." });
+    /* living: transport + bills + food + skincare + toiletries */
+    add(k, "bills", "Transport to work", m === 1 ? 50000 : 96000, { note:m === 1 ? "January still runs on ₦50k (your Transportation pocket). It goes up to ₦96k from February." : "Up from February: ₦96k a month." });
     BILLS.forEach(([n, a, note]) => add(k, "bills", n, a, { note:note || "" }));
-    add(k, "food", "Weekly food, protein, veg and fruit", 48000, { note:"₦12k a week." });
+    add(k, "food", "Weekly food, protein, veg and fruit", 60000, { note:"About ₦15k a week. Your Food pocket and the Diet grocery list." });
     add(k, "food", "Bulk groceries and pantry restock", 20000, { note:"Rice, oil, eggs, onions, spices, pasta, moi-moi powder." });
-    add(k, "care", "Skincare", 35000, { note:"One flexible allowance: black soap, Olay body wash, Eucerin Urea, body and face sunscreen, Face Facts, azelaic acid when affordable. Buy what's running out, not the whole list." });
-    add(k, "care", "Extra maintenance", 15000, { note:"Shampoo, conditioner, scalp spray, body mist, Dr Teal's roll-on, Veet. Pick what matters most this month." });
-    add(k, "care", "Household toiletries and essentials", 17500, { note:"Omo, Morning Fresh, bath soap, Hypo, wipes, tissue, period essentials, mosquito spray, vinegar, baking soda. An allowance, not a shopping list." });
-    // rent
+    add(k, "care", "Skincare restock", m === 1 ? 30000 : 40000, { note:m === 1 ? "The big January restock is about ₦94k on your Skincare list (Experiences, Skincare). ₦30k is here; the gym leftover and extra money cover the rest." : "₦35k to ₦40k. Only what's finished or running low: check Experiences, Skincare." });
+    add(k, "care", "Household toiletries", 18000, { note:"Your monthly list is in Experiences, Toiletries. Tick what you're buying this month and stay under ₦18k." });
+    if(m >= 2) add(k, "care", "Home repairs reserve", 10000, { note:"Rolls over. The leaking toilet and other small fixes, so they don't eat your everyday money." });
+    /* rent */
     if(m === 1) add(k, "rent", "Rent completion", 250000, { note:"₦350k in Cowrywise + ₦250k = ₦600k. Rent due 25 February." });
-    else add(k, "rent", "Next rent savings", 70000, { note:"Next cycle target ₦700k. February to December adds up to ₦770k." });
-    // family
-    if(m >= 2){ add(k, "family", "Family foodstuff", 40000, { note:"Black tax, with boundaries. Your own groceries stay in the ₦250k." }); add(k, "family", "Family support savings", 30000, { note:"Builds up for bigger family needs instead of being spent straight away." }); }
-    // debts
-    if(m === 2) add(k, "debt", "Fidelity and OPay repayment", 100000, { note:"First payment. Get the current settlement figures in January before paying." });
-    if(m === 3) add(k, "debt", "Clear the rest of Fidelity and OPay", 103561, { note:"Fidelity ₦106,074 (two loans: ₦94,484.75 + ₦11,588.90) and OPay about ₦97,487, minus February's ₦100k. Enter April free of both." });
-    if(m >= 4) add(k, "save", "Relocation savings (freed-up debt money)", 80000, { note:"Fidelity and OPay are cleared, so the ₦80k debt money moves here. Change it to emergency savings or wardrobe if you prefer." });
-    // savings and funds
-    if(m <= 10) add(k, "save", "Ajo contribution", 100000, { note:`10 people, ₦100k a month, about ₦900k payout. You collect in March for the laptop. Month ${m} of 10. Keep paying after your payout.` });
-    if(m >= 11) add(k, "save", "Freed-up Ajo money", 100000, { note:"The Ajo cycle has ended. Point this at relocation, emergency savings or your next big project." });
-    if(m >= 2) add(k, "save", "Emergency fund", 30000, { note:"Milestones: ₦150k, ₦300k, then ₦750k long term. Not for laptops, wigs, holidays or relocation applications." });
-    if(m >= 2) add(k, "save", "Project and household fund", 20000, { note:"Rolls over. Small home things, certifications, upgrades." });
-    if(m >= 2 && m !== 2 && m !== 3) add(k, "save", "Wardrobe and personal upgrades (salary)", 20000, { note:"From the money that used to go to relocation." });
-    if(m >= 2) add(k, "save", "Monthly buffer", m === 3 ? 26439 : 30000, { note:m === 3 ? "A little smaller this month to fit the final debt payment." : "So not every naira is committed before the month starts." });
-    if(m <= 9) add(k, "save", "NIRSAL loan reserve", 60000, { status:"maybe", note:"From commission only, when it lands. Nine months gets you to about ₦540k against ₦561,938.49 reported. Don't commit to NIRSAL until you have the current settlement figure." });
-    add(k, "save", "Wardrobe fund", 60000, { status:"maybe", note:"From commission. Rolls over, no pressure to shop every month. Work wear, shoes, bags, gym clothes, wigs (see wishlist phases)." });
-    if(m >= 10) add(k, "save", "Commission extra to relocation", 60000, { status:"maybe", note:"The NIRSAL reserve is done, so this half of the commission can go to relocation (or debt, if NIRSAL needs more)." });
-    if(m <= 8) add(k, "save", "Travel fund", 250000, { status:"maybe", note:"From digital products and side hustle. ₦2m by August: Lagos + Ibadan ₦600k, Benin + Togo ₦1m, buffer ₦400k." });
-    // health and gym
-    if(m === 1) add(k, "health", "Gym registration and first month", 100000, { note:"A ceiling, not a target. Use your old gym clothes, shoes and socks. What's left goes to the February gas cooker or savings." });
-    else add(k, "health", "Gym membership", 30000, { note:"Planning ceiling until you have the real price. Four sessions a week." });
-    if(m === 1) add(k, "health", "Eye test", 0, { note:"Price it. Get the glasses when the budget allows." });
-    if(m === 1) add(k, "health", "Glasses", 0, { status:"maybe", note:"When the budget permits, no pressure." });
-    if(m === 2) add(k, "health", "Dental appointment and treatment", 0, { note:"Price it first." });
-    // experiences
+    else add(k, "rent", "Next rent savings", 70000, { note:"February to December adds up to ₦770k for the next rent." });
+    /* family and gifts */
+    if(m >= 2){
+      add(k, "family", "Family foodstuff", 40000, { note:"Black tax, with boundaries. Your own groceries stay in Feeding." });
+      add(k, "family", "Family support savings", 30000, { note:"Builds up for bigger family needs instead of being spent straight away." });
+      add(k, "family", "Gifts fund", 10000, { note:(BDAY[k] ? `For ${BDAY[k].map(b => b[0].replace(/ \(.*\)| 🎂/g, "").replace(/'s birthday/, "")).join(" and ")} this month. ` : "No birthday this month, so it builds up. ") + "Birthdays: Ivy (Feb), Mum 4 Mar, Isi 11 May, Awab 14 May, Dad 18 Jul, brother 21 Jul, Mercy 11 Oct." });
+    }
+    /* debts: ₦50k every month, Fidelity + OPay first, then NIRSAL */
+    if(m >= 2 && m <= 5) add(k, "debt", "Fidelity and OPay repayment", m === 5 ? 53561 : 50000, { note:`Payment ${m - 1} of 4. Fidelity ₦106,074 (two loans) + OPay about ₦97,487 = ₦203,561. Check the current settlement figures first. Extra money's ₦70k can finish it sooner.` });
+    if(m >= 6) add(k, "debt", "NIRSAL reserve", 50000, { note:"Fidelity and OPay are done, so the ₦50k moves here. ₦561,938.49 reported. Decide pay, settle or restructure once you have the documents." });
+    /* savings */
+    if(m <= 10) add(k, "save", "Ajo contribution", 100000, { note:`10 people, ₦100k a month, about ₦900k payout in March for the laptop. Month ${m} of 10. Keep paying after your payout.` });
+    else add(k, "save", "Freed-up Ajo money", 100000, { note:"The Ajo has ended. Send it to the emergency fund unless you decide otherwise." });
+    if(m >= 2) add(k, "save", "Relocation savings", 50000, { note:"Leaving Nigeria is still a priority, so this saves every month. It takes the month to ₦850k: the first ₦50k of extra money keeps it whole." });
+    if(m >= 2) add(k, "save", "Emergency fund", 30000, { note:"Keeps going even during the Ajo. Not for laptops, wigs, holidays or relocation." });
+    if(m >= 2) add(k, "save", "Monthly buffer", 24000, { note:"So not every naira is committed before the month starts." });
+    /* health */
+    if(m === 1) add(k, "health", "Gym registration and first month", 100000, { note:"A ceiling, not a target. Old gym clothes, shoes and socks. Whatever is left goes to the skincare restock, then the February gas cooker." });
+    else add(k, "health", "Gym membership", 30000, { note:"Planning ceiling until you have the real price." });
+    if(m === 1) add(k, "health", "Eye test", 0, { note:"Price it. Glasses when the budget allows." });
+    if(m === 2) add(k, "health", "Dental treatment", 0, { note:"Price it first." });
+    /* experiences */
     add(k, "fun", "Experience fund", 100000, { note:EXPN });
-    // planned buys
-    if(m === 2) add(k, "buy", "Gas cooker", 50000, { note:"The last big furnishing item for now. Use January's gym leftover first. Then stop furnishing and let your finances breathe." });
-    if(m === 3) add(k, "buy", "Laptop (MacBook or Windows)", 900000, { note:"From the Ajo payout. Fit it to your editing and work needs, keep a little for accessories. Trade in the old device only after confirming its value. Never top up from the emergency fund." });
-    if(m === 8) add(k, "buy", "West Africa trip: Lagos, Ibadan, Benin, Togo", 1600000, { status:"maybe", note:"Only from the travel fund. Lagos + Ibadan about ₦600k (flights), Benin + Togo about ₦1m. The ₦400k buffer covers passport and surprises." });
-    // activities
-    add(k, "act", DATES[i][0], 0, { date:secondSat(k), note:`${DATES[i][1]} ${DATES[i][2]} Paid from the experience fund. Might land at the end of the month because last month's pay funds this month.` });
+    /* planned buys */
+    if(m === 2) add(k, "buy", "Gas cooker", 50000, { status:"maybe", note:"From January's gym leftover or this month's extra money. Then stop furnishing for a while." });
+    if(m === 3) add(k, "buy", "Laptop (MacBook or Windows)", 900000, { note:"From the Ajo payout. Keep a little for accessories. Never top up from the emergency fund." });
+    /* extra money: only when it lands */
+    add(k, "extra", "Shopping list (from extra money)", 50000, { status:"maybe", note:m === 1 ? "January: finish the skincare restock first, then the 2026 shopping list." : "Pick from your wishlist (clothes, gym wear, intimates, shoes and bags) and tap Plan it in Money." });
+    add(k, "extra", "Emergency top-up (from extra money)", 30000, { status:"maybe", note:"On top of the ₦30k already in the plan." });
+    add(k, "extra", "Debts faster or my choice (from extra money)", 70000, { status:"maybe", note:"Pay Fidelity and OPay off sooner, or spend it how you like. Write what it went on in the note." });
+    /* activities */
+    add(k, "act", DATES[i][0], 0, { date:secondSat(k), note:`${DATES[i][1]} ${DATES[i][2]} Paid from the experience fund.` });
     add(k, "act", "Gym: four sessions a week", 0, { note:"Tick at the end of the month if you kept it up." });
+    /* birthdays: on the day, plus a gift reminder a week before */
+    (BDAY[k] || []).forEach(([n, d]) => {
+      add(k, "todo", n, 0, { date:d, note:n.startsWith("My") ? "Your day. The solo birthday brunch is this month." : "From the gifts fund." });
+      if(d && !n.startsWith("My")) add(k, "todo", `Get a gift: ${n.replace("'s birthday", "")}`, 0, { date:addDays(d, -7), note:"From the gifts fund." });
+    });
   });
   // to-dos by month
   const T = (k, list) => list.forEach(t => add(k, "todo", typeof t === "string" ? t : t[0], 0, typeof t === "string" ? {} : { date:t[1] }));
-  T("2027-01", ["Resume the gym (old clothes, shoes and socks)", "Price the gym later in the month and register", "Eye test", "Complete rent: move ₦250k into Cowrywise", "Get current settlement figures from Fidelity and OPay", "Request NIRSAL documents (offer letter, disbursement record, balance, GSI mandate)", "Dispute the duplicate Fidelity entries with the credit bureau", "Organise your savings accounts (rent, emergency, Ajo, travel)", "Keep personal shopping minimal", "Restock Olay body wash; Eucerin Urea now or February", "Plan the first digital product (it funds travel)"]);
-  T("2027-02", [["Pay rent ₦600k from Cowrywise", "2027-02-25"], "Dental appointment", "Pay ₦100k towards Fidelity and OPay", "Buy the gas cooker, then no more big purchases", "Restock black soap (₦10k)", "Set up the monthly next-rent savings"]);
-  T("2027-03", ["Confirm Ajo payout date and the net amount", "Buy the laptop from the Ajo payout", "Clear the rest of Fidelity and OPay", "Start the consistent hair, nails and brows routine", "Apply for the international passport (start early)", "Launch the first digital product", "Hair spray: not buying this month"]);
-  T("2027-04", ["Decide NIRSAL: pay, settle or restructure (after the documents)", "Choose your international job positioning", "Optimise LinkedIn and CV for international roles", "Research Benin and Togo entry requirements"]);
-  T("2027-05", ["Build a portfolio that shows real results", "Apply consistently to remote roles and international contracts", "Book Lagos and Ibadan flights and stays if the travel fund is on track"]);
-  T("2027-06", ["Start a secondary freelance or consulting income stream", "Check travel insurance and cross-border transport for Benin and Togo", "Half-year money review"]);
-  T("2027-07", ["Increase emergency savings if you can", "Review debt and speed up repayment if needed", "Wardrobe upgrades, gradually"]);
-  T("2027-08", ["Birthday outfit ready", "The West Africa trip, if the travel fund is there", "Review the side-hustle income against the ₦250k target"]);
-  T("2027-09", ["NIRSAL reserve should be near ₦540k: pay or negotiate", "Review debt and wardrobe progress"]);
-  T("2027-10", ["Ajo cycle ends this month", "Review relocation savings", "Start preparing for the next rent cycle"]);
-  T("2027-11", ["Review your income growth (target ₦1.2m to ₦1.5m a month)", "Check the next rent fund against ₦700k"]);
-  T("2027-12", ["Assess the emergency fund", "Plan your 2028 relocation strategy", "Write the 2028 plan"]);
+  T("2027-01", ["Resume the gym (old clothes, shoes and socks)", "Price the gym and register", "Eye test", "Complete rent: move ₦250k into Cowrywise", "Skincare bulk restock (see Experiences, Skincare)", "Get current settlement figures from Fidelity and OPay", "Request NIRSAL documents (offer letter, disbursement record, balance, GSI mandate)", "Dispute the duplicate Fidelity entries with the credit bureau", "Confirm the Ajo collection month and the net payout", "Pick and outline the first digital product", "Set up the job tracker and start applying"]);
+  T("2027-02", [["Pay rent ₦600k from Cowrywise", "2027-02-25"], "Pay ₦50k to Fidelity and OPay", "Buy the gas cooker, then no more furnishing for now", "Set up the next-rent savings", "Build the product and its sales page"]);
+  T("2027-03", ["Collect the Ajo payout and buy the laptop", "Pay ₦50k to Fidelity and OPay", [ "Launch the first digital product (by 31 March)", "2027-03-31"], "Apply for the international passport (start early)"]);
+  T("2027-04", ["Pay ₦50k to Fidelity and OPay", "Optimise LinkedIn and CV for international roles"]);
+  T("2027-05", ["Last Fidelity and OPay payment: you're free of both", "Decide what to do about NIRSAL once the documents are in"]);
+  T("2027-06", ["Half-year money review", "NIRSAL reserve starts: ₦50k a month"]);
+  T("2027-07", ["Review the emergency fund and the shopping list"]);
+  T("2027-08", ["Birthday outfit ready", "Weight goal check-in: 15kg by August"]);
+  T("2027-09", ["Debt review: NIRSAL pay, settle or restructure"]);
+  T("2027-10", ["Ajo cycle ends this month", "Start preparing for the next rent cycle"]);
+  T("2027-11", ["Earnings check: $2,000 to $5,000 a month", "Check the next rent fund"]);
+  T("2027-12", ["Assess the emergency fund", "Write the 2028 plan"]);
   /* ===== wishlist ===== */
   const w = (name, cat, price, o = {}) => W.push({ name, cat, price, pri:o.pri || "med", status:o.status || "want", when:o.when || "", note:o.note || "", phase:o.phase || "", order:W.length });
   w("iPhone 15", "Phone and tech", 650000, { pri:"high", status:"saving", when:"2026-12", note:"₦150k in Cowrywise + ₦500k from December. For Instagram content. Buy only if December still works after essentials." });
@@ -9490,28 +10119,37 @@ function ySeed(){
   w("Bulk electricity", "Home", 30000, { pri:"low", note:"Only from a bonus. A prepaid one-off." });
   w("Other furnishing", "Home", 0, { pri:"low", status:"dropped", note:"Later. Let the finances breathe after the cooker." });
   w("Farewell gift for Isi", "Gifts", 0, { pri:"low", status:"dropped", note:"Decided: memories together instead of a gift." });
+  /* v3: nice to haves (funded from extra money, not the ₦800k) */
+  w("Furnish the rest of the house", "Nice to have", 0, { pri:"low", note:"After the gas cooker. From extra money, one piece at a time." });
+  /* v3: from the 2026 shopping list (clothes, gym wear, intimates, shoes and bags still to buy) */
+  const s26 = (cat, items) => items.forEach(([n, note]) => w(n, cat, 0, { note:`From your 2026 list.${note ? " " + note : ""} Add a price, then Plan it in Money when extra money lands.` }));
+  s26("Clothes", [["Light blue jeans"], ["Blouses", "Sheet note: 2."], ["3 silk shirts"], ["2 cotton button-ups"], ["Joggers"], ["Cream tailored pants"], ["Black tailored pants"], ["Silk skirt"], ["Long skirt"], ["2 sleeveless bodycon dresses"], ["2 long bodycon dresses"], ["Summer dresses (3)", "Sheet note: 1."], ["2 silk gowns"], ["Leggings"], ["Cardigans"], ["2 hoodies"], ["2 jean jackets"], ["2 cargo pants"], ["3 bubus"]]);
+  s26("Gym wear", [["3 gym sets"], ["3 gym leggings"], ["2 gym shorts"], ["2 gym joggers"], ["Gym shirts"], ["4 pairs of gym socks"], ["Small gym bag"], ["Big gym bag"]]);
+  s26("Intimates", [["6 period pants"], ["6 cotton basics"], ["6 pants"], ["4 camisoles", "Sheet note: 1."], ["4 tights"], ["4 bras", "Sheet note: 2."], ["4 loungewear sets"], ["2 silk sleepwear sets"], ["5 matching top and bottom sets"]]);
+  s26("Shoes", [["Brown flats"], ["Chunky sneakers"], ["Black flatforms"], ["Brown heels"], ["Transparent heels"]]);
+  s26("Bags", [["2 wallets"], ["Tweed bag"], ["Small nude bag"], ["Small black bag"], ["Gold clutch"], ["Silver clutch"], ["Black and gold clutch"], ["Brown and black structured bag"]]);
   /* ===== vision, funds, lists ===== */
   const rules = [
-    "Salary pays for your life and builds your foundation.", "Commission speeds up debt repayment and personal upgrades (half NIRSAL reserve, half wardrobe).", "Ajo funds the laptop.", "Side hustle and digital products fund travel and freedom.", "Emergency savings protects you. Rent savings protects your home. Experience money lets you enjoy being alive.",
+    "Plan on ₦800k. Salary pays for my life and builds my foundation.", "Anything above ₦800k is extra money: ₦50k to the shopping list, ₦30k to the emergency fund, the rest to debts or my choice. I write down where it went.", "Ajo funds the laptop.", "Relocation savings happen every month. Travel and furnishing live on the wishlist and get funded from extra money.", "Emergency savings protects you. Rent savings protects your home. Experience money lets you enjoy being alive.",
     "Don't count bonuses or commission before they arrive. Don't spend expected money twice.", "Every naira needs a job. Don't mix the rent, emergency, relocation and experience pots.", "Stop financing the present with the future: no dipping into rent money for random purchases.",
     "Last month's income funds this month.", "₦100k experience money, every month. No guilt, no borrowing from it, no explaining the ice cream.", "At least one intentional solo date a month. Dress up, smell good, take pictures, be outside.",
-    "Wardrobe: style it three ways, fit over quantity, cream / black / brown / denim, no trend buys, photograph the outfits.", "Skincare: if something new comes in, it replaces something.", "The NIRSAL reserve is a nine-month target, not a compulsory bill.", "Extra income above ₦800k: 40% relocation and long-term, 25% debt, 20% wardrobe and upgrades, 15% extra experiences.",
+    "Wardrobe: style it three ways, fit over quantity, cream / black / brown / denim, no trend buys, photograph the outfits.", "Skincare: one fixed routine. Restock only what's finished, ₦35k to ₦40k a month. If something new comes in, it replaces something.", "Debts get ₦50k every month: Fidelity and OPay first, then the NIRSAL reserve. No new debt.", "Toiletries: the same list every month, ticked and priced, under budget. Gifts: ₦10k a month so birthdays never surprise me.",
     "Don't postpone your happiness until you're rich. Build wealth, but live along the way."
   ];
   const funds = [
     { id:"rent", name:"Rent for February", target:600000, start:350000, match:"^Rent completion", by:"2027-02-25", note:"₦350k already in Cowrywise. Due 25 February.", color:"#E7D4FF" },
-    { id:"nextrent", name:"Next rent", target:700000, start:0, match:"^Next rent savings", by:"2028-02-25", note:"₦70k a month from February.", color:"#CFE8FF" },
-    { id:"emerg", name:"Emergency fund", target:750000, start:0, match:"^Emergency fund", by:"", note:"Milestones at ₦150k and ₦300k.", miles:[150000, 300000], color:"#D9F5E6" },
-    { id:"debt", name:"Fidelity + OPay cleared", target:203561, start:0, match:"Fidelity", by:"2027-03-31", note:"Fidelity ₦106,074 + OPay about ₦97,487.", color:"#FFD6D6" },
-    { id:"nirsal", name:"NIRSAL reserve", target:561938, start:0, match:"^NIRSAL", by:"2027-09-30", note:"₦60k a month from commission.", color:"#FFE6CC" },
+    { id:"nextrent", name:"Next rent", target:770000, start:0, match:"^Next rent savings", by:"2028-02-25", note:"₦70k a month from February.", color:"#CFE8FF" },
+    { id:"emerg", name:"Emergency fund", target:750000, start:0, match:"^Emergency|^Freed-up Ajo", by:"", note:"₦30k a month, plus ₦30k from extra money. Milestones at ₦150k and ₦300k.", miles:[150000, 300000], color:"#D9F5E6" },
+    { id:"debt", name:"Fidelity + OPay cleared", target:203561, start:0, match:"^Fidelity and OPay", by:"2027-05-31", note:"₦50k a month from February. Extra money can finish it sooner.", color:"#FFD6D6" },
+    { id:"reloc", name:"Relocation fund", target:550000, start:0, match:"^Relocation", by:"2027-12-31", note:"₦50k a month from February. Leaving Nigeria is still the plan.", color:"#D4F1EF" },
+    { id:"nirsal", name:"NIRSAL reserve", target:561938, start:0, match:"^NIRSAL", by:"2027-12-31", note:"₦50k a month from June, once Fidelity and OPay are done.", color:"#FFE6CC" },
     { id:"ajo", name:"Ajo cycle (laptop)", target:1000000, start:0, match:"^Ajo contribution", by:"2027-10-31", note:"₦100k × 10. Payout about ₦900k in March.", color:"#FFF5CC" },
-    { id:"travel", name:"Travel fund", target:2000000, start:0, match:"^Travel fund", by:"2027-08-31", note:"₦250k a month from side hustle.", color:"#FBE3F6" },
-    { id:"wardrobe", name:"Wardrobe fund", target:720000, start:0, match:"^Wardrobe fund", by:"2027-12-31", note:"₦60k a month from commission.", color:"#FFE1EC" },
     { id:"family", name:"Family support savings", target:330000, start:0, match:"^Family support savings", by:"2027-12-31", note:"₦30k a month from February.", color:"#FFE6CC" },
-    { id:"reloc", name:"Relocation", target:0, start:0, match:"^Relocation|^Commission extra", by:"", note:"Builds up from April with freed-up debt money.", color:"#D4F1EF" },
-    { id:"phone", name:"iPhone", target:650000, start:150000, match:"^iPhone fund", by:"2026-12-31", note:"₦150k Cowrywise + ₦500k December.", color:"#EDE7FF" }
+    { id:"gifts", name:"Gifts fund", target:110000, start:0, match:"^Gifts fund", by:"2027-12-31", note:"₦10k a month for birthdays.", color:"#FBE3F6" },
+    { id:"shop", name:"Shopping list (extra money)", target:550000, start:0, match:"^Shopping list", by:"2027-12-31", note:"₦50k from extra money each month it lands.", color:"#EDE7FF" },
+    { id:"repairs", name:"Home repairs reserve", target:110000, start:0, match:"^Home repairs", by:"", note:"₦10k a month, rolls over.", color:"#F0EDE6" }
   ];
-  const months = { "2027-01":"Health and reset. Gym back on, eye test, rent completed, debts mapped.", "2027-02":"Dental care, rent paid on the 25th, the gas cooker, then let the finances breathe.", "2027-03":"Fitness and appearance. Ajo payout becomes the laptop. Fidelity and OPay cleared.", "2027-04":"Career investment: positioning, LinkedIn, CV, the dollar pipeline.", "2027-05":"Career investment: portfolio and consistent applications.", "2027-06":"Career investment: a second freelance or consulting stream. Half-year review.", "2027-07":"Financial acceleration: emergency savings up, wardrobe upgrades.", "2027-08":"Birthday month, and the West Africa trip if the travel fund is ready.", "2027-09":"NIRSAL reserve near ₦540k. Debt and wardrobe review.", "2027-10":"Consolidation: Ajo ends, relocation review, next rent prep.", "2027-11":"Income review: aiming for ₦1.2m to ₦1.5m a month.", "2027-12":"Emergency fund check and the 2028 relocation strategy.", "2026-12":"Close the year: friends, the phone, January funded, rent pot untouched." };
+  const months = { "2027-01":"Reset: rent completed, skincare restocked, gym and diet started, debts mapped.", "2027-02":"Rent paid on the 25th, transport goes up, the gas cooker, then let the finances breathe.", "2027-03":"Ajo payout becomes the laptop. Launch the first digital product.", "2027-04":"Career: LinkedIn and CV for international roles, consistent applications.", "2027-05":"Fidelity and OPay cleared. Keep applying, build the portfolio.", "2027-06":"Half-year review. NIRSAL reserve starts.", "2027-07":"Emergency fund and wardrobe catch-up.", "2027-08":"Birthday month and the 15kg goal.", "2027-09":"Debt review and the shopping list.", "2027-10":"Ajo ends. Start preparing for the next rent.", "2027-11":"Earnings check: $2,000 to $5,000 a month.", "2027-12":"Emergency fund check and the 2028 plan.", "2026-12":"Close the year: friends, the phone, January funded, rent pot untouched." };
   const lists = [
     { id:"health", title:"Health and body", items:["Resume the gym in January", "Price the gym and register", "Gym four times a week", "Eye test (January)", "Glasses", "Dental appointment (February)", "Dental treatment done"] },
     { id:"debt", title:"Debt freedom", items:["Get current settlement figures from Fidelity", "Get current settlement figures from OPay", "Dispute duplicate Fidelity entries with the credit bureau", "Pay ₦100k in February", "Clear Fidelity and OPay in March", "Request the NIRSAL offer letter", "Get the NIRSAL disbursement record and repayment schedule", "Get the current NIRSAL balance with interest", "Confirm the GSI mandate and which accounts it can touch", "Decide: pay, settle or restructure NIRSAL"] },
@@ -9524,20 +10162,36 @@ function ySeed(){
   const cfg = { rules, funds, months, lists:lists.map(l => ({ ...l, items:l.items.map(t => ({ t, done:false })) })), vision:pairs(vision), motto:"Secure your foundation, increase your earning power, fund your freedom, and enjoy your life.", exp:pairs([["Outing transport", 10000], ["Activity / venue", 25000], ["Outfits for outings", 15000], ["Hair", 20000], ["BIAB nails", 12000], ["Brows", 3000], ["Flexible joy", 15000]]), debts:pairs([["Fidelity Bank (loan ending 91200)", 94484.75], ["Fidelity Bank (loan ending 6646)", 11588.90], ["OPay", 97487], ["NIRSAL MFB COVID-19 TCF (ending 6123)", 561938.49]]) };
   return { L, W, rules, cfg };
 }
+const OLD_RULES = [
+    "Salary pays for your life and builds your foundation.", "Commission speeds up debt repayment and personal upgrades (half NIRSAL reserve, half wardrobe).", "Ajo funds the laptop.", "Side hustle and digital products fund travel and freedom.", "Emergency savings protects you. Rent savings protects your home. Experience money lets you enjoy being alive.",
+    "Don't count bonuses or commission before they arrive. Don't spend expected money twice.", "Every naira needs a job. Don't mix the rent, emergency, relocation and experience pots.", "Stop financing the present with the future: no dipping into rent money for random purchases.",
+    "Last month's income funds this month.", "₦100k experience money, every month. No guilt, no borrowing from it, no explaining the ice cream.", "At least one intentional solo date a month. Dress up, smell good, take pictures, be outside.",
+    "Wardrobe: style it three ways, fit over quantity, cream / black / brown / denim, no trend buys, photograph the outfits.", "Skincare: if something new comes in, it replaces something.", "The NIRSAL reserve is a nine-month target, not a compulsory bill.", "Extra income above ₦800k: 40% relocation and long-term, 25% debt, 20% wardrobe and upgrades, 15% extra experiences.",
+    "Don't postpone your happiness until you're rich. Build wealth, but live along the way."
+];
+const OLD_MONTHS = { "2027-01":"Health and reset. Gym back on, eye test, rent completed, debts mapped.", "2027-02":"Dental care, rent paid on the 25th, the gas cooker, then let the finances breathe.", "2027-03":"Fitness and appearance. Ajo payout becomes the laptop. Fidelity and OPay cleared.", "2027-04":"Career investment: positioning, LinkedIn, CV, the dollar pipeline.", "2027-05":"Career investment: portfolio and consistent applications.", "2027-06":"Career investment: a second freelance or consulting stream. Half-year review.", "2027-07":"Financial acceleration: emergency savings up, wardrobe upgrades.", "2027-08":"Birthday month, and the West Africa trip if the travel fund is ready.", "2027-09":"NIRSAL reserve near ₦540k. Debt and wardrobe review.", "2027-10":"Consolidation: Ajo ends, relocation review, next rent prep.", "2027-11":"Income review: aiming for ₦1.2m to ₦1.5m a month.", "2027-12":"Emergency fund check and the 2028 relocation strategy.", "2026-12":"Close the year: friends, the phone, January funded, rent pot untouched." };
 async function ySeedRun(force = false){
   if(Y.seeding) return; Y.seeding = true;
   try {
     const { L, W, cfg } = ySeed(), now = Date.now(), ops = [];
-    // keep Money links for lines that come back with the same month and name
-    const keep = {}; Y.lines.forEach(l => { if(l.money) keep[l.month + "|" + l.name.toLowerCase()] = l.money; });
-    const isSeed = id => /^s\d+_\d{4}-\d\d$/.test(id) || /^p2_/.test(id), isSeedW = id => /^s\d+$/.test(id) || /^w2_/.test(id);
-    Y.lines.filter(l => isSeed(l.id) || l.seed).forEach(l => ops.push(b => b.delete(dref("plan", l.id))));
-    Y.wish.filter(x => isSeedW(x.id) || x.seed).forEach(x => ops.push(b => b.delete(dref("wish", x.id))));
-    L.forEach((l, i) => { const mk = keep[l.month + "|" + l.name.toLowerCase()]; ops.push(b => b.set(dref("plan", `p2_${pad(i)}`), { ...l, seed:SEEDV, createdAt:now + i, ...(mk ? { money:mk } : {}) })); });
-    W.forEach((x, i) => ops.push(b => b.set(dref("wish", `w2_${pad(i)}`), { ...x, seed:SEEDV, createdAt:now + i })));
-    ops.push(b => b.set(dref("settings", "plan"), { seeded:true, seedV:SEEDV, bf:(Y.cfg.bf || {}), ...cfg }, { merge:true }));
+    const key = l => l.month + "|" + String(l.name || "").toLowerCase().trim();
+    const isSeed = l => /^s\d+_\d{4}-\d\d$/.test(l.id) || /^p[23]_/.test(l.id) || !!l.seed;
+    const firstRun = !Y.lines.length, touch = k => firstRun || k !== "2026-12"; // December stays exactly as it is
+    const keep = {}; Y.lines.filter(isSeed).forEach(l => { keep[key(l)] = l; });
+    const mine = new Set(Y.lines.filter(l => !isSeed(l)).map(key));
+    Y.lines.filter(l => isSeed(l) && touch(l.month)).forEach(l => ops.push(b => b.delete(dref("plan", l.id))));
+    L.filter(l => touch(l.month) && !mine.has(key(l))).forEach((l, i) => {
+      const o = keep[key(l)] || {}, happened = hasAct(o) || o.status === "done" || o.status === "skip";
+      ops.push(b => b.set(dref("plan", `p3_${pad(i)}`), { ...l, seed:SEEDV, createdAt:now + i, ...(o.money ? { money:o.money } : {}), ...(o.wishId ? { wishId:o.wishId } : {}), ...(happened ? { actual:hasAct(o) ? o.actual : null, status:o.status } : {}) }));
+    });
+    const haveW = new Set(Y.wish.map(x => String(x.name || "").toLowerCase().trim()));
+    W.filter(x => !haveW.has(x.name.toLowerCase().trim())).forEach((x, i) => ops.push(b => b.set(dref("wish", `w3_${pad(i)}`), { ...x, seed:SEEDV, order:Y.wish.length + i, createdAt:now + i })));
+    const months = { ...(Y.cfg.months || {}) }; Object.entries(cfg.months).forEach(([k, v]) => { if(!months[k] || months[k] === OLD_MONTHS[k]) months[k] = v; });
+    const rules = (Y.cfg.rules && Y.cfg.rules.length ? Y.cfg.rules : OLD_RULES).map(r => { const i = OLD_RULES.indexOf(r); return i >= 0 && cfg.rules[i] ? cfg.rules[i] : r; });
+    ops.push(b => b.set(dref("settings", "plan"), { seeded:true, seedV:SEEDV, bf:(Y.cfg.bf || {}), rules, funds:cfg.funds, months, ...(Y.cfg.lists ? {} : { lists:cfg.lists, vision:cfg.vision, motto:cfg.motto, exp:cfg.exp, debts:cfg.debts }) }, { merge:true }));
     for(let i = 0; i < ops.length; i += 400){ const b = writeBatch(db); ops.slice(i, i + 400).forEach(f => f(b)); await b.commit(); }
-    if(force) toast("Your full 2027 plan is loaded");
+    try { await v47OnUpgrade(); } catch(e2){ console.warn(e2); }
+    if(force) toast("Your new 2027 money plan is loaded");
   } catch(err){ toast(err.message || "Couldn't load the plan"); }
   Y.seeding = false; render();
 }
@@ -9548,7 +10202,7 @@ function yMaybeSeed(){
 }
 const kv = x => Array.isArray(x) ? x : [x.k, x.v];
 const yNeedsUpgrade = () => Y.loaded.cfg && Y.cfg.seeded && (Y.cfg.seedV || 1) < SEEDV;
-const yUpgradeBanner = () => yNeedsUpgrade() ? `<div class="yupg"><div><b>Your full 2027 plan is ready to load</b><span>Built from your whole ChatGPT conversation: the ₦800k structure, January rent completion, debts, Ajo and the laptop, gym, experience fund, wardrobe phases, travel, NIRSAL and the to-dos for every month. Lines you added yourself stay, and anything already sent to Money stays linked.</span></div><button class="btn accent" data-act="y:upgrade">Load the full plan</button></div>` : "";
+const yUpgradeBanner = () => yNeedsUpgrade() ? `<div class="yupg"><div><b>Your new 2027 money plan is ready to load</b><span>The ₦800k breakdown: January rent completion, the ₦300k-plus living money from February (₦96k transport, ₦220k bills, food, skincare and toiletries), ₦50k debts, gifts and birthdays, and an Extra money section for anything above ₦800k. December stays as it is, your own lines stay, and anything ticked or sent to Money stays. Travel and furnishing move to the wishlist, and your 2026 shopping list joins it.</span></div><button class="btn accent" data-act="y:upgrade">Load the new plan</button></div>` : "";
 
 /* ---------- Vision page ---------- */
 function yFundVal(f){
@@ -9580,10 +10234,10 @@ function viewYVision(){
     <div class="vstack">${base.map(([g, a]) => `<i style="flex:${a};background:${yg(g)[2]}" title="${esc(yg(g)[1])}: ${money(a)}"></i>`).join("")}</div>
     <div class="vleg">${base.map(([g, a]) => `<span><i style="background:${yg(g)[2]}"></i>${esc(yg(g)[1])} <b>${money(a)}</b></span>`).join("")}</div>
     <div class="vflows">
-      <div><b>Commission</b><span>about ₦120k</span><em>&rarr; ₦60k NIRSAL reserve (Jan to Sep)<br>&rarr; ₦60k wardrobe fund</em></div>
-      <div><b>Digital products + side hustle</b><span>target ₦250k</span><em>&rarr; travel fund, ₦2m by August</em></div>
+      <div><b>Extra money</b><span>about ₦150k above ₦800k</span><em>&rarr; ₦50k shopping list<br>&rarr; ₦30k emergency top-up<br>&rarr; ₦70k debts faster or my choice</em></div>
       <div><b>Ajo</b><span>₦100k × 10 months</span><em>&rarr; about ₦900k in March &rarr; laptop</em></div>
-      <div><b>Anything extra</b><span>above ₦800k</span><em>40% relocation, 25% debt, 20% wardrobe, 15% experiences</em></div>
+      <div><b>Debts</b><span>₦50k every month</span><em>&rarr; Fidelity and OPay (Feb to May)<br>&rarr; then the NIRSAL reserve</em></div>
+      <div><b>Relocation</b><span>₦50k every month</span><em>&rarr; the relocation fund. Travel and furnishing come from extra money and bonuses</em></div>
     </div></div>
   <h2 class="ysec">Funds and goals</h2>
   <div class="vfunds">${(C.funds || []).map(yFundCard).join("")}</div>
@@ -9610,7 +10264,7 @@ document.addEventListener("click", async e => {
   if(!["y:upgrade", "y:li", "y:lidel", "y:liadd"].includes(act)) return;
   try {
     const lists = (Y.cfg.lists || []).map(l => ({ ...l, items:l.items.map(x => ({ ...x })) })), L = lists.find(l => l.id === el.dataset.l), i = Number(el.dataset.i);
-    if(act === "y:upgrade") confirmDel("Load the full 2027 plan?", "Replaces the lines and wishlist items that came from the chats with the detailed version. Lines you added yourself stay. Anything already sent to Money stays linked if the line keeps its name. Ticks and actuals on the old chat lines reset.", () => ySeedRun(true));
+    if(act === "y:upgrade") confirmDel("Load the new 2027 money plan?", "Rebuilds January to December 2027 from the new breakdown. December 2026 is not touched. Lines you added yourself stay, and lines you ticked, gave an actual or sent to Money keep that. Edits you made to the old planned amounts go back to the new plan. The wishlist only gains things. It also adds your goals to the quarters and a brand audit task on the last Friday of each month.", () => ySeedRun(true));
     if(act === "y:li"){ L.items[i].done = !L.items[i].done; await ySaveLists(lists); }
     if(act === "y:lidel"){ L.items.splice(i, 1); await ySaveLists(lists); }
     if(act === "y:liadd") modal(`Add to ${L.title}`, `<div class="fgrid">${field("t", "Item", "", "text", "required", true)}</div>`, "Add", async d => { if(!d.t.trim()) throw new Error("Type something"); L.items.push({ t:d.t.trim(), done:false }); await ySaveLists(lists); });
@@ -9700,6 +10354,7 @@ function viewYMonth(){
     <div class="ytiles"><div data-act="y:bf" data-k="${k}" style="cursor:pointer"><span>Brought forward</span><b>${money(c.bf)}</b><small>${c.manual ? "set by you" : i ? `from ${ymLabel(YMONTHS[i - 1], { month:"short" })}` : "starting point"} &middot; edit</small></div><div><span>Money in</span><b>${yMoney(t.inPlan)}</b><small>${t.inAct ? `${money(t.inAct)} received` : "planned"}</small></div><div><span>Going out</span><b>${yMoney(t.outPlan)}</b><small>${t.outAct ? `${money(t.outAct)} spent so far` : "planned"}</small></div><div><span>Left to roll over</span><b style="color:${c.left < 0 ? "var(--berry)" : "inherit"}">${money(c.left)}</b><small>${t.anyAct ? "using actuals where filled" : `planned: ${money(leftPlan)}`}</small></div></div>
     ${t.outPlan ? `<div class="bar" style="margin-top:14px;height:12px"><i style="width:${pct(t.outAct, t.outPlan)}%"></i></div><div class="small" style="font-weight:700;margin-top:5px">${pct(t.outAct, t.outPlan)}% of the plan spent</div>` : ""}</div>
   ${bStrip(p => bMonth(p) === k, "On your boards this month")}
+  ${v47ExtraCard(k, t)}
   <div class="row noprint" style="justify-content:space-between;margin:16px 0 10px"><div class="small muted" style="font-weight:700">Tick when it's done, or type the real amount in "actual". Lines sent to Money update by themselves when you pay them there. Tap a line to edit it.</div><div class="row"><button class="btn ghost sm" data-act="ym:month" data-k="${k}">&#8644; Send to Money</button><button class="btn ghost sm" data-act="y:copy" data-k="${k}">Copy from a month</button><button class="btn accent sm" data-act="y:new" data-k="${k}">+ Add line</button></div></div>
   ${groups.length ? `<div class="ygroups">${groups.map(({ g, ls }) => `<div class="card ygcard"><div class="yghead" style="background:${g[2]}"><b>${g[1]}</b><span>${["act", "todo"].includes(g[0]) ? `${ls.filter(l => l.status === "done").length}/${ls.length}` : `${yMoney(sum(ls))}${sumA(ls) ? ` &middot; ${money(sumA(ls))} actual` : ""}`}</span></div>${ls.map(yLineRow).join("")}<button class="icon yadd" data-act="y:new" data-k="${k}" data-g="${g[0]}">+ Add to ${esc(g[1].toLowerCase())}</button></div>`).join("")}</div>` : `<div class="card empty"><span class="big">Nothing planned yet</span>Add lines or copy a month you've already planned.</div>`}`;
 }
@@ -10457,7 +11112,7 @@ function bPinHTML(p, i){
   const t = BTINTS[i % BTINTS.length];
   return `<figure class="bpin ${p.img ? "" : "noimg"} ${p.done ? "done" : ""}" style="--bt:${t}" data-act="b:open" data-id="${esc(p.id)}">
     ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy">` : `<div class="bph"><span>+</span>Add a photo</div>`}
-    <span class="bwhen">${esc(bWhen(p))}</span>${p.done ? `<span class="bdone">&#10003; Manifested</span>` : ""}
+    <span class="bwhen">${esc(bWhen(p))}</span>${p.done ? `<span class="bdone">&#10003; Manifested</span>` : ""}${v48PinBadge(p)}
     <figcaption><b>${esc(p.title || "Untitled")}</b>${p.note ? `<small>${esc(clip(p.note, 70))}</small>` : ""}</figcaption></figure>`;
 }
 function bPinForm(p = null, board = ""){
@@ -10471,6 +11126,7 @@ function bPinForm(p = null, board = ""){
       <div class="btlm">${sel("tvm", "Which month", YMONTHS.map(m => [m, ymLabel(m)]), tvMonth || curYM())}</div><div class="btld">${field("tvd", "Which date", tvDate, "date")}</div>
       ${sel("board", "Board", bBoards().map(b => [b.id, b.name]), v.board)}${sel("done", "Status", [["0", "Manifesting"], ["1", "Manifested"]], v.done ? "1" : "0")}${sel("size", "Frame", BSIZES.map(x => [x[0], x[1]]), v.size || "s")}
       ${area("note", "Note, affirmation or link", v.note || "")}</div>
+    ${p ? v48PinSave(p) : ""}
     ${p ? `<div class="row" style="justify-content:flex-start;margin-top:12px"><button type="button" class="icon" style="color:var(--berry)" data-act="b:del" data-id="${esc(p.id)}">Delete pin</button></div>` : ""}`, p ? "Save" : "Add pin", async d => {
     const tl = d.tl, tv = tl === "month" ? d.tvm : tl === "date" ? d.tvd : "";
     if(!d.title.trim() && !(newImg || v.img)) throw new Error("Add a photo or a name");
@@ -10526,7 +11182,7 @@ function bTile(p, i){
   if(p.kind === "quote") return `<div class="ctile cq sz-${sz} ${BD.edit ? "edit" : ""}" data-id="${esc(p.id)}" ${BD.edit ? "" : `data-act="b:open"`} style="--bt:${t}"><blockquote>${esc(p.title || "")}</blockquote>${BD.edit ? bTools(p) : ""}</div>`;
   return `<figure class="ctile sz-${sz} ${p.img ? "" : "noimg"} ${p.done ? "done" : ""} ${BD.edit ? "edit" : ""}" data-id="${esc(p.id)}" ${BD.edit ? "" : `data-act="b:open"`} style="--bt:${t}">
     ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}" loading="lazy" draggable="false">` : `<div class="cph"><span>+</span></div>`}
-    <span class="cwhen">${esc(bWhen(p))}</span>${p.done ? `<span class="cdone">&#10003;</span>` : ""}
+    <span class="cwhen">${esc(bWhen(p))}</span>${p.done ? `<span class="cdone">&#10003;</span>` : ""}${v48PinBadge(p)}
     ${p.title ? `<figcaption>${esc(p.title)}</figcaption>` : ""}${BD.edit ? bTools(p) : ""}</figure>`;
 }
 const bTools = p => `<div class="ctools"><button data-act="b:size" data-id="${esc(p.id)}" title="Change size" aria-label="Change size">&#8644;</button><button data-act="b:open" data-id="${esc(p.id)}" title="Edit" aria-label="Edit">&#9998;</button></div>`;
@@ -10793,7 +11449,8 @@ function lfMaintTile(k, it){
 function viewYLife(){
   if(!LF.loaded.exps || !LF.loaded.cfg || LF.seeding) return yLoading();
   const k = lfMonth(), T = lfMonthTotals(k), i = YMONTHS.indexOf(k);
-  const seg = `<div class="seg lfseg"><button class="${LF.tab === "exp" ? "on" : ""}" data-act="lf:tab" data-v="exp">&#127880; Experiences</button><button class="${LF.tab === "maint" ? "on" : ""}" data-act="lf:tab" data-v="maint">&#128133; Maintenance</button></div>`;
+  const seg = `<div class="seg lfseg"><button class="${LF.tab === "exp" ? "on" : ""}" data-act="lf:tab" data-v="exp">&#127880; Experiences</button><button class="${LF.tab === "maint" ? "on" : ""}" data-act="lf:tab" data-v="maint">&#128133; Maintenance</button><button class="${LF.tab === "care" ? "on" : ""}" data-act="lf:tab" data-v="care">&#129524; Skincare</button><button class="${LF.tab === "toil" ? "on" : ""}" data-act="lf:tab" data-v="toil">&#129531; Toiletries</button></div>`;
+  if(LF.tab === "care" || LF.tab === "toil") return `<div class="head"><div><h1>${LF.tab === "care" ? "Skincare" : "Household toiletries"}</h1><div class="sub">${LF.tab === "care" ? "One routine, body and face. What you have, what's running low, and what to restock each month." : "The same list every month. Tick what you're buying, check the prices, stay under budget."}</div></div><div class="row">${seg}</div></div>${LF.tab === "care" ? v47Care() : v47Toil()}`;
   const head = `<div class="head"><div><h1>${LF.tab === "exp" ? "Experiences" : "Maintenance"}</h1><div class="sub">${LF.tab === "exp" ? "Your outings: where, how you're getting there, what it costs and whether you went." : "Your monthly upkeep: hair, nails, brows and the gym. Tick it, log what it cost."}</div></div><div class="row">${seg}</div></div>`;
   const nav = `<div class="lfnav"><button class="roundbtn" data-act="lf:month" data-k="${YMONTHS[i - 1] || k}" ${i ? "" : "disabled"} aria-label="Previous month">&larr;</button><h2>${ymLabel(k)}</h2><button class="roundbtn" data-act="lf:month" data-k="${YMONTHS[i + 1] || k}" ${i < YMONTHS.length - 1 ? "" : "disabled"} aria-label="Next month">&rarr;</button></div>`;
   if(LF.tab === "exp"){
