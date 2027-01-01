@@ -3557,6 +3557,65 @@ html.dark .mplan.on{background:#3A2434}
   .skdue>span:first-child{flex:1 1 100%}
   .skdue>span.row{flex-wrap:wrap!important}
 }
+/* v50: work-day clock, fasting, anchors, podcasts, books, watch picks */
+.v50cks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.hrow.compact.v50clk{grid-template-columns:1fr}
+.v50ck{border:2px solid var(--hc);background:var(--white);border-radius:14px;padding:6px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--plum);min-height:46px;font-family:inherit}
+.v50ck small{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.15;text-align:center}
+.v50ck b{font-size:14px;font-weight:800}
+.v50ck.on{background:var(--hc);border-color:var(--edge)}
+.v50ck.on small{color:var(--plum)}
+.v50ck:active{transform:scale(.96)}
+.v50tag{font-size:11px;font-weight:700;color:var(--muted);background:var(--blush);padding:2px 8px;border-radius:99px;margin-left:4px}
+.hrow.opt{opacity:.85}
+.v50fast{border:2px dashed var(--hc);background:transparent;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:800;color:var(--plum);cursor:pointer;font-family:inherit}
+.v50fast.on{background:var(--hc);border-style:solid;border-color:var(--edge)}
+.v50ics{margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--line)}
+.v50ics b{display:block;margin-bottom:4px}
+.v50ics p{margin:0 0 8px;font-weight:600}
+.v50top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin:16px 0}
+@media (max-width:860px){.v50top{grid-template-columns:1fr}}
+.v50top .card{margin:0}
+.v50anc blockquote{margin:6px 0 4px;font-family:var(--serif, Georgia, serif);font-style:italic;font-size:21px;line-height:1.35;color:var(--plum)}
+.v50anc cite{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}
+.v50ab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:560px){.v50ab{grid-template-columns:1fr}}
+.v50ab>div{background:var(--blush);border-radius:16px;padding:10px 12px}
+.v50ab b{font-size:12px;font-weight:800;color:var(--plum)}
+.v50ab p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+.v50say{margin:12px 0 0;font-weight:800;color:var(--acc);font-size:14.5px}
+.v50pick{display:block;text-decoration:none;color:inherit;background:var(--butter);border-radius:18px;padding:12px 14px}
+.v50pick b{display:block;font-size:17px;margin-top:4px}
+.v50pick em{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted)}
+.v50pick p{margin:6px 0 8px;font-size:13.5px;line-height:1.45}
+.v50go{font-size:12.5px;font-weight:800;color:var(--acc)}
+.v50pt{display:inline-block;font-size:11px;font-weight:800;text-transform:none;background:var(--white);border-radius:99px;padding:2px 8px;color:var(--plum)}
+.v50plist{display:flex;flex-direction:column;gap:6px;margin-top:10px;max-height:340px;overflow:auto}
+.v50plist a{display:block;text-decoration:none;color:inherit;padding:8px 10px;border-radius:14px;border:1.5px solid var(--line)}
+.v50plist a.on{border-color:var(--acc)}
+.v50plist .v50pt{background:var(--blush)}
+.v50plist b{display:block;font-size:14px;margin-top:3px}
+.v50plist em{display:block;font-style:normal;font-size:12px;color:var(--muted);font-weight:600}
+.v50qh{font-size:18px;margin:22px 0 10px}
+.v50books{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.v50book{margin:0}
+.v50book.now{border:2px solid var(--acc)}
+.v50book h3{margin:4px 0 0;font-size:19px}
+.v50book em{font-style:normal;font-weight:700;color:var(--muted);font-size:13px}
+.v50book p{font-size:13.5px;line-height:1.5}
+.v50q{font-size:11.5px;font-weight:800;color:var(--acc)}
+.v50now{font-size:11px;font-weight:800;background:var(--acc);color:#fff;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.v50book.st-done{opacity:.75}
+.v50bst{display:flex;gap:4px;flex-wrap:wrap}
+.v50bst button{border:1.5px solid var(--line);background:var(--white);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;cursor:pointer;color:var(--plum);font-family:inherit}
+.v50bst button.on{background:var(--plum);color:var(--white);border-color:var(--plum)}
+.v50wp{margin:14px 0}
+.v50wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.v50w{background:var(--blush);border-radius:18px;padding:12px 14px}
+.v50wt{font-size:11.5px;font-weight:800;color:var(--muted)}
+.v50w b{display:block;font-size:16px;margin:3px 0}
+.v50w p{margin:0 0 8px;font-size:13px;line-height:1.45}
+.v50wm{font-size:14px;margin:14px 0 8px}
 </style>
 </head>
 <body>
@@ -3630,6 +3689,7 @@ html.dark .mplan.on{background:#3A2434}
     <button class="nav only-journal" data-view="j-today"><span>Write today</span><span class="dot"></span></button>
     <button class="nav only-journal" data-view="j-past"><span>Past entries</span><span class="dot"></span></button>
     <button class="nav only-library" data-view="bk-shelf"><span>Books</span><span class="dot"></span></button>
+    <button class="nav only-library" data-view="bk-recs"><span>Recommended</span><span class="dot"></span></button>
     <button class="nav only-library" data-view="bk-sign"><span>Sign a PDF</span><span class="dot"></span></button>
     <button class="nav only-diet" data-view="fd-today"><span>Today</span><span class="dot"></span></button>
     <button class="nav only-diet" data-view="fd-fit"><span>Workouts</span><span class="dot"></span></button>
@@ -3640,7 +3700,7 @@ html.dark .mplan.on{background:#3A2434}
     <div class="foot"><b id="whoname">Oiza</b><div id="who"></div><button class="icon instbtn" data-act="install" id="sideinstall" style="padding-left:0" hidden>Install app</button> <button class="thm" data-act="theme" type="button"><span class="tk"></span><span id="thmlbl">Theme</span></button><button class="icon" id="signout" style="padding-left:0">Sign out</button></div>
   </aside>
   <header class="mtop"><button class="mmode" data-act="mode:pick" type="button" aria-label="Switch between work and personal"><span id="mmodel">Work</span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button><div class="space"><button data-act="space" data-space="work" data-md="work">Work</button><button data-act="space" data-space="content" data-md="work">Content</button><button data-act="space" data-space="trends" data-md="work">Trends</button><button data-act="space" data-space="personal" data-md="personal">Me</button><button data-act="space" data-space="money" data-md="personal">Money</button><button data-act="space" data-space="year" data-md="personal">2027</button><button data-act="space" data-space="skills" data-md="personal">Skills</button><button data-act="space" data-space="lists" data-md="personal">Lists</button><button data-act="space" data-space="journal" data-md="personal">Journal</button><button data-act="space" data-space="library" data-md="personal">Library</button><button data-act="space" data-space="diet" data-md="personal">Diet</button></div><div class="row"><button class="roundbtn instbtn" data-act="install" aria-label="Install app" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button><button class="roundbtn" id="mthm" data-act="theme" aria-label="Switch light or dark mode"><span id="mthmi">&#9790;</span></button><button class="roundbtn" id="mset" data-act="goto" data-view="settings" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
-  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button><button class="tab only-journal" data-view="j-today" aria-label="Write today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Today</button><button class="tab only-journal" data-view="j-past" aria-label="Past entries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Past</button><button class="tab only-library" data-view="bk-shelf" aria-label="Books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Books</button><button class="tab only-library" data-view="bk-sign" aria-label="Sign a PDF"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 4-2 6-2s3 2 6 2M14 4l6 6-8 8H6v-6z"/></svg></span>Sign</button><button class="tab only-diet" data-view="fd-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Today</button><button class="tab only-diet" data-view="fd-fit" aria-label="Workouts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span>Workouts</button><button class="tab only-diet" data-view="fd-plan" aria-label="Meal plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg></span>Meals</button><button class="tab only-diet" data-view="fd-plans" aria-label="Plans"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg></span>Plans</button><button class="tab only-diet" data-view="fd-shop" aria-label="Groceries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2 9H6z"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></span>Groceries</button></nav>
+  <nav class="mnav" aria-label="Main"><button class="tab only-work" data-view="dashboard" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-work" data-view="tasks" aria-label="Tasks"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><path d="m8 12 3 3 5-6"/></svg></span>Tasks<span class="badge" id="odbadge2" hidden></span></button><button class="tab only-work" data-view="clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-work" data-view="report" aria-label="Weekly report"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Report</button><button class="tab only-work" data-view="w-notes" aria-label="Work notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Notes</button><button class="tab only-money" data-view="m-today" aria-label="Home"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/></svg></span>Home</button><button class="tab only-money" data-view="m-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16M8 14h3M8 17h6"/></svg></span>Plan</button><button class="tab only-money" data-view="m-goals" aria-label="Goals"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>Goals</button><button class="tab only-money" data-view="m-debts" aria-label="Debts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg></span>Debts</button><button class="tab only-money" data-view="m-report" aria-label="Reports"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M5 16l4-5 4 3 6-8"/></svg></span>Reports</button><button class="tab only-content" data-view="c-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-content" data-view="c-board" aria-label="Board"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg></span>Board</button><button class="tab only-content" data-view="c-cal" aria-label="Calendar"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Calendar</button><button class="tab only-content" data-view="c-clients" aria-label="Clients"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c2 .7 3.2 2.4 3.5 5.2"/></svg></span>Clients</button><button class="tab only-year" data-view="y-home" aria-label="Overview"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>2027</button><button class="tab only-year" data-view="y-vision" aria-label="Vision"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.4 5 5.6.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.6-.8z"/></svg></span>Vision</button><button class="tab only-year" data-view="y-quarters" aria-label="Quarters"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>Quarters</button><button class="tab only-year" data-view="y-month" aria-label="Months"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Months</button><button class="tab only-year" data-view="y-life" aria-label="Experiences and maintenance"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>Life</button><button class="tab only-year" data-view="y-wish" aria-label="Wishlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg></span>Wishlist</button><button class="tab only-trends" data-view="t-deck" aria-label="Deck"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="16" rx="1.5"/><rect x="17" y="4" width="4" height="16" rx="1.5"/></svg></span>Deck</button><button class="tab only-trends" data-view="t-saved" aria-label="Saved"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span>Saved</button><button class="tab only-trends" data-view="t-sources" aria-label="Sources"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.5"/></svg></span>Sources</button><button class="tab only-skills" data-view="s-plan" aria-label="Plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l3 3 6-6M13 15h8M13 9h8M3 19h18M3 5h18"/></svg></span>Plan</button><button class="tab only-skills" data-view="s-skills" aria-label="Skills"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"/></svg></span>Skills</button><button class="tab only-skills" data-view="notes" aria-label="Notes"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z"/><path d="M9 11h6M9 15h4"/></svg></span>Notes</button><button class="tab only-personal" data-view="p-home" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>Today</button><button class="tab only-personal" data-view="habits" aria-label="Habits"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l4 4 8-9"/><path d="M14 17l2 2 5-6"/></svg></span>Habits</button><button class="tab only-personal" data-view="p-weight" aria-label="Weight"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="4"/><path d="M8.5 10a3.5 3.5 0 0 1 7 0"/><path d="M12 10l1.5-2"/></svg></span>Weight</button><button class="tab only-personal" data-view="p-cycle" aria-label="Cycle"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg></span>Cycle</button><button class="tab only-personal" data-view="p-date" aria-label="Dating"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5.5a3.5 3.5 0 0 0-5 5L8 15l5-4.5a3.5 3.5 0 0 0-5-5z"/><path d="M16 9.5a3.5 3.5 0 0 0-5 5L16 19l5-4.5a3.5 3.5 0 0 0-5-5z"/></svg></span>Dating</button><button class="tab only-personal" data-view="p-watch" aria-label="Watchlist"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m8 2 4 4 4-4M10 10l5 2.5-5 2.5z"/></svg></span>Watch</button><button class="tab only-lists" data-view="l-all" aria-label="Everything"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg></span>All</button><button class="tab only-lists" data-view="l-money" aria-label="Money lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>Money</button><button class="tab only-lists" data-view="l-year" aria-label="2027 lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>2027</button><button class="tab only-lists" data-view="l-skills" aria-label="Skills and notes lists"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Skills</button><button class="tab only-lists" data-view="l-thoughts" aria-label="Thoughts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Thoughts</button><button class="tab only-journal" data-view="j-today" aria-label="Write today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 10-10-3-3L5 16z"/><path d="M13 7l3 3"/></svg></span>Today</button><button class="tab only-journal" data-view="j-past" aria-label="Past entries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="3"/><path d="M8 2v4M16 2v4M4 10h16"/></svg></span>Past</button><button class="tab only-library" data-view="bk-shelf" aria-label="Books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h6"/></svg></span>Books</button><button class="tab only-library" data-view="bk-recs" aria-label="Recommended books"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg></span>For you</button><button class="tab only-library" data-view="bk-sign" aria-label="Sign a PDF"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21c3 0 4-2 6-2s3 2 6 2M14 4l6 6-8 8H6v-6z"/></svg></span>Sign</button><button class="tab only-diet" data-view="fd-today" aria-label="Today"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>Today</button><button class="tab only-diet" data-view="fd-fit" aria-label="Workouts"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/></svg></span>Workouts</button><button class="tab only-diet" data-view="fd-plan" aria-label="Meal plan"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 1-3 4-3 7h3v11"/></svg></span>Meals</button><button class="tab only-diet" data-view="fd-plans" aria-label="Plans"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3"/></svg></span>Plans</button><button class="tab only-diet" data-view="fd-shop" aria-label="Groceries"><span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16l-2 9H6z"/><circle cx="9" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></span>Groceries</button></nav>
   <button class="aifab" data-act="ai:open" aria-label="Voice assistant" title="Assistant">&#10022;</button>
   <button class="fab" id="fab" aria-label="Add"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
   <main id="main"><p class="muted">Loading your workspace...</p></main>
@@ -3774,8 +3834,8 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(col("lessons"), snap => { SK.lessons = snap.docs.map(d => ({ id:d.id, ...d.data() })); SK.loaded.lessons = true; skMaybeSeed(); if(S.view.startsWith("s-") || S.view === "dashboard" || S.view === "report") render(); if(S.view === "tasks") drawTaskList(); }));
   unsubs.push(onSnapshot(dref("settings", "skills"), snap => { SK.cfg = snap.exists() ? snap.data() : {}; SK.loaded.cfg = true; skMaybeSeed(); if(S.view.startsWith("s-")) render(); }));
   unsubs.push(onSnapshot(col("notes"), snap => { NT.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); NT.loaded = true; if(isNV(S.view) || S.view.startsWith("l-")) render(); }));
-  unsubs.push(onSnapshot(col("habits"), snap => { HB.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); HB.loaded = true; hMaybeSeed(); fdHabitEnsure(); if(S.view === "habits" || S.view === "dashboard" || S.view.startsWith("fd-") || S.view === "home") render(); }));
-  unsubs.push(onSnapshot(dref("settings", "habits"), snap => { HB.cfg = snap.exists() ? snap.data() : {}; HB.cfgLoaded = true; hMaybeSeed(); }));
+  unsubs.push(onSnapshot(col("habits"), snap => { HB.list = snap.docs.map(d => ({ id:d.id, ...d.data() })); HB.loaded = true; hMaybeSeed(); fdHabitEnsure(); v50Maybe(); if(S.view === "habits" || S.view === "dashboard" || S.view.startsWith("fd-") || S.view === "home") render(); }));
+  unsubs.push(onSnapshot(dref("settings", "habits"), snap => { HB.cfg = snap.exists() ? snap.data() : {}; HB.cfgLoaded = true; hMaybeSeed(); v50Maybe(); }));
   unsubs.push(onSnapshot(dref("settings", "ai"), snap => { AI.cfg = snap.exists() ? snap.data() : {}; if(S.view === "settings") render(); }));
   unsubs.push(onSnapshot(col("pins"), snap => { BD.pins = snap.docs.map(d => ({ id:d.id, ...d.data() })); BD.loaded = true; bMaybeSeed(); if(S.view.startsWith("y-")) render(); }));
   unsubs.push(onSnapshot(col("plan"), snap => { Y.lines = snap.docs.map(d => ({ id:d.id, ...d.data() })); Y.loaded.lines = true; yMaybeSeed(); if(S.view.startsWith("y-")) render(); }, err => toast("Database error: " + err.code)));
@@ -3785,7 +3845,7 @@ onAuthStateChanged(auth, user => {
   unsubs.push(onSnapshot(dref("settings", "body"), snap => { BODY.cfg = snap.exists() ? snap.data() : {}; if(["p-weight", "p-cycle"].includes(S.view)) render(); }));
   unsubs.push(onSnapshot(col("jots"), snap => { JT.lists = snap.docs.map(d => ({ id:d.id, ...d.data() })); JT.loaded = true; if(S.view.startsWith("l-") && !document.activeElement?.closest?.(".jlist,.jhead,.jquick,.jnote")) render(); }));
   unsubs.push(onSnapshot(col("watch"), snap => { WL.items = snap.docs.map(d => ({ id:d.id, ...d.data() })); WL.loaded = true; if(S.view === "p-watch" || S.view === "p-home" || S.view.startsWith("l-")) render(); }));
-  jrListen(); bkListen(); fdListen(); mpListen(); v47Listen();
+  jrListen(); bkListen(); fdListen(); mpListen(); v47Listen(); v50Listen();
   unsubs.push(onSnapshot(col("exps"), snap => { LF.exps = snap.docs.map(d => ({ id:d.id, ...d.data() })); LF.loaded.exps = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(col("maint"), snap => { LF.maint = {}; snap.docs.forEach(d => LF.maint[d.id] = d.data()); LF.loaded.maint = true; if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
   unsubs.push(onSnapshot(dref("settings", "life"), snap => { LF.cfg = snap.exists() ? snap.data() : {}; LF.loaded.cfg = true; lfMaybeSeed(); if(S.view === "y-life" || S.view.startsWith("l-")) render(); }));
@@ -4033,6 +4093,7 @@ function viewPHome(){
   return `<div class="d5head d5hero ph"><div><span class="stick">${new Date().toLocaleDateString("en-GB", { weekday:"long", day:"numeric", month:"short" })}</span><h1>${greet()}, ${esc(S.name)} <span class="wave">${greetEmoji()}</span></h1><p class="sub">${sub}</p>
     <p class="nudge"><span>&#10024;</span> ${esc(nudge())}${(() => { const q = qOf(td.slice(0, 7)); const w = q && qCfg(q.id).word; return w ? ` <button class="qchip" data-act="q:open" data-v="${q.id}">${q.n} · ${esc(w)}</button>` : ""; })()}</p></div>
     <div class="row d5acts"><button class="btn ghost" data-act="goto" data-view="quick">Quick add</button><button class="btn accent" data-act="m:add" data-k="spend">+ Spent</button></div></div>
+  ${v50Today()}
   <section class="card d5week"><div class="d5ch"><h2>&#10024; Habits this week</h2><button class="icon" data-act="goto" data-view="habits">Open habits</button></div>
     <div class="d5days">${week.map(x => `<button class="d5day ${x.d === td ? "now" : ""} ${x.d < td ? "past" : ""}" data-act="ph:day" data-d="${x.d}"><span class="d5dn">${dShort(x.d)}</span><span class="d5rg">${ring(x.s ? x.s.p : 0, 40, 3.5)}<i>${parse(x.d).getDate()}</i></span><span class="d5dl"><em>${x.s ? (x.d > td ? `${x.s.t} planned` : `${x.s.p}%`) : "Rest"}</em></span></button>`).join("")}</div></section>
   <div class="d5areas">
@@ -4489,6 +4550,7 @@ function viewWatch(){
   return `<div class="hero whero"><span class="stick">&#127871; Movie night?</span>
     <div class="row" style="justify-content:space-between;align-items:flex-end;gap:14px"><div><h1>Watchlist</h1><p class="sub">${cnt("want")} to watch, ${doneYr.length} watched in ${yr}${avg ? `, rated ${avg} on average` : ""}.${tonight.length ? ` Tonight: ${esc(tonight[0].title)}.` : ""}</p></div>
     <div class="row d5acts"><button class="btn ghost" data-act="w:pick" ${cnt("want") ? "" : "disabled"}>&#127922; Pick for me</button><button class="btn accent" data-act="w:add">+ Add a title</button></div></div></div>
+  ${v50WatchPicks()}
   <div class="seg wtabs">${WL_WSTAT.map(([s, l]) => `<button class="${WL.tab === s ? "on" : ""}" data-act="w:tab" data-v="${s}">${l} <small>${cnt(s)}</small></button>`).join("")}</div>
   <div class="wfil"><button class="chip ${!WL.type ? "on" : ""}" data-act="w:type" data-v="">All</button>${WL_WTYPES.filter(t => all.some(x => x.type === t[0])).map(([k, l, i]) => `<button class="chip ${WL.type === k ? "on" : ""}" data-act="w:type" data-v="${k}">${i} ${l}</button>`).join("")}
     ${plats.length > 1 ? `<span class="wsep"></span>${plats.map(p => `<button class="chip ${WL.plat === p ? "on" : ""}" data-act="w:plat" data-v="${esc(p)}">${esc(p)}</button>`).join("")}` : ""}</div>
@@ -7066,7 +7128,7 @@ function fdHabitEnsure(){
   if(!HB.loaded || !FD.loaded || fdHabit() || FD.cfg.habitMade || FD.habitBusy) return;
   FD.habitBusy = true;
   const log = {}; Object.keys(FD.d).forEach(k => { if(k.startsWith("d_") && FD.d[k].wdone) log[k.slice(2)] = 1; });
-  setDoc(dref("habits", FD_HID), { name:"Workout video", target:1, days:[1, 2, 3, 5, 6], times:["06:00"], time:"06:00", from:fdStart(), note:"35 minutes from your Diet plan. Thursday and Sunday are rest days.", color:"#FD7AC0", log, order:-1, createdAt:Date.now(), src:"diet" })
+  setDoc(dref("habits", FD_HID), { name:"Workout video", target:1, days:[1, 2, 3, 5, 6], times:["06:00", "06:35"], time:"06:00", end:"06:45", from:fdStart(), note:"35 minutes from your Diet plan. Thursday and Sunday are rest days.", color:"#FD7AC0", log, order:-1, createdAt:Date.now(), src:"diet" })
     .then(() => setDoc(dref("diet", "cfg"), { habitMade:true }, { merge:true })).catch(() => {}).finally(() => { FD.habitBusy = false; });
 }
 function fdSetDone(d, on){
@@ -8017,7 +8079,342 @@ async function v49Apply(removeExtras, pockets){
 }
 document.addEventListener("click", e => { const el = e.target.closest && e.target.closest('[data-act="y49:apply"]'); if(!el) return; if(el.closest("#modal")) closeModal(); v49Confirm(); });
 
-const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop","y-goals","jb-home","jb-track","jb-earn"];
+/* ===== v50 content: daily anchors, podcasts, books, watch picks ===== */
+const V50A = [
+  { s:"Habakkuk 2:2 (KJV)", t:"Write the vision, and make it plain upon tables, that he may run that readeth it.",
+    m:"A goal you can't see clearly, you can't act on. Writing it down turns a wish into an instruction, and plain words make it easy to follow on a tired day.",
+    a:"Your vision board and 2027 goals are your tables. When you feel scattered, reread one goal and do the smallest step beside it.",
+    say:"My vision is clear, so my next step is clear." },
+  { s:"James Clear, Atomic Habits", t:"You do not rise to the level of your goals. You fall to the level of your systems.",
+    m:"Motivation comes and goes, but a routine keeps running. What you do at 6:45 every morning matters more than how badly you want the result.",
+    a:"That's what this Habits page is. Tick the routine, and the 15kg, the clear skin and the dollar income take care of themselves.",
+    say:"I trust my systems more than my moods." },
+  { s:"Proverbs 13:11 (KJV)", t:"Wealth gotten by vanity shall be diminished: but he that gathereth by labour shall increase.",
+    m:"Money that comes fast and flashy tends to leave the same way. Money built slowly, from skill and steady effort, compounds and stays.",
+    a:"The Ajo, the ₦50k a month to debts, the relocation fund: none of it is exciting, and all of it is how you get to a laptop in March and a move later.",
+    say:"I build wealth that stays." },
+  { s:"Proverbs 22:29 (KJV)", t:"Seest thou a man diligent in his business? he shall stand before kings; he shall not stand before mean men.",
+    m:"Excellence gets noticed. When you are consistently good at a specific thing, bigger rooms and better clients start to find you.",
+    a:"Get sharper at media buying every week: one new platform, one new report, one certification. That's how you end up in front of $2,000-a-month clients.",
+    say:"My skill opens doors that my background couldn't." },
+  { s:"Onye kwe, chi ya ekwe (Igbo proverb)", t:"When a person says yes, their chi says yes.",
+    m:"Your fate follows your decision. Nothing outside you moves until you commit, and once you do, things start lining up behind you.",
+    a:"Say yes to yourself first: apply for the role before you feel ready, price at ₦300k, book the solo date. The support comes after the yes.",
+    say:"I said yes, so the way is opening." },
+  { s:"Ecclesiastes 11:4 (KJV)", t:"He that observeth the wind shall not sow; and he that regardeth the clouds shall not reap.",
+    m:"If you wait for perfect conditions, you will never plant anything. There is always a reason to wait, and it is usually fear in a nice outfit.",
+    a:"The digital product doesn't need to be perfect to launch by 31 March. Ship the version you have, then improve it.",
+    say:"I plant before I feel ready." },
+  { s:"Proverbs 4:23 (KJV)", t:"Keep thy heart with all diligence; for out of it are the issues of life.",
+    m:"Protect your inner state like an asset, because everything you do flows from it. What you let in shapes how you think, spend and love.",
+    a:"This is your boundaries rule. Happiness first, no sacrificial lamb. If someone or something keeps draining you, the answer can be no.",
+    say:"I guard my peace, and my peace guards my life." },
+  { s:"Will Durant, summarising Aristotle", t:"We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+    m:"Identity is built from repetition. One great day doesn't change you, but the same good day repeated does.",
+    a:"Brush, shower, skincare, water, workout. Boring on paper, and exactly how the grown, glowing version of you gets built.",
+    say:"I become her one repeated day at a time." },
+  { s:"Proverbs 21:5 (KJV)", t:"The thoughts of the diligent tend only to plenteousness; but of every one that is hasty only to want.",
+    m:"Planning leads to plenty and rushing leads to lack. Impulse decisions are usually the expensive ones.",
+    a:"Before any unplanned spend, check the month in Money. If it's not on the plan, it waits a day, and it usually goes away.",
+    say:"I plan my money, so my money works for me." },
+  { s:"Proverbs 22:7 (KJV)", t:"The rich ruleth over the poor, and the borrower is servant to the lender.",
+    m:"Debt quietly takes away choices. Every repayment is money that already belongs to someone else before it reaches you.",
+    a:"Fidelity and OPay cleared by May is freedom, not just a number. Every ₦50k you send is a choice you're buying back.",
+    say:"I am paying my way back to freedom." },
+  { s:"Luke 14:28 (KJV)", t:"For which of you, intending to build a tower, sitteth not down first, and counteth the cost, whether he have sufficient to finish it?",
+    m:"Big plans need honest numbers first. Counting the cost isn't doubt, it's respect for the dream.",
+    a:"Relocation, the West Africa trip, the apartment: cost each one properly, put a number on it and save towards it. That's how they stop being daydreams.",
+    say:"I count the cost, then I build." },
+  { s:"Galatians 6:9 (KJV)", t:"And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+    m:"Results lag behind effort. The gap between doing the work and seeing the reward is where most people quit.",
+    a:"If the applications get no replies this week, that's just the season, not the verdict. Keep sending them, and the reply comes.",
+    say:"My harvest is coming, and I'm not quitting before it." },
+  { s:"Matthew 25:21 (KJV)", t:"Thou hast been faithful over a few things, I will make thee ruler over many things.",
+    m:"Responsibility grows with proven care. Handle small things well and you earn the right to bigger ones.",
+    a:"Treat every small client, every ₦5k budget and every report like it's a big account. That's the training for the $5,000 months.",
+    say:"I handle small things well, so big things come to me." },
+  { s:"Proverbs 6:6 (KJV)", t:"Go to the ant, thou sluggard; consider her ways, and be wise.",
+    m:"Nobody stands over the ant, and it still works. Self-direction, not supervision, is what builds a life.",
+    a:"On lazy days, don't aim for everything. Do one ant-sized thing: brush, drink one bottle, send one application. Small still counts.",
+    say:"Even on slow days, I keep moving." },
+  { s:"Ecclesiastes 9:10 (KJV)", t:"Whatsoever thy hand findeth to do, do it with thy might.",
+    m:"Give full effort to whatever is in front of you now. Half-doing things wastes the time and the opportunity.",
+    a:"At Antropee, in your own brand, in the gym: full presence in each. Be all the way in while you're in it, then switch off.",
+    say:"I give my best to what is in my hands today." },
+  { s:"Marcus Aurelius, Meditations", t:"The impediment to action advances action. What stands in the way becomes the way.",
+    m:"Obstacles aren't detours from the path, they are the path. Each problem teaches the skill you need for the next level.",
+    a:"A client who won't pay ₦300k, a campaign that flops, a slow month: each one is data. Ask what it's teaching you and use it.",
+    say:"Every obstacle is training me." },
+  { s:"Warren Buffett (attributed)", t:"Do not save what is left after spending, but spend what is left after saving.",
+    m:"Saving works best when it comes first, automatically. What's left over at the end of the month is usually nothing.",
+    a:"Rent, Ajo, relocation and debts go out first, the moment money lands. Then spend the rest freely and without guilt.",
+    say:"I pay my future first." },
+  { s:"Ecclesiastes 3:1 (KJV)", t:"To every thing there is a season, and a time to every purpose under the heaven.",
+    m:"Not everything has to happen at once. Some seasons are for building, some for resting, some for harvest.",
+    a:"Q1 is for the laptop and the product, Q2 for debt, Q3 for the body and your birthday. Let each season do its job.",
+    say:"I'm exactly on time for my season." },
+  { s:"Naval Ravikant", t:"Seek wealth, not money or status.",
+    m:"Money is a number, status is other people's opinion, and wealth is assets that earn while you sleep: skills, products, systems, equity.",
+    a:"Your digital products, Z's Marketing Academy and your media buying skill are wealth. Salary is money. Build the first with the second.",
+    say:"I'm building things that earn while I rest." },
+  { s:"Proverbs 27:17 (KJV)", t:"Iron sharpeneth iron; so a man sharpeneth the countenance of his friend.",
+    m:"You become like the people you spend time with. Sharp people make you sharper, and comfortable people make you comfortable.",
+    a:"Follow and talk to media buyers earning in dollars. Join the rooms where you're not the smartest. Leave the ones that dull you.",
+    say:"I choose rooms that sharpen me." },
+  { s:"Maya Angelou", t:"You may not control all the events that happen to you, but you can decide not to be reduced by them.",
+    m:"Circumstances happen to everyone. How much of you they get to keep is your decision.",
+    a:"A bad day at work or a disappointing date doesn't get to shrink your standards or your plans. Feel it, then go back to being you.",
+    say:"Nothing that happens to me gets to make me smaller." },
+  { s:"Zechariah 4:10 (KJV)", t:"For who hath despised the day of small things?",
+    m:"Every big thing starts small and looks unimpressive at first. Despising small beginnings is how people never begin.",
+    a:"Your first $400 month, 50 LinkedIn followers, one ebook sale: those are the start of it, not proof it's too small.",
+    say:"I honour my small beginnings." },
+  { s:"Brené Brown, Dare to Lead", t:"Clear is kind. Unclear is unkind.",
+    m:"Vague answers feel polite but create confusion and resentment. Saying exactly what you mean is the respectful option.",
+    a:"Tell clients your price plainly, tell dates your standards early, and tell your team what you need. Clarity protects everyone.",
+    say:"I say what I mean, kindly and clearly." },
+  { s:"Philippians 4:8 (KJV)", t:"Whatsoever things are true, whatsoever things are honest... whatsoever things are lovely... think on these things.",
+    m:"What you keep thinking about shapes what you notice, feel and do. Your attention is a steering wheel.",
+    a:"Curate what you feed your mind: the podcasts for the ride, the books this quarter, this page every morning. Mute what drags you down.",
+    say:"I feed my mind what I want to grow." },
+  { s:"Mark 6:31 (KJV)", t:"Come ye yourselves apart into a desert place, and rest a while.",
+    m:"Rest isn't a reward for finishing, it's part of the work. Stepping away is how you come back clearer.",
+    a:"Your monthly solo date is not a luxury. It's maintenance. Protect it like a client meeting.",
+    say:"I rest without guilt, and I come back stronger." },
+  { s:"Proverbs 31:16 (KJV)", t:"She considereth a field, and buyeth it: with the fruit of her hands she planteth a vineyard.",
+    m:"She studies before she buys, then reinvests what she earns so it keeps producing. It's a picture of a woman building assets, not just earning.",
+    a:"Think like her about every naira above your plan: which field is it buying? The relocation fund, a course, a product that pays again.",
+    say:"The fruit of my hands keeps multiplying." },
+  { s:"Seneca (attributed)", t:"Luck is what happens when preparation meets opportunity.",
+    m:"Opportunities come to lots of people, but only the prepared can take them. Luck is mostly readiness.",
+    a:"Keep the CV current, the portfolio ready and the certifications done, so when a $2,000 role appears, you apply the same day.",
+    say:"I'm prepared, so I'm lucky." },
+  { s:"Epictetus, Discourses", t:"First say to yourself what you would be; and then do what you have to do.",
+    m:"Decide the identity first, then the actions get obvious. Ask what she would do, and do that.",
+    a:"You're a dollar-earning media buyer with glowing skin and no debt. What does she do at 6am? She's already in her workout clothes.",
+    say:"I act like the woman I'm becoming." },
+  { s:"Proverbs 31:25 (KJV)", t:"Strength and honour are her clothing; and she shall rejoice in time to come.",
+    m:"Character is what you really wear. A woman who builds strength now can laugh at the future instead of fearing it.",
+    a:"Every boundary kept and every naira saved is stitching that outfit. The you of December 2027 is going to be grateful.",
+    say:"I'm dressed in strength, and my future makes me smile." },
+  { s:"African proverb", t:"If you want to go fast, go alone. If you want to go far, go together.",
+    m:"Solo effort is quick but limited. Lasting things are built with people: collaborators, mentors, a team, a circle.",
+    a:"Lean on your people: Halima, your Antropee team, your mentors and clients. Ask for referrals. You don't have to do 2027 alone.",
+    say:"I build with good people, and we go far." },
+  { s:"Lao Tzu, Tao Te Ching", t:"The journey of a thousand miles begins with one step.",
+    m:"Big goals feel impossible because we look at the whole distance. You only ever have to take the next step.",
+    a:"Today you don't need the full 15kg, the full $5,000 or the full relocation. You need today's ticks. That's the step.",
+    say:"One step today is enough." }
+];
+const V50P = [
+  ["Perpetual Traffic", "Ralph Burns and the Tier 11 team", "Paid ads", "Deep, current Meta and paid social strategy. It's the one to grow you as a media buyer."],
+  ["Marketing School", "Neil Patel and Eric Siu", "Marketing", "Ten-minute daily lessons. Perfect for a short ride."],
+  ["The Paid Media Lab", "Lunio", "Paid ads", "Fresh tactics on TikTok, Google and Meta ads for performance marketers."],
+  ["The Media Buying Podcast", "Jim and Robert", "Paid ads", "Media buying across platforms, including programmatic and out-of-home."],
+  ["The Digital Marketing Podcast", "Target Internet", "Marketing", "Broad and current: SEO, paid media, analytics and AI, good for staying rounded."],
+  ["The Smart Money Tribe", "Arese Ugwu", "Money", "From the Smart Money Woman author. Nigerian money talk that fits your plan."],
+  ["Money Talks with CFA Society Nigeria", "CFA Society Nigeria", "Money", "Plain Nigerian personal finance and investing, for after the debts are cleared."],
+  ["Financial Feminist", "Tori Dunlap", "Money", "Debt, saving and salary negotiation for women, with no shame attached."],
+  ["I Said What I Said", "Jola Ayeye and FK Abudu", "Life", "Honest Nigerian talk about money, work and relationships. Fun for the ride home."],
+  ["The Honest Bunch", "Chude and the team", "Life", "Real Nigerian stories on family, decisions and pressure. Good perspective."],
+  ["The Diary of a CEO", "Steven Bartlett", "Growth", "Long conversations with founders and experts. Pick guests that match your goals."],
+  ["Therapy for Black Girls", "Dr Joy Harden Bradford", "Mind", "Boundaries, self-worth and mental health for Black women."]
+];
+const V50B = [
+  { id:"b1", q:"Q1", from:"2027-01-01", to:"2027-02-14", title:"The Psychology of Money", by:"Morgan Housel", why:"Starts the year with the behaviour side of money: why saving first, avoiding debt and patience beat income alone.", act:"After reading, write your own three money rules into 2027 Rules." },
+  { id:"b2", q:"Q1", from:"2027-02-15", to:"2027-03-31", title:"$100M Offers", by:"Alex Hormozi", why:"Read it while you build your digital product and set your ₦300,000 floor. It teaches you to make offers people can't refuse.", act:"Rewrite your service offer and the digital product's sales page with it." },
+  { id:"b3", q:"Q2", from:"2027-04-01", to:"2027-05-15", title:"Set Boundaries, Find Peace", by:"Nedra Glover Tawwab", why:"Backs your Life rules: no sacrificial lamb, happiness first, dating standards. It gives you the words for hard conversations.", act:"Pick three boundaries to keep for the rest of the year." },
+  { id:"b4", q:"Q2", from:"2027-05-16", to:"2027-06-30", title:"Atomic Habits", by:"James Clear", why:"Mid-year reset for this routine. It explains why your habits stick or slip, and how to fix them.", act:"Rework one habit that keeps slipping using the book's four rules." },
+  { id:"b5", q:"Q3", from:"2027-07-01", to:"2027-08-15", title:"Show Your Work!", by:"Austin Kleon", why:"A short one for growing Z Does Marketing on X and LinkedIn. It's about sharing your process so clients find you.", act:"Post one behind-the-scenes piece of your work every week." },
+  { id:"b6", q:"Q3", from:"2027-08-16", to:"2027-09-30", title:"Never Split the Difference", by:"Chris Voss", why:"Negotiation from an FBI hostage negotiator. Read it before interviews and pricing talks for dollar roles.", act:"Use one technique in your next salary or client conversation." },
+  { id:"b7", q:"Q4", from:"2027-10-01", to:"2027-11-15", title:"The Almanack of Naval Ravikant", by:"Eric Jorgenson", why:"Wealth, leverage and building assets, right as you aim for $2,000 to $5,000 a month. The author gives it away free.", act:"Name the one asset you'll build in 2028.", link:"https://www.navalmanack.com/" },
+  { id:"b8", q:"Q4", from:"2027-11-16", to:"2027-12-31", title:"The Smart Money Woman", by:"Arese Ugwu", why:"A Nigerian story about money habits, perfect for the year-end review of your plan before relocation money decisions.", act:"Do a full money review and plan 2028 in the app." }
+];
+const V50W = {
+  "2027-01":[["Mad Men", "series", "", "Advertising in the 1960s. Watch the pitches like case studies in positioning and selling ideas."], ["Air", "movie", "Prime Video", "How a small team won Michael Jordan with one bold positioning bet. Pure marketing strategy."]],
+  "2027-02":[["Self Made", "series", "Netflix", "Madam C.J. Walker building a beauty empire: product, distribution, rivals and self-belief."], ["Lionheart", "nolly", "Netflix", "A Nigerian daughter proving herself in the family business. Strategy, family and quiet strength."]],
+  "2027-03":[["Wura", "nolly", "", "A Nigerian mining empire run by a ruthless woman. Power, family and business, telenovela-style binge."], ["The Founder", "movie", "", "How McDonald's was really built: systems, franchising, and the cost of a bad contract."]],
+  "2027-04":[["Suits", "series", "", "Negotiation, leverage and reading people. Lots of seasons, so it's a proper binge."], ["Queen of Katwe", "movie", "", "A Ugandan girl from the slums becomes a chess champion. Strategy as a way out."]],
+  "2027-05":[["The Bear", "series", "", "Running a team under pressure: standards, systems and leadership in a kitchen."], ["A Tribe Called Judah", "nolly", "Prime Video", "Funke Akindele's Lagos family comedy about money, loyalty and doing what it takes."]],
+  "2027-06":[["Industry", "series", "", "Young professionals at a London bank: ambition, office politics and what money does to people."], ["The Big Short", "movie", "", "Seeing what everyone else misses, and having the nerve to bet on it."]],
+  "2027-07":[["King of Boys: The Return of the King", "nolly", "Netflix", "Eniola Salami returns for power. Alliances, the long game and strategy, Nigerian style."], ["Moneyball", "movie", "", "Data beating gut feel. The media buyer's mindset in a baseball story."]],
+  "2027-08":[["Ted Lasso", "series", "Apple TV+", "Birthday month, so something warm: leadership through kindness and belief in people."], ["The Devil Wears Prada", "movie", "", "Standards, ambition and knowing what you're willing to trade for a career."]],
+  "2027-09":[["Succession", "series", "", "A media family fighting over an empire. Business strategy, power and family, beautifully written."], ["The Social Network", "movie", "", "How Facebook started: product, speed and the people you lose along the way."]],
+  "2027-10":[["Shōgun", "series", "", "Patience and strategy in feudal Japan. Every move is planned three steps ahead."], ["Citation", "nolly", "Netflix", "Kunle Afolayan's film about a student who speaks up. Boundaries and standing your ground."]],
+  "2027-11":[["Billions", "series", "", "Money, power and psychology. Watch how both sides think in moves."], ["Joy", "movie", "", "A woman invents a mop, sells it on TV and fights to keep her business. Grit and selling."]],
+  "2027-12":[["Far From Home", "nolly", "Netflix", "A Lagos boy in an elite school: ambition, class and the choices that shape you."], ["Hidden Figures", "movie", "", "Brilliant women who refused to be overlooked. A good way to close the year."]]
+};
+
+/* ===== v50: 2027 routine, work-day clock, anchors, podcasts, books, watch picks ===== */
+const V50 = { seeding:false, anc:0, podAll:false, watchAll:false, recs:{}, recsLoaded:false };
+const V50_FROM = "2027-01-01";
+const v50Opt = (h, d) => (h.optDays || []).includes(parse(d).getDay()) && !hCount(h, d);
+const v50Now = () => { const n = new Date(); return `${pad(n.getHours())}:${pad(n.getMinutes())}`; };
+const v50Mins = t => { const [a, b] = String(t).split(":").map(Number); return a * 60 + b; };
+const v50Dur = (a, b) => { let m = v50Mins(b) - v50Mins(a); if(m < 0) m += 1440; return m >= 60 ? `${Math.floor(m / 60)}h ${m % 60 ? `${m % 60}m` : ""}`.trim() : `${m}m`; };
+const V50H = () => { const all = [0, 1, 2, 3, 4, 5, 6]; return [
+  { id:"h27_01", name:"Morning brush", days:all, target:1, time:"06:45", end:"07:00", times:["06:45", "06:58"], color:"#FFC93C", note:"Straight after your workout." },
+  { id:"h27_02", name:"Morning shower", days:all, target:1, time:"07:00", end:"07:30", times:["07:00", "07:25"], color:"#FF8A3D", note:"First shower of the day." },
+  { id:"h27_03", name:"Morning skin: moisturise and protect", days:all, target:4, labels:["Body cream", "Body sunscreen", "Face cream", "Face sunscreen"], time:"07:30", end:"07:45", times:["07:30"], color:"#F49AC1", note:"Face Facts cream and sunscreen on body and face." },
+  { id:"h27_04", name:"Drink 2 litres of water", days:all, target:4, labels:["Bottle 1", "Bottle 2", "Bottle 3", "Bottle 4"], times:["09:00", "12:00", "15:00", "18:00"], color:"#4DA3FF", note:"Four 50cl bottles." },
+  { id:"h27_05", name:"Meals", days:all, target:3, labels:["Breakfast", "Lunch", "Dinner"], times:["09:30", "13:30", "19:30"], fastable:true, color:"#2FB59A", note:"Fasting today? Tap Fasting and the day counts." },
+  { id:"h27_06", name:"Work day", kind:"clock", days:[1, 2, 3, 4, 5], optDays:[5], target:4, labels:["Left home", "At the office", "Left the office", "Home"], times:["07:45", "17:30"], color:"#9B6BFF", note:"Friday is your day off. If you do go in, log the times and it counts that day." },
+  { id:"h27_07", name:"Evening shower", days:all, target:1, time:"18:30", end:"20:00", times:["18:30", "19:40"], color:"#FF8A3D", note:"Second shower of the day." },
+  { id:"h27_08", name:"Evening brush and water flosser", days:all, target:2, labels:["Brush", "Oral irrigator"], time:"18:30", end:"20:00", times:["19:00", "19:50"], color:"#FFC93C", note:"Brush, then flush with the oral irrigator." },
+  { id:"h27_09", name:"Exfoliation night", days:[2, 5], target:2, labels:["Body: glycolic lotion", "Face: exfoliating serum"], time:"20:00", end:"21:00", times:["20:00"], color:"#B57BFF", note:"Tuesday and Friday. Night moisturiser is optional." },
+  { id:"h27_10", name:"Azelaic acid night", days:[1, 3, 6], target:1, time:"20:00", end:"21:00", times:["20:00"], color:"#7C5CFF", note:"Monday, Wednesday and Saturday, on your face. Night moisturiser is optional." }
+]; };
+function v50Maybe(){ if(HB.loaded && HB.cfgLoaded && !(HB.cfg || {}).v50 && !V50.seeding && !HB.seeding) v50Seed(); }
+async function v50Seed(){
+  V50.seeding = true;
+  try {
+    const b = writeBatch(db), now = Date.now(), H = V50H();
+    const OLD = ["morning workout", "go to work", "drink water (50cl bottles)", "one good meal", "brush", "shower"];
+    const old = HB.list.filter(h => h.id !== FD_HID && OLD.includes(String(h.name || "").toLowerCase().trim()) && (!h.to || h.to >= V50_FROM));
+    const carry = {}; // ticks already made in 2027 on the old habits move to the new ones
+    old.forEach(h => {
+      const nm = String(h.name).toLowerCase().trim();
+      Object.entries(h.log || {}).forEach(([d, n]) => { if(d < V50_FROM || !num(n)) return;
+        const add = (id, v) => { carry[id] = carry[id] || {}; carry[id][d] = Math.max(carry[id][d] || 0, v); };
+        if(nm === "brush"){ add("h27_01", 1); if(num(n) > 1) add("h27_08", 1); }
+        if(nm === "shower"){ add("h27_02", 1); if(num(n) > 1) add("h27_07", 1); }
+        if(nm.startsWith("drink water")) add("h27_04", Math.min(4, num(n)));
+      });
+      b.update(dref("habits", h.id), { to:"2026-12-31", ...(h.from && h.from > "2026-12-31" ? { paused:true } : {}) });
+    });
+    const have = new Set(HB.list.map(h => h.id));
+    H.forEach((h, i) => { if(have.has(h.id)) return; b.set(dref("habits", h.id), { labels:[], time:"", end:"", ...h, from:V50_FROM, to:"", remind:true, log:carry[h.id] || {}, order:i + 1, createdAt:now + i, v50:1 }); });
+    if(have.has(FD_HID)) b.update(dref("habits", FD_HID), { time:"06:00", end:"06:45", times:["06:00", "06:35"], note:"Your workout video, done by 6:45. Thursday and Sunday are rest days." });
+    b.set(dref("settings", "habits"), { v50:true }, { merge:true });
+    await b.commit();
+    toast("Your 2027 routine is set up in Habits");
+  } catch(err){ toast(err.message || "Couldn't set up the 2027 routine"); }
+  V50.seeding = false;
+}
+/* work-day clock */
+function v50ClockRow(h, d, compact){
+  const c = (h.clock || {})[d] || [], L = h.labels || [], n = L.filter((_, i) => c[i]).length, opt = v50Opt(h, d), td = today();
+  const sp = (a, b) => c[a] && c[b] ? v50Dur(c[a], c[b]) : "";
+  const meta = [sp(0, 1) && `to work ${sp(0, 1)}`, sp(1, 2) && `at work ${sp(1, 2)}`, sp(2, 3) && `home in ${sp(2, 3)}`].filter(Boolean).join(" &middot; ");
+  return `<div class="hrow v50clk ${n >= L.length ? "done" : ""} ${compact ? "compact" : ""} ${opt ? "opt" : ""}" style="--hc:${h.color || "var(--pink)"}"><div class="hmain" data-act="h:edit" data-id="${esc(h.id)}"><b>${esc(h.name)}${opt ? ` <small class="v50tag">day off, optional</small>` : ""}</b><span>${meta || (opt ? "Going in today? Tap Left home when you leave." : `${n}/${L.length} logged`)}</span></div>
+    <div class="v50cks">${L.map((l, i) => `<button class="v50ck ${c[i] ? "on" : ""}" data-act="v50:clk" data-id="${esc(h.id)}" data-d="${d}" data-i="${i}"><small>${esc(l)}</small><b>${c[i] ? esc(c[i]) : d === td ? "Now" : "Add"}</b></button>`).join("")}</div></div>`;
+}
+async function v50ClockSet(h, d, i, val){
+  const c = [...((h.clock || {})[d] || [])]; while(c.length < (h.labels || []).length) c.push("");
+  c[i] = val || ""; const n = c.filter(Boolean).length;
+  h.clock = { ...(h.clock || {}), [d]:c }; h.log = { ...(h.log || {}), [d]:n }; render();
+  await updateDoc(dref("habits", h.id), { clock:h.clock, log:h.log });
+  if(val) toast(`${h.labels[i]} at ${val}`);
+}
+function v50ClockEdit(h, d, i){
+  const cur = ((h.clock || {})[d] || [])[i] || (d === today() ? v50Now() : "");
+  modal(`${h.labels[i]}, ${parse(d).toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" })}`, `<div class="fgrid">${field("t", "Time", cur, "time", "required", true)}</div>
+    ${((h.clock || {})[d] || [])[i] ? `<button type="button" class="icon" style="color:var(--berry);margin-top:8px" data-act="v50:clkclr" data-id="${esc(h.id)}" data-d="${d}" data-i="${i}">Clear this time</button>` : ""}`, "Save", async x => { if(!x.t) throw new Error("Pick a time"); await v50ClockSet(h, d, i, x.t); });
+}
+/* fasting */
+const v50Fast = (h, d) => !!(h.fast || {})[d];
+function v50FastBtn(h, d){ return `<button class="v50fast ${v50Fast(h, d) ? "on" : ""}" data-act="v50:fast" data-id="${esc(h.id)}" data-d="${d}" title="Fasting today">${v50Fast(h, d) ? "Fasting &#10003;" : "Fasting"}</button>`; }
+async function v50FastSet(h, d){
+  const on = !v50Fast(h, d);
+  h.fast = { ...(h.fast || {}), [d]:on }; h.log = { ...(h.log || {}), [d]:on ? hTarget(h) : 0 }; render();
+  await updateDoc(dref("habits", h.id), { fast:h.fast, log:h.log });
+  toast(on ? "Fasting today. Meals count as done" : "Back to logging meals");
+}
+/* phone calendar file */
+function v50Ics(){
+  const td = today(), by = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"], esc2 = s => String(s || "").replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const hs = HB.list.filter(h => !h.paused && h.remind !== false && (!h.to || h.to >= td) && (h.times || []).length);
+  const ev = [];
+  hs.forEach(h => {
+    const days = (h.days || [0, 1, 2, 3, 4, 5, 6]).filter(x => !(h.optDays || []).includes(x)); if(!days.length) return;
+    let start = h.from && h.from > td ? h.from : td; for(let i = 0; i < 7 && !days.includes(parse(start).getDay()); i++) start = addDays(start, 1);
+    h.times.forEach((t, i) => {
+      const end = i === 0 && h.end && h.end > t ? h.end : (() => { const m = v50Mins(t) + 10; return `${pad(Math.floor(m / 60) % 24)}:${pad(m % 60)}`; })();
+      const when = x => `${start.replace(/-/g, "")}T${x.replace(":", "")}00`;
+      const what = h.kind === "clock" ? (i === 0 ? "Log when you leave home" : "Log when you leave the office") : (h.labels || []).length && (h.times || []).length === (h.labels || []).length ? `${h.name}: ${h.labels[i]}` : i > 0 ? `${h.name} (last call)` : h.name;
+      ev.push(["BEGIN:VEVENT", `UID:zdm-${h.id}-${i}@zdoesmarketing`, `DTSTAMP:${stamp}`, `DTSTART:${when(t)}`, `DTEND:${when(end)}`, `RRULE:FREQ=WEEKLY;BYDAY=${days.map(x => by[x]).join(",")}${h.to ? `;UNTIL=${h.to.replace(/-/g, "")}T235959` : ""}`, `SUMMARY:${esc2(what)}`, `DESCRIPTION:${esc2(h.note || "From your ZDM tracker")}`, "BEGIN:VALARM", "ACTION:DISPLAY", `DESCRIPTION:${esc2(what)}`, "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n"));
+    });
+  });
+  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//ZDoesMarketing//Routine//EN", "CALSCALE:GREGORIAN", "X-WR-CALNAME:My 2027 routine", ...ev, "END:VCALENDAR"].join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type:"text/calendar" })); a.download = "my-2027-routine.ics"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast(`${ev.length} reminders saved to a calendar file`);
+}
+function v50HabExtra(){
+  return `<div class="v50ics"><b>Reminders when the app is closed</b><p class="small muted">The app can only remind you while it's open. Save your routine to your phone's calendar and it alerts you at every time, even with the app closed.</p><button class="btn ghost sm" data-act="v50:ics">Save my routine to my calendar</button><p class="small muted" style="margin:6px 0 0">Open the file to add it. If your phone won't open it, go to calendar.google.com on a computer, then Settings, then Import.</p></div>`;
+}
+/* today's anchor and podcast */
+const v50Day = () => Math.max(0, dayDiff(V50_FROM, today()));
+function v50AnchorCard(){
+  const L = V50A.length, i = (((v50Day() + V50.anc) % L) + L) % L, x = V50A[i];
+  return `<section class="card v50anc"><div class="d5ch"><h2>&#128330;&#65039; Today's anchor</h2><div class="row" style="gap:4px"><button class="icon" data-act="v50:anc" data-v="-1" aria-label="Previous anchor">&larr;</button>${V50.anc ? `<button class="icon" data-act="v50:anc" data-v="0">Today</button>` : ""}<button class="icon" data-act="v50:anc" data-v="1" aria-label="Next anchor">&rarr;</button></div></div>
+    <blockquote>${esc(x.t)}</blockquote><cite>${esc(x.s)}</cite>
+    <div class="v50ab"><div><b>What it means</b><p>${esc(x.m)}</p></div><div><b>For you right now</b><p>${esc(x.a)}</p></div></div>
+    <p class="v50say">&#10022; ${esc(x.say)}</p></section>`;
+}
+const v50Spot = n => `https://open.spotify.com/search/${encodeURIComponent(n)}/podcasts`;
+function v50PodCard(){
+  const i = v50Day() % V50P.length, [n, host, theme, why] = V50P[i];
+  return `<section class="card v50pod"><div class="d5ch"><h2>&#127911; For the ride</h2><button class="icon" data-act="v50:pods">${V50.podAll ? "Hide list" : `All ${V50P.length}`}</button></div>
+    <a class="v50pick" href="${v50Spot(n)}" target="_blank" rel="noopener"><span class="v50pt">${esc(theme)}</span><b>${esc(n)}</b><em>${esc(host)}</em><p>${esc(why)}</p><span class="v50go">Open in Spotify &rarr;</span></a>
+    ${V50.podAll ? `<div class="v50plist">${V50P.map(([pn, ph, pt, pw], j) => `<a href="${v50Spot(pn)}" target="_blank" rel="noopener" class="${j === i ? "on" : ""}"><span class="v50pt">${esc(pt)}</span><b>${esc(pn)}</b><em>${esc(pw)}</em></a>`).join("")}</div>` : ""}</section>`;
+}
+function v50Today(){ return `<div class="v50top">${v50AnchorCard()}${v50PodCard()}</div>`; }
+/* recommendations store */
+function v50Listen(){ unsubs.push(onSnapshot(dref("settings", "recs"), snap => { V50.recs = snap.exists() ? snap.data() : {}; V50.recsLoaded = true; if(S.view === "bk-recs") render(); })); }
+const v50Norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function v50InLib(b){ const t = v50Norm(b.title); return (BK.list || []).find(x => { const n = v50Norm(x.title || x.name); return n && (n.includes(t) || t.includes(n) && n.length > 6); }); }
+const V50BS = [["get", "To get"], ["got", "Got it"], ["reading", "Reading"], ["done", "Finished"]];
+function v50BookStat(b){ const lib = v50InLib(b); if(lib){ const s = bkStat(lib); if(s === "done") return "done"; if(s === "reading") return "reading"; } const v = ((V50.recs || {}).books || {})[b.id]; return v || (lib ? "got" : "get"); }
+function viewBKRecs(){
+  const td = today(), cur = V50B.find(b => td >= b.from && td <= b.to) || V50B[0];
+  const done = V50B.filter(b => v50BookStat(b) === "done").length;
+  const card = b => { const st = v50BookStat(b), lib = v50InLib(b), now = b === cur;
+    return `<article class="card v50book ${now ? "now" : ""} st-${st}"><div class="row" style="justify-content:space-between;gap:8px;align-items:flex-start"><div><span class="v50q">${b.q} &middot; ${parse(b.from).toLocaleDateString("en-GB", { day:"numeric", month:"short" })} to ${parse(b.to).toLocaleDateString("en-GB", { day:"numeric", month:"short" })}</span><h3>${esc(b.title)}</h3><em>${esc(b.by)}</em></div>${now ? `<span class="v50now">Read now</span>` : ""}</div>
+      <p>${esc(b.why)}</p><p class="small"><b>When you finish:</b> ${esc(b.act)}</p>
+      <div class="v50bst" role="group" aria-label="Status">${V50BS.map(([k, l]) => `<button class="${st === k ? "on" : ""}" data-act="v50:book" data-id="${b.id}" data-v="${k}">${l}</button>`).join("")}</div>
+      <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">${lib ? `<span class="small" style="font-weight:700;color:var(--ok, #2FB59A)">&#10003; In your library</span>` : `<a class="btn ghost sm" href="${b.link || `https://www.google.com/search?q=${encodeURIComponent(`${b.title} ${b.by} book`)}`}" target="_blank" rel="noopener">Find it</a><button class="btn ghost sm" data-act="goto" data-view="bk-shelf">Upload it to Books</button>`}</div></article>`; };
+  const Q = ["Q1", "Q2", "Q3", "Q4"];
+  return `<div class="hero bkhero"><span class="stick">Library &middot; Recommended</span><h1>Eight books for 2027</h1><p class="sub">Two a quarter, each picked for that quarter's goals. ${done} of 8 finished. Get the book, upload it to Books, and read it alongside your fiction.</p></div>
+    ${Q.map(q => `<h2 class="v50qh">${q} &middot; ${{ Q1:"Money, the laptop and your product", Q2:"Debt free and boundaries", Q3:"Body, birthday and dollar roles", Q4:"Wealth and the year-end reset" }[q]}</h2><div class="v50books">${V50B.filter(b => b.q === q).map(card).join("")}</div>`).join("")}`;
+}
+/* watch picks */
+const v50WT = t => (WL.items || []).find(x => v50Norm(x.title) === v50Norm(t));
+function v50WatchPicks(){
+  const k = today().slice(0, 7), key = V50W[k] ? k : "2027-01", ms = Object.keys(V50W);
+  const pick = ([t, ty, pl, why], m) => { const on = v50WT(t), [, tl, ti] = WL_WTYPES.find(x => x[0] === ty) || ["", "", ""];
+    return `<div class="v50w"><span class="v50wt">${ti} ${tl}${pl ? ` &middot; ${esc(pl)}` : ""}</span><b>${esc(t)}</b><p>${esc(why)}</p>${on ? `<span class="small" style="font-weight:700">&#10003; On your list${on.status === "watched" ? ", watched" : ""}</span>` : `<button class="btn ghost sm" data-act="v50:wadd" data-m="${m}" data-t="${esc(t)}">+ Add to my list</button>`}</div>`; };
+  return `<section class="card v50wp"><div class="d5ch"><h2>&#10024; ${ymLabel(key, { month:"long" })}'s picks</h2><button class="icon" data-act="v50:wall">${V50.watchAll ? "Hide the year" : "See the whole year"}</button></div>
+    <p class="small muted" style="margin:0 0 10px;font-weight:600">One series and one movie a month that teach money, strategy, family and leadership through good stories.</p>
+    <div class="v50wg">${V50W[key].map(x => pick(x, key)).join("")}</div>
+    ${V50.watchAll ? ms.filter(m => m !== key).map(m => `<h3 class="v50wm">${ymLabel(m, { month:"long" })}</h3><div class="v50wg">${V50W[m].map(x => pick(x, m)).join("")}</div>`).join("") : ""}</section>`;
+}
+async function v50WatchAdd(m, t){
+  const x = (V50W[m] || []).find(y => y[0] === t); if(!x || v50WT(t)) return;
+  const [y, mo] = m.split("-").map(Number);
+  await addDoc(col("watch"), { title:x[0], type:x[1], platform:x[2], genre:"2027 pick", by:`${new Date(y, mo - 1, 1).toLocaleDateString("en-GB", { month:"long" })} pick`, status:"want", plan:"", season:"", ep:"", year:"", notes:x[3], rating:0, createdAt:Date.now(), updatedAt:Date.now() });
+  toast(`${x[0]} added to your watchlist`);
+}
+document.addEventListener("click", async e => {
+  const el = e.target.closest("[data-act]"); if(!el) return; const act = el.dataset.act; if(!act.startsWith("v50:")) return;
+  const h = HB.list.find(x => x.id === el.dataset.id);
+  if(el.closest("#modal") && act !== "v50:x") closeModal();
+  try {
+    switch(act){
+      case "v50:clk": { const i = Number(el.dataset.i), d = el.dataset.d, c = ((h.clock || {})[d] || [])[i]; if(!c && d === today()) await v50ClockSet(h, d, i, v50Now()); else v50ClockEdit(h, d, i); break; }
+      case "v50:clkclr": await v50ClockSet(h, el.dataset.d, Number(el.dataset.i), ""); break;
+      case "v50:fast": await v50FastSet(h, el.dataset.d); break;
+      case "v50:ics": v50Ics(); break;
+      case "v50:anc": V50.anc = el.dataset.v === "0" ? 0 : V50.anc + Number(el.dataset.v); render(); break;
+      case "v50:pods": V50.podAll = !V50.podAll; render(); break;
+      case "v50:wall": V50.watchAll = !V50.watchAll; render(); break;
+      case "v50:wadd": await v50WatchAdd(el.dataset.m, el.dataset.t); break;
+      case "v50:book": { const books = { ...((V50.recs || {}).books || {}), [el.dataset.id]:el.dataset.v }; V50.recs = { ...V50.recs, books }; render(); await setDoc(dref("settings", "recs"), { books }, { merge:true }); break; }
+    }
+  } catch(err){ toast(err.message || "Something went wrong"); }
+});
+
+const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop","y-goals","jb-home","jb-track","jb-earn","bk-recs"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
 $("#fab").onclick = () => { const v = S.view;
@@ -8068,7 +8465,7 @@ function draw(){
   for(const b of [$("#odbadge"), $("#odbadge2")]){ b.hidden = !od; b.textContent = od; }
   const v = { dashboard:viewDashboard, tasks:viewTasks, clients:viewClients, client:viewClient, goals:viewGoals, report:viewReport, settings:viewSettings,
     "m-today":viewMToday, "m-plan":viewMPlan, "m-goals":viewMGoals, "m-debts":viewMDebts, "m-report":viewMReport, "m-setup":viewMSetup,
-    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-goals":viewYGoals, "jb-home":viewJBHome, "jb-track":viewJBTrack, "jb-earn":viewJBEarn, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "fd-today":viewFDToday, "fd-fit":viewFDFit, "fd-plan":viewFDPlan, "fd-plans":viewFDPlans, "fd-shop":viewFDShop, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
+    "c-today":viewCToday, "habits":() => pvGuard(viewHabits), "p-home":viewPHome, "p-watch":viewWatch, "notes":viewNotes, "w-notes":viewNotes, "quick":viewQuick, "quick-task":viewQuick, "quick-spend":viewQuick, "quick-note":viewQuick, "quick-habit":viewQuick, "y-home":viewYHome, "y-quarters":viewYQuarters, "y-quarter":viewYQuarter, "y-vision":viewYVision, "y-boards":viewYBoards, "y-month":viewYMonth, "y-wish":viewYWish, "y-goals":viewYGoals, "jb-home":viewJBHome, "jb-track":viewJBTrack, "jb-earn":viewJBEarn, "y-life":viewYLife, "l-all":viewLists, "l-work":viewLists, "l-money":viewLists, "l-year":viewLists, "l-skills":viewLists, "l-thoughts":viewThoughts, "p-date":() => pvGuard(viewYDating), "p-weight":() => pvGuard(viewWeight), "p-cycle":() => pvGuard(viewCycle), "t-deck":viewTDeck, "t-saved":viewTSaved, "t-sources":viewTSources, "s-plan":viewSPlan, "s-skills":viewSSkills, "s-notes":viewSNotes, "c-board":viewCBoard, "c-cal":viewCCal, "c-clients":viewCClients, "cc-home":viewCCHome, "home":viewHome, "fd-today":viewFDToday, "fd-fit":viewFDFit, "fd-plan":viewFDPlan, "fd-plans":viewFDPlans, "fd-shop":viewFDShop, "j-today":viewJToday, "j-past":viewJPast, "bk-shelf":viewBKShelf, "bk-recs":viewBKRecs, "bk-sign":viewBKSign, "cc-agents":viewCCAgents, "mb-home":viewMBHome, "mb-vendors":viewMBVendors, "mb-bookings":viewMBBookings, "mb-clients":viewMBClients, "cc-clients":viewCCClients, "cc-overview":viewCCOverview, "cc-platforms":viewCCPlatforms, "cc-posts":viewCCPosts, "cc-trends":viewCCTrends, "cc-ideas":viewCCIdeas, "cc-studio":viewCCStudio, "cc-cal":viewCCCal, "cc-z":viewCCZ, "cc-settings":viewCCSettings }[S.view] || viewDashboard;
   if(isNV(lastView) && !isNV(S.view) && NT.open){ nSave(); NT.open = null; }
   if(isNV(S.view) && S.view === lastView && NT.open && $("#ned") && $("#ned").dataset.id === NT.open){ nSide(); return; }
   const fresh = S.view !== lastView;
@@ -11296,7 +11693,7 @@ const hDone = (h, d) => hCount(h, d) >= hTarget(h);
 const hDaysTxt = h => { const ds = (h.days || [0, 1, 2, 3, 4, 5, 6]).slice().sort(); if(ds.length === 7) return "Every day"; if(ds.join() === "1,2,3,4,5") return "Mon to Fri"; if(ds.join() === "1,2,3,4,5,6") return "Mon to Sat"; if(ds.join() === "0,6") return "Weekends"; return ds.map(x => DOW[x]).join(", "); };
 const hMonthOf = h => (h.from || "").slice(0, 7);
 function hToday(d = today()){ return HB.list.filter(h => hDue(h, d)).sort((a, b) => (a.time || a.times?.[0] || "99").localeCompare(b.time || b.times?.[0] || "99") || (a.order || 0) - (b.order || 0)); }
-function hDayScore(d){ const hs = hToday(d); if(!hs.length) return null; const t = hs.reduce((s, h) => s + hTarget(h), 0), c = hs.reduce((s, h) => s + Math.min(hTarget(h), hCount(h, d)), 0); return { t, c, p:pct(c, t), all:hs.every(h => hDone(h, d)) }; }
+function hDayScore(d){ const hs = hToday(d).filter(h => !v50Opt(h, d)); if(!hs.length) return null; const t = hs.reduce((s, h) => s + hTarget(h), 0), c = hs.reduce((s, h) => s + Math.min(hTarget(h), hCount(h, d)), 0); return { t, c, p:pct(c, t), all:hs.every(h => hDone(h, d)) }; }
 function hStreak(){ let n = 0, d = today(); const sc = hDayScore(d); if(!(sc && sc.all)) d = addDays(d, -1); for(let i = 0; i < 400; i++){ const s = hDayScore(d); if(s === null){ d = addDays(d, -1); continue; } if(!s.all) break; n++; d = addDays(d, -1); } return n; }
 async function hSeed(){
   if(HB.seeding) return; HB.seeding = true;
@@ -11323,9 +11720,10 @@ async function hSet(h, d, n){
   if(n >= hTarget(h)) { const left = hToday(d).filter(x => !hDone(x, d)).length; toast(left ? `${h.name} done. ${left} to go` : "Every habit done today!"); }
 }
 function hRow(h, d, compact = false){
+  if(h.kind === "clock") return v50ClockRow(h, d, compact);
   const c = hCount(h, d), t = hTarget(h), done = c >= t;
   const dots = Array.from({ length:t }, (_, i) => `<button class="hdot ${i < c ? "on" : ""}" data-act="h:set" data-id="${esc(h.id)}" data-d="${d}" data-n="${i < c && i === c - 1 ? i : i + 1}" title="${esc((h.labels || [])[i] || `${i + 1} of ${t}`)}">${(h.labels || [])[i] && !compact ? `<span>${esc(h.labels[i])}</span>` : i < c ? "&#10003;" : ""}</button>`).join("");
-  return `<div class="hrow ${done ? "done" : ""} ${compact ? "compact" : ""}" style="--hc:${h.color || "var(--pink)"}"><div class="hmain" data-act="h:edit" data-id="${esc(h.id)}"><b>${esc(h.name)}</b><span>${h.time ? `${esc(h.time)}${h.end ? `&ndash;${esc(h.end)}` : ""} &middot; ` : ""}${c}/${t}${h.note && !compact ? ` &middot; ${esc(clip(h.note, 60))}` : ""}</span></div><div class="hdots ${(h.labels || []).length && !compact ? "lab" : ""}">${dots}</div></div>`;
+  return `<div class="hrow ${done ? "done" : ""} ${compact ? "compact" : ""}" style="--hc:${h.color || "var(--pink)"}"><div class="hmain" data-act="h:edit" data-id="${esc(h.id)}"><b>${esc(h.name)}</b><span>${h.time ? `${esc(h.time)}${h.end ? `&ndash;${esc(h.end)}` : ""} &middot; ` : ""}${c}/${t}${h.note && !compact ? ` &middot; ${esc(clip(h.note, 60))}` : ""}</span></div><div class="hdots ${(h.labels || []).length && !compact ? "lab" : ""}">${h.fastable && v50Fast(h, d) ? "" : dots}${h.fastable ? v50FastBtn(h, d) : ""}</div></div>`;
 }
 function hTodayCard(){
   if(S.mode !== "personal") return "";
@@ -11351,7 +11749,7 @@ function viewHabits(){
     <div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">${d === td ? "Tick as you go" : "That day"}</h2><button class="btn ghost sm" data-act="h:new">+ Habit</button></div>
       ${hs.length ? hs.map(h => hRow(h, d)).join("") : `<div class="empty small">Nothing scheduled.</div>`}</div>
     <div class="card"><h2>This month</h2><div class="ykv" style="font-size:14px"><span>Average so far</span><b>${monthScore}%</b></div><div class="ykv" style="font-size:14px"><span>Perfect days</span><b>${days.filter(x => x <= td && (hDayScore(x) || {}).all).length}</b></div><div class="ykv" style="font-size:14px"><span>Best streak now</span><b>${streak} day${streak === 1 ? "" : "s"}</b></div>
-      <p class="small muted" style="font-weight:600;margin:10px 0 0">Reminders go out at each habit's times, plus one at 9pm for anything left.</p></div>
+      <p class="small muted" style="font-weight:600;margin:10px 0 0">Reminders go out at each habit's times, plus one at 9pm for anything left.</p>${v50HabExtra()}</div>
   </div>
   <div class="card" style="margin-top:16px"><div class="row" style="justify-content:space-between;flex-wrap:wrap;gap:8px"><div class="row"><button class="roundbtn" data-act="h:month" data-v="${pk}" aria-label="Previous month">&larr;</button><h2 style="margin:0">${new Date(y, m - 1, 1).toLocaleDateString("en-GB", { month:"long", year:"numeric" })}</h2><button class="roundbtn" data-act="h:month" data-v="${nk}" aria-label="Next month">&rarr;</button></div>
     <button class="btn ghost sm" data-act="h:carry" data-k="${k}" data-to="${nk}">Start ${new Date(y, m, 1).toLocaleDateString("en-GB", { month:"long" })} with these habits</button></div>
@@ -11406,7 +11804,7 @@ document.addEventListener("click", async e => {
 async function hReminders(n, hm, td, log, markSent){
   if(!HB.loaded) return;
   for(const h of hToday(td)){
-    if(h.remind === false) continue;
+    if(h.remind === false || v50Opt(h, td)) continue;
     const ts = (h.times && h.times.length ? h.times : (h.time ? [h.time] : [])).slice().sort();
     for(let i = 0; i < ts.length; i++){
       const t = ts[i], key = `hab:${h.id}:${td}:${t}`; if(hm < t || log[key]) continue;
@@ -11418,7 +11816,7 @@ async function hReminders(n, hm, td, log, markSent){
       await notify(h.name + (h.end ? ` (${h.time}–${h.end})` : ""), lbl ? `Next: ${lbl}. ${hCount(h, td)}/${hTarget(h)} so far.` : `${hCount(h, td)}/${hTarget(h)} done today. ${h.note || ""}`.trim(), "zdm-habit");
     }
   }
-  if(hm >= "21:00" && !log["habeod:" + td]){ markSent("habeod:" + td); const left = hToday(td).filter(h => !hDone(h, td)); if(left.length) await notify(`${left.length} habit${left.length === 1 ? "" : "s"} left today`, left.map(h => `${h.name} ${hCount(h, td)}/${hTarget(h)}`).join(", "), "zdm-habit"); }
+  if(hm >= "21:00" && !log["habeod:" + td]){ markSent("habeod:" + td); const left = hToday(td).filter(h => !hDone(h, td) && !v50Opt(h, td)); if(left.length) await notify(`${left.length} habit${left.length === 1 ? "" : "s"} left today`, left.map(h => `${h.name} ${hCount(h, td)}/${hTarget(h)}`).join(", "), "zdm-habit"); }
 }
 
 function hMaybeSeed(){ if(HB.loaded && HB.cfgLoaded && !(HB.cfg || {}).seeded && !HB.list.length && !HB.seeding) hSeed(); else if(HB.loaded && HB.cfgLoaded && !(HB.cfg || {}).seeded && HB.list.length) setDoc(dref("settings", "habits"), { seeded:true }, { merge:true }); }
