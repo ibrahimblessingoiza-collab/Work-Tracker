@@ -4867,7 +4867,7 @@ const pocketsTotal = () => routines().reduce((s, r) => s + pocketState(r).bal, 0
 function pocketCard(r, k, full){
   const st = pocketState(r, k), td = today(), kd = r.kind || "days", cur = k === mKey(td);
   const autoId = `auto_${r.id}_${td}`, at = M.tx.find(y => y.id === autoId), on = kd === "days" && (r.days || []).includes(parse(td).getDay());
-  const sub = kd === "days" ? `${money(r.amount)} a day on ${daysTxt(r)}` : kd === "weekly" ? `${money(r.amount)} a week` : `${money(r.amount)} a month`;
+  const sub = kd === "days" ? `${money(r.amount)} a day on ${daysTxt(r)}` : kd === "weekly" ? `${money(r.amount)} a week` : `${money(r.byMonth && r.byMonth[k] != null ? r.byMonth[k] : r.amount)} a month`;
   return `<div class="pkt ${st.bal < 0 ? "neg" : ""}">
     <div class="pkthead" data-act="pk:menu" data-id="${esc(r.id)}"><span class="pkticon">${esc((r.name || "?").charAt(0).toUpperCase())}</span><div><b>${esc(r.name)}</b><span>${sub}</span></div><div class="pktbal"><b>${money(st.bal)}</b><span>${st.bal < 0 ? "over, top it up" : "in the pocket"}</span></div></div>
     <div class="pktbar"><i style="width:${pct(st.fundedK, Math.max(0, st.target - st.mainK))}%"></i></div>
@@ -7971,6 +7971,52 @@ document.addEventListener("click", async e => {
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
 
+/* ================= v49: force the new money plan onto every 2027 month, and size the Money pockets to it ================= */
+const Y_MONEYG = ["in", "bills", "food", "care", "rent", "family", "debt", "save", "health", "fun", "buy", "extra"];
+const POCKET_PLAN = [[/food|feed|grocer/i, () => 80000, "feeding (weekly food + bulk groceries)"], [/transport/i, k => k === V7S ? 50000 : 96000, "transport to work"], [/water/i, () => 5000, "water"]];
+const v49Needs = () => Y.loaded.cfg && Y.loaded.lines && (Y.cfg.seedV || 0) >= 3 && !Y.cfg.applied49;
+const v49Card = (k) => v49Needs() ? `<div class="yupg"><div><b>Put the new money plan on every month</b><span>This rewrites January to December 2027 to the ₦800k breakdown, writing over the old amounts and the copies of old lines, and sets your Food, Transportation and water pockets in Money to the plan for each month. Anything you've ticked, given an actual or paid in Money stays.</span></div><button class="btn accent" data-act="y49:apply">Apply the plan</button></div>` : "";
+function v49Diff(){
+  const { L } = ySeed(), key = l => l.month + "|" + String(l.name || "").toLowerCase().trim();
+  const P = L.filter(l => M27.includes(l.month)), pk = new Set(P.map(key));
+  const E = Y.lines.filter(l => M27.includes(l.month)), moneyE = E.filter(l => Y_MONEYG.includes(l.group));
+  const happened = l => hasAct(l) || l.status === "done" || l.status === "skip" || !!l.money;
+  const extras = moneyE.filter(l => !pk.has(key(l)) && !/^s\d+_|^p[234]_|^p3r_/.test(l.id) && !l.seed);
+  return { P, E, moneyE, key, pk, happened, extras };
+}
+function v49Confirm(){
+  const { extras, happened } = v49Diff(), ex = extras.filter(l => !happened(l));
+  modal("Apply the new money plan?", `<p class="small muted" style="font-weight:600;margin-top:0">Every money line from January to December 2027 is rebuilt from the plan: ₦820k in January, ₦800k in from February, ₦850k going out with the relocation savings, and the extra-money split. Old amounts are written over. December 2026 isn't touched. Lines you've ticked, given an actual, or sent to Money keep that.</p>
+    ${ex.length ? `<div class="full"><label class="chk2"><input type="checkbox" name="rm" checked> Also remove ${ex.length} line${ex.length === 1 ? "" : "s"} you added that aren't in the plan</label><p class="small muted" style="margin:4px 0 0">${esc(ex.slice(0, 8).map(l => `${ymLabel(l.month, { month:"short" })}: ${l.name}`).join(", "))}${ex.length > 8 ? ` and ${ex.length - 8} more` : ""}</p></div>` : ""}
+    <div class="full" style="margin-top:8px"><label class="chk2"><input type="checkbox" name="pk" checked> Set the Food (₦80k), Transportation (₦50k in January, ₦96k from February) and water (₦5k) pockets in Money to the plan</label></div>`, "Apply the plan", async d => { await v49Apply(!!d.rm, !!d.pk); });
+}
+async function v49Apply(removeExtras, pockets){
+  if(Y.seeding) return; Y.seeding = true;
+  try {
+    const { P, E, moneyE, key, pk, happened } = v49Diff(), now = Date.now(), ops = [];
+    const keepBy = {}; E.filter(happened).forEach(l => { const k2 = key(l); if(!keepBy[k2] || hasAct(l)) keepBy[k2] = l; });
+    const haveOther = new Set(E.filter(l => !Y_MONEYG.includes(l.group)).map(key));
+    // money lines: out with the old (unless it's something extra you logged money on), in with the plan
+    moneyE.forEach(l => { const inPlan = pk.has(key(l)), extra = !inPlan && !/^s\d+_|^p[234]_|^p3r_/.test(l.id) && !l.seed;
+      if(inPlan || !extra || (removeExtras && !happened(l))) ops.push(b => b.delete(dref("plan", l.id))); });
+    let i = 0;
+    P.forEach(l => {
+      const money = Y_MONEYG.includes(l.group);
+      if(!money && haveOther.has(key(l))) return; // activities and to-dos you already have stay as they are
+      const o = money ? keepBy[key(l)] || {} : {}, did = hasAct(o) || o.status === "done" || o.status === "skip";
+      const id = `p4_${l.month}_${pad(i++)}`;
+      ops.push(b => b.set(dref("plan", id), { ...l, seed:4, createdAt:now + i, ...(o.money ? { money:o.money } : {}), ...(o.wishId ? { wishId:o.wishId } : {}), ...(did ? { actual:hasAct(o) ? o.actual : null, status:o.status } : {}) }));
+    });
+    ops.push(b => b.set(dref("settings", "plan"), { applied49:Date.now() }, { merge:true }));
+    for(let j = 0; j < ops.length; j += 400){ const b = writeBatch(db); ops.slice(j, j + 400).forEach(f => f(b)); await b.commit(); }
+    let pn = 0;
+    if(pockets){ const rules = (MC().rules || []).map(r => { const m = POCKET_PLAN.find(([re]) => re.test(r.name || "")); if(!m || r.active === false) return r; pn++; return { ...r, byMonth:{ ...(r.byMonth || {}), ...Object.fromEntries(M27.map(k => [k, m[1](k)])) } }; }); if(pn) await saveCfg({ rules }); }
+    toast(`The new plan is on every month of 2027${pn ? ` and ${pn} pocket${pn === 1 ? "" : "s"} in Money follow it` : ""}`); try { rain(); } catch(e){}
+  } catch(err){ toast(err.message || "Couldn't apply the plan"); }
+  Y.seeding = false; render();
+}
+document.addEventListener("click", e => { const el = e.target.closest && e.target.closest('[data-act="y49:apply"]'); if(!el) return; if(el.closest("#modal")) closeModal(); v49Confirm(); });
+
 const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop","y-goals","jb-home","jb-track","jb-earn"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
 document.querySelectorAll(".nav,.tab").forEach(b => b.onclick = () => go(b.dataset.view));
@@ -8696,10 +8742,11 @@ function planOf(k){
   const cur = k === mKey(today()), past = k < mKey(today()), dayNow = cur ? parse(today()).getDate() : past ? daysIn(k) : 0;
   const bl = billItems(k);
   const ws0 = weekStart(today()), we0 = addDays(ws0, 6);
-  const ev = routines().map(r => { const kind = r.kind || "days", a = num(r.amount), mine = t => t.ruleId === r.id;
+  const ev = routines().map(r => { const kind = r.kind || "days", bm = r.byMonth && r.byMonth[k] != null ? num(r.byMonth[k]) : null, a = num(r.amount), mine = t => t.ruleId === r.id;
     const spent = tsum(live().filter(t => mine(t) && mKey(t.date) === k)), weekSpent = tsum(live().filter(t => mine(t) && t.date >= ws0 && t.date <= we0));
     let days = 0, planned, soFar;
-    if(kind === "weekly"){ planned = Math.round(a * daysIn(k) / 7); const toWeekEnd = cur ? Math.min(daysIn(k), dayNow + (7 - ((parse(today()).getDay() + 6) % 7) - 1)) : dayNow; soFar = Math.round(a * toWeekEnd / 7); }
+    if(bm !== null){ planned = bm; soFar = dayNow ? Math.round(bm * dayNow / daysIn(k)) : 0; }
+    else if(kind === "weekly"){ planned = Math.round(a * daysIn(k) / 7); const toWeekEnd = cur ? Math.min(daysIn(k), dayNow + (7 - ((parse(today()).getDay() + 6) % 7) - 1)) : dayNow; soFar = Math.round(a * toWeekEnd / 7); }
     else if(kind === "pot"){ planned = a; soFar = dayNow ? a : 0; }
     else { days = countDays(k, r.days); planned = a * days; soFar = a * countDays(k, r.days, dayNow); }
     return { r, kind, days, planned, plannedSoFar:soFar, spent, weekSpent }; });
@@ -10303,7 +10350,7 @@ function viewYHome(){
   const fundCard = (title, re, target, extra = 0, sub = "") => { const ls = fund(re), plan = target || ls.reduce((s, l) => s + num(l.planned), 0) + extra, got = ls.filter(l => l.status === "done").reduce((s, l) => s + best(l), 0) + extra;
     return `<div class="yfund"><div class="row" style="justify-content:space-between"><b>${title}</b><span class="small" style="font-weight:800">${yMoney(got)} of ${yMoney(plan)}</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(got, plan)}%"></i></div>${sub ? `<div class="small muted" style="font-weight:700;margin-top:5px">${sub}</div>` : ""}</div>`; };
   const ck = curYM();
-  return `${yUpgradeBanner()}<div class="hero yhero"><div class="row" style="justify-content:space-between;align-items:flex-start"><span class="stick">December 2026 into 2027</span><button class="btn ghost sm" data-act="goto" data-view="y-vision">&#9733; Vision board</button></div>
+  return `${yUpgradeBanner()}${v49Card()}<div class="hero yhero"><div class="row" style="justify-content:space-between;align-items:flex-start"><span class="stick">December 2026 into 2027</span><button class="btn ghost sm" data-act="goto" data-view="y-vision">&#9733; Vision board</button></div>
     <div class="head" style="margin:0"><div><h1>The 2027 plan</h1><div class="sub">My goals have a plan. Every month, what goes where, what rolls over, and what actually happened.</div></div>
     <div class="row"><button class="btn ghost" data-act="y:wishnew">+ Wishlist item</button><button class="btn accent" data-act="y:month" data-k="${ck}">Open ${ymLabel(ck, { month:"long" })}</button></div></div>
     <div class="ytiles"><div><span>Money in, planned</span><b>${yBig(all.reduce((s, t) => s + t.inPlan, 0))}</b><small>Dec to Dec</small></div><div><span>Going out, planned</span><b>${yBig(all.reduce((s, t) => s + t.outPlan, 0))}</b><small>incl. savings</small></div><div><span>Saved so far</span><b>${yBig(all.reduce((s, t) => s + t.saved, 0))}</b><small>ticked as saved</small></div><div><span>Solo dates</span><b>${went} of ${acts.length}</b><small>went</small></div><div><span>Wishlist</span><b>${wb} of ${wl}</b><small>bought</small></div></div></div>
@@ -10354,7 +10401,7 @@ function viewYMonth(){
     <div class="ytiles"><div data-act="y:bf" data-k="${k}" style="cursor:pointer"><span>Brought forward</span><b>${money(c.bf)}</b><small>${c.manual ? "set by you" : i ? `from ${ymLabel(YMONTHS[i - 1], { month:"short" })}` : "starting point"} &middot; edit</small></div><div><span>Money in</span><b>${yMoney(t.inPlan)}</b><small>${t.inAct ? `${money(t.inAct)} received` : "planned"}</small></div><div><span>Going out</span><b>${yMoney(t.outPlan)}</b><small>${t.outAct ? `${money(t.outAct)} spent so far` : "planned"}</small></div><div><span>Left to roll over</span><b style="color:${c.left < 0 ? "var(--berry)" : "inherit"}">${money(c.left)}</b><small>${t.anyAct ? "using actuals where filled" : `planned: ${money(leftPlan)}`}</small></div></div>
     ${t.outPlan ? `<div class="bar" style="margin-top:14px;height:12px"><i style="width:${pct(t.outAct, t.outPlan)}%"></i></div><div class="small" style="font-weight:700;margin-top:5px">${pct(t.outAct, t.outPlan)}% of the plan spent</div>` : ""}</div>
   ${bStrip(p => bMonth(p) === k, "On your boards this month")}
-  ${v47ExtraCard(k, t)}
+  ${v49Card(k)}${v47ExtraCard(k, t)}
   <div class="row noprint" style="justify-content:space-between;margin:16px 0 10px"><div class="small muted" style="font-weight:700">Tick when it's done, or type the real amount in "actual". Lines sent to Money update by themselves when you pay them there. Tap a line to edit it.</div><div class="row"><button class="btn ghost sm" data-act="ym:month" data-k="${k}">&#8644; Send to Money</button><button class="btn ghost sm" data-act="y:copy" data-k="${k}">Copy from a month</button><button class="btn accent sm" data-act="y:new" data-k="${k}">+ Add line</button></div></div>
   ${groups.length ? `<div class="ygroups">${groups.map(({ g, ls }) => `<div class="card ygcard"><div class="yghead" style="background:${g[2]}"><b>${g[1]}</b><span>${["act", "todo"].includes(g[0]) ? `${ls.filter(l => l.status === "done").length}/${ls.length}` : `${yMoney(sum(ls))}${sumA(ls) ? ` &middot; ${money(sumA(ls))} actual` : ""}`}</span></div>${ls.map(yLineRow).join("")}<button class="icon yadd" data-act="y:new" data-k="${k}" data-g="${g[0]}">+ Add to ${esc(g[1].toLowerCase())}</button></div>`).join("")}</div>` : `<div class="card empty"><span class="big">Nothing planned yet</span>Add lines or copy a month you've already planned.</div>`}`;
 }
