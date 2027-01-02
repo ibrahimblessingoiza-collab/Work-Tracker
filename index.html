@@ -3616,6 +3616,11 @@ html.dark .mplan.on{background:#3A2434}
 .v50w b{display:block;font-size:16px;margin:3px 0}
 .v50w p{margin:0 0 8px;font-size:13px;line-height:1.45}
 .v50wm{font-size:14px;margin:14px 0 8px}
+/* v51: always-visible close button on pop-ups */
+.mclose{position:sticky;top:0;float:right;z-index:6;width:42px;height:42px;margin:-2px -6px 4px 10px;border-radius:50%;border:var(--bw) solid var(--line);background:var(--white);color:var(--plum);font-size:26px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 4px 14px -6px rgba(var(--plumrgb),.35);font-family:inherit}
+.mclose:active{transform:scale(.92)}
+.mclose:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#mtitle{padding-right:4px}
 </style>
 </head>
 <body>
@@ -3711,6 +3716,7 @@ html.dark .mplan.on{background:#3A2434}
 <!-- MODAL -->
 <div id="modal" hidden>
   <form class="sheet" id="mform">
+    <button type="button" class="mclose" id="mclose" aria-label="Close">&times;</button>
     <h2 id="mtitle"></h2>
     <div id="mbody"></div>
     <div class="actions">
@@ -8207,18 +8213,18 @@ const V50A = [
     say:"One step today is enough." }
 ];
 const V50P = [
-  ["Perpetual Traffic", "Ralph Burns and the Tier 11 team", "Paid ads", "Deep, current Meta and paid social strategy. It's the one to grow you as a media buyer."],
-  ["Marketing School", "Neil Patel and Eric Siu", "Marketing", "Ten-minute daily lessons. Perfect for a short ride."],
-  ["The Paid Media Lab", "Lunio", "Paid ads", "Fresh tactics on TikTok, Google and Meta ads for performance marketers."],
-  ["The Media Buying Podcast", "Jim and Robert", "Paid ads", "Media buying across platforms, including programmatic and out-of-home."],
-  ["The Digital Marketing Podcast", "Target Internet", "Marketing", "Broad and current: SEO, paid media, analytics and AI, good for staying rounded."],
-  ["The Smart Money Tribe", "Arese Ugwu", "Money", "From the Smart Money Woman author. Nigerian money talk that fits your plan."],
-  ["Money Talks with CFA Society Nigeria", "CFA Society Nigeria", "Money", "Plain Nigerian personal finance and investing, for after the debts are cleared."],
-  ["Financial Feminist", "Tori Dunlap", "Money", "Debt, saving and salary negotiation for women, with no shame attached."],
-  ["I Said What I Said", "Jola Ayeye and FK Abudu", "Life", "Honest Nigerian talk about money, work and relationships. Fun for the ride home."],
-  ["The Honest Bunch", "Chude and the team", "Life", "Real Nigerian stories on family, decisions and pressure. Good perspective."],
-  ["The Diary of a CEO", "Steven Bartlett", "Growth", "Long conversations with founders and experts. Pick guests that match your goals."],
-  ["Therapy for Black Girls", "Dr Joy Harden Bradford", "Mind", "Boundaries, self-worth and mental health for Black women."]
+  ["Perpetual Traffic", "Ralph Burns and the Tier 11 team", "Paid ads", "Deep, current Meta and paid social strategy. It's the one to grow you as a media buyer.", "https://open.spotify.com/show/59lhtIWHw1XXsRmT5HBAuK"],
+  ["Marketing School", "Neil Patel and Eric Siu", "Marketing", "Ten-minute daily lessons. Perfect for a short ride.", "https://open.spotify.com/show/1NulSGKhstJuty8iYPBMo5"],
+  ["The Paid Media Lab", "Lunio", "Paid ads", "Fresh tactics on TikTok, Google and Meta ads for performance marketers.", "https://open.spotify.com/show/5K858fJMKI0l0XsKCVrrYO"],
+  ["The Media Buying Podcast", "Jim Banks and Rob Adler", "Paid ads", "Media buying across platforms, including programmatic and out-of-home.", "https://open.spotify.com/show/3z8ZP0kGI32ZAzqNwC9o4t"],
+  ["The Digital Marketing Podcast", "Target Internet", "Marketing", "Broad and current: SEO, paid media, analytics and AI, good for staying rounded.", "https://open.spotify.com/show/4wv672O1RlbOtsGjtKtUYq"],
+  ["The Smart Money Tribe", "Arese Ugwu", "Money", "From the Smart Money Woman author. Nigerian money talk that fits your plan; start with the older episodes.", "https://open.spotify.com/show/0OVaoDPpUEOHYsmxhISx9p"],
+  ["Money Talks with CFA Society Nigeria", "CFA Society Nigeria", "Money", "Plain Nigerian personal finance and investing, for after the debts are cleared.", "https://open.spotify.com/show/7Ll4YRALNxZEtOLtlyM09u"],
+  ["Financial Feminist", "Tori Dunlap", "Money", "Debt, saving and salary negotiation for women, with no shame attached.", "https://open.spotify.com/show/0b5qzMiw22wHBfe1x9LfaQ"],
+  ["I Said What I Said", "Jola Ayeye and FK Abudu", "Life", "Honest Nigerian talk about money, work and relationships. Fun for the ride home.", "https://open.spotify.com/show/3AGe43ZNWzBplppVCmPc2b"],
+  ["The Honest Bunch", "Nedu, Toun, Ezinne and Husband Material", "Life", "Real Nigerian stories on family, decisions and pressure. Good perspective.", "https://open.spotify.com/show/1CzJXnRSWcZRtlnAVB3ugQ"],
+  ["The Diary of a CEO", "Steven Bartlett", "Growth", "Long conversations with founders and experts. Pick guests that match your goals.", "https://open.spotify.com/show/7iQXmUT7XGuZSzAMjoNWlX"],
+  ["Therapy for Black Girls", "Dr Joy Harden Bradford", "Mind", "Boundaries, self-worth and mental health for Black women.", "https://open.spotify.com/show/7kPXrtK66kXyiqpKTtsqNN"]
 ];
 const V50B = [
   { id:"b1", q:"Q1", from:"2027-01-01", to:"2027-02-14", title:"The Psychology of Money", by:"Morgan Housel", why:"Starts the year with the behaviour side of money: why saving first, avoiding debt and patience beat income alone.", act:"After reading, write your own three money rules into 2027 Rules." },
@@ -8354,10 +8360,10 @@ function v50AnchorCard(){
 }
 const v50Spot = n => `https://open.spotify.com/search/${encodeURIComponent(n)}/podcasts`;
 function v50PodCard(){
-  const i = v50Day() % V50P.length, [n, host, theme, why] = V50P[i];
+  const i = v50Day() % V50P.length, [n, host, theme, why, url] = V50P[i];
   return `<section class="card v50pod"><div class="d5ch"><h2>&#127911; For the ride</h2><button class="icon" data-act="v50:pods">${V50.podAll ? "Hide list" : `All ${V50P.length}`}</button></div>
-    <a class="v50pick" href="${v50Spot(n)}" target="_blank" rel="noopener"><span class="v50pt">${esc(theme)}</span><b>${esc(n)}</b><em>${esc(host)}</em><p>${esc(why)}</p><span class="v50go">Open in Spotify &rarr;</span></a>
-    ${V50.podAll ? `<div class="v50plist">${V50P.map(([pn, ph, pt, pw], j) => `<a href="${v50Spot(pn)}" target="_blank" rel="noopener" class="${j === i ? "on" : ""}"><span class="v50pt">${esc(pt)}</span><b>${esc(pn)}</b><em>${esc(pw)}</em></a>`).join("")}</div>` : ""}</section>`;
+    <a class="v50pick" href="${url}" target="_blank" rel="noopener"><span class="v50pt">${esc(theme)}</span><b>${esc(n)}</b><em>${esc(host)}</em><p>${esc(why)}</p><span class="v50go">Play on Spotify &rarr;</span></a>
+    ${V50.podAll ? `<div class="v50plist">${V50P.map(([pn, ph, pt, pw, pu], j) => `<a href="${pu}" target="_blank" rel="noopener" class="${j === i ? "on" : ""}"><span class="v50pt">${esc(pt)}</span><b>${esc(pn)}</b><em>${esc(pw)}</em></a>`).join("")}</div>` : ""}</section>`;
 }
 function v50Today(){ return `<div class="v50top">${v50AnchorCard()}${v50PodCard()}</div>`; }
 /* recommendations store */
@@ -8413,6 +8419,50 @@ document.addEventListener("click", async e => {
     }
   } catch(err){ toast(err.message || "Something went wrong"); }
 });
+
+/* ===== v51: close any pop-up with the X, a swipe down, or the phone's back button ===== */
+const V51 = { hist:false, skip:false, href:"" };
+function v51Top(){
+  if(!$("#modal").hidden) return closeModal;
+  const ai = $("#aisheet"); if(ai && !ai.hidden) return aisClose;
+  const mt = $("#mtsheet"); if(mt && !mt.hidden) return mtClose;
+  if($("#zmenu")) return zClose;
+  return null;
+}
+let v51T = 0;
+function v51Sync(){
+  clearTimeout(v51T);
+  v51T = setTimeout(() => {
+    const open = !!v51Top();
+    if(open && !V51.hist){ try { history.pushState({ zov:1 }, "", location.href); V51.hist = true; V51.href = location.href; } catch(e){} }
+    else if(!open && V51.hist){ V51.hist = false; if(location.href === V51.href && history.state && history.state.zov){ V51.skip = true; history.back(); } }
+  }, 60);
+}
+new MutationObserver(v51Sync).observe(document.body, { subtree:true, childList:true, attributes:true, attributeFilter:["hidden"] });
+window.addEventListener("popstate", e => {
+  if(V51.skip){ V51.skip = false; e.stopImmediatePropagation(); return; }
+  if(V51.hist){ V51.hist = false; const f = v51Top(); if(f){ e.stopImmediatePropagation(); f(); } }
+}, true);
+(function(){
+  let y0 = null, dy = 0, sh = null;
+  document.addEventListener("touchstart", e => {
+    const s = e.target.closest && e.target.closest("#mform"); if(!s || $("#modal").hidden) return;
+    if(e.target.closest("textarea,input,select,canvas,[contenteditable],.noswipe") || s.scrollTop > 2){ y0 = null; return; }
+    y0 = e.touches[0].clientY; dy = 0; sh = s; s.style.transition = "none";
+  }, { passive:true });
+  document.addEventListener("touchmove", e => {
+    if(y0 === null || !sh) return; dy = e.touches[0].clientY - y0;
+    if(dy <= 0 || sh.scrollTop > 2){ sh.style.transform = ""; if(dy < -6 || sh.scrollTop > 2) y0 = null; return; }
+    if(e.cancelable) e.preventDefault(); sh.style.transform = `translateY(${Math.round(dy * .9)}px)`;
+  }, { passive:false });
+  const end = () => {
+    if(y0 === null || !sh) return; const s = sh; y0 = null; sh = null;
+    s.style.transition = "transform .2s ease";
+    if(dy > 100){ s.style.transform = "translateY(110%)"; setTimeout(() => { closeModal(); s.style.transform = ""; s.style.transition = ""; }, 190); }
+    else { s.style.transform = ""; setTimeout(() => { s.style.transition = ""; }, 220); }
+  };
+  document.addEventListener("touchend", end); document.addEventListener("touchcancel", end);
+})();
 
 const VIEWS = ["dashboard","tasks","clients","goals","report","settings","m-today","m-plan","m-goals","m-debts","m-report","m-setup","c-today","c-board","c-cal","c-clients","habits","notes","quick","quick-task","quick-spend","quick-note","quick-habit","y-home","y-vision","y-boards","y-month","y-life","p-date","y-wish","t-deck","t-saved","t-sources","s-plan","s-skills","s-notes","p-weight","p-cycle","l-all","l-work","l-money","l-year","l-skills","l-thoughts","w-notes","p-home","p-watch","y-quarters","y-quarter","cc-home","cc-clients","cc-overview","cc-platforms","cc-posts","cc-trends","cc-ideas","cc-studio","cc-cal","cc-z","cc-settings","cc-agents","mb-home","mb-vendors","mb-bookings","mb-clients","j-today","j-past","bk-shelf","bk-sign","home","fd-today","fd-fit","fd-plan","fd-plans","fd-shop","y-goals","jb-home","jb-track","jb-earn","bk-recs"];
 const OLDVIEWS = { "l-work":"l-all", "m-activity":"m-report", "m-budget":"m-plan", "y-date":"p-date", "s-notes":"notes" };
@@ -13860,11 +13910,11 @@ function modal(title, body, label, fn, danger = false){
   $("#modal").classList.toggle("menu", label === null); $("#mform").classList.remove("wide");
   $("#mtitle").textContent = title; $("#mbody").innerHTML = body;
   $("#msubmit").textContent = label || "Save"; $("#msubmit").className = "btn " + (danger ? "danger" : "accent");
-  onSubmitFn = fn; $("#modal").hidden = false;
+  onSubmitFn = fn; $("#modal").hidden = false; $("#mform").scrollTop = 0; $("#mform").style.transform = "";
   if(!touch && label !== null) setTimeout(() => $("#mbody input:not([type=file]):not(#ffin),#mbody textarea,#mbody select")?.focus(), 30);
 }
 const closeModal = () => { $("#modal").hidden = true; onSubmitFn = null; };
-$("#mcancel").onclick = closeModal;
+$("#mcancel").onclick = closeModal; $("#mclose").onclick = closeModal;
 $("#modal").addEventListener("pointerdown", e => { if(e.target.id === "modal") closeModal(); });
 document.addEventListener("keydown", e => { if(e.key === "Escape" && !$("#modal").hidden) closeModal(); });
 $("#mform").addEventListener("submit", async e => {
